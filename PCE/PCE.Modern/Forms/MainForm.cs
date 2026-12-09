@@ -831,7 +831,7 @@ namespace DXS.PCE.Modern.Forms
                 if (!string.IsNullOrWhiteSpace(activeProjectFolder))
                 {
                     var treeState = CaptureProjectTreeState();
-                    PopulateProjectTree(activeProjectFolder);
+                    PopulateProjectTree(activeProjectFolder!);
                     RestoreProjectTreeState(treeState);
                     SetStatus(projectTreeWarnings.Count == 0
                         ? "Project folder view refreshed"
@@ -870,7 +870,7 @@ namespace DXS.PCE.Modern.Forms
 
             try
             {
-                var descriptor = LegacyProjectDescriptor.Load(filePath);
+                var descriptor = LegacyProjectDescriptor.Load(filePath!);
                 activeProjectFolder = null;
                 activeLegacyProject = descriptor;
                 PopulateLegacyProjectTree(descriptor);
@@ -1112,7 +1112,7 @@ namespace DXS.PCE.Modern.Forms
 
             if (!string.IsNullOrWhiteSpace(state.SelectedPath))
             {
-                var selected = FindNodeByFullPath(state.SelectedPath);
+                var selected = FindNodeByFullPath(state.SelectedPath!);
                 if (selected != null)
                 {
                     projectTree.SelectedNode = selected;
