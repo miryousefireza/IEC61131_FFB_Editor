@@ -3106,11 +3106,6 @@ namespace DXS.PCE.Main.Migrate
 
         
 
-        internal static void ContextMenuItem_BeforePopup(object sender, CancelEventArgs e)
-        {
-            Instance.DoContextMenuItemBeforePopup();
-        }
-
         public static void propertyGrid_PropertyValueChanged(object s, PropertyValueChangedEventArgs e)
         {
             object selectedObject = PropertyGrid.SelectedObject;
@@ -4601,22 +4596,6 @@ namespace DXS.PCE.Main.Migrate
         }
 
       
-
-        public void DoContextMenuItemBeforePopup()
-        {
-            switch (theme)
-            {
-                case "VS2005":
-                    tabbedMDIManager.ContextMenuItem.Style = VisualStyle.VS2005;
-                    break;
-                case "Office2003":
-                    tabbedMDIManager.ContextMenuItem.Style = VisualStyle.Office2003;
-                    break;
-                case "Office2007":
-                    tabbedMDIManager.ContextMenuItem.Style = VisualStyle.Office2007;
-                    break;
-            }
-        }
 
         
 
