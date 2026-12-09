@@ -432,6 +432,22 @@ namespace DXS.PCE.Main.Migrate
             this.Cursor = cursor;
         }
 
+        void IMdiWindowLayoutHost.PulseMainWindowTopMost()
+        {
+            var wasTopMost = this.TopMost;
+            this.TopMost = true;
+            this.TopMost = wasTopMost;
+        }
+
+        void IMdiWindowLayoutHost.ActivateMainWindow()
+        {
+            this.TopMost = true;
+            this.Focus();
+            this.BringToFront();
+            this.TopMost = false;
+            this.Activate();
+        }
+
         bool IMdiWindowLayoutHost.CloseMdiChild(Form child)
         {
             if (child == null)
