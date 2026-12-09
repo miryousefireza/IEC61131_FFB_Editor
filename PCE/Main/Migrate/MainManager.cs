@@ -90,9 +90,22 @@ public delegate void ShowControlDelegateShowControlNoInvoke(Control control,bool
 
 namespace DXS.PCE.Main.Migrate
 {
-    // Shell-neutral MDI operations used by command dispatch. The legacy shell currently
-    // implements this contract with Syncfusion; a native WinForms shell can provide
-    // the same operations without changing engineering command logic.
+    // Shell-neutral visual options. Syncfusion types stay inside the legacy shell adapter.
+    internal enum DockingHostVisualStyle
+    {
+        Vs2005,
+        Office2003,
+        Office2007
+    }
+
+    internal enum DockingHostOffice2007Theme
+    {
+        Blue,
+        Black,
+        Silver
+    }
+
+    // Shell-neutral MDI and docking operations used by command dispatch.
     internal interface IMdiWindowLayoutHost
     {
         bool CanCreateHorizontalTabGroup();
@@ -113,8 +126,8 @@ namespace DXS.PCE.Main.Migrate
         void SaveDockLayout(string stateName);
         void LoadDockLayout(string stateName);
         void LoadDefaultDockLayout(string stateName);
-        void SetDockingVisualStyle(VisualStyle style);
-        void SetDockingOffice2007Theme(Office2007Theme theme);
+        void SetDockingVisualStyle(DockingHostVisualStyle style);
+        void SetDockingOffice2007Theme(DockingHostOffice2007Theme theme);
     }
 
     public enum RepeatConfirmationType
@@ -4415,7 +4428,7 @@ namespace DXS.PCE.Main.Migrate
             var item = sender as BarItem;
             Office2007ParentBarItem.Checked = true;
             //            this.toolBoxView1.gBToolBox.VisualStyle = VisualStyle.Office2007;
-            WindowLayoutHost?.SetDockingVisualStyle(VisualStyle.Office2007);
+            WindowLayoutHost?.SetDockingVisualStyle(DockingHostVisualStyle.Office2007);
             //            this.solutionExplorerView1.solutionExplorerToolBar.Style = VisualStyle.Office2007;
             //            this.classView1.classViewToolBar.Style = VisualStyle.Office2007;
             //            this.objectBrowserView1.objectBrowserToolBar.Style = VisualStyle.Office2007;
@@ -4473,7 +4486,11 @@ namespace DXS.PCE.Main.Migrate
         {
             mainFrameBarManager1.Office2007Theme = theme;
             //            this.projectParentBarItem.Office2007Theme = theme;
-            WindowLayoutHost?.SetDockingOffice2007Theme(theme);
+            WindowLayoutHost?.SetDockingOffice2007Theme(theme == Office2007Theme.Blue
+                ? DockingHostOffice2007Theme.Blue
+                : theme == Office2007Theme.Black
+                    ? DockingHostOffice2007Theme.Black
+                    : DockingHostOffice2007Theme.Silver);
             debugParentBarItem.Office2007Theme = theme;
             //            this.solutionExplorerView1.solutionExplorerToolBar.Office2007Theme = theme;
             //            this.classView1.classViewToolBar.Office2007Theme = theme;
@@ -4516,7 +4533,7 @@ namespace DXS.PCE.Main.Migrate
                                         this.toolBoxView1.gvcGeneral.BackColor = Color.FromArgb(218, 216, 221);
                     */
 
-                    WindowLayoutHost?.SetDockingVisualStyle(VisualStyle.VS2005);
+                    WindowLayoutHost?.SetDockingVisualStyle(DockingHostVisualStyle.Vs2005);
 
                     /*
                                         this.solutionExplorerView1.solutionExplorerToolBar.Style = VisualStyle.VS2005;
@@ -4550,7 +4567,11 @@ namespace DXS.PCE.Main.Migrate
                                         this.toolBoxView1.gvcGeneral.BackColor = Color.FromArgb(218, 216, 221);
                     */
 
-                    WindowLayoutHost?.SetDockingVisualStyle(type);
+                    WindowLayoutHost?.SetDockingVisualStyle(type == VisualStyle.Office2003
+                        ? DockingHostVisualStyle.Office2003
+                        : type == VisualStyle.Office2007
+                            ? DockingHostVisualStyle.Office2007
+                            : DockingHostVisualStyle.Vs2005);
 
                     /*
                                         this.solutionExplorerView1.solutionExplorerToolBar.Style = type;
