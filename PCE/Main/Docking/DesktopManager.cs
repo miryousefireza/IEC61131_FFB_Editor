@@ -204,7 +204,7 @@ namespace DXS.PCE.Main.Docking
                 editorPage.MdiParent = mainPage;
                 if (editorPage.Visible)
                 {
-                    foreach (Form form in MainManager.tabbedMDIManager.MdiChildren)
+                    foreach (Form form in (MainManager.WindowLayoutHost?.GetMdiChildren() ?? mainPage.MdiChildren))
                     {
                         if (form == editorPage)
                         {
@@ -212,17 +212,7 @@ namespace DXS.PCE.Main.Docking
                             {
                                 form.Activate();
                                 form.BringToFront();
-                                foreach (var tgHost in MainManager.tabbedMDIManager.TabGroupHosts)
-                                    foreach (var tabPage in tgHost.MDITabPanel.TabPages)
-                                    {
-                                        var s = tabPage.Text.Replace("*","");
-                                        var s1 = form.Text.Replace("*", "");
-                                        if (string.Equals(s ,s1,StringComparison.CurrentCultureIgnoreCase))
-                                    {
-                                        tgHost.MDITabPanel.SelectedIndex = tgHost.MDITabPanel.TabPages.IndexOf(tabPage);
-                                        break;
-                                    }
-                                    }
+                                MainManager.WindowLayoutHost?.ActivateMdiChild(form);
                             }
                             catch (Exception e)
                             {
@@ -647,7 +637,7 @@ namespace DXS.PCE.Main.Docking
 
                 //page.Editor.CleanUpEditor();
                 //page.Editor.Dispose();
-                foreach (Form form in MainManager.tabbedMDIManager.MdiChildren)
+                foreach (Form form in (MainManager.WindowLayoutHost?.GetMdiChildren() ?? MainManager.MainPage.MdiChildren))
                 {
                     if (form == page)
                     {
