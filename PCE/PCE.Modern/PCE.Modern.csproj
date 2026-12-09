@@ -18,5 +18,6 @@
   <ItemGroup>
     <Compile Include="..\Shared\Language\Iec61131LexicalScanner.cs" Link="Language\Iec61131LexicalScanner.cs" />
     <ProjectReference Include="..\PCE.Completion.Contracts\PCE.Completion.Contracts.csproj" />
+    <ProjectReference Include="..\PCE.NativeEditor\PCE.NativeEditor.csproj" />
   </ItemGroup>
 </Project>
