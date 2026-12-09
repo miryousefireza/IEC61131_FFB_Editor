@@ -8,9 +8,10 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DXS.PCE.Completion.Contracts;
 namespace DXS.PCE.Modern.Controls
 {
-    internal sealed class EditorDocumentView : UserControl
+    internal sealed class EditorDocumentView : UserControl, IEditorSurface
     {
         private bool isDirty;
         private bool loading;
@@ -19,6 +20,66 @@ namespace DXS.PCE.Modern.Controls
         private byte[]? lastSavedContentHash;
 
         public CodeEditorView Editor { get; }
+
+        // Expose the document through the vendor-neutral editor contract. The view
+        // remains responsible for persistence and dirty tracking; the child control
+        // remains responsible for rendering and editing interactions.
+        public string SourceText
+        {
+            get => Editor.SourceText;
+            set => Editor.SourceText = value;
+        }
+
+        public int SelectionStart
+        {
+            get => Editor.SelectionStart;
+            set => Editor.SelectionStart = value;
+        }
+
+        public int SelectionLength
+        {
+            get => Editor.SelectionLength;
+            set => Editor.SelectionLength = value;
+        }
+
+        public bool IsReadOnly
+        {
+            get => Editor.IsReadOnly;
+            set => Editor.IsReadOnly = value;
+        }
+
+        public int CurrentLine => Editor.CurrentLine;
+        public int CurrentColumn => Editor.CurrentColumn;
+        public IReadOnlyCollection<int> BreakpointLines => Editor.BreakpointLines;
+
+        public event EventHandler SourceTextChanged
+        {
+            add => Editor.SourceTextChanged += value;
+            remove => Editor.SourceTextChanged -= value;
+        }
+
+        public event EventHandler BreakpointsChanged
+        {
+            add => Editor.BreakpointsChanged += value;
+            remove => Editor.BreakpointsChanged -= value;
+        }
+
+        public void NavigateToPosition(int lineNumber, int columnNumber) =>
+            Editor.NavigateToPosition(lineNumber, columnNumber);
+        public void UndoEdit() => Editor.UndoEdit();
+        public void RedoEdit() => Editor.RedoEdit();
+        public void CutText() => Editor.CutText();
+        public void CopyText() => Editor.CopyText();
+        public void PasteText() => Editor.PasteText();
+        public void SelectAllText() => Editor.SelectAllText();
+        public void FocusEditor() => Editor.FocusEditor();
+        public bool FindNext(string search, bool matchCase = false) => Editor.FindNext(search, matchCase);
+        public void ReplaceSelection(string replacement) => Editor.ReplaceSelection(replacement);
+        public int ReplaceAll(string search, string replacement, bool matchCase = false) =>
+            Editor.ReplaceAll(search, replacement, matchCase);
+        public void ZoomIn() => Editor.ZoomIn();
+        public void ZoomOut() => Editor.ZoomOut();
+        public void ResetZoom() => Editor.ResetZoom();
         public string? FilePath { get; private set; }
         public bool IsDirty => isDirty;
         public string DocumentTitle => Path.GetFileName(FilePath ?? "Untitled.st") + (isDirty ? " *" : string.Empty);
