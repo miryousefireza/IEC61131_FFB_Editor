@@ -113,6 +113,7 @@ namespace DXS.PCE.Main.Migrate
         void AttachToMdiContainer();
         void LayoutMdi(MdiLayout layout);
         Form[] GetMdiChildren();
+        Form GetActiveMdiChild();
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
@@ -3588,7 +3589,7 @@ namespace DXS.PCE.Main.Migrate
 
         public Form ActiveMdiChild
         {
-            get { return MainFormNew.Instance.ActiveMdiChild; }
+            get { return WindowLayoutHost?.GetActiveMdiChild(); }
         }
 
 
