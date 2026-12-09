@@ -484,7 +484,7 @@ namespace DXS.PCE.Main.Migrate
 
         public static RichTextBox Output { get { return OutputView.TextOutput; } }
 
-        public static ParentBarItem BiIOPinsView { get; set; }
+        public static Action<bool> SetIOPinsViewVisible { get; set; }
 
 
         public static SearchResultControl SearchResultControl { get; set; }
@@ -523,25 +523,25 @@ namespace DXS.PCE.Main.Migrate
         public static ToolStripStatusLabel StsProgramSubStatus { get; set; }
 
 
-        public BarItem BiSaveAs { get; set; }
-        public BarItem BiPrint { get; set; }
-        public BarItem BiSave { get; set; }
-        public static BarItem BiBuildProject { get; set; }
-        public BarItem BiReBuildProject { get; set; }
-        public BarItem BiCheckPage { get; set; }
-        public BarItem BiCopy { get; set; }
+        public Action<bool> SetSaveAsEnabled { get; set; }
+        public Action<bool> SetPrintEnabled { get; set; }
+        public Action<bool> SetSaveEnabled { get; set; }
+        public static Action<bool> SetBuildProjectEnabled { get; set; }
+        public Action<bool> SetRebuildProjectEnabled { get; set; }
+        public Action<bool> SetCheckPageEnabled { get; set; }
+        public Action<bool> SetCopyEnabled { get; set; }
         public BarItem BiCut { get; set; }
-        public BarItem BiPaste { get; set; }
+        public Action<bool> SetPasteEnabled { get; set; }
         public BarItem BiUndo { get; set; }
         public BarItem BiRedo { get; set; }
-        public BarItem BiCloseCurrentPage { get; set; }
+        public Action<bool> SetCloseCurrentPageEnabled { get; set; }
         public BarItem BiFindNext { get; set; }
         public BarItem BiSelectAll { get; set; }
         public BarItem BiSelect { get; set; }
-        public BarItem BiCloseProject { get; set; }
-        public BarItem BiCancelLoadProject { get; set; }
-        public BarItem biOpenLocalProject { get; set; }
-        public BarItem biNewProject { get; set; }
+        public Action<bool> SetCloseProjectEnabled { get; set; }
+        public Action<bool> SetCancelLoadProjectVisible { get; set; }
+        public Action<bool> SetOpenLocalProjectEnabled { get; set; }
+        public Action<bool> SetNewProjectEnabled { get; set; }
         public BarItem BiDelete { get; set; }
         public BarItem BiFind { get; set; }
         public BarItem BiWorkSpace { get; set; }
@@ -2002,29 +2002,29 @@ namespace DXS.PCE.Main.Migrate
             try
             {
                 if (Instance.BiCancelLoadProject != null)
-                    Instance.BiCancelLoadProject.Visible = !activeStatus;
+                    Instance.SetCancelLoadProjectVisible?.Invoke(!activeStatus);
                 if (Instance.biOpenLocalProject != null)
-                    Instance.biOpenLocalProject.Enabled = activeStatus;
+                    Instance.SetOpenLocalProjectEnabled?.Invoke(activeStatus);
 
                 if (Instance.biNewProject != null)
-                    Instance.biNewProject.Enabled = activeStatus;
+                    Instance.SetNewProjectEnabled?.Invoke(activeStatus);
 
              
                 if (Instance.BiCloseProject != null)
-                    Instance.BiCloseProject.Enabled = activeStatus;
+                    Instance.SetCloseProjectEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiWorkSpace != null)
                     Instance.BiWorkSpace.Enabled = activeStatus;
 
                 if (Instance.BiCheckPage != null)
-                    Instance.BiCheckPage.Enabled = activeStatus;
+                    Instance.SetCheckPageEnabled?.Invoke(activeStatus);
                 
                 
                 if (BiBuildProject != null)
-                    BiBuildProject.Enabled = activeStatus;
+                    SetBuildProjectEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiReBuildProject != null)
-                    Instance.BiReBuildProject.Enabled = activeStatus;
+                    Instance.SetRebuildProjectEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiRestorationPoint != null)
                     Instance.BiRestorationPoint.Enabled = activeStatus;
@@ -2033,13 +2033,13 @@ namespace DXS.PCE.Main.Migrate
                     Instance.BiRestoretoCheckPoint.Enabled = activeStatus;
 
                 if (Instance.BiSave != null)
-                    Instance.BiSave.Enabled = activeStatus;
+                    Instance.SetSaveEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiSaveAs != null)
-                    Instance.BiSaveAs.Enabled = activeStatus;
+                    Instance.SetSaveAsEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiPrint != null)
-                    Instance.BiPrint.Enabled = activeStatus;
+                    Instance.SetPrintEnabled?.Invoke(activeStatus);
 
                 
 
@@ -2050,7 +2050,7 @@ namespace DXS.PCE.Main.Migrate
                     Instance.BiHpiCommunication.Enabled = activeStatus;
 
                 if (Instance.BiCloseCurrentPage != null)
-                    Instance.BiCloseCurrentPage.Enabled = activeStatus;
+                    Instance.SetCloseCurrentPageEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiViewPendingChanges != null)
                     Instance.BiViewPendingChanges.Enabled = activeStatus;
@@ -2853,7 +2853,7 @@ namespace DXS.PCE.Main.Migrate
                     if (ActiveMdiChild is Page)
                     {
                         var page = ActiveMdiChild as Page;
-                        BiIOPinsView.Visible = (page.Editor is GoFbdEditorBase);
+                        SetIOPinsViewVisible?.Invoke(page.Editor is GoFbdEditorBase);
                         //For checking the page for Include
                         if (page.Editor != null && page.Editor.BodyBase != null &&
                             !page.Editor.UndoManager.IsEmpty())
@@ -3960,10 +3960,10 @@ namespace DXS.PCE.Main.Migrate
         internal void UpdateButtonsEnabled()
         {
           
-            BiCopy.Enabled = CurrentProject != null && ActiveMdiChild != null && ActiveMdiChild is Page &&
-                             ((Page)ActiveMdiChild).Editor is IGraphicalEditor;
-            BiPaste.Enabled = CurrentProject != null && ActiveMdiChild != null && ActiveMdiChild is Page &&
-                              ((Page)ActiveMdiChild).Editor is IGraphicalEditor;
+            SetCopyEnabled?.Invoke(CurrentProject != null && ActiveMdiChild != null && ActiveMdiChild is Page &&
+                             ((Page)ActiveMdiChild).Editor is IGraphicalEditor);
+            SetPasteEnabled?.Invoke(CurrentProject != null && ActiveMdiChild != null && ActiveMdiChild is Page &&
+                              ((Page)ActiveMdiChild).Editor is IGraphicalEditor);
             
         }
 
