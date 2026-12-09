@@ -417,6 +417,30 @@ namespace DXS.PCE.Main.Migrate
             return this.MdiChildren;
         }
 
+        void IMdiWindowLayoutHost.ActivateMdiChild(Form child)
+        {
+            if (child == null)
+                return;
+
+            child.Activate();
+            child.BringToFront();
+
+            foreach (var groupHost in tabbedMDIManager.TabGroupHosts)
+            {
+                foreach (var tabPage in groupHost.MDITabPanel.TabPages)
+                {
+                    var tabText = tabPage.Text.Replace("*", "");
+                    var childText = child.Text.Replace("*", "");
+                    if (string.Equals(tabText, childText, StringComparison.CurrentCultureIgnoreCase))
+                    {
+                        groupHost.MDITabPanel.SelectedIndex =
+                            groupHost.MDITabPanel.TabPages.IndexOf(tabPage);
+                        return;
+                    }
+                }
+            }
+        }
+
         private void tabbedMDIManager_BeforeDropDownPopup(object sender, DropDownPopupEventArgs e)
         {
             // Keep Syncfusion-specific popup styling inside the legacy shell adapter.
