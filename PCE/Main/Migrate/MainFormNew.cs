@@ -271,7 +271,6 @@ namespace DXS.PCE.Main.Migrate
             MainManager.BiExportToExcel = biExportToExcel;
             MainManager.BiImportFromExcel = biImportFromExcel;
             MainManager.BiIOPinsView = pbiIOPinsView;
-            MainManager.Instance.windowParentBarItem = pbiWindow;
             MainManager.OpenFileDialog = openFileDialog;
             MainManager.SaveFileDialog = saveFileDialog;
             MainManager.Instance.BiSave = biSaveProject;
