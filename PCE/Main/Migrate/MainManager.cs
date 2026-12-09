@@ -118,6 +118,7 @@ namespace DXS.PCE.Main.Migrate
         void SetCursor(Cursor cursor);
         void PulseMainWindowTopMost();
         void ActivateMainWindow();
+        void SetMainWindowEnabled(bool enabled);
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
@@ -863,7 +864,7 @@ namespace DXS.PCE.Main.Migrate
                 //{
                 //    WaitCursor();
                 //}
-                MainPage.Enabled = false;
+                WindowLayoutHost?.SetMainWindowEnabled(false);
 
                 string fileName = CurrentProject.FileName;
 
@@ -891,7 +892,7 @@ namespace DXS.PCE.Main.Migrate
                 //PastCursor();
                 PastCursor();
             }
-            MainPage.Enabled = true;
+            WindowLayoutHost?.SetMainWindowEnabled(true);
             if (changeCursor)
             {
                 PastCursor();
@@ -1606,11 +1607,11 @@ namespace DXS.PCE.Main.Migrate
 
                 }
                
-                MainPage.Enabled = false;
+                WindowLayoutHost?.SetMainWindowEnabled(false);
                 if (!CloseProject(retVal))
                 {
                     Loading = false;
-                    MainPage.Enabled = true;
+                    WindowLayoutHost?.SetMainWindowEnabled(true);
                     return false;
                 }
 
@@ -1726,7 +1727,7 @@ namespace DXS.PCE.Main.Migrate
                     CloseProject();
                     Loading = false;
                     PastCursor();
-                    MainPage.Enabled = true;
+                    WindowLayoutHost?.SetMainWindowEnabled(true);
                     return false;
                 }
                 PastCursor();
@@ -1739,7 +1740,7 @@ namespace DXS.PCE.Main.Migrate
                 Instance.UpdateButtonsEnabled();
                 Instance.UpdateFormCaption();
 
-                MainPage.Enabled = true;
+                WindowLayoutHost?.SetMainWindowEnabled(true);
                 Application.DoEvents();
                 WritePlanInfo("After Enable Main Page", null, "Memory");
 
@@ -1849,7 +1850,7 @@ namespace DXS.PCE.Main.Migrate
             //    Loading = false;
             //}
             PastCursor();
-            MainPage.Enabled = true;
+            WindowLayoutHost?.SetMainWindowEnabled(true);
             var endTime = DateTime.Now;
             var loadTime = endTime - loadStartTime;
             WriteInfo("Load Time was " + loadTime);
