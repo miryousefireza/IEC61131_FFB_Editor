@@ -406,7 +406,9 @@ namespace DXS.PCE.FFB.ST_IL
                 return Page;
             }
             Page = new Page();
-            Page.Editor = new CodeEditor(this, PouBase.VariableManager);
+            if (!(Editor is NativeTextualEditorAdapter nativeEditor) || nativeEditor.IsDisposed)
+                Editor = new NativeTextualEditorAdapter(this, VariableManager ?? (PouBase != null ? PouBase.VariableManager : null));
+            Page.Editor = Editor;
             Page.Editor.PropertyGrid = MainManager.PropertyGrid;
             EditorBase = Page.Editor;
             Page.Text = Page.Editor.BodyBase.BodyName;

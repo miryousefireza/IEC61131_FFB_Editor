@@ -87,6 +87,52 @@ namespace DXS.PCE.Modern.Controls
         /// Applies debugger execution state without changing source text. All line numbers
         /// use the one-based convention used by the legacy textual editor contract.
         /// </summary>
+        /// <summary>Protects selected one-based source lines from edits, preserving the legacy ST header/footer behavior.</summary>
+        public void SetProtectedLines(IEnumerable<int> lines)
+        {
+            var protectedLines = new HashSet<int>(lines ?? Enumerable.Empty<int>());
+            var selectionStart = editor.SelectionStart;
+            var selectionLength = editor.SelectionLength;
+            editor.SelectAll();
+            editor.SelectionProtected = false;
+
+            foreach (var line in protectedLines)
+            {
+                if (line < 1 || line > editor.Lines.Length) continue;
+                var start = editor.GetFirstCharIndexFromLine(line - 1);
+                if (start < 0) continue;
+                var length = editor.Lines[line - 1].Length;
+                if (length <= 0) continue;
+                editor.Select(start, length);
+                editor.SelectionProtected = true;
+            }
+
+            editor.Select(Math.Min(selectionStart, editor.TextLength),
+                Math.Min(selectionLength, Math.Max(0, editor.TextLength - selectionStart)));
+        }
+
+        /// <summary>Replaces the one-based breakpoint line set without changing source text.</summary>
+        public void SetBreakpoints(IEnumerable<int> lines)
+        {
+            var next = new HashSet<int>();
+            if (lines != null)
+            {
+                foreach (var line in lines)
+                    if (line > 0 && line <= editor.Lines.Length)
+                        next.Add(line);
+            }
+
+            if (breakpoints.SetEquals(next)) return;
+            breakpoints.Clear();
+            foreach (var line in next) breakpoints.Add(line);
+            BreakpointsChanged?.Invoke(this, EventArgs.Empty);
+            gutter.Invalidate();
+        }
+
+        /// <summary>
+        /// Applies debugger execution state without changing source text. All line numbers
+        /// use the one-based convention used by the legacy textual editor contract.
+        /// </summary>
         public void SetDebugState(int? executionLine, IEnumerable<int> inactiveSourceLines)
         {
             currentExecutionLine = executionLine.HasValue && executionLine.Value > 0 &&

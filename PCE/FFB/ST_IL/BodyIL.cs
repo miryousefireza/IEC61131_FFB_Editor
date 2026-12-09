@@ -29,14 +29,14 @@ namespace DXS.PCE.FFB.ST_IL
 
         public BodyIL(BodyContainer bodyContainer, VariableManager manager) : base(bodyContainer)
         {
-            Editor = new CodeEditor(this, VariableManager);
             VariableManager = manager;
+            Editor = new NativeTextualEditorAdapter(this, VariableManager);
             SetLoadedVersion(new FullVersion());
         }
 
         public BodyIL(BodyContainer bodyContainer) : base(bodyContainer)
         {
-            Editor = new CodeEditor(this, VariableManager);
+            Editor = new NativeTextualEditorAdapter(this, VariableManager);
         }
 
         public override CompileLanguageTypeEnum CompileLanguageType

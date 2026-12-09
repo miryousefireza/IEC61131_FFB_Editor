@@ -62,7 +62,7 @@ namespace DXS.PCE.FFB.ST_IL
 
         public BodyST(BodyContainer bodyContainer) : base(bodyContainer)
         {
-            Editor = new CodeEditor(this,VariableManager);
+            Editor = new NativeTextualEditorAdapter(this, VariableManager);
         }
 
         public override CompileLanguageTypeEnum CompileLanguageType

@@ -2993,6 +2993,7 @@
     <Compile Include="FFB\ST_IL\BodyTextual.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="FFB\ST_IL\Editor\NativeTextualEditorAdapter.cs" />
     <Compile Include="FFB\ST_IL\Editor\CodeEditor.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -3668,6 +3669,10 @@
     <ProjectReference Include="PCE.Completion.Contracts\PCE.Completion.Contracts.csproj">
       <Project>{B3D5B112-0A7C-47E6-A1F4-79E8B0E0A3C1}</Project>
       <Name>PCE.Completion.Contracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="PCE.NativeEditor\PCE.NativeEditor.csproj">
+      <Project>{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}</Project>
+      <Name>PCE.NativeEditor</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />

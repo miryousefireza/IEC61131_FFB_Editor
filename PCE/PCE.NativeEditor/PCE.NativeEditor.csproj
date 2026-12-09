@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>DXS.PCE.NativeEditor</AssemblyName>
+    <ProjectGuid>{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}</ProjectGuid>
     <RootNamespace>DXS.PCE.NativeEditor</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
