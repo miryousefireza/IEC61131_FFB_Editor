@@ -235,7 +235,7 @@ namespace DXS.PCE.Modern.Tests
             {
                 WithRawPouFile(CreatePouXml("ST"), path =>
                 {
-                    File.WriteAllText(path, CreatePouXml("ST").Replace("encoding=\\"utf-8\\"", "encoding=\\"utf-16\\"").Replace("Pump", "Pumpe-Ä"), encoding);
+                    File.WriteAllText(path, CreatePouXml("ST").Replace("encoding=\"utf-8\"", "encoding=\"utf-16\"").Replace("Pump", "Pumpe-Ä"), encoding);
                     IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
                     document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 5;"));
 
@@ -257,7 +257,7 @@ namespace DXS.PCE.Modern.Tests
             {
                 WithRawPouFile(CreatePouXml("IL"), path =>
                 {
-                    File.WriteAllText(path, CreatePouXml("IL").Replace("encoding=\\"utf-8\\"", "encoding=\\"utf-32\\""), encoding);
+                    File.WriteAllText(path, CreatePouXml("IL").Replace("encoding=\"utf-8\"", "encoding=\"utf-32\""), encoding);
                     IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
                     document.SaveSourceText("LD x\nST y\n(* UTF-32 *)");
 

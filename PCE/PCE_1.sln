@@ -6,6 +6,7 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCE_1", "PCE_1.csproj", "{5308FE62-BAC1-4385-9445-B5A0EEAC9910}"
 	ProjectSection(ProjectDependencies) = postProject
 		{F76CC900-47BA-424C-A7A4-EA898BB6CCA9} = {F76CC900-47BA-424C-A7A4-EA898BB6CCA9}
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE} = {F7A1C2D3-4E5B-4689-A012-3456789ABCDE}
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DXS.EventLogger", "DXSEventLogger\DXS.EventLogger.csproj", "{F76CC900-47BA-424C-A7A4-EA898BB6CCA9}"
@@ -13,6 +14,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCE.Modern", "PCE.Modern\PCE.Modern.csproj", "{A2D9C7F1-9C35-4C19-8E8B-8B66E1D57A21}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCE.Completion.Contracts", "PCE.Completion.Contracts\PCE.Completion.Contracts.csproj", "{B3D5B112-0A7C-47E6-A1F4-79E8B0E0A3C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCE.NativeEditor", "PCE.NativeEditor\PCE.NativeEditor.csproj", "{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -64,6 +67,18 @@ Global
 		{B3D5B112-0A7C-47E6-A1F4-79E8B0E0A3C1}.Release|Itanium.Build.0 = Release|Any CPU
 		{B3D5B112-0A7C-47E6-A1F4-79E8B0E0A3C1}.Release|x86.ActiveCfg = Debug|Any CPU
 		{B3D5B112-0A7C-47E6-A1F4-79E8B0E0A3C1}.Release|x86.Build.0 = Debug|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Debug|Itanium.ActiveCfg = Debug|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Debug|Itanium.Build.0 = Debug|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Debug|x86.Build.0 = Debug|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Release|Itanium.ActiveCfg = Release|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Release|Itanium.Build.0 = Release|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Release|x86.ActiveCfg = Release|Any CPU
+		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
