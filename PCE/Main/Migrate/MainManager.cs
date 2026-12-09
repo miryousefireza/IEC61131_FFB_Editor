@@ -113,7 +113,7 @@ namespace DXS.PCE.Main.Migrate
         void AttachToMdiContainer();
         void LayoutMdi(MdiLayout layout);
         Form[] GetMdiChildren();
-        void ActivateMdiChild(Form child);
+        void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
         bool IsControlFloating(Control control);
         bool GetControlVisibility(Control control);
