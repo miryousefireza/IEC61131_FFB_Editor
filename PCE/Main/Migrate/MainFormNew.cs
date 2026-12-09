@@ -452,6 +452,23 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
+        private void tabbedMDIManager_ContextMenuItem_BeforePopup(object sender, CancelEventArgs e)
+        {
+            // Keep the Syncfusion context-menu style assignment at the shell boundary.
+            switch (MainManager.CurrentTheme)
+            {
+                case "VS2005":
+                    tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.VS2005;
+                    break;
+                case "Office2003":
+                    tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2003;
+                    break;
+                case "Office2007":
+                    tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+                    break;
+            }
+        }
+
         private void tabbedMDIManager_TabControlAdded(object sender, TabbedMDITabControlEventArgs args)
         {
         }
