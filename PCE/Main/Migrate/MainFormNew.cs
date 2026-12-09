@@ -437,7 +437,19 @@ namespace DXS.PCE.Main.Migrate
 
         private void tabbedMDIManager_BeforeDropDownPopup(object sender, DropDownPopupEventArgs e)
         {
-            MainManager.Instance.DoSwithTheme(sender, e);
+            // Keep Syncfusion-specific popup styling inside the legacy shell adapter.
+            switch (MainManager.CurrentTheme)
+            {
+                case "VS2005":
+                    e.ParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.VS2005;
+                    break;
+                case "Office2003":
+                    e.ParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2003;
+                    break;
+                case "Office2007":
+                    e.ParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+                    break;
+            }
         }
 
         private void tabbedMDIManager_TabControlAdded(object sender, TabbedMDITabControlEventArgs args)
