@@ -30,7 +30,6 @@ using DepConstants;
 using DXS.EventLogger;
 using DXS.PCE.ProjectExplorer.ExcelImportExport;
 using Microsoft.VisualBasic.Devices;
-using Syncfusion.Runtime.Serialization;
 
 using DXS.PCE.Builder.CodeGenerator;
 using DXS.PCE.Builder.Parser;
@@ -5102,9 +5101,6 @@ public static void DoCommandLineRun(string []args)
 
                 try
                 {
-/*                    AppStateSerializer appState = new AppStateSerializer(SerializeMode.BinaryFile, @"PCEDockingState", IsolatedStorageScope.Application);
-                    MainPageDockingManager.LoadDockState(appState);
-*/
                     WindowLayoutHost?.LoadDockLayout("PCEDockingState");
 
                 }
