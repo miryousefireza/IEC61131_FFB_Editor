@@ -560,10 +560,7 @@ namespace DXS.PCE.Main.Migrate
         public BarItem BiHpiCommunication { get; set; }
         public BarItem BiHpiCommunicationProvide { get; set; }
         public BarItem BiHpiCommunicationRecieve { get; set; }
-        public ParentBarItem VisualStylesParentBarItem { get; set; }
-        public ParentBarItem Office2007ParentBarItem { get; set; }
         public MainFrameBarManager mainFrameBarManager1 { get; set; }
-        public ParentBarItem debugParentBarItem { get; set; }
         public TabControlAdv tabControl { get; set; }
         public BarItem biMonitoringState { get; set; }
         public DebuggingFbdInstanceWindow debuggingFbdInstanceWindow1 { get; set; }
@@ -4412,82 +4409,6 @@ namespace DXS.PCE.Main.Migrate
                 MainManager.WriteError(e);
             }
 
-        }
-
-        internal void OnOfficeThemeSelected(object sender, EventArgs e)
-        {
-            var item = sender as BarItem;
-            Office2007ParentBarItem.Checked = true;
-            //            this.toolBoxView1.gBToolBox.VisualStyle = VisualStyle.Office2007;
-            WindowLayoutHost?.SetDockingVisualStyle(DockingHostVisualStyle.Office2007);
-            //            this.solutionExplorerView1.solutionExplorerToolBar.Style = VisualStyle.Office2007;
-            //            this.classView1.classViewToolBar.Style = VisualStyle.Office2007;
-            //            this.objectBrowserView1.objectBrowserToolBar.Style = VisualStyle.Office2007;
-            mainFrameBarManager1.Style = VisualStyle.Office2007;
-            //            this.projectParentBarItem.Style = VisualStyle.Office2007;
-            debugParentBarItem.Style = VisualStyle.Office2007;
-            //this.tabbedMDIManager.TabStyle = typeof(TabRendererDockingWhidbey);
-            if (item != null)
-                switch (item.ID)
-                {
-                    case "Blue":
-                        ApplyOffice2007Theme(Office2007Theme.Blue, 220, 235, 254,
-                                             Color.MidnightBlue);
-                        //                        MainPage.ColorScheme = Office2007Theme.Blue;
-                        tabbedMDIManager.TabStyle = typeof(TabRendererOffice2007);
-                        if (tabControl != null)
-                        {
-                            tabControl.Office2007ColorScheme = Office2007Theme.Blue;
-                            tabControl.TabPanelBackColor = Color.FromArgb(191, 219, 255);
-                        }
-                        break;
-                    case "Black":
-                        ApplyOffice2007Theme(Office2007Theme.Black, 166, 172, 181, Color.White);
-                        //                      MainPage.ColorScheme = Office2007Theme.Black;
-                        tabbedMDIManager.TabStyle = typeof(TabRendererOffice2007);
-                        if (tabControl != null)
-                        {
-                            tabControl.Office2007ColorScheme = Office2007Theme.Black;
-                            tabControl.TabPanelBackColor = Color.Black;
-                        }
-                        break;
-                    case "Silver":
-                        ApplyOffice2007Theme(Office2007Theme.Silver, 209, 211, 225, Color.Black);
-                        //          MainPage.ColorScheme = Office2007Theme.Silver;
-                        if (tabControl != null)
-                        {
-                            tabbedMDIManager.TabStyle = typeof(TabRendererOffice2007);
-                            tabControl.Office2007ColorScheme = Office2007Theme.Silver;
-                            tabControl.TabPanelBackColor = Color.Silver;
-                        }
-                        break;
-                }
-            foreach (BarItem i in Office2007ParentBarItem.Items)
-            {
-                i.Checked = i.ID == item.ID;
-            }
-
-            foreach (BarItem i in VisualStylesParentBarItem.Items)
-                i.Checked = false;
-            theme = "Office2007";
-        }
-
-        private void ApplyOffice2007Theme(Office2007Theme theme, int r, int g, int b,
-                                          Color forecolor)
-        {
-            mainFrameBarManager1.Office2007Theme = theme;
-            //            this.projectParentBarItem.Office2007Theme = theme;
-            WindowLayoutHost?.SetDockingOffice2007Theme(theme == Office2007Theme.Blue
-                ? DockingHostOffice2007Theme.Blue
-                : theme == Office2007Theme.Black
-                    ? DockingHostOffice2007Theme.Black
-                    : DockingHostOffice2007Theme.Silver);
-            debugParentBarItem.Office2007Theme = theme;
-            //            this.solutionExplorerView1.solutionExplorerToolBar.Office2007Theme = theme;
-            //            this.classView1.classViewToolBar.Office2007Theme = theme;
-            //            this.objectBrowserView1.objectBrowserToolBar.Office2007Theme = theme;
-            //            this.toolBoxView1.gBToolBox.Office2007Theme = theme;
-            SetColorToViewItems(Color.FromArgb(r, g, b), forecolor);
         }
 
         private void SetColorToViewItems(Color backColor, Color forecolor)
