@@ -1,6 +1,6 @@
-Missing explicit HintPath dependencies from the supplied source tree
+﻿Missing explicit HintPath dependencies from the supplied source tree
 
-Count: 54
+Count: 51
 
 These are required by the legacy PCE_1.csproj but were not found at the paths currently specified. Do not replace proprietary binaries with guessed substitutes.
 - ..\PCE_DLL\antlr.runtime.dll
@@ -23,7 +23,6 @@ These are required by the legacy PCE_1.csproj but were not found at the paths cu
 - ..\PCE_DLL\FileProvider.dll
 - ..\PCE_DLL\FunctionBlockSimulationAPIWrapper.dll
 - ..\PCE_DLL\ICSharpCode.SharpZipLib.dll
-- ..\PCE_DLL\protobuf-net.dll
 - ..\PCE_DLL\XMLHelper.dll
 - ..\PCE_DLL\Interop.AZROLESLib.dll
 - ..\PCE_DLL\Interop.Excel.dll
@@ -32,8 +31,6 @@ These are required by the legacy PCE_1.csproj but were not found at the paths cu
 - ..\PCE_DLL\Janus\Janus.Windows.GridEX.v3.dll
 - ..\PCE_DLL\LINQtoXSD.dll
 - ..\PCE_DLL\Northwoods.Go.DLL
-- ..\PCE_DLL\OnlineBrowser.dll
-- ..\PCE_DLL\OnlineBrowserClasses.dll
 - ..\PCE_DLL\OSProgress.dll
 - ..\PCE_DLL\ParameterBrowser.dll
 - ..\PCE_DLL\PathAppProvider.dll

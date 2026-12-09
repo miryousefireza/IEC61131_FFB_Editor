@@ -201,9 +201,6 @@
     <Reference Include="ICSharpCode.SharpZipLib">
       <HintPath>..\PCE_DLL\ICSharpCode.SharpZipLib.dll</HintPath>
     </Reference>
-    <Reference Include="protobuf-net">
-      <HintPath>..\PCE_DLL\protobuf-net.dll</HintPath>
-    </Reference>
     <Reference Include="XMLHelper, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\PCE_DLL\XMLHelper.dll</HintPath>
@@ -237,13 +234,6 @@
     </Reference>
     <Reference Include="Numbers, Version=0.4.0.0, Culture=neutral, PublicKeyToken=9cd62db60ea5554c, processorArchitecture=MSIL">
       <HintPath>packages\PeterO.Numbers.0.4.0\lib\portable-net40+sl5+win+wpa81+wp80\Numbers.dll</HintPath>
-    </Reference>
-    <Reference Include="OnlineBrowser">
-      <HintPath>..\PCE_DLL\OnlineBrowser.dll</HintPath>
-    </Reference>
-    <Reference Include="OnlineBrowserClasses, Version=1.0.4742.25431, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\PCE_DLL\OnlineBrowserClasses.dll</HintPath>
     </Reference>
     <Reference Include="OSProgress, Version=1.0.3297.19824, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>

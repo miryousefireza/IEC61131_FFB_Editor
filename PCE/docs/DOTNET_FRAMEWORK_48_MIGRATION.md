@@ -31,7 +31,7 @@ Run `build-modern-host-vs2019.cmd` to build the native host independently of leg
 
 ## Dependency availability check
 
-A static scan of `PCE_1.csproj` found 59 explicit `HintPath` references. Five package paths were corrected from `..\packages\...` to `packages\...`, matching the actual repository layout; the `Microsoft.Bcl.Build` import path was corrected the same way and its target file is present. Fifty-four other referenced binaries remain unavailable at their expected paths in the supplied source tree; several are expected under the absent `PCE_DLL` directory, and the legacy project also contains machine-specific Syncfusion absolute paths. Consequently, the legacy solution cannot be build-verified from this source archive alone. The proprietary/vendor binaries and package restore inputs must be supplied before a Windows build can be completed.
+A static scan of `PCE_1.csproj` found 59 explicit `HintPath` references. Five package paths were corrected from `..\packages\...` to `packages\...`, matching the actual repository layout; the `Microsoft.Bcl.Build` import path was corrected the same way and its target file is present. After removing the unused `protobuf-net`, `OnlineBrowser`, and `OnlineBrowserClasses` references, fifty-one other referenced binaries remain unavailable at their expected paths in the supplied source tree; several are expected under the absent `PCE_DLL` directory, and the legacy project also contains machine-specific Syncfusion absolute paths. Consequently, the legacy solution cannot be build-verified from this source archive alone. The proprietary/vendor binaries and package restore inputs must be supplied before a Windows build can be completed.
 
 
 ## Dependency cleanup

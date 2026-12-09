@@ -92,7 +92,6 @@
       <Property Name="BiViewWatch" />
       <Property Name="BiViewTagExplorer" />
       <Property Name="BiViewSmartExplorer" />
-      <Property Name="BiViewOnlineBrowser" />
       <Property Name="BiViewSearchResults" />
       <Property Name="BiIOPinsView" />
       <Property Name="BiMonitoringState" />

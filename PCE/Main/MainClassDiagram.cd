@@ -105,7 +105,6 @@
       <FileName>Main\Migrate\MainManager.cs</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
-      <Property Name="OnlineBrowser" />
       <Property Name="ErrorManager" />
       <Property Name="ToolBox" />
       <Property Name="WatchManager" />
@@ -127,10 +126,6 @@
       <Property Name="variableBrowser1" />
     </ShowAsAssociation>
     <Lollipop Position="0.2" Collapsed="true" />
-  </Class>
-  <Class Name="FFNetBrowser.OnlineBrowser" Collapsed="true">
-    <Position X="5.75" Y="11.25" Width="1.5" />
-    <TypeIdentifier />
   </Class>
   <Class Name="DXS.PCE.Main.Error.ErrorManager" Collapsed="true">
     <Position X="11.75" Y="19.25" Width="1.5" />
