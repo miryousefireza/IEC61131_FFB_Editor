@@ -3717,33 +3717,6 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        public void DoUndoPopouClicked()
-        {
-            if (CurFocusedUndoable != null)
-                CurFocusedUndoable.Undo();
-            //                UpdateUndoList();
-        }
-
-        public void DoNewRedoItemClicked(object sender)
-        {
-            if (CurFocusedUndoable == null)
-                return;
-            var item = (BarItem)sender;
-            int redoActioNumber = (int)item.Tag;
-            for (int i = 0; i < redoActioNumber; i++)
-                CurFocusedUndoable.Redo();
-        }
-
-        public void DoUndoItemClicked(object sender)
-        {
-            if (CurFocusedUndoable == null)
-                return;
-            var item = (BarItem)sender;
-            int undoActioNumber = (int)item.Tag;
-            for (int i = 0; i < undoActioNumber; i++)
-                CurFocusedUndoable.Undo();
-        }
-
         public void ClearMessages()
         {
             ClearErrorList();
