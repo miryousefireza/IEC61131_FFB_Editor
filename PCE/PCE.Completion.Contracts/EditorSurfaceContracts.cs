@@ -63,17 +63,28 @@ namespace DXS.PCE.Completion.Contracts
             if (line < 1) throw new ArgumentOutOfRangeException(nameof(line));
             if (column < 1) throw new ArgumentOutOfRangeException(nameof(column));
             text = text ?? string.Empty;
+
             var currentLine = 1;
-            var offset = 0;
-            while (currentLine < line && offset < text.Length)
+            var lineStart = 0;
+            var index = 0;
+            while (index < text.Length && currentLine < line)
             {
-                if (text[offset++] == '\n') currentLine++;
+                if (text[index] == '\r' || text[index] == '\n')
+                {
+                    if (text[index] == '\r' && index + 1 < text.Length && text[index + 1] == '\n')
+                        index++;
+                    currentLine++;
+                    lineStart = index + 1;
+                }
+                index++;
             }
+
             if (currentLine < line) return text.Length;
-            var lineEnd = text.IndexOf('\n', offset);
-            if (lineEnd < 0) lineEnd = text.Length;
-            if (lineEnd > offset && text[lineEnd - 1] == '\r') lineEnd--;
-            return Math.Min(lineEnd, offset + column - 1);
+
+            var lineEnd = lineStart;
+            while (lineEnd < text.Length && text[lineEnd] != '\r' && text[lineEnd] != '\n')
+                lineEnd++;
+            return Math.Min(lineEnd, lineStart + column - 1);
         }
 
         public static void GetLineColumn(string text, int offset, out int line, out int column)
@@ -82,17 +93,21 @@ namespace DXS.PCE.Completion.Contracts
             var safeOffset = Math.Max(0, Math.Min(text.Length, offset));
             line = 1;
             var lineStart = 0;
-            for (var index = 0; index < safeOffset; index++)
+            var index = 0;
+            while (index < safeOffset)
             {
-                if (text[index] == '\n')
+                if (text[index] == '\r' || text[index] == '\n')
                 {
+                    if (text[index] == '\r' && index + 1 < safeOffset && text[index + 1] == '\n')
+                        index++;
                     line++;
                     lineStart = index + 1;
                 }
+                index++;
             }
             column = safeOffset - lineStart + 1;
-            if (safeOffset > lineStart && text[safeOffset - 1] == '\r') column--;
         }
+
     }
 
     public interface IEditorSurface
@@ -106,6 +121,9 @@ namespace DXS.PCE.Completion.Contracts
         int CurrentColumn { get; }
         IReadOnlyCollection<int> BreakpointLines { get; }
         IReadOnlyList<EditorDiagnostic> Diagnostics { get; }
+
+        /// <summary>Updates debugger execution and inactive-line markers using one-based source lines.</summary>
+        void SetDebugState(int? currentExecutionLine, IEnumerable<int> inactiveLines);
 
         event EventHandler SourceTextChanged;
         event EventHandler BreakpointsChanged;

@@ -3,6 +3,7 @@
 ## Current verified state
 
 - The legacy engineering application (`PCE_1`) and the separate native host (`PCE.Modern`) target .NET Framework 4.8.
+- `PCE_1.csproj` still starts `DXS.PCE.Main.Migrate.MigrateFormLoader`; `PCE.Modern` is a separate executable whose `Program.Main` starts `Forms.MainForm`. The native host is not yet the startup application of the legacy project.
 - `PCE.Modern` provides native ST/IL editing, document tabs, project-folder browsing, read-only legacy metadata inspection, and a read-only FBD placeholder.
 - Its Build command is intentionally not connected to the legacy IEC parser/compiler/code generator.
 - The legacy project/session model, compiler/code-generation source, and FBD/Ladder/SFC implementation remain in `PCE_1`; they are not yet wired into `PCE.Modern`.
@@ -13,8 +14,9 @@
 - `PCE_1.csproj` contains six direct Syncfusion references: `syncfusion.core`, `syncfusion.edit.windows`, `syncfusion.shared.base`, `syncfusion.shared.windows`, `syncfusion.tools.base`, and `syncfusion.tools.windows`.
 - A normalized scan of the project `HintPath` values found exactly six unresolved paths in this archive, and all six point to those Syncfusion DLLs. Other HintPath targets in this project resolve in the supplied tree.
 - Four C# source files still consume Syncfusion APIs: `FFB/ST_IL/Editor/CodeEditor.cs`, `Main/Migrate/MainFormNew.cs`, `Main/Migrate/MainFormNew.Designer.cs`, and `Main/Migrate/MainManager.cs`.
-- The separate `ControlLibrary/PCETreeListView/APIs/APIsWatch.csproj` also declares `Syncfusion.Core`.
+- Revalidation of `ControlLibrary/PCETreeListView/APIs/APIsWatch.csproj` found no Syncfusion reference in the supplied phase-126 source archive; it is not currently an identified Syncfusion project-reference blocker.
 - Licensing/configuration metadata remains in `licenses.licx`, `app.config`, and `PkgsDef.xml`.
+- The archive's `PCE_DLL` folder contains one Syncfusion-named runtime DLL (`syncfusion.tools.windows.dll`) plus numerous Syncfusion XML documentation files. These are not proof that each documented assembly is deployed or loaded; retain them until runtime dependency tracing confirms they are unused.
 
 ## Remaining engineering work
 

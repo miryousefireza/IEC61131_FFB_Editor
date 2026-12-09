@@ -26,6 +26,7 @@ namespace DXS.PCE.Modern.Forms
         private bool closingAfterPrompt;
         private ToolStripMenuItem? projectExplorerMenuItem;
         private ToolStripMenuItem? outputWindowMenuItem;
+        private ToolStripMenuItem? darkThemeMenuItem;
         private LegacyProjectDescriptor? activeLegacyProject;
         private string? activeProjectFolder;
         private readonly List<string> projectTreeWarnings = new();
@@ -63,6 +64,7 @@ namespace DXS.PCE.Modern.Forms
             AddFbdWorkspaceTab();
             NewDocument();
             LoadWindowLayout();
+            ApplyTheme();
         }
 
         private MenuStrip BuildMenu()
@@ -103,6 +105,14 @@ namespace DXS.PCE.Modern.Forms
             outputWindowMenuItem.CheckedChanged += (_, _) => SetOutputVisible(outputWindowMenuItem.Checked);
             view.DropDownItems.Add(outputWindowMenuItem);
             view.DropDownItems.Add(new ToolStripSeparator());
+            darkThemeMenuItem = new ToolStripMenuItem("Dark theme") { Checked = Theme.IsDark, CheckOnClick = true };
+            darkThemeMenuItem.CheckedChanged += (_, _) =>
+            {
+                Theme.SetDark(darkThemeMenuItem.Checked);
+                ApplyTheme();
+                SaveWindowLayout();
+            };
+            view.DropDownItems.Add(darkThemeMenuItem);
             view.DropDownItems.Add(new ToolStripMenuItem("Reset Window Layout", null, (_, _) => ResetWindowLayout(projectExplorerMenuItem, outputWindowMenuItem)));
 
             var project = new ToolStripMenuItem("Project");
@@ -275,10 +285,102 @@ namespace DXS.PCE.Modern.Forms
         }
 
 
+        private void ApplyTheme()
+        {
+            BackColor = Theme.Window;
+            ForeColor = Theme.Text;
+            Font = Theme.UiFont;
+            ApplyThemeToControls(this);
+
+            foreach (TabPage page in workspaceTabs.TabPages)
+                page.BackColor = Theme.Editor;
+
+            statusLabel.ForeColor = Theme.Muted;
+            statusLabel.BackColor = Theme.Surface;
+            projectTree.BackColor = Theme.Surface;
+            projectTree.ForeColor = Theme.Text;
+            output.BackColor = Theme.Editor;
+            output.ForeColor = Theme.Text;
+            toolStrip.BackColor = Theme.SurfaceRaised;
+            toolStrip.ForeColor = Theme.Text;
+            toolStrip.Renderer = new ToolStripProfessionalRenderer(new DarkColorTable());
+            Invalidate(true);
+        }
+
+        private static void ApplyThemeToControls(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control is CodeEditorView editorView)
+                {
+                    editorView.ApplyTheme();
+                    continue;
+                }
+
+                if (control is MenuStrip || control is ToolStrip)
+                {
+                    var strip = (ToolStrip)control;
+                    strip.BackColor = Theme.Surface;
+                    strip.ForeColor = Theme.Text;
+                    strip.Renderer = new ToolStripProfessionalRenderer(new DarkColorTable());
+                    foreach (ToolStripItem item in strip.Items)
+                        ApplyThemeToToolStripItem(item);
+                }
+                else if (control is TreeView)
+                {
+                    control.BackColor = Theme.Surface;
+                    control.ForeColor = Theme.Text;
+                }
+                else if (control is RichTextBox)
+                {
+                    control.BackColor = Theme.Editor;
+                    control.ForeColor = Theme.Text;
+                }
+                else if (control is SplitContainer)
+                {
+                    control.BackColor = Theme.Border;
+                    control.ForeColor = Theme.Text;
+                }
+                else if (control is TabControl)
+                {
+                    control.BackColor = Theme.Window;
+                    control.ForeColor = Theme.Text;
+                }
+                else if (control is Label)
+                {
+                    control.BackColor = Theme.Surface;
+                    control.ForeColor = Theme.Muted;
+                }
+                else if (control is Panel || control is TableLayoutPanel || control is TabPage)
+                {
+                    control.BackColor = Theme.Surface;
+                    control.ForeColor = Theme.Text;
+                }
+                else
+                {
+                    control.ForeColor = Theme.Text;
+                }
+
+                ApplyThemeToControls(control);
+            }
+        }
+
+        private static void ApplyThemeToToolStripItem(ToolStripItem item)
+        {
+            item.BackColor = Theme.Surface;
+            item.ForeColor = Theme.Text;
+            if (item is ToolStripDropDownItem dropDown)
+                foreach (ToolStripItem child in dropDown.DropDownItems)
+                    ApplyThemeToToolStripItem(child);
+        }
+
         private void LoadWindowLayout()
         {
             var state = WindowLayoutStore.Load();
             if (state == null) return;
+
+            Theme.SetDark(state.DarkTheme);
+            if (darkThemeMenuItem != null) darkThemeMenuItem.Checked = state.DarkTheme;
 
             if (state.Width >= MinimumSize.Width && state.Height >= MinimumSize.Height)
             {
@@ -321,6 +423,7 @@ namespace DXS.PCE.Modern.Forms
                     Maximized = WindowState == FormWindowState.Maximized,
                     ProjectExplorerVisible = projectExplorerMenuItem?.Checked ?? true,
                     OutputVisible = outputWindowMenuItem?.Checked ?? true,
+                    DarkTheme = Theme.IsDark,
                     ProjectExplorerWidth = workspaceSplit?.SplitterDistance ?? 265
                 });
             }

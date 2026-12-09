@@ -10,9 +10,12 @@ $knownConsumers = @(
     'PCE\Main\Migrate\MainFormNew.cs',
     'PCE\Main\Migrate\MainManager.cs',
     'PCE\PCE_1.csproj',
-    'PCE\app.config'
+    'PCE\app.config',
+    'PCE\licenses.licx',
+    'PCE\PkgsDef.xml',
+    'PCE\ControlLibrary\PCETreeListView\TreeListView\licenses.licx'
 )
-$extensions = @('.cs', '.csproj', '.config')
+$extensions = @('.cs', '.csproj', '.config', '.licx', '.xml')
 $pattern = '(?i)\bSyncfusion(?:\.[A-Za-z_][A-Za-z0-9_]*)*\b'
 $violations = New-Object System.Collections.Generic.List[object]
 $counts = @{}

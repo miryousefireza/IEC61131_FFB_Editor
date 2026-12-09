@@ -14,6 +14,7 @@ namespace DXS.PCE.Modern.Forms
         public bool Maximized { get; set; }
         public bool ProjectExplorerVisible { get; set; } = true;
         public bool OutputVisible { get; set; } = true;
+        public bool DarkTheme { get; set; } = true;
         public int ProjectExplorerWidth { get; set; } = 265;
     }
 

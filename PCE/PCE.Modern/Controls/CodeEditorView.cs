@@ -27,6 +27,8 @@ namespace DXS.PCE.Modern.Controls
         private readonly ToolTip diagnosticToolTip = new();
         private float zoomFactor = 1.0f;
         private readonly HashSet<int> breakpoints = new();
+        private readonly HashSet<int> inactiveLines = new();
+        private int? currentExecutionLine;
         private IReadOnlyList<EditorDiagnostic> diagnostics = Array.Empty<EditorDiagnostic>();
         private IReadOnlyList<EditorCompletionItem>? semanticCompletionItems;
         private IEditorCompletionProvider? completionProvider;
@@ -62,6 +64,11 @@ namespace DXS.PCE.Modern.Controls
             {
                 diagnostics = Array.Empty<EditorDiagnostic>();
                 UpdateDiagnosticStatus();
+                var hadBreakpoints = breakpoints.Count > 0;
+                breakpoints.Clear();
+                inactiveLines.Clear();
+                currentExecutionLine = null;
+                if (hadBreakpoints) BreakpointsChanged?.Invoke(this, EventArgs.Empty);
                 settingText = true;
                 editor.Text = value ?? string.Empty;
                 previousSourceText = editor.Text;
@@ -75,6 +82,24 @@ namespace DXS.PCE.Modern.Controls
         public event EventHandler? BreakpointsChanged;
         public IReadOnlyCollection<int> BreakpointLines => breakpoints.OrderBy(line => line).ToArray();
         public IReadOnlyList<EditorDiagnostic> Diagnostics => diagnostics;
+
+        /// <summary>
+        /// Applies debugger execution state without changing source text. All line numbers
+        /// use the one-based convention used by the legacy textual editor contract.
+        /// </summary>
+        public void SetDebugState(int? executionLine, IEnumerable<int> inactiveSourceLines)
+        {
+            currentExecutionLine = executionLine.HasValue && executionLine.Value > 0 &&
+                executionLine.Value <= editor.Lines.Length ? executionLine : null;
+            inactiveLines.Clear();
+            if (inactiveSourceLines != null)
+            {
+                foreach (var line in inactiveSourceLines)
+                    if (line > 0 && line <= editor.Lines.Length)
+                        inactiveLines.Add(line);
+            }
+            gutter.Invalidate();
+        }
 
         /// <summary>Replaces the current diagnostic snapshot and refreshes source markers.</summary>
         public void SetDiagnostics(IEnumerable<EditorDiagnostic> items)
@@ -101,6 +126,20 @@ namespace DXS.PCE.Modern.Controls
             diagnosticToolTip.Show(diagnostic.Message, editor,
                 editor.GetPositionFromCharIndex(start), 2500);
             return true;
+        }
+
+        /// <summary>Refreshes the native editor palette after an application theme change.</summary>
+        public void ApplyTheme()
+        {
+            BackColor = Theme.Editor;
+            editor.BackColor = Theme.Editor;
+            editor.ForeColor = Theme.Text;
+            gutter.BackColor = Theme.Surface;
+            status.BackColor = Theme.Surface;
+            status.ForeColor = Theme.Muted;
+            HighlightDocument();
+            gutter.Invalidate();
+            status.Invalidate();
         }
 
         private void UpdateDiagnosticStatus()
@@ -183,7 +222,7 @@ namespace DXS.PCE.Modern.Controls
             Dock = DockStyle.Fill;
             BackColor = Theme.Editor;
             gutter.Dock = DockStyle.Left;
-            gutter.Width = 54;
+            gutter.Width = 72;
             gutter.BackColor = Theme.Surface;
             gutter.Paint += PaintGutter;
             gutter.MouseDown += GutterMouseDown;
@@ -210,7 +249,7 @@ namespace DXS.PCE.Modern.Controls
                     diagnostics = Array.Empty<EditorDiagnostic>();
                     UpdateDiagnosticStatus();
                     var currentText = editor.Text;
-                    RemapBreakpoints(previousSourceText, currentText);
+                    RemapDebugMarkers(previousSourceText, currentText);
                     previousSourceText = currentText;
                     SourceTextChanged?.Invoke(this, EventArgs.Empty);
                     HighlightDocument();
@@ -510,59 +549,39 @@ namespace DXS.PCE.Modern.Controls
             finally { editor.ResumeLayout(); }
         }
 
-        // Keep breakpoint markers attached to their source lines when users insert or
-        // remove lines. The unchanged prefix keeps its line numbers; the unchanged
+        // Keep all debugger markers attached to their source lines when users insert
+        // or remove lines. The unchanged prefix keeps its line numbers; the unchanged
         // suffix moves by the line-count delta. Markers inside a resized edited block
         // are discarded because their new source-line identity is ambiguous.
-        private void RemapBreakpoints(string previousText, string currentText)
+        private void RemapDebugMarkers(string previousText, string currentText)
         {
-            if (breakpoints.Count == 0 || string.Equals(previousText, currentText, StringComparison.Ordinal)) return;
+            if (string.Equals(previousText, currentText, StringComparison.Ordinal)) return;
 
-            var oldLines = previousText.Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.None);
-            var newLines = currentText.Split(new[] { "\r\n", "\n", "\r" }, StringSplitOptions.None);
-            var prefix = 0;
-            while (prefix < oldLines.Length && prefix < newLines.Length &&
-                   string.Equals(oldLines[prefix], newLines[prefix], StringComparison.Ordinal))
-                prefix++;
+            var oldLines = DebugMarkerLineMapper.SplitLines(previousText);
+            var newLines = DebugMarkerLineMapper.SplitLines(currentText);
+            int? RemapLine(int oneBasedLine) =>
+                DebugMarkerLineMapper.RemapLine(oldLines, newLines, oneBasedLine);
 
-            var suffix = 0;
-            while (suffix < oldLines.Length - prefix && suffix < newLines.Length - prefix &&
-                   string.Equals(oldLines[oldLines.Length - suffix - 1], newLines[newLines.Length - suffix - 1], StringComparison.Ordinal))
-                suffix++;
+            var oldBreakpoints = breakpoints.ToArray();
+            var remappedBreakpoints = new HashSet<int>(
+                oldBreakpoints.Select(RemapLine).Where(line => line.HasValue).Select(line => line.Value));
+            var remappedInactive = new HashSet<int>(
+                inactiveLines.Select(RemapLine).Where(line => line.HasValue).Select(line => line.Value));
+            var remappedExecutionLine = currentExecutionLine.HasValue
+                ? RemapLine(currentExecutionLine.Value)
+                : null;
 
-            var oldMiddleCount = oldLines.Length - prefix - suffix;
-            var newMiddleCount = newLines.Length - prefix - suffix;
-            var lineDelta = newLines.Length - oldLines.Length;
-            var remapped = new HashSet<int>();
-
-            foreach (var breakpoint in breakpoints)
-            {
-                var oldIndex = breakpoint - 1;
-                int newIndex;
-                if (oldIndex < prefix)
-                {
-                    newIndex = oldIndex;
-                }
-                else if (oldIndex >= oldLines.Length - suffix)
-                {
-                    newIndex = oldIndex + lineDelta;
-                }
-                else if (oldMiddleCount == newMiddleCount)
-                {
-                    newIndex = oldIndex;
-                }
-                else
-                {
-                    continue;
-                }
-
-                if (newIndex >= 0 && newIndex < newLines.Length) remapped.Add(newIndex + 1);
-            }
-
-            if (remapped.SetEquals(breakpoints)) return;
+            var breakpointsChanged = !remappedBreakpoints.SetEquals(breakpoints);
             breakpoints.Clear();
-            foreach (var line in remapped) breakpoints.Add(line);
-            BreakpointsChanged?.Invoke(this, EventArgs.Empty);
+            foreach (var line in remappedBreakpoints) breakpoints.Add(line);
+
+            inactiveLines.Clear();
+            foreach (var line in remappedInactive) inactiveLines.Add(line);
+
+            currentExecutionLine = remappedExecutionLine;
+
+            if (breakpointsChanged)
+                BreakpointsChanged?.Invoke(this, EventArgs.Empty);
             gutter.Invalidate();
         }
 
@@ -685,10 +704,27 @@ namespace DXS.PCE.Modern.Controls
                 var charIndex = editor.GetFirstCharIndexFromLine(line);
                 if (charIndex < 0) continue;
                 var point = editor.GetPositionFromCharIndex(charIndex);
-                if (breakpoints.Contains(line + 1))
+                var sourceLine = line + 1;
+                if (breakpoints.Contains(sourceLine))
                 {
                     using var brush = new SolidBrush(Color.FromArgb(226, 82, 82));
-                    e.Graphics.FillEllipse(brush, 5, point.Y + 4, 9, 9);
+                    e.Graphics.FillEllipse(brush, 6, point.Y + 4, 9, 9);
+                }
+                if (currentExecutionLine == sourceLine)
+                {
+                    using var executionBrush = new SolidBrush(Color.FromArgb(72, 170, 245));
+                    var arrow = new[]
+                    {
+                        new Point(20, point.Y + 3),
+                        new Point(28, point.Y + Font.Height / 2 + 1),
+                        new Point(20, point.Y + Font.Height)
+                    };
+                    e.Graphics.FillPolygon(executionBrush, arrow);
+                }
+                else if (inactiveLines.Contains(sourceLine))
+                {
+                    using var inactiveBrush = new SolidBrush(Color.FromArgb(125, Theme.Muted));
+                    e.Graphics.FillRectangle(inactiveBrush, 21, point.Y + 6, 6, 6);
                 }
                 var lineDiagnostics = diagnostics.Where(item => item.Length > 0 &&
                     editor.GetLineFromCharIndex(item.Start) == line).ToArray();
@@ -704,7 +740,7 @@ namespace DXS.PCE.Modern.Controls
                     e.Graphics.FillRectangle(marker, 1, point.Y + 3, 3, Math.Max(5, Font.Height - 2));
                 }
                 TextRenderer.DrawText(e.Graphics, (line + 1).ToString(), Font,
-                    new Rectangle(15, point.Y, gutter.Width - 21, Font.Height + 3),
+                    new Rectangle(31, point.Y, gutter.Width - 37, Font.Height + 3),
                     line == activeLine ? Theme.Text : Theme.Muted,
                     TextFormatFlags.Right | TextFormatFlags.NoPadding);
             }

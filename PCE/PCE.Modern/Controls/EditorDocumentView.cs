@@ -54,6 +54,9 @@ namespace DXS.PCE.Modern.Controls
         public IReadOnlyCollection<int> BreakpointLines => Editor.BreakpointLines;
         public IReadOnlyList<EditorDiagnostic> Diagnostics => Editor.Diagnostics;
 
+        public void SetDebugState(int? currentExecutionLine, IEnumerable<int> inactiveLines) =>
+            Editor.SetDebugState(currentExecutionLine, inactiveLines);
+
         public event EventHandler SourceTextChanged
         {
             add => Editor.SourceTextChanged += value;

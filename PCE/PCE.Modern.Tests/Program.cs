@@ -5,6 +5,7 @@ using System.Text;
 using System.Xml.Linq;
 using DXS.PCE.Completion.Contracts;
 using DXS.PCE.Modern.Models;
+using DXS.PCE.Modern.Controls;
 
 namespace DXS.PCE.Modern.Tests
 {
@@ -34,9 +35,10 @@ namespace DXS.PCE.Modern.Tests
             Run("Editor diagnostics validate and retain source ranges", TestEditorDiagnosticContract, ref passed);
             Run("Editor text coordinates round-trip CRLF and LF positions", TestEditorTextCoordinates, ref passed);
             Run("Legacy zero-based coordinates map to native editor offsets", TestLegacyCoordinateConversion, ref passed);
+            Run("Debugger markers remap across CRLF, LF, and CR edits", TestDebugMarkerLineMapping, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/22");
-            return passed == 22 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/23");
+            return passed == 23 ? 0 : 1;
         }
 
 
@@ -77,6 +79,20 @@ namespace DXS.PCE.Modern.Tests
             Assert(line == 2 && column == 2, "Offset-to-line/column conversion is incorrect.");
             Assert(EditorTextCoordinates.GetOffset(text, 99, 1) == text.Length, "Out-of-range line did not clamp to end of text.");
             Expect<ArgumentOutOfRangeException>(() => EditorTextCoordinates.GetOffset(text, 0, 1));
+
+            const string crOnly = "alpha\rbeta\rgamma";
+            Assert(EditorTextCoordinates.GetOffset(crOnly, 2, 2) == 7,
+                "CR-only line endings were not converted to a source offset correctly.");
+            EditorTextCoordinates.GetLineColumn(crOnly, 8, out line, out column);
+            Assert(line == 2 && column == 3,
+                "CR-only offset-to-line/column conversion is incorrect.");
+
+            const string mixed = "a\r\nb\rc\nd";
+            Assert(EditorTextCoordinates.GetOffset(mixed, 4, 1) == 7,
+                "Mixed CRLF, CR, and LF line endings did not locate the fourth line.");
+            EditorTextCoordinates.GetLineColumn(mixed, 7, out line, out column);
+            Assert(line == 4 && column == 1,
+                "Mixed newline offset-to-line/column conversion is incorrect.");
         }
 
         private static void TestLegacyCoordinateConversion()
@@ -90,6 +106,25 @@ namespace DXS.PCE.Modern.Tests
                 "The zero-based legacy column did not map to the correct editor offset.");
             Expect<ArgumentOutOfRangeException>(() => EditorTextCoordinates.GetOffsetFromZeroBasedLineColumn(text, -1, 0));
             Expect<ArgumentOutOfRangeException>(() => EditorTextCoordinates.GetOffsetFromZeroBasedLineColumn(text, 0, -1));
+        }
+
+
+        private static void TestDebugMarkerLineMapping()
+        {
+            Assert(DebugMarkerLineMapper.RemapLine("head\r\nbody\r\ntail", "new\r\nhead\r\nbody\r\ntail", 3) == 4,
+                "A marker in the unchanged suffix did not move after an inserted CRLF line.");
+            Assert(DebugMarkerLineMapper.RemapLine("head\nbody\ntail", "head\nnew\nextra\ntail", 2) == null,
+                "A marker in a resized edited middle block was not discarded.");
+            Assert(DebugMarkerLineMapper.RemapLine("head\rbody\rtail", "head\rchanged\rtail", 2) == 2,
+                "A marker in an equal-sized edited middle block did not retain its line number.");
+            Assert(DebugMarkerLineMapper.RemapLine("one\r\ntwo", "one\r\ntwo\r\nthree", 2) == 2,
+                "A marker before an appended line changed unexpectedly.");
+            Assert(DebugMarkerLineMapper.RemapLine("one\ntwo\nthree", "one\nthree", 2) == null,
+                "A marker on a removed line was not discarded.");
+            Assert(DebugMarkerLineMapper.RemapLine("one\ntwo", "one\ntwo", 0) == null,
+                "An invalid zero-based line was accepted as a one-based marker.");
+            Assert(DebugMarkerLineMapper.SplitLines("a\r\nb\nc\rd").SequenceEqual(new[] { "a", "b", "c", "d" }),
+                "Mixed line endings were not split into source lines correctly.");
         }
 
         private static void TestEditorDiagnosticContract()
