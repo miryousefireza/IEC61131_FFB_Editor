@@ -333,7 +333,51 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             // Match the legacy CodeEditor: regenerate the function header and input
             // declarations from the current VariableManager, then replace editor text.
             generatedBlock.updateVars();
-            surface.SourceText = generatedBlock.getBody();
+            var newSourceText = generatedBlock.getBody();
+            var breakpoints = surface.BreakpointLines.ToArray();
+            var selectionStart = surface.SelectionStart;
+            var selectionLength = surface.SelectionLength;
+
+            if (body.UndoManager != null &&
+                !body.UndoManager.ContainsActionOfType(ActionType.logicalAction))
+                body.UndoManager.PushAction(new TextualEditorAction(body, body.UndoManager, this));
+
+            // SourceText resets visual markers and suppresses SourceTextChanged. Keep the
+            // legacy editor state explicitly, then synchronize the generated source to BodyST.
+            loading = true;
+            try
+            {
+                surface.SourceText = newSourceText;
+                surface.SetDocumentLanguage("ST");
+                surface.SetProtectedLines(new[] { 1, surface.SourceText.Split('\\n').Length });
+                surface.SetBreakpoints(breakpoints);
+
+                var restoredBreakpoints = new HashSet<int>(surface.BreakpointLines);
+                if (body.PouBase != null)
+                {
+                    var fb = monitoredInstance as FbdFunctionBlock;
+                    foreach (var removedLine in breakpoints.Where(line => !restoredBreakpoints.Contains(line)))
+                        DebuggerDesignEngine.Instance.ClearBreakPoint(fb,
+                            new TextualProgrammingLocation(body, removedLine - 1));
+                }
+
+                lastBreakpoints.Clear();
+                foreach (var line in restoredBreakpoints) lastBreakpoints.Add(line);
+
+                appliedDiagnostics.Clear();
+                if (body.Errors != null)
+                    foreach (var error in body.Errors)
+                        AddDiagnostic(error);
+                surface.SetDiagnostics(appliedDiagnostics);
+                surface.SetDebugState(currentMarkerVisible && currentLineNo > 0
+                    ? (int?)currentLineNo : null, inactiveLines);
+                surface.SelectionStart = Math.Min(selectionStart, surface.SourceText.Length);
+                surface.SelectionLength = Math.Min(selectionLength,
+                    Math.Max(0, surface.SourceText.Length - surface.SelectionStart));
+            }
+            finally { loading = false; }
+
+            SyncBodyFromSurface();
         }
 
         private static FBlock CreateGeneratedBlock(BodyTextual textualBody, VariableManager manager)
