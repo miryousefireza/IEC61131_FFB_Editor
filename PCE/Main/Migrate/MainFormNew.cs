@@ -448,6 +448,11 @@ namespace DXS.PCE.Main.Migrate
             this.Activate();
         }
 
+        void IMdiWindowLayoutHost.SetMainWindowEnabled(bool enabled)
+        {
+            this.Enabled = enabled;
+        }
+
         bool IMdiWindowLayoutHost.CloseMdiChild(Form child)
         {
             if (child == null)
