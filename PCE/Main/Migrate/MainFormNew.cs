@@ -22,7 +22,7 @@ namespace DXS.PCE.Main.Migrate
 
         public void removeComponent(Control control)
         {
-            MainManager.MainPageDockingManager.SetEnableDocking(control, false);
+            MainManager.WindowLayoutHost?.DisableDocking(control);
         }
 
         internal void PastCursor()
@@ -141,11 +141,54 @@ namespace DXS.PCE.Main.Migrate
 
         public bool getControlDockState(Control c)
         {
-            return mainPageDockingManager.IsFloating(c);
+            return ((IMdiWindowLayoutHost)this).IsControlFloating(c);
         }
         public bool getControlVisibilityState(Control c)
         {
-            return mainPageDockingManager.GetDockVisibility(c);
+            return ((IMdiWindowLayoutHost)this).GetControlVisibility(c);
+        }
+
+        void IMdiWindowLayoutHost.DisableDocking(Control control)
+        {
+            mainPageDockingManager.SetEnableDocking(control, false);
+        }
+
+        bool IMdiWindowLayoutHost.IsControlFloating(Control control)
+        {
+            return mainPageDockingManager.IsFloating(control);
+        }
+
+        bool IMdiWindowLayoutHost.GetControlVisibility(Control control)
+        {
+            return mainPageDockingManager.GetDockVisibility(control);
+        }
+
+        void IMdiWindowLayoutHost.SetControlVisibility(Control control, bool visible)
+        {
+            if (mainPageDockingManager.GetDockVisibility(control) == visible)
+            {
+                if (visible)
+                    mainPageDockingManager.ActivateControl(control);
+            }
+            else
+            {
+                mainPageDockingManager.SetDockVisibility(control, visible);
+            }
+        }
+
+        void IMdiWindowLayoutHost.LockDockPanelsUpdate()
+        {
+            mainPageDockingManager.LockDockPanelsUpdate();
+        }
+
+        void IMdiWindowLayoutHost.FloatAllDockControls()
+        {
+            var enumerator = (IEnumerator)mainPageDockingManager.Controls;
+            while (enumerator.MoveNext())
+            {
+                var control = (Control)enumerator.Current;
+                mainPageDockingManager.FloatControl(control, new Rectangle(control.Location, control.Size));
+            }
         }
 
 
