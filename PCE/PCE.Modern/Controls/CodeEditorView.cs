@@ -78,6 +78,34 @@ namespace DXS.PCE.Modern.Controls
             }
         }
 
+        /// <summary>
+        /// Replaces the complete document through the native edit operation so the
+        /// replacement remains available to the editor's Undo stack.
+        /// </summary>
+        public void ReplaceSourceText(string value)
+        {
+            diagnostics = Array.Empty<EditorDiagnostic>();
+            UpdateDiagnosticStatus();
+            var hadBreakpoints = breakpoints.Count > 0;
+            breakpoints.Clear();
+            inactiveLines.Clear();
+            currentExecutionLine = null;
+            if (hadBreakpoints) BreakpointsChanged?.Invoke(this, EventArgs.Empty);
+
+            settingText = true;
+            try
+            {
+                editor.SelectAll();
+                editor.SelectionProtected = false;
+                editor.SelectedText = value ?? string.Empty;
+                previousSourceText = editor.Text;
+            }
+            finally { settingText = false; }
+
+            HighlightDocument();
+            UpdateCaret();
+        }
+
         public event EventHandler? SourceTextChanged;
         public event EventHandler? BreakpointsChanged;
         public IReadOnlyCollection<int> BreakpointLines => breakpoints.OrderBy(line => line).ToArray();
