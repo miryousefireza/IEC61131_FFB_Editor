@@ -212,7 +212,7 @@ namespace DXS.PCE.Main.Docking
                             {
                                 form.Activate();
                                 form.BringToFront();
-                                MainManager.WindowLayoutHost?.ActivateMdiChild(form);
+                                MainManager.WindowLayoutHost?.SelectMdiChildTab(form);
                             }
                             catch (Exception e)
                             {
@@ -637,7 +637,7 @@ namespace DXS.PCE.Main.Docking
 
                 //page.Editor.CleanUpEditor();
                 //page.Editor.Dispose();
-                foreach (Form form in (MainManager.WindowLayoutHost?.GetMdiChildren() ?? MainManager.MainPage.MdiChildren))
+                foreach (Form form in (MainManager.WindowLayoutHost?.GetMdiChildren() ?? new Form[0]))
                 {
                     if (form == page)
                     {
