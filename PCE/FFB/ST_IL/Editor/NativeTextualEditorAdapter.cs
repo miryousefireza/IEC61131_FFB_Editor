@@ -334,6 +334,12 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             // declarations from the current VariableManager, then replace editor text.
             generatedBlock.updateVars();
             var newSourceText = generatedBlock.getBody();
+            if (string.Equals(surface.SourceText, newSourceText, StringComparison.Ordinal))
+            {
+                SyncBodyFromSurface();
+                return;
+            }
+
             var breakpoints = surface.BreakpointLines.ToArray();
             var selectionStart = surface.SelectionStart;
             var selectionLength = surface.SelectionLength;
