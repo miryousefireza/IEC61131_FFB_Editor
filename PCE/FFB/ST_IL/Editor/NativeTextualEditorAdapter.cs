@@ -9,6 +9,7 @@ using DXS.PCE.DataTypes;
 using DXS.PCE.DataTypes.Depository;
 using DXS.PCE.DataTypes.ErrorElements;
 using DXS.PCE.Debugging;
+using DXS.PCE.FFB.FBD;
 using DXS.PCE.FFB.FBD.Control;
 using DXS.PCE.FFB.SFC;
 using DXS.PCE.Interfaces;
@@ -20,6 +21,7 @@ using DXS.PCE.UndoRedo;
 using DXS.PCE.UndoRedo.Editor;
 using DXS.PCE.VariableManagement;
 using DXS.PCE.Versioning;
+using Transition = DXS.PCE.DataTypes.Transition;
 
 namespace DXS.PCE.FFB.ST_IL.Editor
 {
@@ -287,6 +289,8 @@ namespace DXS.PCE.FFB.ST_IL.Editor
         public void RefreshEditorText()
         {
             var breakpoints = surface.BreakpointLines.ToArray();
+            var selectionStart = surface.SelectionStart;
+            var selectionLength = surface.SelectionLength;
             loading = true;
             try
             {
@@ -304,6 +308,10 @@ namespace DXS.PCE.FFB.ST_IL.Editor
                     foreach (var error in body.Errors)
                         AddDiagnostic(error);
                 surface.SetDiagnostics(appliedDiagnostics);
+                surface.SetDebugState(currentLineNo > 0 ? (int?)currentLineNo : null, inactiveLines);
+                surface.SelectionStart = Math.Min(selectionStart, surface.SourceText.Length);
+                surface.SelectionLength = Math.Min(selectionLength,
+                    Math.Max(0, surface.SourceText.Length - surface.SelectionStart));
             }
             finally { loading = false; }
         }

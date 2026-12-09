@@ -399,7 +399,7 @@ namespace DXS.PCE.Modern.Models
 
             var prefix = Encoding.ASCII.GetString(bytes, 0, Math.Min(bytes.Length, 256));
             var match = System.Text.RegularExpressions.Regex.Match(prefix, "<\\?xml[^>]*encoding=[\"'](?<encoding>[^\"']+)[\"']", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-                    "<\\?xml[^>]*encoding=[\"'](?<encoding>[^\"']+)[\"']",
+            if (match.Success)
             {
                 try { return Encoding.GetEncoding(match.Groups["encoding"].Value); }
                 catch (ArgumentException) { throw new InvalidDataException("The POU uses an unsupported XML character encoding."); }
