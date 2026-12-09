@@ -128,6 +128,7 @@ namespace DXS.PCE.Main.Migrate
         void LoadDefaultDockLayout(string stateName);
         void SetDockingVisualStyle(DockingHostVisualStyle style);
         void SetDockingOffice2007Theme(DockingHostOffice2007Theme theme);
+        void SelectMdiChildMenuItem(string childText);
     }
 
     public enum RepeatConfirmationType
@@ -4762,13 +4763,7 @@ namespace DXS.PCE.Main.Migrate
             if (ActiveMdiChild != null)
             {
                 ActiveMdiChild.Activate();
-                foreach (BarItem i in windowParentBarItem.Items)
-                {
-                    if (i.Text == ActiveMdiChild.Text)
-                        i.Checked = true;
-                    else
-                        i.Checked = false;
-                }
+                WindowLayoutHost?.SelectMdiChildMenuItem(ActiveMdiChild.Text);
             }
         }
 
