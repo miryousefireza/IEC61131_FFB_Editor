@@ -69,7 +69,6 @@ using DXS.PCE.Versioning;
 using FileProvider.FileServerWebService;
 //using MainManagentExternal;
 using Microsoft.Win32;
-using Syncfusion.Windows.Forms.Tools.XPMenus;
 using ZetaCompressionLibrary;
 using CodeGenerator = DXS.PCE.Builder.CodeGenerator.CodeGenerator;
 using DXS.PCE.VariableManagement;
@@ -462,20 +461,6 @@ namespace DXS.PCE.Main.Migrate
         internal static Action<bool> SetExportToExcelEnabled { get; set; }
         internal static Action<bool> SetImportFromExcelEnabled { get; set; }
 
-        public static BarItem BiLogin { get; set; }
-        public static BarItem BiLogout { get; set; }
-        public static BarItem BiSelectPointer { get; set; }
-        public static BarItem BiSelectArea { get; set; }
-        public static BarItem BiZoomIn { get; set; }
-        public static BarItem BiZoomOut { get; set; }
-        public static BarItem BiViewToolbox { get; set; }
-        public static BarItem BiViewOutput { get; set; }
-        public static BarItem BiViewErrors { get; set; }
-        public static BarItem BiViewPropertyGrid { get; set; }
-        public static BarItem BiViewVariableBrowser { get; set; }
-        public static BarItem BiViewProjectExplorer { get; set; }
-        public static BarItem BiViewWatch { get; set; }
-        public static BarItem BiViewSearchResults { get; set; }
 
 
         public static OutputView OutputView { get; set; }
@@ -526,42 +511,19 @@ namespace DXS.PCE.Main.Migrate
         public Action<bool> SetRebuildProjectEnabled { get; set; }
         public Action<bool> SetCheckPageEnabled { get; set; }
         public Action<bool> SetCopyEnabled { get; set; }
-        public BarItem BiCut { get; set; }
         public Action<bool> SetPasteEnabled { get; set; }
-        public BarItem BiUndo { get; set; }
-        public BarItem BiRedo { get; set; }
         public Action<bool> SetCloseCurrentPageEnabled { get; set; }
-        public BarItem BiFindNext { get; set; }
-        public BarItem BiSelectAll { get; set; }
-        public BarItem BiSelect { get; set; }
         public Action<bool> SetCloseProjectEnabled { get; set; }
         public Action<bool> SetCancelLoadProjectVisible { get; set; }
         public Action<bool> SetOpenLocalProjectEnabled { get; set; }
         public Action<bool> SetNewProjectEnabled { get; set; }
-        public BarItem BiDelete { get; set; }
-        public BarItem BiFind { get; set; }
         public Action<bool> SetWorkSpaceEnabled { get; set; }
          public Action<bool> SetSynchronizationEnabled { get; set; }
         public Action<bool> SetViewPendingChangesEnabled { get; set; }
-        public BarItem BiGetLatestVersion { get; set; }
-        public BarItem BiGetSpecificVersion { get; set; }
-        public BarItem BiCheckInProject { get; set; }
-        public BarItem BiCheckInDal { get; set; }
         public Action<bool> SetRestorationPointEnabled { get; set; }
-        public BarItem BiCreateRestorationPoint { get; set; }
         public Action<bool> SetRestoreToCheckPointEnabled { get; set; }
-        public BarItem biMonitoringState { get; set; }
         public DebuggingFbdInstanceWindow debuggingFbdInstanceWindow1 { get; set; }
         public ImageList ToolBarImages { get; set; }
-        public ParentBarItem biOpen { get; set; }
-        public static ParentBarItem pbiFile { get; set; }
-        public static ParentBarItem pbiEdit { get; set; }
-        public static ParentBarItem pbiTools { get; set; }
-        public static ParentBarItem pbiProjectServer { get; set; }
-        public static ParentBarItem pbiHelp { get; set; }
-        public static ParentBarItem pbiDebug { get; set; }
-        public static ParentBarItem pbiBuild { get; set; }
-        public static ParentBarItem pbiView { get; set; }
 
         #endregion
 
