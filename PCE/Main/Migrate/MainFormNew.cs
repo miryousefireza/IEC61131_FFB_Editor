@@ -493,6 +493,31 @@ namespace DXS.PCE.Main.Migrate
             return this.BeginInvoke(method, args);
         }
 
+        void IMdiWindowLayoutHost.CloseMainWindow()
+        {
+            this.Close();
+        }
+
+        void IMdiWindowLayoutHost.SetMainWindowState(FormWindowState state)
+        {
+            this.WindowState = state;
+        }
+
+        void IMdiWindowLayoutHost.SubscribeMdiChildActivate(EventHandler handler)
+        {
+            this.MdiChildActivate += handler;
+        }
+
+        void IMdiWindowLayoutHost.ActivateMainWindowNormally()
+        {
+            this.Activate();
+        }
+
+        void IMdiWindowLayoutHost.SetMainWindowIcon(Icon icon)
+        {
+            this.Icon = icon;
+        }
+
         bool IMdiWindowLayoutHost.CloseMdiChild(Form child)
         {
             if (child == null)
