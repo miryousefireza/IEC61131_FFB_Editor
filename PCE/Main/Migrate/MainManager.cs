@@ -2001,29 +2001,29 @@ namespace DXS.PCE.Main.Migrate
 
             try
             {
-                if (Instance.BiCancelLoadProject != null)
+                if (Instance.SetCancelLoadProjectVisible != null)
                     Instance.SetCancelLoadProjectVisible?.Invoke(!activeStatus);
-                if (Instance.biOpenLocalProject != null)
+                if (Instance.SetOpenLocalProjectEnabled != null)
                     Instance.SetOpenLocalProjectEnabled?.Invoke(activeStatus);
 
-                if (Instance.biNewProject != null)
+                if (Instance.SetNewProjectEnabled != null)
                     Instance.SetNewProjectEnabled?.Invoke(activeStatus);
 
              
-                if (Instance.BiCloseProject != null)
+                if (Instance.SetCloseProjectEnabled != null)
                     Instance.SetCloseProjectEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiWorkSpace != null)
                     Instance.BiWorkSpace.Enabled = activeStatus;
 
-                if (Instance.BiCheckPage != null)
+                if (Instance.SetCheckPageEnabled != null)
                     Instance.SetCheckPageEnabled?.Invoke(activeStatus);
                 
                 
-                if (BiBuildProject != null)
+                if (SetBuildProjectEnabled != null)
                     SetBuildProjectEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiReBuildProject != null)
+                if (Instance.SetRebuildProjectEnabled != null)
                     Instance.SetRebuildProjectEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiRestorationPoint != null)
@@ -2032,13 +2032,13 @@ namespace DXS.PCE.Main.Migrate
                 if (Instance.BiRestoretoCheckPoint != null)
                     Instance.BiRestoretoCheckPoint.Enabled = activeStatus;
 
-                if (Instance.BiSave != null)
+                if (Instance.SetSaveEnabled != null)
                     Instance.SetSaveEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiSaveAs != null)
+                if (Instance.SetSaveAsEnabled != null)
                     Instance.SetSaveAsEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiPrint != null)
+                if (Instance.SetPrintEnabled != null)
                     Instance.SetPrintEnabled?.Invoke(activeStatus);
 
                 
@@ -2049,7 +2049,7 @@ namespace DXS.PCE.Main.Migrate
                 if (Instance.BiHpiCommunication != null)
                     Instance.BiHpiCommunication.Enabled = activeStatus;
 
-                if (Instance.BiCloseCurrentPage != null)
+                if (Instance.SetCloseCurrentPageEnabled != null)
                     Instance.SetCloseCurrentPageEnabled?.Invoke(activeStatus);
 
                 if (Instance.BiViewPendingChanges != null)
