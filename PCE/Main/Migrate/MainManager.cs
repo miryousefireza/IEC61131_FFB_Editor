@@ -91,6 +91,21 @@ public delegate void ShowControlDelegateShowControlNoInvoke(Control control,bool
 
 namespace DXS.PCE.Main.Migrate
 {
+    // Shell-neutral MDI operations used by command dispatch. The legacy shell currently
+    // implements this contract with Syncfusion; a native WinForms shell can provide
+    // the same operations without changing engineering command logic.
+    internal interface IMdiWindowLayoutHost
+    {
+        bool CanCreateHorizontalTabGroup();
+        void CreateHorizontalTabGroup();
+        bool CanCreateVerticalTabGroup();
+        void CreateVerticalTabGroup();
+        void DetachFromMdiContainer(bool preserveWindowState);
+        void AttachToMdiContainer();
+        void LayoutMdi(MdiLayout layout);
+        Form[] GetMdiChildren();
+    }
+
     public enum RepeatConfirmationType
     {
         No,
@@ -302,6 +317,7 @@ namespace DXS.PCE.Main.Migrate
         }
 
         internal static TabbedMDIManager tabbedMDIManager { get; set; }
+        internal static IMdiWindowLayoutHost WindowLayoutHost { get; set; }
        
 
      
@@ -4273,31 +4289,40 @@ namespace DXS.PCE.Main.Migrate
                         ActiveMdiChild.Close();
                     break;
                 case "NewHorizontalTabGroup":
-                    if (tabbedMDIManager.CanCreateNewHorizontalGroup())
-                        tabbedMDIManager.CreateNewHorizontalGroup();
+                    if (WindowLayoutHost != null && WindowLayoutHost.CanCreateHorizontalTabGroup())
+                        WindowLayoutHost.CreateHorizontalTabGroup();
                     else
                         DialogManager.ShowInfo("Reset window layout and then Click to create the Horizontal Group");
                     break;
                 case "NewVerticalTabGroup":
-                    if (tabbedMDIManager.CanCreateNewVerticalGroup())
-                        tabbedMDIManager.CreateNewVerticalGroup();
+                    if (WindowLayoutHost != null && WindowLayoutHost.CanCreateVerticalTabGroup())
+                        WindowLayoutHost.CreateVerticalTabGroup();
                     else
                         DialogManager.ShowInfo("Reset window layout and then Click to create the Vertical Group");
                     break;
                 case "biWindowTileVertical":
-                    tabbedMDIManager.DetachFromMdiContainer(MainPage, true);
-                    MainPage.LayoutMdi(MdiLayout.TileVertical);
+                    if (WindowLayoutHost != null)
+                    {
+                        WindowLayoutHost.DetachFromMdiContainer(true);
+                        WindowLayoutHost.LayoutMdi(MdiLayout.TileVertical);
+                    }
                     break;
                 case "biWindowTileHorizental":
-                    tabbedMDIManager.DetachFromMdiContainer(MainPage, true);
-                    MainPage.LayoutMdi(MdiLayout.TileHorizontal);
+                    if (WindowLayoutHost != null)
+                    {
+                        WindowLayoutHost.DetachFromMdiContainer(true);
+                        WindowLayoutHost.LayoutMdi(MdiLayout.TileHorizontal);
+                    }
                     break;
                 case "biWindowCascade":
-                    tabbedMDIManager.DetachFromMdiContainer(MainPage, true);
-                    MainPage.LayoutMdi(MdiLayout.Cascade);
+                    if (WindowLayoutHost != null)
+                    {
+                        WindowLayoutHost.DetachFromMdiContainer(true);
+                        WindowLayoutHost.LayoutMdi(MdiLayout.Cascade);
+                    }
                     break;
                 case "biTabbedMDI":
-                    tabbedMDIManager.AttachToMdiContainer(MainPage);
+                    WindowLayoutHost?.AttachToMdiContainer();
                     //          MainPage.arrLayoutMdi(MdiLayout.ArrangeIcons);
                     break;
                 case "Exit":
@@ -4317,12 +4342,15 @@ namespace DXS.PCE.Main.Migrate
 
         private void closeWindows()
         {
-            tabbedMDIManager.DetachFromMdiContainer(MainPage, true);
-            foreach (Form f in MainPage.MdiChildren)
+            if (WindowLayoutHost == null)
+                return;
+
+            WindowLayoutHost.DetachFromMdiContainer(true);
+            foreach (Form child in WindowLayoutHost.GetMdiChildren())
             {
-                f.Close();
+                child.Close();
             }
-            tabbedMDIManager.AttachToMdiContainer(MainPage);
+            WindowLayoutHost.AttachToMdiContainer();
         }
 
         public static void ShowControl(Control control, bool controlVisibility=true)
