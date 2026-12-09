@@ -349,7 +349,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             {
                 surface.SourceText = newSourceText;
                 surface.SetDocumentLanguage("ST");
-                surface.SetProtectedLines(new[] { 1, surface.SourceText.Split('\\n').Length });
+                surface.SetProtectedLines(new[] { 1, surface.SourceText.Split('\n').Length });
                 surface.SetBreakpoints(breakpoints);
 
                 var restoredBreakpoints = new HashSet<int>(surface.BreakpointLines);
