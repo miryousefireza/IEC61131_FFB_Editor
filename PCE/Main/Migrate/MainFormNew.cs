@@ -181,6 +181,37 @@ namespace DXS.PCE.Main.Migrate
             mainPageDockingManager.LockDockPanelsUpdate();
         }
 
+        void IMdiWindowLayoutHost.RestoreTabGroupStates()
+        {
+            tabbedMDIManager.LoadTabGroupStates();
+        }
+
+        void IMdiWindowLayoutHost.SaveDockLayout(string stateName)
+        {
+            AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, stateName);
+            mainPageDockingManager.SaveDockState(app);
+            app.PersistNow();
+        }
+
+        void IMdiWindowLayoutHost.LoadDockLayout(string stateName)
+        {
+            AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, stateName);
+            mainPageDockingManager.LoadDockState(app);
+        }
+
+        void IMdiWindowLayoutHost.LoadDefaultDockLayout(string stateName)
+        {
+            if (File.Exists(stateName + ".bin"))
+            {
+                AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, stateName);
+                mainPageDockingManager.LoadDockState(app);
+            }
+            else
+            {
+                mainPageDockingManager.LoadDesignerDockState();
+            }
+        }
+
         void IMdiWindowLayoutHost.FloatAllDockControls()
         {
             var enumerator = (IEnumerator)mainPageDockingManager.Controls;
@@ -288,9 +319,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 try
                 {
-                    AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, "PCEDockingState");
-                    mainPageDockingManager.SaveDockState(app);
-                    app.PersistNow();
+                    ((IMdiWindowLayoutHost)this).SaveDockLayout("PCEDockingState");
                 }
                 catch (Exception e)
                 {
