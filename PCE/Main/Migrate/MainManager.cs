@@ -116,6 +116,8 @@ namespace DXS.PCE.Main.Migrate
         Form GetActiveMdiChild();
         Cursor GetCursor();
         void SetCursor(Cursor cursor);
+        void PulseMainWindowTopMost();
+        void ActivateMainWindow();
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
@@ -2982,9 +2984,7 @@ namespace DXS.PCE.Main.Migrate
         {
             try
             {
-                var topMost = MainFormNew.Instance.TopMost;
-                MainFormNew.Instance.TopMost = true;
-                MainFormNew.Instance.TopMost = topMost;
+                WindowLayoutHost?.PulseMainWindowTopMost();
             }
             catch (Exception e)
             {
@@ -4388,13 +4388,7 @@ namespace DXS.PCE.Main.Migrate
                     var err = "";
 
 
-                    MainFormNew.Instance.TopMost = true;
-                    MainFormNew.Instance.Focus();
-
-                    MainFormNew.Instance.BringToFront();
-
-                    MainFormNew.Instance.TopMost = false;
-                    MainFormNew.Instance.Activate();
+                    WindowLayoutHost?.ActivateMainWindow();
                 }
             }
             else if (StartupArgs != null)
