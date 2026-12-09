@@ -160,8 +160,6 @@ namespace DXS.PCE.Main.Migrate
         private static IUndoable curFocusedUndoable;
         private static IUndoable preFocusedUndoable;
 
-        private static BarItem redoCounterItem;
-        private static BarItem undoCounterItem;
 
         private static bool toolbarInitialized = false;
 
@@ -511,8 +509,6 @@ namespace DXS.PCE.Main.Migrate
             get { return preFocusedUndoable; }
         }
 
-        public ParentBarItem pbiUndo { get; set; }
-        public ParentBarItem pbiRedo { get; set; }
 
         public static ToolStripProgressBar ProgressBar { get; set; }
 
@@ -3696,61 +3692,11 @@ namespace DXS.PCE.Main.Migrate
         {
             preFocusedUndoable = curFocusedUndoable;
             curFocusedUndoable = null;
-            EmptyUndoRedoList(pbiUndo, true);
-            EmptyUndoRedoList(pbiRedo, false);
-        }
-
-        private void EmptyUndoRedoList(ParentBarItem pbi, bool isUndo)
-        {
-            if (pbi == null)
-                return;
-            pbi.Items.Clear();
-            if (isUndo)
-            {
-                undoCounterItem.Text = "Nothing to DoBiUndoClick";
-                pbi.Items.Add(undoCounterItem);
-            }
-            else
-            {
-                redoCounterItem.Text = "Nothing to DoBiRedoClicked";
-                pbi.Items.Add(redoCounterItem);
-            }
         }
 
         public void SetCurFocusedUndoableTo(IUndoable undoable)
         {
             curFocusedUndoable = undoable;
-            UpdateUndoList();
-            UpdateRedoList();
-        }
-
-        private void UpdateUndoList()
-        {
-            if (CurFocusedUndoable != null && CurFocusedUndoable.UndoManager!=null)
-            {
-                List<IUndoRedoAction> elements = CurFocusedUndoable.UndoManager.GetUndoElements();
-                UpdateUndoRedoList(pbiUndo, elements, true);
-            }
-        }
-
-        private void UpdateRedoList()
-        {
-            if (CurFocusedUndoable != null && CurFocusedUndoable.UndoManager != null)
-            {
-                List<IUndoRedoAction> elements = CurFocusedUndoable.UndoManager.GetRedoElements();
-                UpdateUndoRedoList(pbiRedo, elements, false);
-            }
-        }
-
-        /// <summary>
-        /// </summary>
-        /// <param name="pbi"></param>
-        /// <param name="listOfActions"></param>
-        /// <param name="isUndo">True means DoBiUndoClick and False means DoBiRedoClicked</param>
-        private void UpdateUndoRedoList(ParentBarItem pbi, List<IUndoRedoAction> listOfActions, bool isUndo)
-        {
-            // Legacy undo/redo history dropdown remains intentionally disabled.
-            return;
         }
 
         public void DoBiUndoClick(object sender, EventArgs e)
@@ -3796,17 +3742,6 @@ namespace DXS.PCE.Main.Migrate
             int undoActioNumber = (int)item.Tag;
             for (int i = 0; i < undoActioNumber; i++)
                 CurFocusedUndoable.Undo();
-        }
-
-        internal void initUndoRedoList()
-        {
-            undoCounterItem = new BarItem();
-            undoCounterItem.Enabled = false;
-            redoCounterItem = new BarItem();
-            redoCounterItem.Enabled = false;
-
-            EmptyUndoRedoList(pbiUndo, true);
-            EmptyUndoRedoList(pbiRedo, false);
         }
 
         public void ClearMessages()
