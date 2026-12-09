@@ -97,6 +97,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             {
                 variableManager = value;
                 if (value != null) body.VariableManager = value;
+                generatedBlock = CreateGeneratedBlock(body, value);
                 surface.SetCompletionProvider(new LegacyAutoCompleteProvider(autoComplete, () => this.body.PouBase));
             }
         }
