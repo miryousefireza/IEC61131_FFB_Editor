@@ -18,9 +18,5 @@
   <ItemGroup>
     <Compile Include="..\Shared\Language\Iec61131LexicalScanner.cs" Link="Language\Iec61131LexicalScanner.cs" />
     <ProjectReference Include="..\PCE.Completion.Contracts\PCE.Completion.Contracts.csproj" />
-    <Reference Include="ZetaCompressionLibrary">
-      <HintPath>..\..\PCE_DLL\ZetaCompressionLibrary.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
   </ItemGroup>
 </Project>
