@@ -38,6 +38,20 @@ namespace DXS.PCE.Modern.Controls
             "VAR_INPUT\nEND_VAR", "FUNCTION_BLOCK\nEND_FUNCTION_BLOCK", "TRUE", "FALSE"
         };
 
+        /// <summary>Gets or sets the current selection start in source-text coordinates.</summary>
+        public int SelectionStart
+        {
+            get => editor.SelectionStart;
+            set => editor.SelectionStart = Math.Max(0, Math.Min(editor.TextLength, value));
+        }
+
+        /// <summary>Gets or sets the current selection length in source-text coordinates.</summary>
+        public int SelectionLength
+        {
+            get => editor.SelectionLength;
+            set => editor.SelectionLength = Math.Max(0, Math.Min(editor.TextLength - editor.SelectionStart, value));
+        }
+
         public string SourceText
         {
             get => editor.Text;
