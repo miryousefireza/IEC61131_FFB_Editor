@@ -4276,17 +4276,14 @@ namespace DXS.PCE.Main.Migrate
 
        
 
-        public void DoOnBarClick(object sender)
+        public void DoOnBarClick(string barItemID)
         {
-            var item = sender as BarItem;
-            //            HseNetwork.Instance.TreeView.
+            // The shell translates its menu control into a neutral command identifier.
             WaitCursor();
             try
             {
-               
-              
-                if (item != null)
-                    ApplyBarItemClick(item.ID);
+                if (!string.IsNullOrEmpty(barItemID))
+                    ApplyBarItemClick(barItemID);
             }
             catch (Exception ee)
             {
