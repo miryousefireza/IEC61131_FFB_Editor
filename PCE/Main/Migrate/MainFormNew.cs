@@ -483,6 +483,16 @@ namespace DXS.PCE.Main.Migrate
             return LastCursor;
         }
 
+        bool IMdiWindowLayoutHost.IsMainWindowInvokeRequired()
+        {
+            return this.InvokeRequired;
+        }
+
+        IAsyncResult IMdiWindowLayoutHost.BeginInvokeOnMainWindow(Delegate method, params object[] args)
+        {
+            return this.BeginInvoke(method, args);
+        }
+
         bool IMdiWindowLayoutHost.CloseMdiChild(Form child)
         {
             if (child == null)
