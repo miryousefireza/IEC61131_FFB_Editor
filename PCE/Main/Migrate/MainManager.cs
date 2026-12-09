@@ -550,9 +550,6 @@ namespace DXS.PCE.Main.Migrate
         public Action<bool> SetRestorationPointEnabled { get; set; }
         public BarItem BiCreateRestorationPoint { get; set; }
         public Action<bool> SetRestoreToCheckPointEnabled { get; set; }
-        public Action<bool> SetHpiCommunicationEnabled { get; set; }
-        public Action<bool> SetHpiCommunicationProvideEnabled { get; set; }
-        public Action<bool> SetHpiCommunicationReceiveEnabled { get; set; }
         public BarItem biMonitoringState { get; set; }
         public DebuggingFbdInstanceWindow debuggingFbdInstanceWindow1 { get; set; }
         public ImageList ToolBarImages { get; set; }
@@ -1819,19 +1816,7 @@ namespace DXS.PCE.Main.Migrate
             MainManager.WriteInfo("backgroundWorker_DoWork()");
             LoadPouUsingThread();
            
-            if (!ShouldCancelLoad)
-            {
-                if (MainPage.InvokeRequired)
-                    MainPage.Invoke(new System.Action(DoBindToHpiPS));
-                else
-                    DoBindToHpiPS();
-            }
             
-        }
-
-        private static void DoBindToHpiPS()
-        {
-
         }
 
         private static List<PouFarinehType> ShouldForceSaveForCompatibilityPous = new List<PouFarinehType>();
@@ -2038,16 +2023,11 @@ namespace DXS.PCE.Main.Migrate
 
                 Instance.SetSynchronizationEnabled?.Invoke(activeStatus);
 
-                Instance.SetHpiCommunicationEnabled?.Invoke(activeStatus);
-
                 if (Instance.SetCloseCurrentPageEnabled != null)
                     Instance.SetCloseCurrentPageEnabled?.Invoke(activeStatus);
 
                 Instance.SetViewPendingChangesEnabled?.Invoke(activeStatus);
 
-                Instance.SetHpiCommunicationProvideEnabled?.Invoke(activeStatus);
-
-                Instance.SetHpiCommunicationReceiveEnabled?.Invoke(activeStatus);
 
             }
             catch (Exception e)
