@@ -119,6 +119,8 @@ namespace DXS.PCE.Main.Migrate
         void PulseMainWindowTopMost();
         void ActivateMainWindow();
         void SetMainWindowEnabled(bool enabled);
+        void SetMainWindowText(string text);
+        void RefreshMainWindow();
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
@@ -3782,17 +3784,17 @@ namespace DXS.PCE.Main.Migrate
             {
                 var fullPathStr = Path.Combine(CurrentProject.FullPath, CurrentProject.Name);
 
-                MainPage.Text = "\"" + fullPathStr + "\" - " + Configs.formCaption;
+                WindowLayoutHost?.SetMainWindowText( "\"" + fullPathStr + "\" - " + Configs.formCaption);
             }
             else
             {
 #if MB_RTU_Configurator
-                MainPage.Text = "RTU Configurator";
+                WindowLayoutHost?.SetMainWindowText( "RTU Configurator");
 #else
 #if !Farineh
-                    MainPage.Text = "MAPIDE";
+                    WindowLayoutHost?.SetMainWindowText( "MAPIDE");
 #else
-                    MainPage.Text = "Engineering Workstation IDE";
+                    WindowLayoutHost?.SetMainWindowText( "Engineering Workstation IDE");
 #endif
 #endif
           }                        
@@ -3823,14 +3825,14 @@ namespace DXS.PCE.Main.Migrate
             {
                 ProgressBarManager.Instance.itemProgressBarSetVisibility(true);
             }
-            MainPage.Refresh();
+            WindowLayoutHost?.RefreshMainWindow();
             if (ProgressBarManager.Instance.itemProgressBarGetValue() ==
                 ProgressBarManager.Instance.itemProgressBarGetMax())
             {
                 ProgressBarManager.Instance.itemProgressBarSetVisibility(false);
                 Thread.Sleep(500);
 
-                MainPage.Refresh();
+                WindowLayoutHost?.RefreshMainWindow();
             }
         }
 
@@ -4652,13 +4654,13 @@ public static void DoCommandLineRun(string []args)
                 CheckForStartupMode();
 
 #if MB_RTU_Configurator
-                MainPage.Text = "Farineh RTU Configurator";
+                WindowLayoutHost?.SetMainWindowText( "Farineh RTU Configurator");
 #else
 #if Farineh
-                    MainPage.Text = "DXS PCE";
+                    WindowLayoutHost?.SetMainWindowText( "DXS PCE");
                 //                MainPage.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
 #else
-                    MainPage.Text = "MAPIDE";
+                    WindowLayoutHost?.SetMainWindowText( "MAPIDE");
                     MainPage.Icon = ((System.Drawing.Icon)(IconManager.GetIcon("MAPIDE64_64.ico")));
 #endif
 #endif
