@@ -637,13 +637,9 @@ namespace DXS.PCE.Main.Docking
 
                 //page.Editor.CleanUpEditor();
                 //page.Editor.Dispose();
-                foreach (Form form in (MainManager.WindowLayoutHost?.GetMdiChildren() ?? new Form[0]))
+                if (MainManager.WindowLayoutHost != null)
                 {
-                    if (form == page)
-                    {
-                        form.Close();
-                        form.Dispose();
-                    }
+                    MainManager.WindowLayoutHost.CloseMdiChild(page);
                 }
                 page.Dispose();
             }
