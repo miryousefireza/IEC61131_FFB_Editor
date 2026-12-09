@@ -329,7 +329,6 @@ namespace DXS.PCE.Main.Migrate
             MainManager.pbiTools = pbiToolsMenu;
             MainManager.pbiView = pbiViewMenu;
             MainManager.pbiTools = pbiToolsMenu;
-            MainManager.tabbedMDIManager = tabbedMDIManager;
             MainManager.WindowLayoutHost = this;
             MainManager.Instance.mainFrameBarManager1 = mainFrameBarManager1;
             MainManager.variableBrowser1 = variableBrowser1;
