@@ -305,7 +305,8 @@ namespace DXS.PCE.FFB.ST_IL.Editor
 
         public void RemoveCurrentFromUI()
         {
-            currentLineNo = -1;
+            // Preserve the legacy CurrentLineNo value; this method only removes
+            // the visible execution marker from the editor surface.
             surface.SetDebugState(null, inactiveLines);
         }
 
