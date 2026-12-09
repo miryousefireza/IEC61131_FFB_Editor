@@ -17,6 +17,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Controls/CodeEditorView.cs" />
+    <Compile Remove="Controls/DebugMarkerLineMapper.cs" />
     <Compile Remove="Theme.cs" />
     <ProjectReference Include="..\PCE.Completion.Contracts\PCE.Completion.Contracts.csproj" />
     <ProjectReference Include="..\PCE.NativeEditor\PCE.NativeEditor.csproj" />
