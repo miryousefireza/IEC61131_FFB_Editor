@@ -330,7 +330,6 @@ namespace DXS.PCE.Main.Migrate
             MainManager.pbiView = pbiViewMenu;
             MainManager.pbiTools = pbiToolsMenu;
             MainManager.WindowLayoutHost = this;
-            MainManager.Instance.mainFrameBarManager1 = mainFrameBarManager1;
             MainManager.variableBrowser1 = variableBrowser1;
             MainManager.OverviewUI = overviewUI1;
             MainManager.ErrorlistView1 = errorlistView1;
@@ -345,7 +344,6 @@ namespace DXS.PCE.Main.Migrate
             MainManager.StsProjectName = statusBarAdvPanel2;
             MainManager.StsProgramStatus = statusBarAdvPanel3;
             MainManager.StsProgramSubStatus = statusBarAdvPanel4;
-            MainManager.MainPageDockingManager = mainPageDockingManager;
             MainManager.Instance.debuggingFbdInstanceWindow1 = debuggingFbdInstanceWindow1;
         }
 
