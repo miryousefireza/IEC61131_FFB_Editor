@@ -83,7 +83,7 @@ namespace DXS.PCE.Main.Migrate
                 this.tabbedMDIManager.TabControlAdded +=
                     new TabbedMDITabControlEventHandler(tabbedMDIManager_TabControlAdded);
                 this.tabbedMDIManager.ContextMenuItem.BeforePopup +=
-                    new CancelEventHandler(MainManager.ContextMenuItem_BeforePopup);
+                    new CancelEventHandler(tabbedMDIManager_ContextMenuItem_BeforePopup);
                 this.tabbedMDIManager.BeforeDropDownPopup +=
                     new DropDownPopupEventHandler(tabbedMDIManager_BeforeDropDownPopup);
                 this.tabbedMDIManager.DropDownButtonVisible = true;
