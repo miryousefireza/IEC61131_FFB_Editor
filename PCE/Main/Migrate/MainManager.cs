@@ -4339,10 +4339,10 @@ namespace DXS.PCE.Main.Migrate
                     MainPage.Close();
                     break;
                 case "Default":
-                    ChangeTheme(barItemID, VisualStyle.Default);
+                    ChangeTheme(barItemID, DockingHostVisualStyle.Vs2005);
                     break;
                 case "Office2003":
-                    ChangeTheme(barItemID, VisualStyle.Office2003);
+                    ChangeTheme(barItemID, DockingHostVisualStyle.Office2003);
                     break;
                 case "biCloseAllWindow":
                     closeWindows();
@@ -4422,15 +4422,15 @@ namespace DXS.PCE.Main.Migrate
             ShowControl(control);
         }
 
-        internal void ChangeTheme(string itemID, VisualStyle type)
+        internal void ChangeTheme(string itemID, DockingHostVisualStyle type)
         {
             switch (type)
             {
-                case VisualStyle.Default:
+                case DockingHostVisualStyle.Vs2005:
                     WindowLayoutHost?.SetDockingVisualStyle(DockingHostVisualStyle.Vs2005);
                     theme = "VS2005";
                     break;
-                case VisualStyle.Office2003:
+                case DockingHostVisualStyle.Office2003:
                     WindowLayoutHost?.SetDockingVisualStyle(DockingHostVisualStyle.Office2003);
                     theme = "Office2003";
                     break;
@@ -4884,7 +4884,7 @@ public static void DoCommandLineRun(string []args)
 
                 StartedUp = false;
                 ShowStepMessage("MainPage Load Enter");
-                //MainManager.Instance.ChangeTheme("Default", VisualStyle.Default);
+                //MainManager.Instance.ChangeTheme("Default", DockingHostVisualStyle.Vs2005);
 
                 WindowLayoutHost?.LockHostedFormForMdiChanges();
 
