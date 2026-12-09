@@ -347,7 +347,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             loading = true;
             try
             {
-                surface.SourceText = newSourceText;
+                surface.ReplaceSourceText(newSourceText);
                 surface.SetDocumentLanguage("ST");
                 surface.SetProtectedLines(new[] { 1, surface.SourceText.Split('\n').Length });
                 surface.SetBreakpoints(breakpoints);
