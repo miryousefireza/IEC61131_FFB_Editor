@@ -417,13 +417,10 @@ namespace DXS.PCE.Main.Migrate
             return this.MdiChildren;
         }
 
-        void IMdiWindowLayoutHost.ActivateMdiChild(Form child)
+        void IMdiWindowLayoutHost.SelectMdiChildTab(Form child)
         {
             if (child == null)
                 return;
-
-            child.Activate();
-            child.BringToFront();
 
             foreach (var groupHost in tabbedMDIManager.TabGroupHosts)
             {
