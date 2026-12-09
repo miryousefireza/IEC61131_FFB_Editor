@@ -558,8 +558,6 @@ namespace DXS.PCE.Main.Migrate
         public BarItem BiHpiCommunication { get; set; }
         public BarItem BiHpiCommunicationProvide { get; set; }
         public BarItem BiHpiCommunicationRecieve { get; set; }
-        public MainFrameBarManager mainFrameBarManager1 { get; set; }
-        public TabControlAdv tabControl { get; set; }
         public BarItem biMonitoringState { get; set; }
         public DebuggingFbdInstanceWindow debuggingFbdInstanceWindow1 { get; set; }
         public ImageList ToolBarImages { get; set; }
@@ -1443,7 +1441,6 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        public static DockingManager MainPageDockingManager { get; set; }
 
 
         private Thread LoadUnloadedPousThread;
