@@ -20,7 +20,7 @@ The current C# consumers are `FFB/ST_IL/Editor/CodeEditor.cs`, `Main/Migrate/Mai
 - `licenses.licx` still contains a Syncfusion licensing entry.
 - `app.config` still contains Syncfusion binding redirects.
 - `PkgsDef.xml` still contains package registration metadata.
-- The separate `ControlLibrary/PCETreeListView/APIs/APIsWatch.csproj` has a Syncfusion.Core reference.
+- The separate `ControlLibrary/PCETreeListView/APIs/APIsWatch.csproj` currently has only framework references and no Syncfusion reference; it is not a current Syncfusion project-reference blocker.
 
 ## Migration status
 
