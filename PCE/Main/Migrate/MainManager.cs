@@ -113,6 +113,8 @@ namespace DXS.PCE.Main.Migrate
         void SaveDockLayout(string stateName);
         void LoadDockLayout(string stateName);
         void LoadDefaultDockLayout(string stateName);
+        void SetDockingVisualStyle(VisualStyle style);
+        void SetDockingOffice2007Theme(Office2007Theme theme);
     }
 
     public enum RepeatConfirmationType
@@ -4413,7 +4415,7 @@ namespace DXS.PCE.Main.Migrate
             var item = sender as BarItem;
             Office2007ParentBarItem.Checked = true;
             //            this.toolBoxView1.gBToolBox.VisualStyle = VisualStyle.Office2007;
-            MainPageDockingManager.VisualStyle = VisualStyle.Office2007;
+            WindowLayoutHost?.SetDockingVisualStyle(VisualStyle.Office2007);
             //            this.solutionExplorerView1.solutionExplorerToolBar.Style = VisualStyle.Office2007;
             //            this.classView1.classViewToolBar.Style = VisualStyle.Office2007;
             //            this.objectBrowserView1.objectBrowserToolBar.Style = VisualStyle.Office2007;
@@ -4471,7 +4473,7 @@ namespace DXS.PCE.Main.Migrate
         {
             mainFrameBarManager1.Office2007Theme = theme;
             //            this.projectParentBarItem.Office2007Theme = theme;
-            MainPageDockingManager.Office2007Theme = theme;
+            WindowLayoutHost?.SetDockingOffice2007Theme(theme);
             debugParentBarItem.Office2007Theme = theme;
             //            this.solutionExplorerView1.solutionExplorerToolBar.Office2007Theme = theme;
             //            this.classView1.classViewToolBar.Office2007Theme = theme;
@@ -4514,7 +4516,7 @@ namespace DXS.PCE.Main.Migrate
                                         this.toolBoxView1.gvcGeneral.BackColor = Color.FromArgb(218, 216, 221);
                     */
 
-                    MainPageDockingManager.VisualStyle = VisualStyle.VS2005;
+                    WindowLayoutHost?.SetDockingVisualStyle(VisualStyle.VS2005);
 
                     /*
                                         this.solutionExplorerView1.solutionExplorerToolBar.Style = VisualStyle.VS2005;
@@ -4548,7 +4550,7 @@ namespace DXS.PCE.Main.Migrate
                                         this.toolBoxView1.gvcGeneral.BackColor = Color.FromArgb(218, 216, 221);
                     */
 
-                    MainPageDockingManager.VisualStyle = type;
+                    WindowLayoutHost?.SetDockingVisualStyle(type);
 
                     /*
                                         this.solutionExplorerView1.solutionExplorerToolBar.Style = type;
