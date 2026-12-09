@@ -181,6 +181,11 @@ namespace DXS.PCE.Main.Migrate
             mainPageDockingManager.LockDockPanelsUpdate();
         }
 
+        void IMdiWindowLayoutHost.LockHostedFormForMdiChanges()
+        {
+            mainFrameBarManager1.LockHostedFormForMDIChanges = true;
+        }
+
         void IMdiWindowLayoutHost.RestoreTabGroupStates()
         {
             tabbedMDIManager.LoadTabGroupStates();
