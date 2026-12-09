@@ -1,9 +1,10 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
+using System.Reflection;
 using System.Xml;
 using System.Xml.Linq;
-using ZetaCompressionLibrary;
 
 namespace DXS.PCE.Modern.Models
 {
@@ -65,7 +66,7 @@ namespace DXS.PCE.Modern.Models
                 // Decompress into memory only; never rewrite the user's .pou file.
                 try
                 {
-                    payload = CompressionHelper.DecompressXmlDocumentAndReturnBytes(fullPath);
+                    payload = DecompressWithLegacyLibrary(fullPath);
                     if (payload == null || payload.Length == 0)
                         throw new InvalidDataException("The decompressor returned an empty POU payload.");
                     if (payload.Length > 32L * 1024 * 1024)
@@ -175,6 +176,42 @@ namespace DXS.PCE.Modern.Models
                 InterfaceSummary = interfaceSummary,
                 StructureSummary = "Variables: " + variableCount + " · Actions: " + actionCount + " · Transitions: " + transitionCount
             };
+        }
+
+        /// <summary>
+        /// Uses the legacy Zeta decompressor when its vendor assembly is deployed beside
+        /// the application or in the legacy PCE_DLL folder. Keeping this late-bound avoids
+        /// making the Modern editor build depend on a vendor binary that is not shipped in
+        /// this repository. Plain XML POUs remain fully readable without that assembly.
+        /// </summary>
+        private static byte[] DecompressWithLegacyLibrary(string filePath)
+        {
+            var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            var candidates = new[]
+            {
+                Path.Combine(baseDirectory, "ZetaCompressionLibrary.dll"),
+                Path.Combine(baseDirectory, "PCE_DLL", "ZetaCompressionLibrary.dll"),
+                Path.GetFullPath(Path.Combine(baseDirectory, "..", "..", "PCE_DLL", "ZetaCompressionLibrary.dll"))
+            };
+
+            var assemblyPath = candidates.FirstOrDefault(File.Exists);
+            if (assemblyPath == null)
+                throw new FileNotFoundException(
+                    "ZetaCompressionLibrary.dll is not deployed. The POU may be previewed only if it is plain XML; compressed POU preview requires the legacy vendor DLL.",
+                    "ZetaCompressionLibrary.dll");
+
+            var assembly = Assembly.LoadFrom(assemblyPath);
+            var helperType = assembly.GetType("ZetaCompressionLibrary.CompressionHelper", throwOnError: true);
+            var method = helperType.GetMethod(
+                "DecompressXmlDocumentAndReturnBytes",
+                BindingFlags.Public | BindingFlags.Static,
+                binder: null,
+                types: new[] { typeof(string) },
+                modifiers: null);
+            if (method == null)
+                throw new MissingMethodException(helperType.FullName, "DecompressXmlDocumentAndReturnBytes");
+
+            return method.Invoke(null, new object[] { filePath }) as byte[];
         }
 
         private static XDocument ParseXml(byte[] payload, XmlReaderSettings settings)
