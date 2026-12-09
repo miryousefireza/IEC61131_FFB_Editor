@@ -453,6 +453,16 @@ namespace DXS.PCE.Main.Migrate
             this.Enabled = enabled;
         }
 
+        void IMdiWindowLayoutHost.SetMainWindowText(string text)
+        {
+            this.Text = text;
+        }
+
+        void IMdiWindowLayoutHost.RefreshMainWindow()
+        {
+            this.Refresh();
+        }
+
         bool IMdiWindowLayoutHost.CloseMdiChild(Form child)
         {
             if (child == null)
