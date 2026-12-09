@@ -121,6 +121,7 @@ namespace DXS.PCE.Main.Migrate
         bool GetControlVisibility(Control control);
         void SetControlVisibility(Control control, bool visible);
         void LockDockPanelsUpdate();
+        void LockHostedFormForMdiChanges();
         void FloatAllDockControls();
         void RestoreTabGroupStates();
         void SaveDockLayout(string stateName);
@@ -5034,7 +5035,7 @@ public static void DoCommandLineRun(string []args)
                 ShowStepMessage("MainPage Load Enter");
                 //MainManager.Instance.ChangeTheme("Default", VisualStyle.Default);
 
-                Instance.mainFrameBarManager1.LockHostedFormForMDIChanges = true;
+                WindowLayoutHost?.LockHostedFormForMdiChanges();
 
 
                 MainPage.WindowState = FormWindowState.Maximized;
