@@ -110,6 +110,10 @@ namespace DXS.PCE.Main.Migrate
         void SetControlVisibility(Control control, bool visible);
         void LockDockPanelsUpdate();
         void FloatAllDockControls();
+        void RestoreTabGroupStates();
+        void SaveDockLayout(string stateName);
+        void LoadDockLayout(string stateName);
+        void LoadDefaultDockLayout(string stateName);
     }
 
     public enum RepeatConfirmationType
@@ -2405,7 +2409,7 @@ namespace DXS.PCE.Main.Migrate
 
         public void mainPageDockingManager_NewDockStateEndLoad(object sender, System.EventArgs e)
         {
-            tabbedMDIManager.LoadTabGroupStates();
+            WindowLayoutHost?.RestoreTabGroupStates();
         }
 
         public void mainPageDockingManager_DockStateChanged(object sender, DockStateChangeEventArgs arg)
@@ -2413,9 +2417,7 @@ namespace DXS.PCE.Main.Migrate
             
             try
             {
-                AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, "PCEDockingState");
-                MainPageDockingManager.SaveDockState(app);
-                app.PersistNow();
+                WindowLayoutHost?.SaveDockLayout("PCEDockingState");
             }
             catch (Exception e)
             {
@@ -5103,8 +5105,7 @@ public static void DoCommandLineRun(string []args)
 /*                    AppStateSerializer appState = new AppStateSerializer(SerializeMode.BinaryFile, @"PCEDockingState", IsolatedStorageScope.Application);
                     MainPageDockingManager.LoadDockState(appState);
 */
-                    AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, "PCEDockingState");
-                    MainPageDockingManager.LoadDockState(app);
+                    WindowLayoutHost?.LoadDockLayout("PCEDockingState");
 
                 }
                 catch (Exception e)
@@ -5277,13 +5278,7 @@ public static void DoCommandLineRun(string []args)
 
             try
             {
-                if (File.Exists("PCEDockingStateDefault.bin"))
-                {
-                    AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, "PCEDockingStateDefault");
-                    MainPageDockingManager.LoadDockState(app);
-                }
-                else
-                    MainPageDockingManager.LoadDesignerDockState();
+                WindowLayoutHost?.LoadDefaultDockLayout("PCEDockingStateDefault");
                 Instance.DoInitializeMainForm();
 
             }
