@@ -343,7 +343,6 @@ namespace DXS.PCE.Main.Migrate
             set { MainFormNew.Instance.Cursor = value; }
         }
 
-        internal static TabbedMDIManager tabbedMDIManager { get; set; }
         internal static IMdiWindowLayoutHost WindowLayoutHost { get; set; }
        
 
