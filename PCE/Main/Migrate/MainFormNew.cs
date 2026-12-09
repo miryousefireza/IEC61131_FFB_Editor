@@ -619,12 +619,12 @@ namespace DXS.PCE.Main.Migrate
 
         private void biWindowCascade_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(sender);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
         private void biWindowTileHorizental_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(sender);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
         private void biAbout_Click(object sender, EventArgs e)
@@ -635,12 +635,12 @@ namespace DXS.PCE.Main.Migrate
 
         private void biCloseAllWindows_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(sender);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
         private void biWindowTileVertical_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(sender);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
    
@@ -753,7 +753,7 @@ namespace DXS.PCE.Main.Migrate
 
         private void biTabbedMDI_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(sender);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
 
