@@ -121,6 +121,10 @@ namespace DXS.PCE.Main.Migrate
         void SetMainWindowEnabled(bool enabled);
         void SetMainWindowText(string text);
         void RefreshMainWindow();
+        void PastCursor();
+        void WaitCursor();
+        void DefaultCursor();
+        Cursor GetLastCursor();
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
@@ -830,7 +834,7 @@ namespace DXS.PCE.Main.Migrate
 
         internal static void PastCursor()
         {
-            MainPage.PastCursor();
+            WindowLayoutHost?.PastCursor();
         }
 
     
@@ -907,11 +911,11 @@ namespace DXS.PCE.Main.Migrate
 
         public static void WaitCursor()
         {
-            MainPage.WaitCursor();
+            WindowLayoutHost?.WaitCursor();
         }
         public static void DefaultCursor()
         {
-            MainPage.DefaultCursor();
+            WindowLayoutHost?.DefaultCursor();
         }
 
         internal static bool CloseProject(bool retVal)
@@ -2808,7 +2812,7 @@ namespace DXS.PCE.Main.Migrate
                                     page.Editor.BodyBase.Check(Instance.Errors);
                                 }
                             }
-                            page.Cursor = MainPage.LastCursor;
+                            page.Cursor = WindowLayoutHost?.GetLastCursor();
                         }
 
                         if (page.Editor is GoFbdEditorBase)
