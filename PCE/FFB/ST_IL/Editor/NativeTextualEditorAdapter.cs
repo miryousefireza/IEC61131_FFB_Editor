@@ -156,7 +156,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
 
         public int CurrentLineNo
         {
-            get { return surface.CurrentLine; }
+            get { return currentLineNo; }
             set { currentLineNo = value; }
         }
 
@@ -288,8 +288,12 @@ namespace DXS.PCE.FFB.ST_IL.Editor
 
         public void ApplyCurrentToUI(int newCurrentLineNumber)
         {
+            if (newCurrentLineNumber == currentLineNo) return;
+
             currentLineNo = newCurrentLineNumber;
             surface.SetDebugState(newCurrentLineNumber, inactiveLines);
+            if (newCurrentLineNumber > 0)
+                surface.NavigateToPosition(newCurrentLineNumber, 1);
         }
 
         public void ApplyInactiveToUI(int lineNumber, bool inactiveStatus)
