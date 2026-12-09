@@ -166,6 +166,9 @@ namespace DXS.PCE.Main.Migrate
         private static bool toolbarInitialized = false;
 
         private static string theme = "Default";
+
+        // Expose the selected theme without leaking Syncfusion event types to the manager.
+        internal static string CurrentTheme { get { return theme; } }
         private static Project.Project currentProject;
         private static readonly ToolStripMenuItem simulationStartMenu = new ToolStripMenuItem("Start Simulation");
 
@@ -3103,11 +3106,6 @@ namespace DXS.PCE.Main.Migrate
 
         
 
-        internal static void tabbedMDIManager_BeforeDropDownPopup(object sender, DropDownPopupEventArgs e)
-        {
-            Instance.DoSwithTheme(sender, e);
-        }
-
         internal static void ContextMenuItem_BeforePopup(object sender, CancelEventArgs e)
         {
             Instance.DoContextMenuItemBeforePopup();
@@ -4603,22 +4601,6 @@ namespace DXS.PCE.Main.Migrate
         }
 
       
-
-        public void DoSwithTheme(object sender, DropDownPopupEventArgs e)
-        {
-            switch (theme)
-            {
-                case "VS2005":
-                    e.ParentBarItem.Style = VisualStyle.VS2005;
-                    break;
-                case "Office2003":
-                    e.ParentBarItem.Style = VisualStyle.Office2003;
-                    break;
-                case "Office2007":
-                    e.ParentBarItem.Style = VisualStyle.Office2007;
-                    break;
-            }
-        }
 
         public void DoContextMenuItemBeforePopup()
         {
