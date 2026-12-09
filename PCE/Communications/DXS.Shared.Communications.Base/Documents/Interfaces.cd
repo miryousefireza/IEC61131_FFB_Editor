@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Interface Name="DXS.Shared.Communications.Base.ICommandReceiver">
+    <Position X="0.75" Y="2.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ICommandReceiver.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.Shared.Communications.Base.ICommandSender">
+    <Position X="4" Y="2.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAEAAAEEAAAARAAAAAAAAAAAAgAAAAAA=</HashCode>
+      <FileName>ICommandSender.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Delegate Name="DXS.Shared.Communications.Base.CommandReceiveHandler" Collapsed="true">
+    <Position X="0.75" Y="2" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ICommandReceiver.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Font Name="Tahoma" Size="8.25" />
+</ClassDiagram>

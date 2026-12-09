@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.FFB.FBD.GoFunctionFunctionBlockBase">
+    <Position X="6.25" Y="4.75" Width="2.25" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>QEAgQKAFQAoQgA7IBAKQAgBSoAHACBNCGQyAABRdEMA=</HashCode>
+      <FileName>FFB\FBD\GoFunctionFunctionBlockBase.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="InputViews" />
+      <Property Name="OutputViews" />
+      <Property Name="FBDFunctionFunctionBlockBase" />
+      <Property Name="ConnectedLinks" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFunction" Collapsed="true">
+    <Position X="8" Y="9.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAQAAAgAIAAAIAABIQAAAAABABCAgAAAQQAAA=</HashCode>
+      <FileName>FFB\FBD\GoFunction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFBPinCollection" Collapsed="true">
+    <Position X="10.25" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAACAAABAAAAAAAAAAAAAAAAAAAABA=</HashCode>
+      <FileName>FFB\FBD\GoFBPinCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdFunctionFunctionBlockBase" Collapsed="true">
+    <Position X="1.75" Y="6" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>wmQgZpyIgQCiLeKH7EggIKhAuJCNBDkYaGAlHIQoPZA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdFunctionFunctionBlockBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="System.Collections.Generic.List&lt;T&gt;" Collapsed="true">
+    <Position X="6.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFunctionBlock" Collapsed="true">
+    <Position X="5" Y="9.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>jAAMAAKBCAKAAAPChAIgghNTgQGRSBMHCYiAgIZYEAA=</HashCode>
+      <FileName>FFB\FBD\GoFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<xs:schema id="HART" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="LinqToXsdHART" xmlns:Xsd="LinqToXsdHART" elementFormDefault="qualified">
+
+  <xs:element name="Commands">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="CommandGroup" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Command" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+
+                    <xs:element name="RequestVars">
+                      <xs:complexType>
+                        <xs:sequence>
+
+                          <xs:element name="RequestVariable" minOccurs="0" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="id" use="required">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string"/>
+                                </xs:simpleType>
+                              </xs:attribute>
+                            </xs:complexType>
+                          </xs:element>
+
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+
+
+                    <xs:element name="ResponseVars">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ResponseVariable" minOccurs="0" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="id" use="required">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string"/>
+                                </xs:simpleType>
+                              </xs:attribute>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+
+                    <xs:element name="ResponseCodes" >
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ResponseCode" minOccurs="0" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="desc" use="required">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string"/>
+                                </xs:simpleType>
+                              </xs:attribute>
+                              <xs:attribute name="code" use="required">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:byte"/>
+                                </xs:simpleType>
+                              </xs:attribute>
+                              <xs:attribute name="class" use="required">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string">
+                                    <xs:enumeration value="Success"/>
+                                    <xs:enumeration value="Error"/>
+                                    <xs:enumeration value="Warning"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:attribute>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+
+
+                  <xs:attribute name="no" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:byte"/>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="desc" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string"/>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="name" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string"/>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+
+</xs:schema>

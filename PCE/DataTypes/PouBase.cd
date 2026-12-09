@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.DataTypes.PouBase" BaseTypeListCollapsed="true">
+    <Position X="10.5" Y="1.25" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+      <Compartment Name="Events" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Class Name="DXS.PCE.DataTypes.PouBase.BlockPOUTypeEditor" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>DataTypes\POUBase.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="DXS.PCE.DataTypes.PouBase.POUTypeEditor" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>DataTypes\POUBase.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+      <Class Name="DXS.PCE.DataTypes.PouBase.DDItemIDEditor" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>DataTypes\POUBase.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Class>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>J8K1PlysOVdyJzAL3hoDItYtv6bFpgvv44JYTqbefD0=</HashCode>
+      <FileName>DataTypes\POUBase.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Body" />
+      <Property Name="VariableManager" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Body" Collapsed="true">
+    <Position X="13.75" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>SAaIAIwYBSIaAIBgECESUABIqQ2VAOAD5BEJAIABoFE=</HashCode>
+      <FileName>DataTypes\Body.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.VariableManagement.VariableManager" Collapsed="true">
+    <Position X="7.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AGzBBPEm5wcKCitFbZScIQ44jhuEDBErBYTQLShGV54=</HashCode>
+      <FileName>VariableManagement\VariableManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.BodyFbd" Collapsed="true">
+    <Position X="11.5" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAaIgpwoBAR6AwAiYAOSUEBrgEyXImQC4gIJQZAAIlQ=</HashCode>
+      <FileName>FFB\FBD\BodyFbd.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.BodySFC" Collapsed="true">
+    <Position X="13.75" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>bAqIwQwchMpKNIApQSKS4jh4gWCcAGJgYiYDiYAYY9E=</HashCode>
+      <FileName>FFB\SFC\BodySFC.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.ST_IL.BodyST" Collapsed="true">
+    <Position X="16" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAgAQAAAACAAQgAAASAAAIgACgAEEAIAIAAIAAABA=</HashCode>
+      <FileName>FFB\ST_IL\BodyST.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFCLD.BodySFCLD" Collapsed="true">
+    <Position X="13.75" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAIABAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\SFCLD\BodySFCLD.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.ST_IL.BodyTextual" Collapsed="true">
+    <Position X="16" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAaoAAwCBAAIAQAAUAEAAABAAAC8ACAJABCICQAAgNA=</HashCode>
+      <FileName>FFB\ST_IL\BodyTextual.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

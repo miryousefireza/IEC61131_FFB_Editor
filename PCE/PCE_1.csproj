@@ -1,0 +1,3694 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <ProjectType>Local</ProjectType>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5308FE62-BAC1-4385-9445-B5A0EEAC9910}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ApplicationIcon>PCE-Icon.ico</ApplicationIcon>
+    <AssemblyKeyContainerName>
+    </AssemblyKeyContainerName>
+    <AssemblyName>DXS.PCE</AssemblyName>
+    <AssemblyOriginatorKeyFile>
+    </AssemblyOriginatorKeyFile>
+    <DefaultClientScript>JScript</DefaultClientScript>
+    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
+    <DefaultTargetSchema>IE50</DefaultTargetSchema>
+    <DelaySign>false</DelaySign>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>DXS.PCE</RootNamespace>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+    <StartupObject>DXS.PCE.Main.Migrate.MigrateFormLoader</StartupObject>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <SignAssembly>false</SignAssembly>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <NoWin32Manifest>false</NoWin32Manifest>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug_HIST\</OutputPath>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>DEBUG;VS2005;Debug;HIST;Farineh;;UseMultiMasterHPIDlls;EncryptPOUs;ShowHSELog;AllowAddCardToR1S2;Not_IsEmbedConfigurator;Not_SafeModeEnabled,Not_WPF;Not_TestScript;Not_NW_PIPELINE;Not_DictioryVarCollection;Not_MB_RTU_Configurator;Not_AllowAddCardToR1S2,TestNonParallel</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>true</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>false</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>0</WarningLevel>
+    <DebugType>full</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <CodeAnalysisRules>
+    </CodeAnalysisRules>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Debug_HIST\</OutputPath>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BaseAddress>285212672</BaseAddress>
+    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+    <ConfigurationOverrideFile>
+    </ConfigurationOverrideFile>
+    <DefineConstants>DEBUG;VS2005;Debug;HIST;Farineh;UseMultiMasterHPIDlls;EncryptPOUs;ShowHSELog;Not_SafeModeEnabled;Not_IsEmbedConfigurator;</DefineConstants>
+    <DocumentationFile>
+    </DocumentationFile>
+    <DebugSymbols>true</DebugSymbols>
+    <FileAlignment>4096</FileAlignment>
+    <NoStdLib>false</NoStdLib>
+    <NoWarn>
+    </NoWarn>
+    <Optimize>false</Optimize>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <RemoveIntegerChecks>false</RemoveIntegerChecks>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugType>full</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Accessibility" />
+    <Reference Include="antlr.runtime, Version=2.7.7.1, Culture=neutral, PublicKeyToken=d7701e059243744f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\antlr.runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Archivist, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\Archivist.dll</HintPath>
+    </Reference>
+    <Reference Include="AutorizationNetApi, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\AutorizationNetApi.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.1.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>packages\BouncyCastle.1.8.1\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="CallStack">
+      <HintPath>..\PCE_DLL\CallStack.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <HintPath>packages\Castle.Core.4.0.0\lib\net40-client\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="COSE, Version=1.0.3.0, Culture=neutral, PublicKeyToken=feba232d7e8953ed, processorArchitecture=MSIL">
+      <HintPath>packages\Com.AugustCellars.COSE.1.0.3\lib\portable-net40+sl5+win+wpa81+wp8\COSE.dll</HintPath>
+    </Reference>
+    <Reference Include="DataControlsAE, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\DataControlsAE.dll</HintPath>
+    </Reference>
+    <Reference Include="DepConstants, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\DepConstants.dll</HintPath>
+    </Reference>
+    <Reference Include="DepMgt, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\DepMgt.dll</HintPath>
+    </Reference>
+    <Reference Include="DevComponents.DotNetBar2, Version=6.5.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\DevComponents.DotNetBar2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.v16.2">
+      <HintPath>..\PCE_DLL\DevExpress.Data.v16.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpo.v16.2">
+      <HintPath>..\PCE_DLL\DevExpress.Xpo.v16.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DXS.DDSWrapper">
+      <HintPath>..\PCE_DLL\DXS.DDSWrapper.dll</HintPath>
+    </Reference>
+    <Reference Include="DXS.PCE.CommandManager">
+      <HintPath>..\PCE_DLL\DXS.PCE.CommandManager.dll</HintPath>
+    </Reference>
+    <Reference Include="DXS.PCE.TableReport, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\DXS.PCE.TableReport.dll</HintPath>
+    </Reference>
+    <Reference Include="DXS.Corlib">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\DXS.Corlib.dll</HintPath>
+    </Reference>
+    <Reference Include="DXS.FieldBus.Foundation">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\DXS.FieldBus.Foundation.dll</HintPath>
+    </Reference>
+    <Reference Include="Dxs.XlsxInterchange, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\Dxs.XlsxInterchange.dll</HintPath>
+    </Reference>
+    <Reference Include="EnvDTE, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+    <Reference Include="EventLogger">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\EventLogger.dll</HintPath>
+    </Reference>
+    <Reference Include="EventViewer, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\EventViewer.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelImportExport">
+      <HintPath>..\PCE_DLL\ExcelImportExport.dll</HintPath>
+    </Reference>
+    <Reference Include="FileProvider, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\FileProvider.dll</HintPath>
+    </Reference>
+    <Reference Include="FunctionBlockSimulationAPIWrapper">
+      <HintPath>..\PCE_DLL\FunctionBlockSimulationAPIWrapper.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>..\PCE_DLL\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>..\PCE_DLL\protobuf-net.dll</HintPath>
+    </Reference>
+    <Reference Include="XMLHelper, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\XMLHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.AZROLESLib, Version=1.0.0.0, Culture=neutral">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\Interop.AZROLESLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.Excel, Version=1.5.0.0, Culture=neutral">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Data.v3">
+      <HintPath>..\PCE_DLL\Janus\Janus.Data.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Windows.Common.v3">
+      <HintPath>..\PCE_DLL\Janus\Janus.Windows.Common.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="Janus.Windows.GridEX.v3">
+      <HintPath>..\PCE_DLL\Janus\Janus.Windows.GridEX.v3.dll</HintPath>
+    </Reference>
+    <Reference Include="LINQtoXSD">
+      <HintPath>..\PCE_DLL\LINQtoXSD.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.Vsa" />
+    <Reference Include="Northwoods.Go">
+      <HintPath>..\PCE_DLL\Northwoods.Go.DLL</HintPath>
+    </Reference>
+    <Reference Include="Numbers, Version=0.4.0.0, Culture=neutral, PublicKeyToken=9cd62db60ea5554c, processorArchitecture=MSIL">
+      <HintPath>packages\PeterO.Numbers.0.4.0\lib\portable-net40+sl5+win+wpa81+wp80\Numbers.dll</HintPath>
+    </Reference>
+    <Reference Include="OnlineBrowser">
+      <HintPath>..\PCE_DLL\OnlineBrowser.dll</HintPath>
+    </Reference>
+    <Reference Include="OnlineBrowserClasses, Version=1.0.4742.25431, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\OnlineBrowserClasses.dll</HintPath>
+    </Reference>
+    <Reference Include="OSProgress, Version=1.0.3297.19824, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\OSProgress.dll</HintPath>
+    </Reference>
+    <Reference Include="ParameterBrowser">
+      <HintPath>..\PCE_DLL\ParameterBrowser.dll</HintPath>
+    </Reference>
+    <Reference Include="PathAppProvider, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\PathAppProvider.dll</HintPath>
+    </Reference>
+    <Reference Include="PCELINQtoXSD, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\PCELINQtoXSD.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="RestSharp, Version=105.2.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\RestSharp.105.2.3\lib\net4\RestSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ScriptEventLogger">
+      <HintPath>..\PCE_DLL\ScriptEventLogger.dll</HintPath>
+    </Reference>
+    <Reference Include="SerializationInterface">
+      <HintPath>..\PCE_DLL\SerializationInterface.dll</HintPath>
+    </Reference>
+    <Reference Include="SimpleControls, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\SimpleControls.dll</HintPath>
+    </Reference>
+    <Reference Include="StringTemplate, Version=3.0.1.21733, Culture=neutral, PublicKeyToken=beee492b52c41e85, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\StringTemplate.dll</HintPath>
+    </Reference>
+    <Reference Include="syncfusion.core, Version=6.102.0.34, Culture=neutral, PublicKeyToken=632609b4d040f6b4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.core.dll</HintPath>
+    </Reference>
+    <Reference Include="syncfusion.edit.windows, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.edit.windows.dll</HintPath>
+    </Reference>
+    <Reference Include="syncfusion.shared.base, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.shared.base.dll</HintPath>
+    </Reference>
+    <Reference Include="syncfusion.shared.windows, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.shared.windows.dll</HintPath>
+    </Reference>
+    <Reference Include="syncfusion.tools.base, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.tools.base.dll</HintPath>
+    </Reference>
+    <Reference Include="syncfusion.tools.windows">
+      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.tools.windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.Protocols" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Drawing.Design" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.XML" />
+    <Reference Include="Variables">
+      <HintPath>..\PCE_DLL\Variables.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="Xi.Client.CommonDialogs">
+      <HintPath>..\PCE_DLL\Xi.Client.CommonDialogs.dll</HintPath>
+    </Reference>
+    <Reference Include="Xml.Schema.Linq, Version=2.0.2.56002, Culture=neutral, PublicKeyToken=47d0c84d0ebb13e5, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\Xml.Schema.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="XmlHandling, Version=1.0.5261.28405, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\XmlHandling.dll</HintPath>
+    </Reference>
+    <Reference Include="Xstream.Core, Version=1.0.3763.26847, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\Xstream.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="ZetaCompressionLibrary, Version=1.0.4915.25156, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\PCE_DLL\ZetaCompressionLibrary.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Components\FBVisualizer.resx">
+      <DependentUpon>FBVisualizer.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Components\LiteralTextBox.resx">
+      <DependentUpon>LiteralTextBox.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\AppearanceSetting.resx">
+      <DependentUpon>AppearanceSetting.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\DragDropTreeView.resx">
+      <DependentUpon>DragDropTreeView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\frmExpressionGenenatorDialog.resx">
+      <DependentUpon>frmExpressionGenenatorDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\MemoryBox.resx">
+      <DependentUpon>MemoryBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\About\Aboutdlg.resx">
+      <DependentUpon>Aboutdlg.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\About\frmRTUConfiguratorAboutdlg.resx">
+      <DependentUpon>frmRTUConfiguratorAboutdlg.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\About\frmMecoAbout.resx">
+      <DependentUpon>frmMecoAbout.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Migrate\FrmUserSelectLoad.resx">
+      <DependentUpon>FrmUserSelectLoad.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\NewProjectFormBIOT.resx">
+      <DependentUpon>NewProjectFormBIOT.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProgressBarForm\FrmProjectProgress.resx">
+      <DependentUpon>FrmProjectProgress.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Find\DXSFindDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>DXSFindDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\Etc\BrowserDialog.resx">
+      <DependentUpon>BrowserDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Output\OutputView.resx">
+      <DependentUpon>OutputView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\PCETreeListView\TreeListView\TreeListView.resx">
+      <DependentUpon>TreeListView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\PCETreeListView\TreeListView\TreeListViewSubItemEdit.resx">
+      <DependentUpon>TreeListViewSubItemEdit.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\XmlTreeView\XmlTreeView.resx">
+      <DependentUpon>XmlTreeView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FFB\FBD\GoFbdEditorBase.resx">
+      <DependentUpon>GoFbdEditorBase.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FFB\Ladder\LadderEditor.resx">
+      <DependentUpon>LadderEditor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FFB\SFC\SFCEditor.resx">
+      <DependentUpon>SFCEditor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FFB\SFC\untFBBindIO.resx">
+      <DependentUpon>untFBBindIO.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FFB\ST_IL\Editor\CodeEditor.resx">
+      <DependentUpon>CodeEditor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Docking\EditorPage.resx">
+      <DependentUpon>EditorPage.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\NewProjectForm.resx">
+      <DependentUpon>NewProjectForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\SelectServerNameForm.resx">
+      <DependentUpon>SelectServerNameForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Docking\TextualEditorVersion3.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProgressBarForm\Frm2ProgressBar.resx">
+      <DependentUpon>Frm2ProgressBar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProjectExplorer\ProjectExplorer.resx">
+      <DependentUpon>ProjectExplorer.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="VariableBrowser\VariableBrowser.resx">
+      <DependentUpon>VariableBrowser.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VariableBrowser\VariableTree.resx">
+      <DependentUpon>VariableTree.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.SQL.Server.Compact.3.5">
+      <Visible>False</Visible>
+      <ProductName>SQL Server Compact 3.5 SP2</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Sql.Server.Express.9.2">
+      <Visible>False</Visible>
+      <ProductName>SQL Server 2005 Express Edition SP2 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+    <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ControlLibrary\CommonForms\Sloppycode.UI.DragDropTreeView.bmp" />
+    <Content Include="ControlLibrary\PCETreeListView\APIs\APIsWatch.csproj" />
+    <Content Include="ControlLibrary\PCETreeListView\APIs\APIsWatch.csproj.user" />
+    <Content Include="ControlLibrary\PCETreeListView\TreeListView\System.Windows.Forms.TreeListView.xml" />
+    <Content Include="FFB\SFC\Compiler\GeneratedCode\POUBase.java" />
+    <Content Include="FFB\ST_IL\IL.xml" />
+    <Content Include="FFB\ST_IL\NewIL.xml" />
+    <Content Include="FFB\ST_IL\NewST.xml" />
+    <Content Include="FFB\ST_IL\Notes.txt" />
+    <Content Include="FFB\ST_IL\ST.xml" />
+    <Content Include="Main\IconRes\chbother.bmp" />
+    <Content Include="Main\IconRes\checkout.bmp" />
+    <Content Include="Main\IconRes\Collection.ico" />
+    <Content Include="Main\IconRes\ControlStrategyList.ico" />
+    <Content Include="Main\IconRes\delete_16x.ico" />
+    <Content Include="Main\IconRes\deployed.ico" />
+    <Content Include="Main\IconRes\FFB.ico" />
+    <Content Include="Main\IconRes\HSEdevice.ico" />
+    <Content Include="Main\IconRes\HSEnetwork.ico" />
+    <Content Include="Main\IconRes\lock.bmp" />
+    <Content Include="Main\IconRes\lock.ico" />
+    <Content Include="Main\IconRes\new.bmp" />
+    <Content Include="Main\IconRes\newfolder.ico" />
+    <Content Include="Main\IconRes\null.bmp" />
+    <Content Include="Main\IconRes\Null.ico" />
+    <Content Include="Main\IconRes\POU.ico" />
+    <Content Include="Main\IconRes\POUCollection.ico" />
+    <Content Include="Main\IconRes\question.ico" />
+    <Content Include="Main\IconRes\Schedule.ico" />
+    <Content Include="Main\IconRes\undeployed.ico" />
+    <Content Include="Main\IconRes\unused.ico" />
+    <Content Include="Main\IconRes\VFD.ico" />
+    <Content Include="PCE-Icon.ico" />
+    <Content Include="PkgsDef.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\BindingList.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\CommonSFCLibrary\ppcSharedObjects\Empty.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\CommonSFCLibrary\x86SharedObjects\Empty.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\FarinehConfig.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\FarinehConfigIL.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\FarinehConfigST.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\LDFunctionCategories.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ReservedWords.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ResourcesVersionInfo.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\Types.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\.gitignore">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\CMakeLists.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\extensionBase.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\BlockBase.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\CharacterStringFunctions.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\ComparisonFunctions.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\DateTime.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\IECAnalogAlarm.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\NumericFunctions.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SelectionFunctions.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCAction.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCAction.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCActionBlock.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCActionBlock.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCActionBlockFactory.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCActionBlockFactory.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCActionBlockList.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCActionBlockList.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCBase.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCBase.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCStep.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCStep.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCStepList.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCStepList.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCTransition.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\SFCTransition.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\STD_FBN.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\FFB\common\TypeConversionFunctions.h">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\interface.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Configuration\ZCommon\src\main.cpp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\DRAGMOVE.CUR">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\ECCEditor\Action.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\ECCEditor\InitialState.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\ECCEditor\State.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\ECCEditor\Transition.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\harrow.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\H_MOVE.CUR">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\branch.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\coil.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\comment.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\contact.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\fb.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\function.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\jump.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\label.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\return.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\LadderEditor\rung.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\actionBlock.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\and.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\comment.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\jump_new.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\Loop.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\macrostep.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\or.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\step.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\SFCEditor\transition.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\Toolbar\paste.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\Toolbar\SmoothArrow.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\CURSOR\Toolbar\SmoothHand.cur">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\AddNode.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\AddSmart.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\block_fb.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Block_Function_1.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Block_Function_2.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\block_rb.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Block_Resource_1.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Block_Resource_2.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\block_tb.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Block_Transducer_1.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Block_Transducer_2.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\card-bad.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Collection.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\ControlStrategies.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\CorruptedFile.bmp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\device.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Device_H1_LM.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Device_HSE_BasicPPC.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Device_HSE_BasicPPC_Not_Responsing.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Device_HSE_BasicX86.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Device_HSE_BasicX86_Not_Responsing.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Device_HSE_LD.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Download.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\DownloadTrans.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Error.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\fb.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\FBAP.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\FBDPOU.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\FBNetwork.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\FFB.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Folder.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\FooterDesigner.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\FooterDesigner_Disable.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\FooterRemover.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\global-library.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Hardware.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\HardwareNetwork.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\HeaderDesigner.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\HeaderDesigner_Disable.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\HeaderRemover.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Historical.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Icon11.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\IL.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Ladder.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\LAS.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\LASTimer.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Link_H1.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Link_HSE.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-ENET.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-HSELD.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-ISA-Error.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-ISA-Warning.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-ISA.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-link.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-offline.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-pci.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\livelist-PCMCIA.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\MAPIDE64_64.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\MIB_SM.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\offline-device.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Param_Contained_1.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Param_Contained_2.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Param_Contained_3.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Param_Contained_4.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Param_Contained_5.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Param_Input.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Param_Output.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\pce.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\printer.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Project Explorer.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\ProjectSecuritySetting.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Rack-Confilct.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Rack.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\refresh.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\RemoveNode.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\RpMove.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Schedule.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Schedules.ico" />
+    <Content Include="Resources\Picture\Icons\Session_1.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Session_2.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\SFC.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\ShadedFile.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\ShadedFolder.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\ST.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Type_Integer16.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Type_Integer32.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Type_Integer8.ico" />
+    <Content Include="Resources\Picture\Icons\Type_Unsigned16.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Type_Unsigned32.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Type_Unsigned8.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28100%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28101%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28102%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28103%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28104%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28105%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28110%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28111%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28112%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28119%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28121%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28122%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28123%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28124%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28125%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28126%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28127%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28128%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28129%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28130%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28131%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28132%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28133%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28134%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28135%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28136%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2814%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28141%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28143%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28144%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28145%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28146%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28148%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28149%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28150%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28152%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28153%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28154%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28155%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28156%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28158%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28159%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2816%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28160%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28161%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28162%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28163%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28164%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28165%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28166%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28167%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28168%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28169%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28170%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %28171%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %282%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2821%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2822%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2823%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2824%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2825%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2828%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2829%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %283%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2830%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2831%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2832%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2833%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2834%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2835%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2836%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2837%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2841%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2842%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2843%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2844%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2845%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2846%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2847%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2848%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2849%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2851%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2858%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %286%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2860%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2861%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2862%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2864%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2865%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2866%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2867%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2868%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2869%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %287%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2870%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2871%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2872%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2873%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2874%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2875%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2876%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2877%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2878%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2879%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %288%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2880%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2881%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2882%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2883%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2884%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2885%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2886%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2887%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2888%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2889%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2891%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2892%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2893%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2894%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2895%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2896%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2897%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2898%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled %2899%29.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Untitled.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Vfd.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Vfd1.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Vfd_FBAP.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Vfd_MIB.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\Warning.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\ZoomIn.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\ZoomOut.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\_Icon11.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\Icons\__Icon11.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\cpp-file.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\DataType.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\DataTypes.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\ECC.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\edit.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\External_Source_Lib.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\FBD.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\IL.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\Ladder.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\POUS.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\Project Explorer.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\Saki-NuoveXT-Actions-edit-paste.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\Saki-NuoveXT-Actions-half-encrypted.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\SFC.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\source-cpp-icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\POUsImage\ST.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\external.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\ffb.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\field.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\inout.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\input.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\keyword.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\local.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\output.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\temp.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\variable.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Picture\VariablesImage\variables.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\ProjectExplorer\tree-nodes.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\ProjectExplorer\tree-types.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="AutoSchedule\AutoScheduleClassDiagram.cd" />
+    <None Include="Builder\BuildClassDiagram.cd" />
+    <None Include="libBlocks.vcproj" />
+    <None Include="packages.config" />
+    <None Include="ProjectExplorer\ExcelImportExport\ExcelClassDiagram.cd" />
+    <None Include="ProjectExplorer\Save\SaveClassDiagram.cd" />
+    <None Include="ProjectExplorer\XmlTreeNodeType\FarinehClassDiagram.cd" />
+    <None Include="Migrated rules for PCE %282%29.ruleset" />
+    <None Include="Resources\Configuration\cff.cgt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\IL.cgt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ST.cgt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\ActionRunCodeTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\ActionsRunCodeTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\FFBBaseCPP - Original.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\FFBBaseCPP.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\FFBBaseCPPMC.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\FFBBaseHeader.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\FFBBaseHeaderMC.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\FlexibleWrapperCPPTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\FlexibleWrapperHeaderTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\GlobalVariableManagerCPP.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\GlobalVariableManagerHeader.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\GlobalVariableManagerTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\POUCPPTemplate - Original.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\POUCPPTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\POUHeaderTemplate - ORiginal.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\POUHeaderTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\RecordParameter.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\TransitionCheckCodeTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\TransitionForceCheckCodeTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\TransitionsCheckCodeTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\TransitionsForceCheckCodeTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\Z1HeaderTemplate.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\ZCMakeLists.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\ZCMakeLists1.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\ZCMakeLists2.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\Templates\Zinterface.st">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\.vscode\compile_commands.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\.vscode\extensions.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\.vscode\settings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\.vscode\zephyr-ide.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\board.cmake" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\board.yml" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\eth_zephyr4_1.overlay" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\eth_zephyr4_2.overlay" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\hardware_test_shell.conf" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\hardware_test_shell.overlay" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\Kconfig.defconfig" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\Kconfig.lpc400" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\lpc400.dts" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\lpc400.yaml" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\lpc400_defconfig" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\prj_lpc400.conf" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\prj_lpc400_t1s.conf" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\t1s_spi1.overlay" />
+    <None Include="Resources\Configuration\ZCommon\boards\farineh\lpc400\t1s_spi2.overlay" />
+    <None Include="Resources\Configuration\ZCommon\configure-linux.sh">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\configure.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\ftp.sh">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\makeExtension.bat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\makeExtension.sh">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\no_mem_protection.conf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\prj.conf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Configuration\ZCommon\projectname.cmake">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Grammar\cff.cgt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Grammar\IL.cgt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Grammar\ST.cgt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Grammar\STold.cgt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\NEWLoad\NewProject.tree">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\PCEDockingStateDefault.bin">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\ProjectExplorer\tree-nodes.dtd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\ProjectExplorer\tree-types.dtd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Resources\Untitled %28160%29.ico" />
+    <None Include="Resources\farine PCE logo.tif" />
+    <None Include="Resources\Farine-alone.tif" />
+    <None Include="Resources\Import.ico" />
+    <None Include="Resources\Save1.ico" />
+    <None Include="Resources\Export.ico" />
+    <None Include="Resources\Save.ico" />
+    <None Include="Resources\DXSPCELogo1.bmp" />
+    <None Include="Resources\DXSPCELogo.bmp" />
+    <None Include="Resources\PCEConfigurator.bmp" />
+    <None Include="UndoRedo\UndoRedoClassDiagram.cd" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Builder\Grammar\cff.cgt" />
+    <None Include="Builder\Grammar\cff.grm" />
+    <None Include="Builder\Grammar\IL.cgt" />
+    <None Include="Builder\Grammar\IL.grm" />
+    <None Include="Builder\Grammar\ST.cgt" />
+    <None Include="Builder\Grammar\ST.grm" />
+    <None Include="DataTypes\DataType.cd" />
+    <None Include="FFB\ST_IL\IL.INI" />
+    <None Include="FFB\ST_IL\ST.INI" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="FFB\ST_IL\LegacyAutoCompleteProvider.cs" />
+    <Compile Include="Shared\Language\Iec61131LexicalScanner.cs" />
+    <Compile Include="AutoSchedule\AutoScheduleManager.cs" />
+    <Compile Include="AutoSchedule\BfsGraphTraverseManager.cs" />
+    <Compile Include="AutoSchedule\DeviceScheduleGraph.cs" />
+    <Compile Include="AutoSchedule\DfsGraphTraverseManager.cs" />
+    <Compile Include="AutoSchedule\FbdElemetGraphNode.cs" />
+    <Compile Include="AutoSchedule\FunctionBlockGraphNode.cs" />
+    <Compile Include="AutoSchedule\ScheduleGraph.cs" />
+    <Compile Include="AutoSchedule\GraphNode.cs" />
+    <Compile Include="AutoSchedule\GraphTraverseManager.cs" />
+    <Compile Include="Builder\BuildOptimizer\BuildOptimizer.cs" />
+    <Compile Include="Builder\BuildOptimizer\DependancyGraph.cs" />
+    <Compile Include="Builder\BuildOptimizer\NodeList.cs" />
+    <Compile Include="Builder\CodeGenerator\CodeGenerator.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\CodeGenerator\CodeGeneratorProgressHandler.cs" />
+    <Compile Include="Builder\CodeGenerator\CSharpBuilder.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Compiler\CompilerBaseTypes.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Compiler\CompilerClass.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\ExpressionParser.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Grammar\C#.cs" />
+    <Compile Include="Builder\Parser\calitha\goldparser\content\ActionSubRecord.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\CGTContent.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\CGTContentException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\CharacterSetRecord.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\CharacterSetTable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\DFAStateRecord.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\DFAStateTable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\EdgeSubRecord.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\InitialStatesRecord.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\LALRStateRecord.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\LALRStateTable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\Parameters.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\RuleRecord.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\RuleTable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\SymbolRecord.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\SymbolTable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\content\TableCounts.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\dfa\DFA.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\dfa\State.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\dfa\Transition.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\LALRParser.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\lalr\AcceptAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\lalr\Action.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\lalr\ActionFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\lalr\GotoAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\lalr\ReduceAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\lalr\ShiftAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\lalr\State.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\Location.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\ParserEvents.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\ParserException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\Reader.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\Rule.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\StateStack.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\StringTokenizer.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\structure\CGTStructure.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\structure\CGTStructureException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\structure\Entry.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\structure\EntryFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\structure\Record.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\Symbol.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\SymbolFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\Token.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\calitha\goldparser\TokenStack.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\AbstractSet.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\ArraySet.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\BinaryReader.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\FileUtil.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\HashSet.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\IntegerList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\ISet.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\ResourceUtil.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\commons\StringUtil.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\ConfigFile.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\IParseElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\ParseElements\AddExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\AndExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ANY_DATE.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ANY_STRING.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ArrayCell_initialization.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ArrayCell_initialization_RecursiveArray.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ArrayCell_initialization_Simple.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ArrayVarRefrence.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Array_Initialization.cs" />
+    <Compile Include="Builder\Parser\ParseElements\AssemblyStatement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Assignment_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\BooleanExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\BOOLLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\BYTELiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CaseElement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CaseElements.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CaseValue.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CaseValues.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CaseValue_Enum.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Casevalue_Integer.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Casevalue_Subrange.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Case_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\BasePOU.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\CommonCFFFile.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Equation.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\InfoSection.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\InfoSectionCategory.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\InfoSectionCategoryList.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\InfoSectionList.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\SectionExpressionList.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Section_expression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Section_expression_Comment.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Section_expression_EOL.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Section_expression_Equation.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Section_expression_EquationAndComment.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Simple_Value_Expression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Simple_Value_Expression_Bool.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Simple_Value_Expression_Exp.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Simple_Value_Expression_float.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Simple_Value_Expression_Hexadecimal_Sequence.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Simple_Value_Expression_integer.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Simple_Value_Expression_VisibleString.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Value_Expression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Value_ExpressionList.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Value_Expression_Simple.cs" />
+    <Compile Include="Builder\Parser\ParseElements\CFF\Value_Expression_TwoOperands.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Function.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_param_instruction.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ComparisonExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Constant.cs" />
+    <Compile Include="Builder\Parser\ParseElements\C_GeneratedCodeLocation.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DATE.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DATE_AND_TIME.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DayHourLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DayLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DayMinLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DaySecLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DayTime.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DirectVariableName.cs" />
+    <Compile Include="Builder\Parser\ParseElements\DOUBLE_CHAR_STRING_LITERAL.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Duration.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Elseif.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Elseifs.cs" />
+    <Compile Include="Builder\Parser\ParseElements\EnumeratedOrVariable.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Enumerated_Value.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Enumerated_Values.cs" />
+    <Compile Include="Builder\Parser\ParseElements\EOL_Closure.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Exit_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ExpandedCaseValue.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ExpandedCaseValues.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ExpandedCaseValue_Enum.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ExpandedCaseValue_integer.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Expression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Expression_FunctionCall.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Fb_invocationStatement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ForList.cs" />
+    <Compile Include="Builder\Parser\ParseElements\For_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\FunctionBlock.cs" />
+    <Compile Include="Builder\Parser\ParseElements\I1_operand.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IEditorLocation.cs" />
+    <Compile Include="Builder\Parser\ParseElements\If_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IGeneratedCodeLocation.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ILocation.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_assign_out_operator.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_call_operator.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_expr_operator.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_fb_arguments.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_fb_arguments_Eol_Closure.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_fb_call.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_Instruction.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_Instructions.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_Instruction_Expression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_Instruction_function.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_Instruction_jump_operation.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_Instruction_return.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_Instruction_SimpleOp.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_jump_operator.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_operands.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_operand_Constant.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_operand_Enumerated_Value.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_operand_Variable.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\IL_ParamElement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\IL_ParamElements.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\IL_ParamElement_ilOperand.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\IL_ParamElement_ilOperandBoolean.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\IL_ParamElement_SimpleInstructionList.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\IL_ParamElement_SimpleInstructionListBoolean.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_param_assignment.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_param_out_assignment.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_return_operator.cs" />
+    <Compile Include="Builder\Parser\ParseElements\IL\Il_simple_operator.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Integers.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Iteration_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANYLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_BITLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_DERIVEDLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_ELEMENTARYLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_INTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_MAGNITUDELiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_NUMLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_REALLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_SIGNED_INTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ANY_UNSIGNED_INTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\DINTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\DWORDLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\INTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\LINTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\LREALLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\LWORDLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\REALLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\SINTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\UDINTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\UINTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\ULINTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Literals\USINTLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Mapping.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Module.cs" />
+    <Compile Include="Builder\Parser\ParseElements\MonthLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\MultiplyExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\MultOp.cs" />
+    <Compile Include="Builder\Parser\ParseElements\OrExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ParamAssignment.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ParamAssignments.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ParamAssignment_InParam.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ParamAssignment_OutParam.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ParseElement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\ParseElementsGeneral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\PositionableList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\ParseElements\Pou_body.cs" />
+    <Compile Include="Builder\Parser\ParseElements\PowerExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Program.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Repeat_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Return_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Selection_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\SimpleVarRefrence.cs" />
+    <Compile Include="Builder\Parser\ParseElements\SINGLE_CHAR_STRING_LITERAL.cs" />
+    <Compile Include="Builder\Parser\ParseElements\SourceCodeLocation.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Spec_init.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Statements.cs" />
+    <Compile Include="Builder\Parser\ParseElements\StructureVarRefrence.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Structure_element_declaration.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Structure_element_declarations.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Structure_element_initialization.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Structure_initialization.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Subprogram_control_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Subrange.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Subranges.cs" />
+    <Compile Include="Builder\Parser\ParseElements\SubScript.cs" />
+    <Compile Include="Builder\Parser\ParseElements\SubScripts.cs" />
+    <Compile Include="Builder\Parser\ParseElements\SymbolicVarName.cs" />
+    <Compile Include="Builder\Parser\ParseElements\TIME.cs" />
+    <Compile Include="Builder\Parser\ParseElements\TIME_OF_DAY.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Type_init_decl.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Type_init_decls.cs" />
+    <Compile Include="Builder\Parser\ParseElements\UnaryExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\VarDeclarationsList.cs" />
+    <Compile Include="Builder\Parser\ParseElements\VariableName.cs" />
+    <Compile Include="Builder\Parser\ParseElements\VariableRefrence.cs" />
+    <Compile Include="Builder\Parser\ParseElements\VarName_List.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_declarations.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_initialization.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_Initialization_array.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_Initialization_Constant.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_Initialization_EnumeratedValue.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_Initialization_structure.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_init_decl.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_init_decls.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_ARRAY.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_Specification_Edge.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_enumerated.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_Simple.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_STRING.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_STRING_integer.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_STRUCT.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_Subrange.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_WSTRING.cs" />
+    <Compile Include="Builder\Parser\ParseElements\Var_specification_WSTRING_integer.cs" />
+    <Compile Include="Builder\Parser\ParseElements\While_statement.cs" />
+    <Compile Include="Builder\Parser\ParseElements\WORDLiteral.cs" />
+    <Compile Include="Builder\Parser\ParseElements\XorExpression.cs" />
+    <Compile Include="Builder\Parser\ParseElements\YearLiteral.cs" />
+    <Compile Include="Builder\Parser\ParserTypeDefs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\Semantic\SemanticsST_Declarations2.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticIL_Declarations.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticIL_Instructions.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticIL_Program.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticIL_SubrangeEnum.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticIL_Subscript.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticsIL.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticsST.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticsST_Declarations.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticsST_DeclarationsLiterals.cs" />
+    <Compile Include="Builder\Parser\Semantic\SemanticsST_Program.cs" />
+    <Compile Include="Builder\Parser\Syntax.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\SyntaxStack.cs" />
+    <Compile Include="Builder\Parser\Verifier.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Builder\Parser\Semantic\SemanticsCFF.cs" />
+    <Compile Include="Builder\PouCodeGenerator.cs" />
+    <Compile Include="Components\FBVisualizer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Components\LiteralTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\AppearanceSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\AppearanceSetting.Designer.cs">
+      <DependentUpon>AppearanceSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\BuildOptionController.cs" />
+    <Compile Include="ControlLibrary\CommonForms\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\DragDropTreeView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\ExcelExportParameterSelectionFrom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\ExcelExportParameterSelectionFrom.Designer.cs">
+      <DependentUpon>ExcelExportParameterSelectionFrom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\ExportSelectionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\ExportSelectionForm.Designer.cs">
+      <DependentUpon>ExportSelectionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\frmBuildOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\frmBuildOptions.Designer.cs">
+      <DependentUpon>frmBuildOptions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\frmExpressionGenenatorDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\MemoryBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\MemoryBox.designer.cs">
+      <DependentUpon>MemoryBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\WPF\WpfBuildOptions.xaml.cs">
+      <DependentUpon>WpfBuildOptions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\ImportFFB\FfbImportUtil.cs" />
+    <Compile Include="ControlLibrary\ImportFFB\ImportFFBForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\ImportFFB\ImportFFBForm.Designer.cs">
+      <DependentUpon>ImportFFBForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\XmlTreeView\XmlTreeViewAfterDoAction.cs" />
+    <Compile Include="ControlLibrary\XmlTreeView\XmlTreeViewBeforeDoAction.cs" />
+    <Compile Include="DataTypes\ErrorElements\HmiConnectivityErrorElement.cs" />
+    <Compile Include="DataTypes\ErrorElements\VariableErrorElement.cs" />
+    <Compile Include="DataTypes\ErrorElements\DeviceErrorElement.cs" />
+    <Compile Include="DataTypes\ErrorElements\ScheduleErrorElement.cs" />
+    <Compile Include="DataTypes\DataVariable.cs" />
+    <Compile Include="DataTypes\ExternalVariable.cs" />
+    <Compile Include="DataTypes\Utils.cs" />
+    <Compile Include="DataTypes\VariableInstanceBase.cs" />
+    <Compile Include="DataTypes\FlatVariableId.cs" />
+    <Compile Include="DataTypes\MultiLevelVarCollection.cs" />
+    <Compile Include="DataTypes\VariableParameter.cs" />
+    <Compile Include="FFB\FBD\Control\FBDDataVariable.cs" />
+    <Compile Include="FFB\FBD\Control\FBDHybridModbusVariable.cs" />
+    <Compile Include="Main\About\Aboutdlg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\About\Aboutdlg.Designer.cs">
+      <DependentUpon>Aboutdlg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\About\frmRTUConfiguratorAboutdlg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\About\frmRTUConfiguratorAboutdlg.Designer.cs">
+      <DependentUpon>frmRTUConfiguratorAboutdlg.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\About\frmMecoAbout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\About\frmMecoAbout.Designer.cs">
+      <DependentUpon>frmMecoAbout.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\Dialog\DialogManager.cs" />
+    <Compile Include="Main\Dialog\PceFormsManager.cs" />
+    <Compile Include="Main\Migrate\FrmUserSelectLoad.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\Migrate\FrmUserSelectLoad.Designer.cs">
+      <DependentUpon>FrmUserSelectLoad.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\NewProjectFormBIOT.cs" />
+    <Compile Include="Main\Preferences\PreferenceAppSettings.cs" />
+    <Compile Include="Main\StatusBar\StatusBarManager.cs" />
+    <Compile Include="ProgressBarForm\ProjectProgressManager.cs" />
+    <Compile Include="ProgressBarForm\FrmProjectProgress.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProgressBarForm\FrmProjectProgress.Designer.cs">
+      <DependentUpon>FrmProjectProgress.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\Compression\MainCompressionManager.cs" />
+    <Compile Include="Main\Output\OutputView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Output\OutputView.Designer.cs">
+      <DependentUpon>OutputView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printing\EditorPrintManager.cs" />
+    <Compile Include="Printing\HeaderDesigner\DrawingItem.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Printing\HeaderDesigner\GraphicsHelper.cs" />
+    <Compile Include="Printing\HeaderDesigner\HeaderDesigner.cs" />
+    <Compile Include="Printing\HeaderDesigner\HeaderDesignerData.cs" />
+    <Compile Include="Printing\HeaderDesigner\HeaderDesignerView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Printing\HeaderDesigner\HeaderDesignerView.designer.cs">
+      <DependentUpon>HeaderDesignerView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Printing\IPrintable.cs" />
+    <Compile Include="Printing\UI\CustomPrintPreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Printing\UI\PrintManager.Designer.cs">
+      <DependentUpon>CustomPrintPreview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FFB\ST_IL\AutoComplete.cs" />
+    <Compile Include="Interfaces\IExportableFarinehType.cs" />
+    <Compile Include="ControlLibrary\CommonForms\frmCSExpression.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\frmCSExpression.Designer.cs">
+      <DependentUpon>frmCSExpression.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\ExportImporter\ExportImport.cs" />
+    <Compile Include="Main\Find\FindManager.cs" />
+    <Compile Include="Main\Find\FindOption.cs" />
+    <Compile Include="Main\Find\ReplaceForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\Find\ReplaceForm.Designer.cs">
+      <DependentUpon>ReplaceForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\SetupExportDataAndEventForGoFunctionBlock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\SetupExportDataAndEventForGoFunctionBlock.Designer.cs">
+      <DependentUpon>SetupExportDataAndEventForGoFunctionBlock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\Find\DXSFindDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\Find\DXSFindDialog.Designer.cs">
+      <DependentUpon>DXSFindDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ControlLibrary\CommonForms\Etc\BrowserDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\Migrate\MainManagerBase.cs" />
+    <Compile Include="Main\Overview\OverviewUI.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Overview\OverviewUI.Designer.cs">
+      <DependentUpon>OverviewUI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\Overview\OverviewManager.cs" />
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsClipboard.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsComctl32.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsEnums.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsGdi.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsMenu.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsShell.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsShlwapi.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsStructs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsUser32.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsUxTheme.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\APIsWndProc.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\AssemblyInfo.cs" />
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\ColorUtil.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\COMInterfaces.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\APIs\TextUtil.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\TreeListView\ITreeListViewItemComparer.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\TreeListView\SelectedTreeListViewItemCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\TreeListView\TreeListView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\TreeListView\TreeListViewItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\TreeListView\TreeListViewItemCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\PCETreeListView\TreeListView\TreeListViewSubItemEdit.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\XmlTreeView\ChildTypeSpec.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\XmlTreeView\MultiSelectTreeview.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\XmlTreeView\XmlFilePathEditor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\XmlTreeView\XmlTreeNode.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\XmlTreeView\XmlTreeNodeType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\XmlTreeView\XmlTreeSelectedNodeCollection.cs" />
+    <Compile Include="ControlLibrary\XmlTreeView\XmlTreeView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ControlLibrary\XmlTreeView\XmlTreeView.Designer.cs">
+      <DependentUpon>XmlTreeView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DataTypes\AccessVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ActionCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Array.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ArrayValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ArrayValueCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ArrayValueItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\BaseType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Body.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\DataType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\DataTypeCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Depository\BlockDepository.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Depository\FunctionBlockDepository.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Depository\FunctionDepository.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Depository\PouExcelToXml.cs" />
+    <Compile Include="DataTypes\Derived.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\DerivedType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Documentation.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ElementaryType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ElementaryValues\DateTimeValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ElementaryValues\DateValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ElementaryValues\TimeOfDayValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ElementaryValues\TIMEValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Enum.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\EnumElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\EnumElementCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\EditorErrorElementBase.cs" />
+    <Compile Include="DataTypes\ErrorElements\FBDErrorElement.cs" />
+    <Compile Include="DataTypes\ErrorElements\ErrorDoubleClickedArgs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\ErrorElementBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\ErrorElementCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\GeneralErrorElement.cs" />
+    <Compile Include="DataTypes\GraphicalElementLocation.cs" />
+    <Compile Include="DataTypes\ErrorElements\GraphicalErrorElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\GraphicalWarningElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\LadderErrorElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\OccurErrorArgs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\SFCErrorElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\ErrorElements\TextualErrorElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Extended.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\FBInstance.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\GeneratedCodeTypeManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\GenericType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\HashtableSerializable.cs" />
+    <Compile Include="DataTypes\IBlockInstance.cs" />
+    <Compile Include="DataTypes\IContainerElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\InstanceVariablesId.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\BitEnumElement_Simple.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\BitEnumElement_Switch.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\BitEnumElement_SwitchItem.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\EnumElemCollection.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\EnumElemDescriptor.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\ParamDisplayType.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\ParamDisplayTypeBitEnumElement.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\ParamDisplayType_BitEnum.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\ParamDisplayType_Enum.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\ParamDisplayType_FFTime.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\ParamDisplayType_Set.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\ParamDisplayType_Subrange.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\SimpleItems.cs" />
+    <Compile Include="DataTypes\ParamDisplayTypes\SwitchItem.cs" />
+    <Compile Include="DataTypes\SymbolManager.cs" />
+    <Compile Include="FFB\FBD\Control\FBDText.cs" />
+    <Compile Include="FFB\FBD\Control\IReturningTypeElement.cs" />
+    <Compile Include="FFB\FBD\FbdDeviceBlock.cs" />
+    <Compile Include="DataTypes\IECElementaryBasicTypes.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\IECGenericBaseTypes.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\IParsable.cs" />
+    <Compile Include="DataTypes\MultiVariableInstance.cs" />
+    <Compile Include="DataTypes\ProgramingToolsElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\LiteralType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\LiteralValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Pointer.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\POUBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\POUCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\PouFF.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\RangeSigned.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\RangeSignedCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\RangeUnsigned.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\SetElemCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\SetElemDescriptor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\SFCAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\SimpleValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Struct.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\StructValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\StructValueItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\StructValueItemCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\SubrangeSigned.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\SubrangeUnsigned.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\TCustomPouCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\TFBPropertyCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\TFunctionCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Transition.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\TransitionCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\TUsedPOU.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\TypeDefs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\TypeManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Types.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Value.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\VarCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\Variable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\VariableBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\VariableFF.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\VariableList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\VarList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\VarListCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DataTypes\XmlHandler.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Debugging\Actions\AttachAction.cs" />
+    <Compile Include="Debugging\Actions\CacheItem.cs" />
+    <Compile Include="Debugging\Actions\ClearAllBreakPointsAction.cs" />
+    <Compile Include="Debugging\Actions\DebuggerActions.cs" />
+    <Compile Include="Debugging\Actions\DetachAction.cs" />
+    <Compile Include="Debugging\Actions\IAction.cs" />
+    <Compile Include="Debugging\Actions\PauseAction.cs" />
+    <Compile Include="Debugging\Actions\QueueActions.cs" />
+    <Compile Include="Debugging\Actions\RunAction.cs" />
+    <Compile Include="Debugging\Actions\RunToCursorAction.cs" />
+    <Compile Include="Debugging\Actions\SetBreakPointAction.cs" />
+    <Compile Include="Debugging\Actions\StepInAction.cs" />
+    <Compile Include="Debugging\Actions\StepOutAction.cs" />
+    <Compile Include="Debugging\Actions\StepOverAction.cs" />
+    <Compile Include="Debugging\Actions\UserRequestAction.cs" />
+    <Compile Include="Debugging\DebuggerDesignEngine.cs" />
+    <Compile Include="Debugging\DebuggerState.cs" />
+    <Compile Include="Debugging\DebuggingBar.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Debugging\DebuggingFbdInstanceWindow.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Debugging\DebuggingFbdInstanceWindow.Designer.cs">
+      <DependentUpon>DebuggingFbdInstanceWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Debugging\OldDEbugger.cs" />
+    <Compile Include="Debugging\ProgrammingLocation.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\BodyFbd.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\Fbd.cs" />
+    <Compile Include="FFB\FBD\Control\FBDAccessvariable.cs" />
+    <Compile Include="FFB\FBD\Control\FBDActions.cs" />
+    <Compile Include="FFB\FBD\Control\FBDExternalVariable.cs" />
+    <Compile Include="FFB\FBD\Control\FBDGlobalVariable.cs" />
+    <Compile Include="FFB\FBD\Control\EdgeStatus.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\ExpressionDirection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\ExpressionEditor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FbdCancelEventArgs.cs" />
+    <Compile Include="FFB\FBD\Control\FBDConnection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDElementBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDElementCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDExpression.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDFunction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDFunctionBlock.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FbdFunctionFunctionBlockBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDInputExpression.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FbdInputPin.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDInputVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDInternalVariable.cs" />
+    <Compile Include="FFB\FBD\Control\FBDJump.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDJumpLabelTypeConverter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDLabel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FbdLink.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDLocalVariable.cs" />
+    <Compile Include="FFB\FBD\Control\FBDNonBlockElelemnt.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDOutputExpression.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FbdOutputPin.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDOutputVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDPin.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDPinAddAction.cs" />
+    <Compile Include="FFB\FBD\Control\FBDPinRemoveAction.cs" />
+    <Compile Include="FFB\FBD\Control\FBDPinRenameAction.cs" />
+    <Compile Include="FFB\FBD\Control\FBDReturn.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBDTempVariable.cs" />
+    <Compile Include="FFB\FBD\Control\FBDVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FBTypeConverter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\Control\FunctionTypeConverter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\CustomPort.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\DeleteElementAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\ExpressionFrame.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\FBDFrameBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\FBFrame.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\FunctionFrame.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoElementCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoExpression.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoFbdEditorBase.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoFbdElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoFbdLink.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoFbdPin.cs" />
+    <Compile Include="FFB\FBD\GoFBPinCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoFunction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoFunctionBlock.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoFunctionFunctionBlockBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoJump.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoLabel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoNonBlockElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoReturn.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\GoFbdText.cs" />
+    <Compile Include="FFB\FBD\GoVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\IGoFBDElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\IGoFBDVisualElement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\FBD\InOutPinView.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\Ladder\Compiler\CompilerStack.cs" />
+    <Compile Include="FFB\Ladder\Compiler\LadderCompiler.cs" />
+    <Compile Include="FFB\Ladder\Ladder.cs" />
+    <Compile Include="FFB\Ladder\LDPin.cs" />
+    <Compile Include="FFB\Ladder\LadderEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FFB\Ladder\LadderElement.cs" />
+    <Compile Include="FFB\Ladder\LadderElementCollection.cs" />
+    <Compile Include="FFB\Ladder\LDCoil.cs" />
+    <Compile Include="FFB\Ladder\LDComment.cs" />
+    <Compile Include="FFB\Ladder\LDContact.cs" />
+    <Compile Include="FFB\Ladder\LDFunction.cs" />
+    <Compile Include="FFB\Ladder\LDFunctionBlock.cs" />
+    <Compile Include="FFB\Ladder\LDFunction_FunctionBlockBase.cs" />
+    <Compile Include="FFB\Ladder\LDJump.cs" />
+    <Compile Include="FFB\Ladder\LDLabel.cs" />
+    <Compile Include="FFB\Ladder\LDOR.cs" />
+    <Compile Include="FFB\Ladder\LDORRung.cs" />
+    <Compile Include="FFB\Ladder\LDReturn.cs" />
+    <Compile Include="FFB\Ladder\LDRung.cs" />
+    <Compile Include="FFB\SFCLD\BodySFCLD.cs" />
+    <Compile Include="FFB\SFCLD\SFCLDEditorBase.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FFB\SFCLD\SFCLDElement.cs" />
+    <Compile Include="FFB\SFCLD\SFCLDElementCollection.cs" />
+    <Compile Include="FFB\SFC\Compiler\ActionBlockList.cs" />
+    <Compile Include="FFB\SFC\Compiler\ActionBlockR.cs" />
+    <Compile Include="FFB\SFC\Compiler\ActionListR.cs" />
+    <Compile Include="FFB\SFC\Compiler\ActionR.cs" />
+    <Compile Include="FFB\SFC\Compiler\SFCCompiler.cs" />
+    <Compile Include="FFB\SFC\Compiler\StepList.cs" />
+    <Compile Include="FFB\SFC\Compiler\StepR.cs" />
+    <Compile Include="FFB\SFC\Compiler\TransitionList.cs" />
+    <Compile Include="FFB\SFC\Compiler\TransitionR.cs" />
+    <Compile Include="FFB\SFC\FBInvocationStatus.cs" />
+    <Compile Include="FFB\SFC\SFC.cs" />
+    <Compile Include="FFB\SFC\SFCActionBlock.cs" />
+    <Compile Include="FFB\SFC\SFCActivable.cs" />
+    <Compile Include="FFB\SFC\SFCAND.cs" />
+    <Compile Include="FFB\SFC\SFCANDBranch.cs" />
+    <Compile Include="FFB\SFC\SFCBranch.cs" />
+    <Compile Include="FFB\SFC\SFCComment.cs" />
+    <Compile Include="FFB\SFC\SFCEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FFB\SFC\SFCElement.cs" />
+    <Compile Include="FFB\SFC\SFCElementCollection.cs" />
+    <Compile Include="FFB\SFC\SFCJump.cs" />
+    <Compile Include="FFB\SFC\SFCLoop.cs" />
+    <Compile Include="FFB\SFC\SFCMacroStep.cs" />
+    <Compile Include="FFB\SFC\SFCOR.cs" />
+    <Compile Include="FFB\SFC\SFCORBranch.cs" />
+    <Compile Include="FFB\SFC\SFCStep.cs" />
+    <Compile Include="FFB\SFC\SFCTransitionBlock.cs" />
+    <Compile Include="FFB\SFC\UndoList.cs" />
+    <Compile Include="FFB\SFC\UndoNode.cs" />
+    <Compile Include="Debugging\BreakPointDetail.cs" />
+    <Compile Include="FFB\ST_IL\Blocks\Block.cs" />
+    <Compile Include="FFB\ST_IL\Blocks\ConfigurationBlock.cs" />
+    <Compile Include="FFB\ST_IL\Blocks\FbBlock.cs" />
+    <Compile Include="FFB\ST_IL\Blocks\FBlock.cs" />
+    <Compile Include="FFB\ST_IL\Blocks\ProgramBlock.cs" />
+    <Compile Include="FFB\ST_IL\Blocks\Scops\Scope.cs" />
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\AccessVarScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\ConfigVarScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\ExternalVarScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\GlobalVarScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\InOutVarScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\InputVarScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\OutputVarScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\TempVarScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\VariableCodeGenerator.cs" />
+    <Compile Include="FFB\ST_IL\Blocks\Scops\VarableScope\VariableScope.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Editor\BreakPointItem.cs" />
+    <Compile Include="FFB\ST_IL\Editor\ContextChoiceItem.cs" />
+    <Compile Include="FFB\ST_IL\Editor\InActiveItem.cs" />
+    <Compile Include="FFB\ST_IL\Editor\Lexem.cs" />
+    <Compile Include="FFD\BodyFFD.cs" />
+    <Compile Include="FFD\GoFBDEditorFF.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DataTypes\GraphicalEditorElement.cs" />
+    <Compile Include="Interfaces\BodyContainer.cs" />
+    <Compile Include="Interfaces\IUndoable.cs" />
+    <Compile Include="Interfaces\PinBase.cs" />
+    <Compile Include="Interfaces\VariableFrame.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\Ladder\BodyLD.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\Ladder\LadderBaseTypes.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\SFC\BodySFC.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\SFC\Compiler\SFCCompilerBaseTypes.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\SFC\SFCBaseTypes.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\SFC\untFBBindIO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\BodyIL.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\BodyST.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\BodyTextual.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FFB\ST_IL\Editor\CodeEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Interfaces\ICompilable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IEditable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IEditor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IGraphicalEditor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IILPage.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\INavigable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IPOUPage.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IPropertyGrid.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IRedoUndo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Interfaces\IZoomable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Logging\PCEEventLogger.cs" />
+    <Compile Include="Main\AppLoader.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main\Checker.cs" />
+    <Compile Include="Main\Configs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main\Docking\DesktopManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main\Docking\EditorPage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\Docking\EditorPageCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main\Error\ErrorManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main\Error\ErrorListItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main\Migrate\MainFormNew.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\Migrate\MainFormNew.Designer.cs">
+      <DependentUpon>MainFormNew.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\Migrate\MainManager.cs" />
+    <Compile Include="Main\Output\OutputManager.cs" />
+    <Compile Include="Main\Property\PropertyManager.cs" />
+    <Compile Include="Main\Toolbox\NativeGroupView.cs" />
+    <Compile Include="Main\Toolbox\MainToolBoxManager.cs" />
+    <Compile Include="Main\Progress\ProgressBarManager.cs" />
+    <Compile Include="Main\Icon\IconManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main\IconRes\IconResource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IconResource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Main\Error\ErrorlistView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Etc\FindResultsView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Migrate\MigrateFormLoader.cs" />
+    <Compile Include="Main\Etc\ObjectBrowserView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Etc\OutputWindowView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Etc\PropertiesView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Etc\SolutionExplorerView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Toolbox\PCEToolbox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Etc\WatchWindowView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Main\Docking\IPage.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Main\NewProjectForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\Progress\ProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\Progress\ProgressForm.Designer.cs">
+      <DependentUpon>ProgressForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\SelectServerNameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\SelectServerNameForm.Designer.cs">
+      <DependentUpon>SelectServerNameForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\Property\PCEPropertyGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Main\Splash\SplashScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HSENetwork\BrowsableDynamicProps\DependsOnPropertyAttribute.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="HSENetwork\BrowsableDynamicProps\DynamicTypeDescriptor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="HSENetwork\BrowsableDynamicProps\PropertyInfoDescriptor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="HSENetwork\BrowsableDynamicProps\PropertySorter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="HSENetwork\StaticNums.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Naming\FFBNameManager.cs" />
+    <Compile Include="Naming\PouNameManager.cs" />
+    <Compile Include="Naming\ProjectTreeNameManager.cs" />
+    <Compile Include="Naming\SFCNameManager.cs" />
+    <Compile Include="Naming\Tools\ManagedNameList.cs" />
+    <Compile Include="Naming\NameManagerBase.cs" />
+    <Compile Include="Naming\Tools\NameValidityChecker.cs" />
+    <Compile Include="ProgressBarForm\Frm2ProgressBar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProgressBarForm\Frm2ProgressBar.Designer.cs">
+      <DependentUpon>Frm2ProgressBar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProgressBarForm\TwoProgressBarManager.cs" />
+    <Compile Include="ProjectExplorer\AlreadyAssignedException.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ConnectedLink.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\ExcelSheetRow.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowControlStrategy.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFbdLabel.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowScheduleItem.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowDeviceFarinehType.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFbdFunctionBlock.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFBDInputExpression.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFbdLink.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowParameterValue.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\Export\BlockHMIViewExport.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\Export\ExcelExportBase.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\LocatedBlock.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ProjectImportExport.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs" />
+    <Compile Include="ProjectExplorer\ExcelImportExport\VarToXmlTool.cs" />
+    <Compile Include="ProjectExplorer\FBFactory.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\NewVersionControl\Action.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\NewVersionControl\ActionQueue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\ProjectTreeSynchronizer.cs" />
+    <Compile Include="ProjectExplorer\FolderTreeNode.cs" />
+    <Compile Include="ProjectExplorer\Save\AddFileSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\AddZoneSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\AddFolderSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\AddSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\DeleteFileSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\DeleteFolderSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\DeleteSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\MoveFileSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\MoveFolderSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\MoveSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\PouEditSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\RenameFarinehTypeSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\RenameFolderSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\RenameSaveAction.cs" />
+    <Compile Include="ProjectExplorer\Save\SaveAction.cs" />
+    <Compile Include="ProjectExplorer\Searcher\Pair.cs" />
+    <Compile Include="ProjectExplorer\Searcher\ListViewComparer.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedBlockInstanceItem.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedFBDNonBlockElelemntItem.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedLDElementItem.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedPinUsageItem.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedSchedule.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedSFCElementItem.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedVariableItem.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedProjectItem.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchedPinItem.cs" />
+    <Compile Include="ProjectExplorer\Searcher\SearchResultControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\Searcher\SearchResultList.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\Searcher\SearchUtil.cs" />
+    <Compile Include="ProjectExplorer\Set.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\AdrConflictErrorItem.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ExternalSourceLibrary.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ILREnabledElement.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ZoneFarinehType.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\Hcap.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\CorruptedFile.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ExternalUnit.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FbdErrorItem.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\IDalNodable.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\IntegrityErrorItem.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ISearchable.cs" />
+    <Compile Include="ProjectExplorer\ProjectExplorer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\ProjectExplorer.Designer.cs">
+      <DependentUpon>ProjectExplorer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ProjectExplorer\ProjectSearcher.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ActionList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\Project.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ShadedFile.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ShadedFolder.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ShadedNode.cs" />
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\DeviceFarinehType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\DiskFarinehType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FarinehType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FbdBody.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FbdUnit.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FfbFolder.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FfbRoot.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FolderFarinehType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FunctionBlock.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\FunctionBlockFolder.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\GeneralHseDevice.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\GeneralUnit.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\GlobalFfbLibrary.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\HseNetwork .cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ILBody.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\ILUnit.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\LDBody.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\LDUnit.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\PouFarinehType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\SfcUnit.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\Standard1131BodyFarinehType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\Standard1131PouFarinehType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\StandardFbFolder.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\STBody.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\STUnit.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\TransitionList.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ProjectExplorer\XmlTreeNodeType\XMLTreeSorter.cs" />
+    <Compile Include="Project\IProject.cs" />
+    <Compile Include="Project\Project.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Project\LibraryProject.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="UndoRedo\Action.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\BIEditorRelatedPropertyChangedAction.cs" />
+    <Compile Include="UndoRedo\ChangeManagement\ChangeRegistry.cs" />
+    <Compile Include="UndoRedo\CompositeUndoRedoAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Editor\EditorAssignDeviceAction.cs" />
+    <Compile Include="UndoRedo\Editor\EditorRelinkAction.cs" />
+    <Compile Include="UndoRedo\Editor\EditorAddFbdAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Editor\EditorCopyFbdAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Editor\EditorDeleteFbdAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Editor\EditorMoveFbdAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Editor\TextualEditorAction.cs" />
+    <Compile Include="UndoRedo\ForceRefreshSchedulePropertyChangedAction.cs" />
+    <Compile Include="UndoRedo\ForceRefreshScheduleUndoRedoAction.cs" />
+    <Compile Include="UndoRedo\ForceSaveAction.cs" />
+    <Compile Include="UndoRedo\InstanceVarMgrUndoManager.cs" />
+    <Compile Include="UndoRedo\IUndoRedoAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\IUndoRedoSource.cs" />
+    <Compile Include="UndoRedo\IUndoRedoStack.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\LDFBBindVariableAction.cs" />
+    <Compile Include="UndoRedo\ProjectTreeUndoRedoStack.cs" />
+    <Compile Include="UndoRedo\PropertyGridStack.cs" />
+    <Compile Include="UndoRedo\SmartObjectAction.cs" />
+    <Compile Include="UndoRedo\ToBeSavedPropertyChangedAction.cs" />
+    <Compile Include="UndoRedo\Tree\ITreePropagatingAction.cs" />
+    <Compile Include="UndoRedo\Tree\TreeCompositeUndoRedoAction.cs" />
+    <Compile Include="UndoRedo\SingleUndoRedoAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Tree\TreeAddAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Tree\TreeDeleteAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Tree\TreeExcludeAction.cs" />
+    <Compile Include="UndoRedo\Tree\TreeMoveAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Tree\TreeNodeRenameAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\Tree\XmlTreeUndoRedoAction.cs" />
+    <Compile Include="UndoRedo\UndoRedoException.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\UndoRedoStack.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\VariableTree\VariableTreeAddAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\VariableTree\VariableTreeDeleteAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\VariableTree\VariableTreeMoveAction.cs" />
+    <Compile Include="UndoRedo\VariableTree\VariableTreeRenameAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UndoRedo\VersionedUndoManager.cs" />
+    <Compile Include="UndoRedo\VersionStack.cs" />
+    <Compile Include="VariableBrowser\AddVariableCompositeAction.cs" />
+    <Compile Include="VariableBrowser\DeleteVariableCompositeAction.cs" />
+    <Compile Include="VariableBrowser\MultiSelectVariableTree.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\RenameVariableCompositeAction.cs" />
+    <Compile Include="VariableBrowser\VariableBrowser.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableBrowser.Designer.cs">
+      <DependentUpon>VariableBrowser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableTree.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableTree.Designer.cs">
+      <DependentUpon>VariableTree.cs</DependentUpon>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableTreeActions.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableTreeCancelEventArgs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableTreeEventArgs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableTreeNode.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\AccessVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\AccessVariables.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\Field.cs" />
+    <Compile Include="VariableBrowser\VariableType\GlobalVariable.cs" />
+    <Compile Include="VariableBrowser\VariableType\GlobalVariables.cs" />
+    <Compile Include="VariableBrowser\VariableType\ExternalVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\ExternalVariables.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\InoutVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\InoutVariables.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\InputVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\InputVariables.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\LocalVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\LocalVariables.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\OutputVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\OutputVariables.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\SingleVariable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\TempVariable.cs" />
+    <Compile Include="VariableBrowser\VariableType\TempVariables.cs" />
+    <Compile Include="VariableBrowser\VariableType\VariableCollection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\Variables.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableBrowser\VariableType\VariableTreeNodeType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableManagement\BaseTypes.cs" />
+    <Compile Include="VariableManagement\GlobalVariableManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableManagement\InstanceVariableManager.cs" />
+    <Compile Include="VariableManagement\IVariableManagerContainer.cs" />
+    <Compile Include="VariableManagement\VariableManager.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableManagement\VariableManagerBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="VariableManagement\VariableManagerFF.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Versioning\FullVersion.cs" />
+    <Compile Include="Versioning\PartialVersion.cs" />
+    <Compile Include="Versioning\Propagator\BodyMetaActionList.cs" />
+    <Compile Include="Versioning\Propagator\UndoRedoCommandManager.cs" />
+    <Compile Include="Versioning\Propagator\Actions\CommandManagerAction.cs" />
+    <Compile Include="Versioning\Propagator\Actions\DestinationAction.cs" />
+    <Compile Include="Versioning\Propagator\MetaActionList.cs" />
+    <Compile Include="Versioning\Propagator\SFCFullVersion.cs" />
+    <Compile Include="Versioning\Propagator\Actions\BodySourceAction.cs" />
+    <Compile Include="Versioning\Propagator\Actions\SourceAction.cs" />
+    <Compile Include="Versioning\Propagator\Actions\TreeSourceAction.cs" />
+    <Compile Include="Versioning\SFCVersionData.cs" />
+    <Compile Include="Versioning\VersionData.cs" />
+    <Compile Include="Versioning\VersionManager.cs" />
+    <EmbeddedResource Include="ControlLibrary\CommonForms\ExcelExportParameterSelectionFrom.resx">
+      <DependentUpon>ExcelExportParameterSelectionFrom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\ExportSelectionForm.resx">
+      <DependentUpon>ExportSelectionForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\frmBuildOptions.resx">
+      <DependentUpon>frmBuildOptions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\frmCSExpression.resx">
+      <DependentUpon>frmCSExpression.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\ImportFFB\ImportFFBForm.resx">
+      <DependentUpon>ImportFFBForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printing\HeaderDesigner\HeaderDesignerView.resx">
+      <DependentUpon>HeaderDesignerView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Printing\UI\PrintManager.resx">
+      <DependentUpon>CustomPrintPreview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Find\ReplaceForm.resx">
+      <DependentUpon>ReplaceForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ControlLibrary\CommonForms\SetupExportDataAndEventForGoFunctionBlock.resx">
+      <DependentUpon>SetupExportDataAndEventForGoFunctionBlock.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Overview\OverviewUI.resx">
+      <DependentUpon>OverviewUI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Debugging\DebuggingBar.resx">
+      <DependentUpon>DebuggingBar.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Debugging\DebuggingFbdInstanceWindow.resx">
+      <DependentUpon>DebuggingFbdInstanceWindow.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Include="FFB\FBD\Control\ClassDiagram1.cd" />
+    <None Include="Properties\app.manifest" />
+    <EmbeddedResource Include="Main\IconRes\IconResource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>IconResource.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Error\ErrorlistView.resx">
+      <DependentUpon>ErrorlistView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Etc\FindResultsView.resx">
+      <DependentUpon>FindResultsView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Migrate\MainFormNew.resx">
+      <DependentUpon>MainFormNew.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Etc\ObjectBrowserView.resx">
+      <DependentUpon>ObjectBrowserView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Etc\OutputWindowView.resx">
+      <DependentUpon>OutputWindowView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Etc\PropertiesView.resx">
+      <DependentUpon>PropertiesView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Etc\SolutionExplorerView.resx">
+      <DependentUpon>SolutionExplorerView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Toolbox\PCEToolbox.resx">
+      <DependentUpon>PCEToolbox.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Etc\WatchWindowView.resx">
+      <DependentUpon>WatchWindowView.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Progress\ProgressForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ProgressForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main\Splash\SplashScreen.resx">
+      <DependentUpon>SplashScreen.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="licenses.licx" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ControlLibrary\PCETreeListView\TreeListView\TreeListView\Forms\" />
+    <Folder Include="Main\UndoRedo\" />
+    <Folder Include="ProjectExplorer\ExcelImportExport\Import\" />
+    <Folder Include="Resources\Configuration\ZCommon\build\" />
+    <Folder Include="Resources\Configuration\ZCommon\include\build\lpc400\app\" />
+    <Folder Include="Resources\Configuration\ZCommon\include\build\lpc400\CMakeFiles\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="ControlLibrary\CommonForms\WPF\WpfBuildOptions.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="DXSEventLogger\DXS.EventLogger.csproj">
+      <Project>{f76cc900-47ba-424c-a7a4-ea898bb6cca9}</Project>
+      <Name>DXS.EventLogger</Name>
+    </ProjectReference>
+    <ProjectReference Include="PCE.Completion.Contracts\PCE.Completion.Contracts.csproj">
+      <Project>{B3D5B112-0A7C-47E6-A1F4-79E8B0E0A3C1}</Project>
+      <Name>PCE.Completion.Contracts</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PreBuildEvent>
+    </PreBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <Import Project="packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets" Condition="Exists('packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.Bcl.Build.1.0.21\build\Microsoft.Bcl.Build.targets'))" />
+  </Target>
+</Project>

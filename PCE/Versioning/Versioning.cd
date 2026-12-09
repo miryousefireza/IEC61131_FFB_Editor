@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.Versioning.FullVersion" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="9.75" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAAAAAGgAAQAoAAGAAAAAAAAAACAAAAEBA=</HashCode>
+      <FileName>Versioning\FullVersion.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.Versioning.VersionManager" Collapsed="true">
+    <Position X="9.75" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.ExcludedAttribute" Collapsed="true">
+    <Position X="15" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.LogicalAttribute" Collapsed="true">
+    <Position X="13.25" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.ToBeSavedAttribute" Collapsed="true">
+    <Position X="15" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.CompositeNotPropagateAttribute" Collapsed="true">
+    <Position X="11.5" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.CompositeExperssionUpdateAttribute" Collapsed="true">
+    <Position X="9.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.ExcelImportExportAttribute" Collapsed="true">
+    <Position X="13.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.ForceRefreshScheduleAttribute" Collapsed="true">
+    <Position X="8" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.VariableAttribute" Collapsed="true">
+    <Position X="8" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.GraphicalAttribute" Collapsed="true">
+    <Position X="11.5" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.SmartObjectAttribute" Collapsed="true">
+    <Position X="11.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.BlockInstanceEditorRelatedAttribute" Collapsed="true">
+    <Position X="8" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.MultipleNotAllowedAttribute" Collapsed="true">
+    <Position X="15" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.StorableAttribute" Collapsed="true">
+    <Position X="13.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.PersistentAttribute" Collapsed="true">
+    <Position X="9.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.PartialVersion" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="8" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAEAAACAAAAEgAIAAAAAAAAAACAAAAAiAAAAABA=</HashCode>
+      <FileName>Versioning\PartialVersion.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.Versioning.SFCVersionData" Collapsed="true">
+    <Position X="5.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAIAAAACAAAAAAAAAAAAAAAAAAAAACCAAAAAg=</HashCode>
+      <FileName>Versioning\SFCVersionData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.VersionData" Collapsed="true">
+    <Position X="5.5" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Versioning\VersionData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

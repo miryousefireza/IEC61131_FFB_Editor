@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.Shared.Communications.PCE.PCECommandSender">
+    <Position X="1" Y="3.25" Width="2.75" />
+    <Members>
+      <Field Name="_projectFileName" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAEAAABAAIAAAAAAAAAgAAAAAA=</HashCode>
+      <FileName>PCECommandSender.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.Shared.Communications.Base.CommandSender" Collapsed="true">
+    <Position X="1" Y="0.75" Width="2.75" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.Shared.Communications.PCE.PCECommandReciver">
+    <Position X="4.75" Y="3.25" Width="2.75" />
+    <Members>
+      <Field Name="components" Hidden="true" />
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+    </Members>
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAACAAAAAAAICAAAACAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>PCECommandReciver.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.Shared.Communications.Base.CommandReceiver" Collapsed="true">
+    <Position X="4.75" Y="0.75" Width="2.75" />
+    <Members>
+      <Method Name="CommandReceiver" Hidden="true" />
+      <Method Name="Dispose" Hidden="true" />
+    </Members>
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.Shared.Communications.PCE.SharedInfo">
+    <Position X="1" Y="5.25" Width="6.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>SharedInfo.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Tahoma" Size="8.25" />
+</ClassDiagram>

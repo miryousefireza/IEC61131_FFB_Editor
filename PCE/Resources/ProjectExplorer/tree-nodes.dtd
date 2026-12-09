@@ -1,0 +1,11 @@
+<!ELEMENT tree-nodes (tree-node*)>
+<!ELEMENT tree-node (tree-node*)>
+<!ATTLIST tree-node 
+  caption CDATA #REQUIRED
+  type CDATA #REQUIRED
+  manufacture-id-decive-type CDATA #IMPLIED
+  cff-address CDATA #IMPLIED
+  card-exists CDATA #IMPLIED
+  isRedandant CDATA #IMPLIED
+  vacant-name  CDATA #IMPLIED
+>

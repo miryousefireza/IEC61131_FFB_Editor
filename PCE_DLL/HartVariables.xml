@@ -1,0 +1,1039 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tables>
+  <FlagAssignments>
+    <FlagAssignment code="1" Description="Multi-Sensor Field Device"/>
+    <FlagAssignment code="2" Description="EEPROMControl"/>
+    <FlagAssignment code="4" Description="Protocol Bridge Device"/>
+    <FlagAssignment code="8" Description="Reserved"/>
+    <FlagAssignment code="16" Description="Reserved"/>
+    <FlagAssignment code="32" Description="Reserved"/>
+    <FlagAssignment code="64" Description="C8PSK Capable Field Device"/>
+    <FlagAssignment code="128" Description="C8PSK In Multi-Drop Only"/>
+  </FlagAssignments>
+  <LockDeviceCodes>
+    <LockDeviceCode Code="0" Description="Unlocked"/>
+    <LockDeviceCode Code="1" Description="Lock - Temporal(i.e., Device Reset or Power Loss releases the Lock)"/>
+    <LockDeviceCode Code="2" Description="Lock - Permanent (i.e., Device Reset or Power Loss does not affect the Lock)"/>
+  </LockDeviceCodes>
+  <LockDeviceStatuses>
+    <LockDeviceStatus code="1" Description="Device Locked"/>
+    <LockDeviceStatus code="2" Description="Lock is Permanent"/>
+    <LockDeviceStatus code="4" Description="Locked by Primary Master"/>
+  </LockDeviceStatuses>
+  <AnalogChannelFlags>
+    <AnalogChannelFlag code="1" Description="This Analog Channel is a Field Device analog input channel. In other words, the Field Device has an ADC connected to this channel when this bit is set."/>
+  </AnalogChannelFlags>
+  <ManufacturerIdentificationCodes>
+    <ManufacturerIdentificationCode ID="1" Field2="Acromag"/>
+    <ManufacturerIdentificationCode ID="2" Field2="Allen Bradley"/>
+    <ManufacturerIdentificationCode ID="3" Field2="Ametek"/>
+    <ManufacturerIdentificationCode ID="4" Field2="Analog Devices"/>
+    <ManufacturerIdentificationCode ID="5" Field2="ABB"/>
+    <ManufacturerIdentificationCode ID="6" Field2="Beckman"/>
+    <ManufacturerIdentificationCode ID="7" Field2="BellMicrosensor"/>
+    <ManufacturerIdentificationCode ID="8" Field2="Bourns"/>
+    <ManufacturerIdentificationCode ID="9" Field2="Bristol Babcock"/>
+    <ManufacturerIdentificationCode ID="10" Field2="Brooks Instrument"/>
+    <ManufacturerIdentificationCode ID="11" Field2="Chessell"/>
+    <ManufacturerIdentificationCode ID="12" Field2="Combustion Engineering"/>
+    <ManufacturerIdentificationCode ID="13" Field2="Daniel Industries"/>
+    <ManufacturerIdentificationCode ID="14" Field2="Delta"/>
+    <ManufacturerIdentificationCode ID="15" Field2="Dieterich Standard"/>
+    <ManufacturerIdentificationCode ID="16" Field2="Dohrmann"/>
+    <ManufacturerIdentificationCode ID="17" Field2="Endress &amp; Hauser"/>
+    <ManufacturerIdentificationCode ID="18" Field2="ABB"/>
+    <ManufacturerIdentificationCode ID="19" Field2="Fisher Controls"/>
+    <ManufacturerIdentificationCode ID="20" Field2="Foxboro"/>
+    <ManufacturerIdentificationCode ID="21" Field2="Fuji"/>
+    <ManufacturerIdentificationCode ID="22" Field2="ABB"/>
+    <ManufacturerIdentificationCode ID="23" Field2="Honeywell"/>
+    <ManufacturerIdentificationCode ID="24" Field2="ITT Barton"/>
+    <ManufacturerIdentificationCode ID="25" Field2="ThermoMeasureTech"/>
+    <ManufacturerIdentificationCode ID="26" Field2="ABB"/>
+    <ManufacturerIdentificationCode ID="27" Field2="Leeds &amp; Northrup"/>
+    <ManufacturerIdentificationCode ID="28" Field2="Les lie"/>
+    <ManufacturerIdentificationCode ID="29" Field2="M-System Co."/>
+    <ManufacturerIdentificationCode ID="30" Field2="Measurex"/>
+    <ManufacturerIdentificationCode ID="31" Field2="Micro Motion"/>
+    <ManufacturerIdentificationCode ID="32" Field2="Moore Industries"/>
+    <ManufacturerIdentificationCode ID="33" Field2="Moore Products"/>
+    <ManufacturerIdentificationCode ID="34" Field2="Ohkura Electric"/>
+    <ManufacturerIdentificationCode ID="35" Field2="Paine"/>
+    <ManufacturerIdentificationCode ID="36" Field2="Rochester Instrument Systems"/>
+    <ManufacturerIdentificationCode ID="37" Field2="Ronan"/>
+    <ManufacturerIdentificationCode ID="38" Field2="Rosemount"/>
+    <ManufacturerIdentificationCode ID="39" Field2="Peek Measurement"/>
+    <ManufacturerIdentificationCode ID="40" Field2="Actaris Neptune"/>
+    <ManufacturerIdentificationCode ID="41" Field2="Sensall"/>
+    <ManufacturerIdentificationCode ID="42" Field2="Siemens"/>
+    <ManufacturerIdentificationCode ID="43" Field2="Weed"/>
+    <ManufacturerIdentificationCode ID="44" Field2="Toshiba"/>
+    <ManufacturerIdentificationCode ID="45" Field2="Transmation"/>
+    <ManufacturerIdentificationCode ID="46" Field2="Rosemount Analytic"/>
+    <ManufacturerIdentificationCode ID="47" Field2="Metso Automation"/>
+    <ManufacturerIdentificationCode ID="48" Field2="Flowserve"/>
+    <ManufacturerIdentificationCode ID="49" Field2="Varec"/>
+    <ManufacturerIdentificationCode ID="50" Field2="Viatran"/>
+    <ManufacturerIdentificationCode ID="51" Field2="Delta/Weed"/>
+    <ManufacturerIdentificationCode ID="52" Field2="Westinghouse"/>
+    <ManufacturerIdentificationCode ID="53" Field2="Xomox"/>
+    <ManufacturerIdentificationCode ID="54" Field2="Yamatake"/>
+    <ManufacturerIdentificationCode ID="55" Field2="Yokogawa"/>
+    <ManufacturerIdentificationCode ID="56" Field2="Nuovo Pignone"/>
+    <ManufacturerIdentificationCode ID="57" Field2="Promac"/>
+    <ManufacturerIdentificationCode ID="58" Field2="Exac Corporation"/>
+    <ManufacturerIdentificationCode ID="59" Field2="Solartron Mobrey"/>
+    <ManufacturerIdentificationCode ID="60" Field2="Arcom Control System"/>
+    <ManufacturerIdentificationCode ID="61" Field2="Princo"/>
+    <ManufacturerIdentificationCode ID="62" Field2="Smar"/>
+    <ManufacturerIdentificationCode ID="63" Field2="Foxboro Eckardt"/>
+    <ManufacturerIdentificationCode ID="64" Field2="Measurement Technology"/>
+    <ManufacturerIdentificationCode ID="65" Field2="Applied SystemTechnologies"/>
+    <ManufacturerIdentificationCode ID="66" Field2="Samson"/>
+    <ManufacturerIdentificationCode ID="67" Field2="Sparling Instruments"/>
+    <ManufacturerIdentificationCode ID="68" Field2="Fireye"/>
+    <ManufacturerIdentificationCode ID="69" Field2="Krohne"/>
+    <ManufacturerIdentificationCode ID="70" Field2="Betz"/>
+    <ManufacturerIdentificationCode ID="71" Field2="Druck"/>
+    <ManufacturerIdentificationCode ID="72" Field2="SOR"/>
+    <ManufacturerIdentificationCode ID="73" Field2="Elcon Instruments"/>
+    <ManufacturerIdentificationCode ID="74" Field2="EMCO"/>
+    <ManufacturerIdentificationCode ID="75" Field2="Termiflex Corporation"/>
+    <ManufacturerIdentificationCode ID="76" Field2="VAF Instruments"/>
+    <ManufacturerIdentificationCode ID="77" Field2="Westlock Controls"/>
+    <ManufacturerIdentificationCode ID="78" Field2="Drexelbrook"/>
+    <ManufacturerIdentificationCode ID="79" Field2="SaabTank Control"/>
+    <ManufacturerIdentificationCode ID="80" Field2="K-TEK"/>
+    <ManufacturerIdentificationCode ID="81" Field2="Flowdata"/>
+    <ManufacturerIdentificationCode ID="82" Field2="Draeger"/>
+    <ManufacturerIdentificationCode ID="83" Field2="Raytek"/>
+    <ManufacturerIdentificationCode ID="84" Field2="Siemens Milltronics PI"/>
+    <ManufacturerIdentificationCode ID="85" Field2="BTG"/>
+    <ManufacturerIdentificationCode ID="86" Field2="Magnetrol"/>
+    <ManufacturerIdentificationCode ID="87" Field2="Metso Automation"/>
+    <ManufacturerIdentificationCode ID="88" Field2="Siemens Militronics PI"/>
+    <ManufacturerIdentificationCode ID="89" Field2="HELIOS"/>
+    <ManufacturerIdentificationCode ID="90" Field2="Anderson Instrument Company"/>
+    <ManufacturerIdentificationCode ID="91" Field2="INOR"/>
+    <ManufacturerIdentificationCode ID="92" Field2="ROBERTSHAW"/>
+    <ManufacturerIdentificationCode ID="93" Field2="PEPPERL+FUCHS"/>
+    <ManufacturerIdentificationCode ID="94" Field2="ACCUTECH"/>
+    <ManufacturerIdentificationCode ID="95" Field2="FlowMeasurement"/>
+    <ManufacturerIdentificationCode ID="96" Field2="Bourdon-Haenni"/>
+    <ManufacturerIdentificationCode ID="97" Field2="Knick"/>
+    <ManufacturerIdentificationCode ID="98" Field2="VEGA"/>
+    <ManufacturerIdentificationCode ID="99" Field2="MTS Systems Corp."/>
+    <ManufacturerIdentificationCode ID="100" Field2="Oval"/>
+    <ManufacturerIdentificationCode ID="101" Field2="Masoneilan-Dresser"/>
+    <ManufacturerIdentificationCode ID="102" Field2="BESTA"/>
+    <ManufacturerIdentificationCode ID="103" Field2="Ohmart"/>
+    <ManufacturerIdentificationCode ID="104" Field2="Harold Beck and Sons"/>
+    <ManufacturerIdentificationCode ID="105" Field2="rittmeyer instrumentation"/>
+    <ManufacturerIdentificationCode ID="106" Field2="Rossel Messtechnik"/>
+    <ManufacturerIdentificationCode ID="107" Field2="WIKA"/>
+    <ManufacturerIdentificationCode ID="108" Field2="Bopp &amp; Reuther Heinrichs"/>
+    <ManufacturerIdentificationCode ID="109" Field2="PR Electronics"/>
+    <ManufacturerIdentificationCode ID="110" Field2="Jordan Controls"/>
+    <ManufacturerIdentificationCode ID="111" Field2="Valcom s.r.I."/>
+    <ManufacturerIdentificationCode ID="112" Field2="US ELECTRIC MOTORS"/>
+    <ManufacturerIdentificationCode ID="113" Field2="Apparatebau Hundsbach"/>
+    <ManufacturerIdentificationCode ID="114" Field2="Dynisco"/>
+    <ManufacturerIdentificationCode ID="115" Field2="Spriano"/>
+    <ManufacturerIdentificationCode ID="116" Field2="Direct Measurement"/>
+    <ManufacturerIdentificationCode ID="117" Field2="Klay Instruments"/>
+    <ManufacturerIdentificationCode ID="118" Field2="Action Instruments"/>
+    <ManufacturerIdentificationCode ID="119" Field2="MMG Automatiky DTR"/>
+    <ManufacturerIdentificationCode ID="120" Field2="Buerkert Fluid Control Systems"/>
+    <ManufacturerIdentificationCode ID="121" Field2="AALIANT Process Mgt"/>
+    <ManufacturerIdentificationCode ID="122" Field2="PONDUS INSTRUMENTS"/>
+    <ManufacturerIdentificationCode ID="123" Field2="ZAP S.A. Ostrow Wielkopolski"/>
+    <ManufacturerIdentificationCode ID="124" Field2="GLI"/>
+    <ManufacturerIdentificationCode ID="125" Field2="Fisher-Rosemount Performance Technologies"/>
+    <ManufacturerIdentificationCode ID="126" Field2="Paper Machine Components"/>
+    <ManufacturerIdentificationCode ID="127" Field2="LABOM"/>
+    <ManufacturerIdentificationCode ID="128" Field2="Danfoss"/>
+    <ManufacturerIdentificationCode ID="129" Field2="Turbo"/>
+    <ManufacturerIdentificationCode ID="130" Field2="TOKYO KElSO"/>
+    <ManufacturerIdentificationCode ID="131" Field2="SMC"/>
+    <ManufacturerIdentificationCode ID="132" Field2="Status Instruments"/>
+    <ManufacturerIdentificationCode ID="133" Field2="Huakong"/>
+    <ManufacturerIdentificationCode ID="134" Field2="Duon System"/>
+    <ManufacturerIdentificationCode ID="135" Field2="Vortek Instruments, LLC"/>
+    <ManufacturerIdentificationCode ID="136" Field2="AG Crosby"/>
+    <ManufacturerIdentificationCode ID="137" Field2="Action Instruments"/>
+    <ManufacturerIdentificationCode ID="138" Field2="Keystone Controls"/>
+    <ManufacturerIdentificationCode ID="139" Field2="Thermo Electric Co."/>
+    <ManufacturerIdentificationCode ID="140" Field2="ISE-Magtech"/>
+    <ManufacturerIdentificationCode ID="141" Field2="Rueger"/>
+    <ManufacturerIdentificationCode ID="142" Field2="Mettler Toledo"/>
+    <ManufacturerIdentificationCode ID="143" Field2="Det-Tronies"/>
+    <ManufacturerIdentificationCode ID="144" Field2="Thermo MeasureTech"/>
+    <ManufacturerIdentificationCode ID="145" Field2="DeZURlK"/>
+    <ManufacturerIdentificationCode ID="146" Field2="Phase Dynamics"/>
+    <ManufacturerIdentificationCode ID="147" Field2="WELLTECH SHANGHAI"/>
+    <ManufacturerIdentificationCode ID="148" Field2="ENRAF"/>
+    <ManufacturerIdentificationCode ID="149" Field2="4tech ASA"/>
+    <ManufacturerIdentificationCode ID="150" Field2="Brandt Instruments"/>
+    <ManufacturerIdentificationCode ID="151" Field2="Nivelco"/>
+    <ManufacturerIdentificationCode ID="152" Field2="Camille Bauer"/>
+    <ManufacturerIdentificationCode ID="153" Field2="Metran"/>
+    <ManufacturerIdentificationCode ID="154" Field2="Milton Roy Co."/>
+    <ManufacturerIdentificationCode ID="155" Field2="PMV"/>
+    <ManufacturerIdentificationCode ID="156" Field2="Turck"/>
+    <ManufacturerIdentificationCode ID="157" Field2="Panametrics"/>
+    <ManufacturerIdentificationCode ID="158" Field2="Stahl"/>
+    <ManufacturerIdentificationCode ID="159" Field2="Analytical Technology Inc."/>
+    <ManufacturerIdentificationCode ID="160" Field2="FINT"/>
+    <ManufacturerIdentificationCode ID="161" Field2="BERTHOLD"/>
+    <ManufacturerIdentificationCode ID="162" Field2="InterCorr"/>
+    <ManufacturerIdentificationCode ID="163" Field2="China BRICONTECo Ltd"/>
+    <ManufacturerIdentificationCode ID="164" Field2="Electron Machine"/>
+    <ManufacturerIdentificationCode ID="165" Field2="Sierra Instruments"/>
+    <ManufacturerIdentificationCode ID="166" Field2="Fluid Components Intl"/>
+    <ManufacturerIdentificationCode ID="167" Field2="Solid AT"/>
+    <ManufacturerIdentificationCode ID="168" Field2="Meriam Instrument"/>
+    <ManufacturerIdentificationCode ID="169" Field2="Invensys"/>
+    <ManufacturerIdentificationCode ID="170" Field2="S-Products"/>
+    <ManufacturerIdentificationCode ID="171" Field2="Tyco Valves &amp; Controls"/>
+    <ManufacturerIdentificationCode ID="172" Field2="Micro Maric Instrument A/S"/>
+    <ManufacturerIdentificationCode ID="173" Field2="J-Tec Associates"/>
+    <ManufacturerIdentificationCode ID="174" Field2="TRACERCO"/>
+    <ManufacturerIdentificationCode ID="175" Field2="AGAR"/>
+    <ManufacturerIdentificationCode ID="176" Field2="Phoenix Contact"/>
+    <ManufacturerIdentificationCode ID="177" Field2="Andean Instruments"/>
+    <ManufacturerIdentificationCode ID="178" Field2="Amer. Level Instr."/>
+    <ManufacturerIdentificationCode ID="179" Field2="Hawk"/>
+    <ManufacturerIdentificationCode ID="180" Field2="YTC"/>
+    <ManufacturerIdentificationCode ID="181" Field2="Pyromation Inc."/>
+    <ManufacturerIdentificationCode ID="182" Field2="Satron Instruments"/>
+    <ManufacturerIdentificationCode ID="183" Field2="BIFFI"/>
+    <ManufacturerIdentificationCode ID="184" Field2="SAIC"/>
+    <ManufacturerIdentificationCode ID="185" Field2="BD Sensors"/>
+    <ManufacturerIdentificationCode ID="186" Field2="Andean Instruments"/>
+    <ManufacturerIdentificationCode ID="187" Field2="Kemotron"/>
+    <ManufacturerIdentificationCode ID="188" Field2="APLISENS"/>
+    <ManufacturerIdentificationCode ID="189" Field2="Badger Meter"/>
+    <ManufacturerIdentificationCode ID="190" Field2="HIMA"/>
+    <ManufacturerIdentificationCode ID="191" Field2="GP:50"/>
+    <ManufacturerIdentificationCode ID="192" Field2="Kongsberg Maritime"/>
+    <ManufacturerIdentificationCode ID="193" Field2="ASA S.p.A."/>
+    <ManufacturerIdentificationCode ID="194" Field2="Hengesbach"/>
+    <ManufacturerIdentificationCode ID="195" Field2="Lanlian Instruments"/>
+    <ManufacturerIdentificationCode ID="196" Field2="SpectrumControls"/>
+    <ManufacturerIdentificationCode ID="197" Field2="Kajaani Process Measurements"/>
+    <ManufacturerIdentificationCode ID="198" Field2="FAFNIR"/>
+    <ManufacturerIdentificationCode ID="199" Field2="SICK-MAIHAK"/>
+    <ManufacturerIdentificationCode ID="249" Field2="HCF"/>
+  </ManufacturerIdentificationCodes>
+  <PhysicalSignalingCodes>
+    <PhysicalSignalingCode ID="0" Field2="Bell 202 Current" />
+    <PhysicalSignalingCode ID="1" Field2="Bell 202 Voltage" />
+    <PhysicalSignalingCode ID="2" Field2="RS-485" />
+    <PhysicalSignalingCode ID="3" Field2="RS-232" />
+    <PhysicalSignalingCode ID="6" Field2="Special" />
+  </PhysicalSignalingCodes>
+  <WriteProtectCodes>
+    <WriteProtectCode Code="0" Description="No - Not Write Protected"/>
+    <WriteProtectCode Code="1" Description="Yes - Write Protected"/>
+    <WriteProtectCode Code="251" Description="None"/>
+  </WriteProtectCodes>
+  <TransferFunctionCodes>
+    <TransferFunctionCode Code="0" TransferFunctionDescription="Linear"/>
+    <TransferFunctionCode Code="1" TransferFunctionDescription="Square Root"/>
+    <TransferFunctionCode Code="2" TransferFunctionDescription="Square Root Third Power"/>
+    <TransferFunctionCode Code="3" TransferFunctionDescription="Square Root Fifth Power"/>
+    <TransferFunctionCode Code="4" TransferFunctionDescription="Special Curve"/>
+    <TransferFunctionCode Code="5" TransferFunctionDescription="Square"/>
+    <TransferFunctionCode Code="230" TransferFunctionDescription="Discrete (Switch)"/>
+    <TransferFunctionCode Code="231" TransferFunctionDescription="Square Root Plus Special Curve"/>
+    <TransferFunctionCode Code="232" TransferFunctionDescription="Square Root Third Power Plus Special Curve"/>
+    <TransferFunctionCode Code="233" TransferFunctionDescription="Square Root Fifth Power Plus Special Curve"/>
+    <TransferFunctionCode Code="250" TransferFunctionDescription="Not Used"/>
+    <TransferFunctionCode Code="251" TransferFunctionDescription="None"/>
+    <TransferFunctionCode Code="252" TransferFunctionDescription="Unknown"/>
+    <TransferFunctionCode Code="253" TransferFunctionDescription="Special"/>
+    <TransferFunctionCode Code="240" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="241" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="242" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="243" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="244" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="245" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="246" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="247" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="248" TransferFunctionDescription="Manufacturer Specific Definition"/>
+    <TransferFunctionCode Code="249" TransferFunctionDescription="Manufacturer Specific Definition"/>
+  </TransferFunctionCodes>
+  <AlarmSelectionCodes>
+    <AlarmSelectionCode Code="0" Description="High"/>
+    <AlarmSelectionCode Code="1" Description="Low"/>
+    <AlarmSelectionCode Code="239" Description="Hold Last Output Value"/>
+    <AlarmSelectionCode Code="250" Description="Not Used"/>
+    <AlarmSelectionCode Code="251" Description="None"/>
+    <AlarmSelectionCode Code="252" Description="Unknown"/>
+    <AlarmSelectionCode Code="253" Description="Special"/>
+  </AlarmSelectionCodes>
+  <LoopCurrentModeCodes>
+    <LoopCurrentModeCode Code="0" Description="Disabled"/>
+    <LoopCurrentModeCode Code="1" Description="Enabled"/>
+  </LoopCurrentModeCodes>
+  <DeviceVariableClassificationCodes>
+    <DeviceVariableClassificationCode Code="0" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="1" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="2" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="3" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="4" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="5" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="6" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="7" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="8" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="9" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="10" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="11" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="12" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="13" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="14" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="15" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="16" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="17" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="18" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="19" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="20" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="21" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="22" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="23" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="24" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="25" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="26" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="27" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="28" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="29" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="30" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="31" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="32" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="33" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="34" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="35" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="36" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="37" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="38" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="39" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="40" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="41" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="42" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="43" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="44" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="45" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="46" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="47" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="48" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="49" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="50" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="51" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="52" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="53" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="54" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="55" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="56" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="57" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="58" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="59" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="61" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="62" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="63" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="64" DeviceVariableClassification="Temperature"/>
+    <DeviceVariableClassificationCode Code="65" DeviceVariableClassification="Pressure"/>
+    <DeviceVariableClassificationCode Code="66" DeviceVariableClassification="Volumetric Flow"/>
+    <DeviceVariableClassificationCode Code="67" DeviceVariableClassification="Velocity"/>
+    <DeviceVariableClassificationCode Code="68" DeviceVariableClassification="Volume"/>
+    <DeviceVariableClassificationCode Code="69" DeviceVariableClassification="Length"/>
+    <DeviceVariableClassificationCode Code="70" DeviceVariableClassification="Time"/>
+    <DeviceVariableClassificationCode Code="71" DeviceVariableClassification="Mass"/>
+    <DeviceVariableClassificationCode Code="72" DeviceVariableClassification="Mass Flow"/>
+    <DeviceVariableClassificationCode Code="73" DeviceVariableClassification="Mass Per Volume"/>
+    <DeviceVariableClassificationCode Code="74" DeviceVariableClassification="Viscosity"/>
+    <DeviceVariableClassificationCode Code="75" DeviceVariableClassification="Angular Velocity"/>
+    <DeviceVariableClassificationCode Code="76" DeviceVariableClassification="Area"/>
+    <DeviceVariableClassificationCode Code="77" DeviceVariableClassification="Energy(Work)"/>
+    <DeviceVariableClassificationCode Code="78" DeviceVariableClassification="Force"/>
+    <DeviceVariableClassificationCode Code="79" DeviceVariableClassification="Power"/>
+    <DeviceVariableClassificationCode Code="80" DeviceVariableClassification="Frequency"/>
+    <DeviceVariableClassificationCode Code="81" DeviceVariableClassification="Analytical"/>
+    <DeviceVariableClassificationCode Code="82" DeviceVariableClassification="Capacitance"/>
+    <DeviceVariableClassificationCode Code="83" DeviceVariableClassification="Emf"/>
+    <DeviceVariableClassificationCode Code="84" DeviceVariableClassification="Current"/>
+    <DeviceVariableClassificationCode Code="85" DeviceVariableClassification="Resistance"/>
+    <DeviceVariableClassificationCode Code="86" DeviceVariableClassification="Angle"/>
+    <DeviceVariableClassificationCode Code="87" DeviceVariableClassification="Conductance"/>
+    <DeviceVariableClassificationCode Code="88" DeviceVariableClassification="Volume Per Volume"/>
+    <DeviceVariableClassificationCode Code="89" DeviceVariableClassification="Volume Per Mass"/>
+    <DeviceVariableClassificationCode Code="90" DeviceVariableClassification="Concentration"/>
+    <DeviceVariableClassificationCode Code="91" DeviceVariableClassification="Valve Actuator"/>
+  </DeviceVariableClassificationCodes>
+  <EngineeringUnitCodes>
+    <EngineeringUnitCode Code="1" Description=" inches of water at 68 degrees F  " Field3="" />
+    <EngineeringUnitCode Code="2" Description=" inches of mercury at 0 degree s C  " Field3="" />
+    <EngineeringUnitCode Code="3" Description=" feet of water at 68 degrees F  " Field3="" />
+    <EngineeringUnitCode Code="4" Description=" millimeters of water at 68 degrees F  " Field3="" />
+    <EngineeringUnitCode Code="5" Description=" millimeters of mercury at 0 degrees C  " Field3="" />
+    <EngineeringUnitCode Code="6" Description=" pounds per square inch  " Field3="" />
+    <EngineeringUnitCode Code="7" Description=" bars  " Field3="" />
+    <EngineeringUnitCode Code="8" Description=" millibars  " Field3="" />
+    <EngineeringUnitCode Code="9" Description=" grams per square centimeter  " Field3="" />
+    <EngineeringUnitCode Code="10" Description=" kilogram s per square centimeter  " Field3="" />
+    <EngineeringUnitCode Code="11" Description=" pascals  " Field3="" />
+    <EngineeringUnitCode Code="12" Description=" kilopascals  " Field3="" />
+    <EngineeringUnitCode Code="13" Description=" torr  " Field3="" />
+    <EngineeringUnitCode Code="14" Description=" atmospheres  " Field3="" />
+    <EngineeringUnitCode Code="15" Description="cubic feet per minute" Field3="" />
+    <EngineeringUnitCode Code="16" Description="gallons per minute" Field3="" />
+    <EngineeringUnitCode Code="17" Description="liters per minute" Field3="" />
+    <EngineeringUnitCode Code="18" Description="imperial gallons per minute" Field3="" />
+    <EngineeringUnitCode Code="19" Description="cubic meter per hour" Field3="" />
+    <EngineeringUnitCode Code="22" Description="gallons per second" Field3="" />
+    <EngineeringUnitCode Code="23" Description="million gallons per day" Field3="" />
+    <EngineeringUnitCode Code="24" Description="liters per second" Field3="" />
+    <EngineeringUnitCode Code="25" Description="million liters per day" Field3="" />
+    <EngineeringUnitCode Code="26" Description="cubic feet per second" Field3="" />
+    <EngineeringUnitCode Code="27" Description="cubic feet per day" Field3="" />
+    <EngineeringUnitCode Code="28" Description="cubic meters per second" Field3="" />
+    <EngineeringUnitCode Code="29" Description="cubic meters per day" Field3="" />
+    <EngineeringUnitCode Code="30" Description="imperial gallons per hour" Field3="" />
+    <EngineeringUnitCode Code="31" Description="imperial gallons per day" Field3="" />
+    <EngineeringUnitCode Code="32" Description=" Degrees Celsius  " Field3="" />
+    <EngineeringUnitCode Code="33" Description=" Degrees Fahrenheit  " Field3="" />
+    <EngineeringUnitCode Code="34" Description=" Degrees Rankine  " Field3="" />
+    <EngineeringUnitCode Code="35" Description=" Kelvin  " Field3="" />
+    <EngineeringUnitCode Code="36" Description="Millivolts" Field3="" />
+    <EngineeringUnitCode Code="37" Description="Ohms" Field3="" />
+    <EngineeringUnitCode Code="38" Description="Hertz" Field3="" />
+    <EngineeringUnitCode Code="39" Description="Milliamperes" Field3="" />
+    <EngineeringUnitCode Code="40" Description=" gallons  " Field3="" />
+    <EngineeringUnitCode Code="41" Description=" liters  " Field3="" />
+    <EngineeringUnitCode Code="42" Description=" imperial gallons  " Field3="" />
+    <EngineeringUnitCode Code="43" Description=" cubic meters  " Field3="" />
+    <EngineeringUnitCode Code="44" Description=" feet  " Field3="" />
+    <EngineeringUnitCode Code="45" Description=" meters  " Field3="" />
+    <EngineeringUnitCode Code="46" Description="barrels" Field3="" />
+    <EngineeringUnitCode Code="47" Description=" inches  " Field3="" />
+    <EngineeringUnitCode Code="48" Description=" centimeters  " Field3="" />
+    <EngineeringUnitCode Code="49" Description=" millimeters  " Field3="" />
+    <EngineeringUnitCode Code="50" Description=" minutes  " Field3=" " />
+    <EngineeringUnitCode Code="51" Description=" seconds  " Field3=" " />
+    <EngineeringUnitCode Code="52" Description=" hours" Field3="" />
+    <EngineeringUnitCode Code="53" Description="days" Field3="" />
+    <EngineeringUnitCode Code="54" Description="centistokes" Field3="" />
+    <EngineeringUnitCode Code="55" Description="centipoise" Field3="" />
+    <EngineeringUnitCode Code="56" Description=" microsiemens  " Field3="" />
+    <EngineeringUnitCode Code="57" Description=" percent  " Field3="" />
+    <EngineeringUnitCode Code="59" Description=" pH  " Field3="" />
+    <EngineeringUnitCode Code="60" Description="grams" Field3="" />
+    <EngineeringUnitCode Code="61" Description="kilograms" Field3="" />
+    <EngineeringUnitCode Code="62" Description="metric tons" Field3="" />
+    <EngineeringUnitCode Code="63" Description="pounds  " Field3="" />
+    <EngineeringUnitCode Code="64" Description="short tons" Field3="" />
+    <EngineeringUnitCode Code="65" Description="long tons  " Field3="" />
+    <EngineeringUnitCode Code="66" Description=" milli siemens per centimeter  " Field3="" />
+    <EngineeringUnitCode Code="67" Description=" micro siemens per centimeter  " Field3="" />
+    <EngineeringUnitCode Code="68" Description=" newton  " Field3="" />
+    <EngineeringUnitCode Code="69" Description=" newton meter  " Field3="" />
+    <EngineeringUnitCode Code="70" Description=" grams per second  " Field3="" />
+    <EngineeringUnitCode Code="71" Description=" grams per minute  " Field3="" />
+    <EngineeringUnitCode Code="72" Description=" grams per hour  " Field3="" />
+    <EngineeringUnitCode Code="73" Description=" kilograms per second  " Field3="" />
+    <EngineeringUnitCode Code="74" Description=" kilograms per minute  " Field3="" />
+    <EngineeringUnitCode Code="75" Description=" kilograms per hour  " Field3="" />
+    <EngineeringUnitCode Code="76" Description=" kilograms per day  " Field3="" />
+    <EngineeringUnitCode Code="77" Description=" metric tons per minute  " Field3="" />
+    <EngineeringUnitCode Code="78" Description=" metric tons per hour  " Field3="" />
+    <EngineeringUnitCode Code="79" Description=" metric tons per day  " Field3="" />
+    <EngineeringUnitCode Code="80" Description=" pounds per second  " Field3="" />
+    <EngineeringUnitCode Code="81" Description=" pounds per minute  " Field3="" />
+    <EngineeringUnitCode Code="82" Description=" pounds per hour  " Field3="" />
+    <EngineeringUnitCode Code="83" Description=" pounds per day  " Field3="" />
+    <EngineeringUnitCode Code="84" Description=" short tons per minute  " Field3="" />
+    <EngineeringUnitCode Code="85" Description=" short tons per hour  " Field3="" />
+    <EngineeringUnitCode Code="86" Description=" short tons per day  " Field3="" />
+    <EngineeringUnitCode Code="87" Description=" long tons per hour  " Field3="" />
+    <EngineeringUnitCode Code="88" Description=" long tons per day  " Field3="" />
+    <EngineeringUnitCode Code="89" Description="deka therm" Field3="" />
+    <EngineeringUnitCode Code="90" Description="specific gravity units" Field3="" />
+    <EngineeringUnitCode Code="91" Description="grams per cubic centime ter" Field3="" />
+    <EngineeringUnitCode Code="92" Description="kilograms per cubic meter" Field3="" />
+    <EngineeringUnitCode Code="93" Description="pounds per gallon" Field3="" />
+    <EngineeringUnitCode Code="94" Description="pounds per cubic foot" Field3="" />
+    <EngineeringUnitCode Code="95" Description="grams per milliliter" Field3="" />
+    <EngineeringUnitCode Code="96" Description="kilograms per liter" Field3="" />
+    <EngineeringUnitCode Code="97" Description="grams per liter" Field3="" />
+    <EngineeringUnitCode Code="98" Description="pounds per cubic inch" Field3="" />
+    <EngineeringUnitCode Code="99" Description="short tons per cubic yard" Field3="" />
+    <EngineeringUnitCode Code="100" Description="degrees twaddell" Field3="" />
+    <EngineeringUnitCode Code="101" Description="degrees brix" Field3="" />
+    <EngineeringUnitCode Code="102" Description="degrees baume heavy" Field3="" />
+    <EngineeringUnitCode Code="103" Description="degrees baume light" Field3="" />
+    <EngineeringUnitCode Code="104" Description=" degrees API  " Field3="" />
+    <EngineeringUnitCode Code="105" Description=" percent solids per weight  " Field3="" />
+    <EngineeringUnitCode Code="106" Description=" percent solids per volume  " Field3="" />
+    <EngineeringUnitCode Code="107" Description=" degrees balling  " Field3="" />
+    <EngineeringUnitCode Code="108" Description=" proof per volume  " Field3="" />
+    <EngineeringUnitCode Code="109" Description=" proof per mass  " Field3="" />
+    <EngineeringUnitCode Code="110" Description=" bushels  " Field3="" />
+    <EngineeringUnitCode Code="111" Description="cubic yards" Field3="" />
+    <EngineeringUnitCode Code="112" Description="cubic feet" Field3="" />
+    <EngineeringUnitCode Code="113" Description="cubic inches" Field3="" />
+    <EngineeringUnitCode Code="114" Description="inches per second" Field3="" />
+    <EngineeringUnitCode Code="115" Description="inches per minute" Field3="" />
+    <EngineeringUnitCode Code="116" Description="feet per minute" Field3="" />
+    <EngineeringUnitCode Code="117" Description="degrees per second" Field3="" />
+    <EngineeringUnitCode Code="118" Description="revolutions per minute" Field3="" />
+    <EngineeringUnitCode Code="119" Description="revolutions per second" Field3="" />
+    <EngineeringUnitCode Code="120" Description="meters per hour" Field3="" />
+    <EngineeringUnitCode Code="121" Description=" normal cubic meter per hour  " Field3="" />
+    <EngineeringUnitCode Code="122" Description=" normal liter per hour  " Field3="" />
+    <EngineeringUnitCode Code="123" Description=" standard cubic feet per minute  " Field3="" />
+    <EngineeringUnitCode Code="124" Description="bbl liq" Field3="" />
+    <EngineeringUnitCode Code="125" Description="ounce" Field3="" />
+    <EngineeringUnitCode Code="126" Description="foot pound force" Field3="" />
+    <EngineeringUnitCode Code="127" Description="kilo watt" Field3="" />
+    <EngineeringUnitCode Code="128" Description="kilo watt hour" Field3="" />
+    <EngineeringUnitCode Code="129" Description="horsepower" Field3="" />
+    <EngineeringUnitCode Code="130" Description="cubic feet per hour" Field3="" />
+    <EngineeringUnitCode Code="131" Description="cubic meters per minute" Field3="" />
+    <EngineeringUnitCode Code="132" Description="barrels per second" Field3="" />
+    <EngineeringUnitCode Code="133" Description="barrels per minute" Field3="" />
+    <EngineeringUnitCode Code="134" Description="barrels per hour" Field3="" />
+    <EngineeringUnitCode Code="135" Description="barrels per day" Field3="" />
+    <EngineeringUnitCode Code="136" Description=" gallons per hour  " Field3="" />
+    <EngineeringUnitCode Code="137" Description=" imperial gallons per second  " Field3="" />
+    <EngineeringUnitCode Code="138" Description=" liters per hour  " Field3="" />
+    <EngineeringUnitCode Code="139" Description="parts per million" Field3="" />
+    <EngineeringUnitCode Code="140" Description="mega calorie per hour" Field3="" />
+    <EngineeringUnitCode Code="141" Description="mega joule per hour" Field3="" />
+    <EngineeringUnitCode Code="142" Description="british thermal unit per hour" Field3="" />
+    <EngineeringUnitCode Code="143" Description="degrees" Field3="" />
+    <EngineeringUnitCode Code="144" Description="radian" Field3="" />
+    <EngineeringUnitCode Code="145" Description="inches of water at 60 degree s F" Field3="" />
+    <EngineeringUnitCode Code="146" Description="micrograms per liter" Field3="" />
+    <EngineeringUnitCode Code="147" Description="micrograms per cubic meter" Field3="" />
+    <EngineeringUnitCode Code="148" Description="percent consistency" Field3="" />
+    <EngineeringUnitCode Code="149" Description="volume percent" Field3="" />
+    <EngineeringUnitCode Code="150" Description="percent steam quality" Field3="" />
+    <EngineeringUnitCode Code="151" Description="feet in sixteeen ths" Field3="" />
+    <EngineeringUnitCode Code="152" Description="cubic feet per pound" Field3="" />
+    <EngineeringUnitCode Code="153" Description=" picofarads  " Field3="" />
+    <EngineeringUnitCode Code="154" Description=" mililiters per liter  " Field3="" />
+    <EngineeringUnitCode Code="155" Description=" microliters per liter  " Field3="" />
+    <EngineeringUnitCode Code="160" Description="percent plato" Field3="" />
+    <EngineeringUnitCode Code="161" Description="percent lower explosion level" Field3="" />
+    <EngineeringUnitCode Code="162" Description="mega calorie" Field3="" />
+    <EngineeringUnitCode Code="163" Description="kohms" Field3="" />
+    <EngineeringUnitCode Code="164" Description="mega joule" Field3="" />
+    <EngineeringUnitCode Code="165" Description="british thermal unit" Field3="" />
+    <EngineeringUnitCode Code="166" Description="normal cubic meter" Field3="" />
+    <EngineeringUnitCode Code="167" Description="nonnal liter" Field3="" />
+    <EngineeringUnitCode Code="168" Description="standard cubic feet" Field3="" />
+    <EngineeringUnitCode Code="169" Description="parts per billion" Field3="" />
+    <EngineeringUnitCode Code="170" Description="centimeters of water at 4 degree s C" Field3="" />
+    <EngineeringUnitCode Code="171" Description="meters ofwater at 4 degrees C" Field3="" />
+    <EngineeringUnitCode Code="172" Description="centimeters of mercury at 0 degrees C" Field3="" />
+    <EngineeringUnitCode Code="173" Description="pounds per square foot" Field3="" />
+    <EngineeringUnitCode Code="174" Description="hectoPascals" Field3="" />
+    <EngineeringUnitCode Code="175" Description="pounds per square inch absolute" Field3="" />
+    <EngineeringUnitCode Code="176" Description="kilograms per square meter" Field3="" />
+    <EngineeringUnitCode Code="177" Description="feet water 4 degrees C" Field3="" />
+    <EngineeringUnitCode Code="178" Description="feet water at 60 degrees F" Field3="" />
+    <EngineeringUnitCode Code="179" Description="meters of mercury at 0 degrees C" Field3="" />
+    <EngineeringUnitCode Code="235" Description="gallons per day" Field3="" />
+    <EngineeringUnitCode Code="236" Description="hectoliters" Field3="" />
+    <EngineeringUnitCode Code="237" Description=" megapascals  " Field3="" />
+    <EngineeringUnitCode Code="238" Description="inches of water at 4 degrees C" Field3="" />
+    <EngineeringUnitCode Code="239" Description="millimeters of water at 4 degrees C" Field3="" />
+    <EngineeringUnitCode Code="240" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="241" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="242" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="243" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="244" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="245" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="246" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="247" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="248" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="249" Description="manufacturer specific definition" Field3="" />
+    <EngineeringUnitCode Code="251" Description="None" Field3="" />
+    <EngineeringUnitCode Code="253" Description="Special" Field3="" />
+    <EngineeringUnitCode Code="58" Description="volts" Field3="" />
+    <EngineeringUnitCode Code="20" Description="feet per second" Field3="" />
+    <EngineeringUnitCode Code="21" Description="meters per second" Field3="" />
+  </EngineeringUnitCodes>
+  <CaptureModeCodes>
+    <CaptureModeCode Code="0" Description="Disabled" />
+    <CaptureModeCode Code="1" Description="Enabled - Catch data from specified Field Device" />
+    <CaptureModeCode Code="2" Description="Enabled - Catch data from BACK message" />
+  </CaptureModeCodes>
+  <TrimPointCodes>
+    <TrimPointCode Code="0" Description="Reserved" />
+    <TrimPointCode Code="1" Description="Lower Trim Point Supported" />
+    <TrimPointCode Code="2" Description="Upper Trim Point Supported" />
+    <TrimPointCode Code="3" Description="" />
+  </TrimPointCodes>
+  <WriteDeviceVariableCodes>
+    <WriteDeviceVariableCode Code="0" Description="Normal" />
+    <WriteDeviceVariableCode Code="1" Description="Fixed Value" />
+  </WriteDeviceVariableCodes>
+  <DeviceVariableFamilyCodes>
+    <DeviceVariableFamilyCode Code="0" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="1" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="2" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="3" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="4" Description="Temperature" />
+    <DeviceVariableFamilyCode Code="5" Description="Pressure" />
+    <DeviceVariableFamilyCode Code="6" Description="Valve / Actuator" />
+    <DeviceVariableFamilyCode Code="7" Description="Simple PID Control" />
+    <DeviceVariableFamilyCode Code="132" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="133" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="134" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="135" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="136" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="137" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="138" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="139" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="140" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="141" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="142" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="143" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="144" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="145" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="146" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="147" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="148" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="149" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="150" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="151" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="152" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="153" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="154" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="155" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="156" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="157" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="158" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="159" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="160" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="161" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="162" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="163" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="164" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="165" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="166" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="167" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="168" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="169" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="170" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="171" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="172" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="173" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="174" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="175" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="176" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="177" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="178" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="179" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="180" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="181" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="182" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="183" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="184" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="185" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="186" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="187" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="188" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="189" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="190" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="191" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="192" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="193" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="194" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="195" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="196" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="197" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="198" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="199" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="200" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="201" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="202" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="203" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="204" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="205" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="206" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="207" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="208" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="209" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="210" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="211" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="212" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="213" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="214" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="215" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="216" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="217" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="218" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="219" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="220" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="221" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="222" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="223" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="224" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="225" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="226" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="227" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="228" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="229" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="230" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="231" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="232" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="233" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="234" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="235" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="236" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="237" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="238" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="239" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="240" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="241" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="242" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="243" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="244" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="245" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="246" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="247" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="248" Description="Reserved" />
+    <DeviceVariableFamilyCode Code="249" Description="Reserved" />
+  </DeviceVariableFamilyCodes>
+  <AmetekDeviceTypeCodes>
+    <AmetekDeviceTypeCode Code="4" Description="NEWTHERMOX" Notes=""/>
+  </AmetekDeviceTypeCodes>
+  <BrooksInstrumentDeviceTypeCodes>
+    <BrooksInstrumentDeviceTypeCode Code="1" Description="TRI20" Notes=""/>
+    <BrooksInstrumentDeviceTypeCode Code="2" Description="38XXVA" Notes=""/>
+    <BrooksInstrumentDeviceTypeCode Code="3" Description="99XXOVAL" Notes=""/>
+  </BrooksInstrumentDeviceTypeCodes>
+  <DeltaDeviceTypeCodes>
+    <DeltaDeviceTypeCode Code="1" Description="HT" Notes=""/>
+  </DeltaDeviceTypeCodes>
+  <EndressAndHauserDeviceTypeCodes>
+    <EndressAndHauserDeviceTypeCode Code="3" Field2="FMU860"/>
+    <EndressAndHauserDeviceTypeCode Code="4" Field2="FMU861"/>
+    <EndressAndHauserDeviceTypeCode Code="5" Field2="FMU862"/>
+    <EndressAndHauserDeviceTypeCode Code="6" Field2="FMR130/Micropilot"/>
+    <EndressAndHauserDeviceTypeCode Code="7" Field2="CERABS/Cerabar S"/>
+    <EndressAndHauserDeviceTypeCode Code="8" Field2="FEC12"/>
+    <EndressAndHauserDeviceTypeCode Code="9" Field2="DELTBS/Deltabar S"/>
+    <EndressAndHauserDeviceTypeCode Code="10" Field2="FMU231/FMU13x "/>
+    <EndressAndHauserDeviceTypeCode Code="11" Field2="DELTAPS/Deltapilot"/>
+    <EndressAndHauserDeviceTypeCode Code="12" Field2="FMR23x"/>
+    <EndressAndHauserDeviceTypeCode Code="13" Field2="FMP200 "/>
+    <EndressAndHauserDeviceTypeCode Code="14" Field2="Cerabar M"/>
+    <EndressAndHauserDeviceTypeCode Code="15" Field2="FMR2xx "/>
+    <EndressAndHauserDeviceTypeCode Code="16" Field2="FMR53x"/>
+    <EndressAndHauserDeviceTypeCode Code="17" Field2="FMP40"/>
+    <EndressAndHauserDeviceTypeCode Code="18" Field2="FMU40"/>
+    <EndressAndHauserDeviceTypeCode Code="19" Field2="FMU41"/>
+    <EndressAndHauserDeviceTypeCode Code="20" Field2="FMU42"/>
+    <EndressAndHauserDeviceTypeCode Code="50" Field2="PROMAG33"/>
+    <EndressAndHauserDeviceTypeCode Code="51" Field2="PROWIRL70"/>
+    <EndressAndHauserDeviceTypeCode Code="52" Field2="PROMASS63"/>
+    <EndressAndHauserDeviceTypeCode Code="53" Field2="PROMAG39"/>
+    <EndressAndHauserDeviceTypeCode Code="54" Field2="PROMAG35S"/>
+    <EndressAndHauserDeviceTypeCode Code="55" Field2="PROWIRL77"/>
+    <EndressAndHauserDeviceTypeCode Code="57" Field2="PROMASS60"/>
+    <EndressAndHauserDeviceTypeCode Code="64" Field2="PROSON F"/>
+    <EndressAndHauserDeviceTypeCode Code="65" Field2="PROMAG50"/>
+    <EndressAndHauserDeviceTypeCode Code="66" Field2="PROMAG53"/>
+    <EndressAndHauserDeviceTypeCode Code="70" Field2="PROMAG23"/>
+    <EndressAndHauserDeviceTypeCode Code="80" Field2="PROMASS80"/>
+    <EndressAndHauserDeviceTypeCode Code="81" Field2="PROMASS83"/>
+    <EndressAndHauserDeviceTypeCode Code="83" Field2="PROMASS40"/>
+    <EndressAndHauserDeviceTypeCode Code="124" Field2="TMD842"/>
+    <EndressAndHauserDeviceTypeCode Code="140" Field2="MyPro pH"/>
+    <EndressAndHauserDeviceTypeCode Code="141" Field2="MyPro LFC"/>
+    <EndressAndHauserDeviceTypeCode Code="142" Field2="MyPro LFI"/>
+    <EndressAndHauserDeviceTypeCode Code="181" Field2="NMT530"/>
+    <EndressAndHauserDeviceTypeCode Code="200" Field2="TMTl82"/>
+    <EndressAndHauserDeviceTypeCode Code="100" Field2="AT70"/>
+    <EndressAndHauserDeviceTypeCode Code="120" Field2="TMD832"/>
+    <EndressAndHauserDeviceTypeCode Code="121" Field2="TMD833"/>
+  </EndressAndHauserDeviceTypeCodes>
+  <ABBDeviceTypeCodes>
+    <ABBDeviceTypeCode Code="7" Field2="50XM2000"/>
+    <ABBDeviceTypeCode Code="8" Field2="50XE4000"/>
+    <ABBDeviceTypeCode Code="14" Field2="50VT1000"/>
+    <ABBDeviceTypeCode Code="15" Field2="50VM1000"/>
+    <ABBDeviceTypeCode Code="25" Field2="50XM1000"/>
+    <ABBDeviceTypeCode Code="26" Field2="50SM1000"/>
+    <ABBDeviceTypeCode Code="66" Field2="PTH"/>
+    <ABBDeviceTypeCode Code="80" Field2="TB82PH pH"/>
+    <ABBDeviceTypeCode Code="81" Field2="TB82PH ORP"/>
+    <ABBDeviceTypeCode Code="82" Field2="TB82PH pION"/>
+    <ABBDeviceTypeCode Code="83" Field2="TB82PH IConc"/>
+    <ABBDeviceTypeCode Code="84" Field2="TB82EC COND"/>
+    <ABBDeviceTypeCode Code="85" Field2="TB82EC CONC"/>
+    <ABBDeviceTypeCode Code="86" Field2="TB82TE COND"/>
+    <ABBDeviceTypeCode Code="87" Field2="TB82TE CONC"/>
+    <ABBDeviceTypeCode Code="88" Field2="TB82TC COND"/>
+    <ABBDeviceTypeCode Code="89" Field2="TB82TC CONC"/>
+  </ABBDeviceTypeCodes>
+  <FoxboroDeviceTypeCodes>
+    <FoxboroDeviceTypeCode Code="41" Description="IMT25" Notes=""/>
+    <FoxboroDeviceTypeCode Code="46" Description="I/A Pressure" Notes=""/>
+    <FoxboroDeviceTypeCode Code="47" Description="IMV 25/30" Notes=""/>
+    <FoxboroDeviceTypeCode Code="48" Description="875PH" Notes=""/>
+    <FoxboroDeviceTypeCode Code="51" Description="ITVORTEX" Notes=""/>
+    <FoxboroDeviceTypeCode Code="52" Description="CFT50" Notes=""/>
+  </FoxboroDeviceTypeCodes>
+  <FujiDeviceTypeCodes>
+    <FujiDeviceTypeCode Code="1" Description="FCX-A/C" Notes=""/>
+    <FujiDeviceTypeCode Code="2" Description="FCX-A2/C2" Notes=""/>
+    <FujiDeviceTypeCode Code="129" Description="FRC" Notes=""/>
+  </FujiDeviceTypeCodes>
+  <ABBDeviceTypeCodes2>
+    <ABBDeviceTypeCode2 Code="1" Description="KSX" />
+    <ABBDeviceTypeCode2 Code="2" Description="600T" />
+    <ABBDeviceTypeCode2 Code="8" Description="KST" />
+    <ABBDeviceTypeCode2 Code="10" Description="658T" />
+    <ABBDeviceTypeCode2 Code="12" Description="652/653" />
+  </ABBDeviceTypeCodes2>
+  <MicroMotionDeviceTypeCodes>
+    <MicroMotionDeviceTypeCode Code="7" Description="RFT9712" Notes="" />
+    <MicroMotionDeviceTypeCode Code="21" Description="RFT9739" Notes="" />
+    <MicroMotionDeviceTypeCode Code="30" Description="IIT9701/03" Notes="" />
+    <MicroMotionDeviceTypeCode Code="36" Description="MVD Series 2000 Config I/O" Notes="" />
+    <MicroMotionDeviceTypeCode Code="37" Description="MVD Series 1000 Config I/O" Notes="" />
+    <MicroMotionDeviceTypeCode Code="38" Description="MVD Series 2000 IS Output" Notes="" />
+    <MicroMotionDeviceTypeCode Code="39" Description="MVD Series 1000 IS Output" Notes="" />
+    <MicroMotionDeviceTypeCode Code="41" Description="MVD Series 1000 Analog Output" Notes="" />
+    <MicroMotionDeviceTypeCode Code="42" Description="MVD Series 2000 Analog Output" Notes="" />
+    <MicroMotionDeviceTypeCode Code="65" Description="MVD Series 3000" Notes="" />
+  </MicroMotionDeviceTypeCodes>
+  <MooreIndustriesDeviceTypeCodes>
+    <MooreIndustriesDeviceTypeCode Code="1" Description="TRZ" Notes="" />
+    <MooreIndustriesDeviceTypeCode Code="3" Description="THZ" Notes="" />
+  </MooreIndustriesDeviceTypeCodes>
+  <MooreProductsDeviceTypeCodes>
+    <MooreProductDeviceTypeCode Code="1" Description="340 A" Notes=""/>
+    <MooreProductDeviceTypeCode Code="2" Description="340 B" Notes=""/>
+    <MooreProductDeviceTypeCode Code="3" Description="344" Notes=""/>
+    <MooreProductDeviceTypeCode Code="5" Description="341" Notes=""/>
+    <MooreProductDeviceTypeCode Code="6" Description="340 A2" Notes=""/>
+    <MooreProductDeviceTypeCode Code="8" Description="340 B2" Notes=""/>
+    <MooreProductDeviceTypeCode Code="9" Description="344 2" Notes=""/>
+    <MooreProductDeviceTypeCode Code="10" Description="340 S" Notes=""/>
+    <MooreProductDeviceTypeCode Code="11" Description="343" Notes=""/>
+    <MooreProductDeviceTypeCode Code="12" Description="7600D Valvepac" Notes=""/>
+    <MooreProductDeviceTypeCode Code="13" Description="345" Notes=""/>
+  </MooreProductsDeviceTypeCodes>
+  <RosemountDeviceTypeCodes>
+    <RosemountDeviceTypeCode Code="1" Description="pressure 3051" Notes=""/>
+    <RosemountDeviceTypeCode Code="2" Description="temperature 3044" Notes=""/>
+    <RosemountDeviceTypeCode Code="3" Description="pressure 1151s" Notes=""/>
+    <RosemountDeviceTypeCode Code="4" Description="mag flow 8712" Notes=""/>
+    <RosemountDeviceTypeCode Code="5" Description="pressure 2001" Notes=""/>
+    <RosemountDeviceTypeCode Code="6" Description="pressure 3051c" Notes=""/>
+    <RosemountDeviceTypeCode Code="7" Description="mass flow 9712" Notes="1"/>
+    <RosemountDeviceTypeCode Code="8" Description="level 4050" Notes="2"/>
+    <RosemountDeviceTypeCode Code="9" Description="density 3680" Notes="3"/>
+    <RosemountDeviceTypeCode Code="10" Description="ph 1054" Notes="4"/>
+    <RosemountDeviceTypeCode Code="11" Description="pressure 30011" Notes=""/>
+    <RosemountDeviceTypeCode Code="12" Description="mag flow 8712H" Notes=""/>
+    <RosemountDeviceTypeCode Code="13" Description="temperature" Notes=""/>
+    <RosemountDeviceTypeCode Code="14" Description="pressure 3001c" Notes=""/>
+    <RosemountDeviceTypeCode Code="15" Description="pressure 3051clp" Notes=""/>
+    <RosemountDeviceTypeCode Code="16" Description="vortex flow 8800" Notes=""/>
+    <RosemountDeviceTypeCode Code="17" Description="htg 3201" Notes=""/>
+    <RosemountDeviceTypeCode Code="18" Description="pressure 1152s" Notes=""/>
+    <RosemountDeviceTypeCode Code="19" Description="htg 3202" Notes=""/>
+    <RosemountDeviceTypeCode Code="20" Description="pressure 3001s" Notes=""/>
+    <RosemountDeviceTypeCode Code="21" Description="API21.1 log 3095FT" Notes=""/>
+    <RosemountDeviceTypeCode Code="22" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="23" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="24" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="25" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="26" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="27" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="28" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="29" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="30" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="31" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="32" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="33" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="34" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="35" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="36" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="37" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="38" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="39" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="40" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="41" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="45" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="47" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="59" Description="" Notes=""/>
+    <RosemountDeviceTypeCode Code="65" Description="" Notes=""/>
+  </RosemountDeviceTypeCodes>
+  <AnalogOutputNumberCodes>
+    <AnalogOutputNumberCode Code="0" Description="Analog Channel 0"/>
+    <AnalogOutputNumberCode Code="1" Description="Analog Channel 1"/>
+    <AnalogOutputNumberCode Code="2" Description="Analog Channel 2"/>
+    <AnalogOutputNumberCode Code="3" Description="Analog Channel 3"/>
+    <AnalogOutputNumberCode Code="4" Description="Analog Channel 4"/>
+  </AnalogOutputNumberCodes>
+  <DeviceVariableClassificationCodes>
+    <DeviceVariableClassificationCode Code="0" DeviceVariableClassification="Device Variable Not Classified"/>
+    <DeviceVariableClassificationCode Code="1" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="2" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="3" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="4" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="5" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="6" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="7" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="8" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="9" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="10" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="11" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="12" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="13" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="14" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="15" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="16" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="17" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="18" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="19" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="20" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="21" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="22" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="23" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="24" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="25" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="26" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="27" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="28" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="29" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="30" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="31" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="32" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="33" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="34" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="35" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="36" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="37" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="38" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="39" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="40" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="41" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="42" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="43" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="44" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="45" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="46" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="47" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="48" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="49" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="50" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="51" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="52" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="53" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="54" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="55" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="56" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="57" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="58" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="59" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="60" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="61" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="62" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="63" DeviceVariableClassification="Reserved"/>
+    <DeviceVariableClassificationCode Code="64" DeviceVariableClassification="Temperature"/>
+    <DeviceVariableClassificationCode Code="65" DeviceVariableClassification="Pressure"/>
+    <DeviceVariableClassificationCode Code="66" DeviceVariableClassification="Volumetric Flow"/>
+    <DeviceVariableClassificationCode Code="67" DeviceVariableClassification="Velocity"/>
+    <DeviceVariableClassificationCode Code="68" DeviceVariableClassification="Volume"/>
+    <DeviceVariableClassificationCode Code="69" DeviceVariableClassification="Length"/>
+    <DeviceVariableClassificationCode Code="70" DeviceVariableClassification="Time"/>
+    <DeviceVariableClassificationCode Code="71" DeviceVariableClassification="Mass"/>
+    <DeviceVariableClassificationCode Code="72" DeviceVariableClassification="Mass Flow"/>
+    <DeviceVariableClassificationCode Code="73" DeviceVariableClassification="Mass Per Volume"/>
+    <DeviceVariableClassificationCode Code="74" DeviceVariableClassification="Viscosity"/>
+    <DeviceVariableClassificationCode Code="75" DeviceVariableClassification="Angular Velocity"/>
+    <DeviceVariableClassificationCode Code="76" DeviceVariableClassification="Area"/>
+    <DeviceVariableClassificationCode Code="77" DeviceVariableClassification="Energy(Work)"/>
+    <DeviceVariableClassificationCode Code="78" DeviceVariableClassification="Force"/>
+    <DeviceVariableClassificationCode Code="79" DeviceVariableClassification="Power"/>
+    <DeviceVariableClassificationCode Code="80" DeviceVariableClassification="Frequency"/>
+    <DeviceVariableClassificationCode Code="81" DeviceVariableClassification="Analytical"/>
+    <DeviceVariableClassificationCode Code="82" DeviceVariableClassification="Capacitance"/>
+    <DeviceVariableClassificationCode Code="83" DeviceVariableClassification="Emf"/>
+    <DeviceVariableClassificationCode Code="84" DeviceVariableClassification="Current"/>
+    <DeviceVariableClassificationCode Code="85" DeviceVariableClassification="Resistance"/>
+    <DeviceVariableClassificationCode Code="86" DeviceVariableClassification="Angle"/>
+    <DeviceVariableClassificationCode Code="87" DeviceVariableClassification="Conductance"/>
+    <DeviceVariableClassificationCode Code="88" DeviceVariableClassification="Volume Per Volume"/>
+    <DeviceVariableClassificationCode Code="89" DeviceVariableClassification="Volume Per Mass"/>
+    <DeviceVariableClassificationCode Code="90" DeviceVariableClassification="Concentration"/>
+    <DeviceVariableClassificationCode Code="91" DeviceVariableClassification="Valve Actuator"/>
+  </DeviceVariableClassificationCodes>
+  <PhysicalLayerTypeCodes>
+    <PhysicalLayerTypeCode Code="0" Description="Asynchronous"/>
+    <PhysicalLayerTypeCode Code="1" Description="Synchronous"/>
+    <PhysicalLayerTypeCode Code="3" Description="Reserved"/>
+  </PhysicalLayerTypeCodes>
+  <BurstModeControlCodes>
+    <BurstModeControlCode Code="0" Description="Off"/>
+    <BurstModeControlCode Code="1" Description="On"/>
+  </BurstModeControlCodes>
+  <MaterialCodes>
+    <MaterialCode Code="0" Description="Carbon Steel"/>
+    <MaterialCode Code="1" Description="Stainless Steel 304"/>
+    <MaterialCode Code="2" Description="Stainless Steel 316"/>
+    <MaterialCode Code="3" Description="Hastelloy C"/>
+    <MaterialCode Code="4" Description="Monel"/>
+    <MaterialCode Code="5" Description="Tantalum"/>
+    <MaterialCode Code="6" Description="Titanium"/>
+    <MaterialCode Code="7" Description="Pt Ir"/>
+    <MaterialCode Code="8" Description="Alloy 20"/>
+    <MaterialCode Code="9" Description="Co Cr Ni"/>
+    <MaterialCode Code="10" Description="PTFE"/>
+    <MaterialCode Code="11" Description="Vito"/>
+    <MaterialCode Code="12" Description="Buna N"/>
+    <MaterialCode Code="13" Description="Ethyl Prop"/>
+    <MaterialCode Code="14" Description="Urethane"/>
+    <MaterialCode Code="15" Description="Gold Monel"/>
+    <MaterialCode Code="16" Description="Tefzel"/>
+    <MaterialCode Code="17" Description="Ryton"/>
+    <MaterialCode Code="18" Description="Ceramic"/>
+    <MaterialCode Code="19" Description="Stainless Stee l 316L"/>
+    <MaterialCode Code="20" Description="PVC"/>
+    <MaterialCode Code="21" Description="Nitrile Rubber"/>
+    <MaterialCode Code="22" Description="Kalrez"/>
+    <MaterialCode Code="23" Description="Inconel"/>
+    <MaterialCode Code="24" Description="Kynar"/>
+    <MaterialCode Code="25" Description="Aluminium"/>
+    <MaterialCode Code="26" Description="Nickel"/>
+    <MaterialCode Code="27" Description="FEP"/>
+    <MaterialCode Code="28" Description="Stainless Steel 316 Ti"/>
+    <MaterialCode Code="30" Description="Hastelloy C276"/>
+    <MaterialCode Code="31" Description="Klinger C4401"/>
+    <MaterialCode Code="32" Description="Thennotork"/>
+    <MaterialCode Code="33" Description="Grafoil"/>
+    <MaterialCode Code="34" Description="PTFE Coated 3161 Sst"/>
+    <MaterialCode Code="35" Description="Gold Plated Hastelloy C276"/>
+    <MaterialCode Code="36" Description="PTFE Glass"/>
+    <MaterialCode Code="37" Description="PTFE Graphite"/>
+    <MaterialCode Code="38" Description="Aflas"/>
+    <MaterialCode Code="234" Description="PTFE Hastelloy"/>
+    <MaterialCode Code="235" Description="Stainles s Steel CF 8M"/>
+    <MaterialCode Code="236" Description="Hastelloy Nitrile SST"/>
+    <MaterialCode Code="237" Description="Gold Plated SST"/>
+    <MaterialCode Code="239" Description="Monel 400"/>
+    <MaterialCode Code="250" Description="Not Used"/>
+    <MaterialCode Code="251" Description="None"/>
+    <MaterialCode Code="252" Description="Unknown"/>
+    <MaterialCode Code="253" Description="Special"/>
+  </MaterialCodes>
+  
+
+</tables>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE tree-node-types SYSTEM "tree-types.dtd">
+
+<tree-node-types>
+  <tree-node-type name="root" >
+    <child-type>Project</child-type>
+  </tree-node-type>
+  <tree-node-type name="Project" icon="Project Explorer.ico" rename="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.Project</class>
+	<child-type>ffb-root</child-type>
+  </tree-node-type>  
+	
+   <tree-node-type name="ffb-root" icon="FFB.ico" rename="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.FfbRoot</class>
+    <child-type add="New ST">ST-unit</child-type>
+    <child-type add="New SFC">SFC-unit</child-type>
+    <child-type add="New FBD">FBD-unit</child-type>
+    <child-type add="New External">External-unit</child-type>
+    <child-type>general-unit</child-type>
+    <child-type add="New Folder">ffb-folder</child-type>
+    <child-type>shaded-file</child-type>
+    <child-type>shaded-folder</child-type>
+  </tree-node-type>
+
+
+	<tree-node-type name="FBD-unit" icon="FBDPOU.ico" delete="enable" OnDelete="stop">
+		<class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.FbdUnit</class>
+		<child-type>schedule</child-type>
+	</tree-node-type>
+	
+    <tree-node-type name="SFC-unit" icon="SFC.ico" delete="enable" OnDelete="stop">
+		<class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.SfcUnit</class>
+		<child-type>action-list</child-type>
+		<child-type>transition-list</child-type>
+	</tree-node-type>
+	
+	<tree-node-type name="action-list" icon="Collection.ico" save="disable">
+		<class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.ActionList</class>
+		<child-type add="New ST">ST-body</child-type>
+		<child-type add="New FBD">FBD-body</child-type>
+	</tree-node-type>
+	
+	<tree-node-type name="transition-list" icon="Collection.ico" save="disable">
+		<class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.TransitionList</class>
+		<child-type add="New ST">ST-body</child-type>
+		<child-type add="New FBD">FBD-body</child-type>
+	</tree-node-type>
+	
+	
+  <tree-node-type name="shaded-file" icon="ShadedFile.ico" rename="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.ShadedFile</class>
+  </tree-node-type>
+	
+  <tree-node-type name="corrupted-file" icon="CorruptedFile.ico" rename="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.CorruptedFile</class>
+  </tree-node-type>
+	
+  <tree-node-type name="shaded-folder" icon="ShadedFolder.ico" rename="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.ShadedFolder</class>
+    <child-type>shaded-file</child-type>
+    <child-type>shaded-folder</child-type>
+  </tree-node-type>
+	  
+  <tree-node-type name="library-root" icon="Library.ico" rename="disable" >
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.LibraryRoot</class>
+    <child-type>ffb-root</child-type>
+    <child-type>global-ffb-library</child-type>
+    <child-type>standard-fb-folder</child-type>
+  </tree-node-type>
+	
+	
+	
+  <tree-node-type name="global-ffb-library" icon="global-library.ico" rename="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.GlobalFfbLibrary</class>
+    <child-type availability="true">general-unit</child-type>
+    <child-type add="New Folder">function-block-folder</child-type>
+  </tree-node-type>
+  
+	
+  
+  <tree-node-type name="function-block" icon="Block_Function_2.ico" rename ="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.FunctionBlock</class>
+  </tree-node-type>
+	
+	 
+  <tree-node-type name="function-block-folder" icon="Folder.ico" save="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.FunctionBlockFolder</class>
+    <child-type drop="enable">ST-unit</child-type>
+    <child-type drop="enable">SFC-unit</child-type>
+    <child-type drop="enable">FBD-unit</child-type>
+    <child-type drop="enable">general-unit</child-type>
+    <child-type drop="enable" add="New Folder">function-block-folder</child-type>
+    <child-type>shaded-file</child-type>
+    <child-type>shaded-folder</child-type>
+  </tree-node-type>
+	
+	
+
+  <tree-node-type name="ffb-folder" icon="Folder.ico" delete="enable" OnDelete="propagate">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.FfbFolder</class>
+    <child-type add="New ST">ST-unit</child-type>
+    <child-type add="New SFC">SFC-unit</child-type>
+    <child-type add="New FBD">FBD-unit</child-type>
+    <child-type>general-unit</child-type>
+    <child-type add="New Folder">ffb-folder</child-type>
+    <child-type>shaded-file</child-type>
+    <child-type>shaded-folder</child-type>
+  </tree-node-type>
+ 
+  <tree-node-type name="Ladder-unit" icon="Ladder.ico" delete="enable" OnDelete="stop">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.LDUnit</class>
+  </tree-node-type>
+  <tree-node-type name="IL-unit" icon="IL.ico" delete="enable" OnDelete="stop">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.ILUnit</class>
+  </tree-node-type>
+  
+  <tree-node-type name="ExternalFBD-unit" icon="FBDPOU.ico" delete="enable" OnDelete="stop">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.FbdUnit</class>
+    <child-type>schedule</child-type>
+  </tree-node-type>
+
+  <tree-node-type name="External-unit" icon="ExternnalSource.ico" delete="enable" OnDelete="stop">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.ExternalUnit</class>
+  </tree-node-type>
+  <tree-node-type name="External-Source-unit" icon="ExternnalSource.ico" delete="enable" OnDelete="stop">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.</class>
+  </tree-node-type>
+  <tree-node-type name="ST-unit" icon="ST.ico" delete="enable" OnDelete="stop">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.STUnit</class>
+  </tree-node-type>
+  <tree-node-type name="LD-body" icon="Ladder.ico" save="disable" delete="enable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.LDBody</class>
+  </tree-node-type>
+  <tree-node-type name="IL-body" icon="IL.ico" save="disable" delete="enable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.ILBody</class>
+  </tree-node-type>
+  <tree-node-type name="FBD-body" icon="FBDPOU.ico" save="disable" delete="enable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.FbdBody</class>
+  </tree-node-type>
+  <tree-node-type name="ST-body" icon="ST.ico" save="disable" delete="enable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.STBody</class>
+  </tree-node-type>
+  <tree-node-type name="general-unit" icon="IL.ico" save="disable" rename="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.GeneralUnit</class>
+  </tree-node-type>
+  <tree-node-type name="standard-fb-folder" icon="Folder.ico" rename="disable">
+    <class>DXS.PCE.ProjectExplorer.XmlTreeNodeType.StandardFbFolder</class>
+    <child-type availability="true">function-block</child-type>
+  </tree-node-type>
+   
+</tree-node-types>

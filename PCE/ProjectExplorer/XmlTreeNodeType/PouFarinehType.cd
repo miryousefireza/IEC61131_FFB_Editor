@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.PouFarinehType" Collapsed="true">
+    <Position X="34.5" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QCAqqgAiEEIIAiQQAIyEAYhBIIDwSAACAEQwIIEAAgg=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\PouFarinehType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.RackConfiguration" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="39.75" Y="2.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AEIoggBUEAZCAiAAGBCCIDABACDZAAAUgAwAFIAKUAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\RackConfiguration.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.Schedule" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="42.5" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAiiJMAEBRAAgAQAgAYICwAQCAVACAoAQAIAAAhAAI=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\Schedule.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.Standard1131BodyFarinehType" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="37.25" Y="3.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>ABAIggIAEABAAgAQAAABEACBAgASEAAAIAAEAkAAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\Standard1131BodyFarinehType.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.Standard1131PouFarinehType" Collapsed="true">
+    <Position X="36.75" Y="11.25" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>BgApghAAESSAAiCAAAaCASAREAACABAABECWEAAQAEA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\Standard1131PouFarinehType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.FfbRoot" Collapsed="true">
+    <Position X="36" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAEAQAQBAAACAAAAAAABBAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\FfbRoot.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.GeneralH1Device" Collapsed="true">
+    <Position X="39.75" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAEARAgiAAEAAAAAAABAAAACAAgAAgAgAAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\H1DeviceFarinehType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.HseNetwork" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="40.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>oIQiiEBUGw1oAqImlGAgpAgAwDDEIAKB0EZAAgQgCFA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\HseNetwork .cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.CorruptedFile" Collapsed="true">
+    <Position X="36" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAgAAAAAAAAAAQAAAAAAAEAACAQAEAAAEAAAAEAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\CorruptedFile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.DiskFarinehType" Collapsed="true">
+    <Position X="34.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAA4AAABEABgADQAAgQAgCARIAAUAYAAAEQAAAMAEAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\DiskFarinehType.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.FarinehType" Collapsed="true">
+    <Position X="40" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>K4A5ggCAMAbAAikJIHAEABwFACBVJEAkCAwIBAOgAQk=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\FarinehType.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.DeviceFarinehType" Collapsed="true">
+    <Position X="38.75" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>oJk/k7z0XDWxsigPvUhTWMBBA+NFJVPIkErbl1GNiFA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\DeviceFarinehType.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.FfbFolder" Collapsed="true">
+    <Position X="36" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAABAAAAAAAAAAAACgAACAAAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\FfbFolder.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.FolderFarinehType" Collapsed="true">
+    <Position X="37.75" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAKgggAAEAAAAgQAAAAAAAgBALBQAAAAAEBAAAEAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\FolderFarinehType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.ControlStrategy" Collapsed="true">
+    <Position X="40.5" Y="10.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>DSElg6APEjUQAqGwVAEwYDiuGjQGjCAGBQgAUhB3AEg=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ControlStrategy.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.H1Link" Collapsed="true">
+    <Position X="37" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEQggwAAEgFAAiAAAAAAAAAFACAABAAAAAAAAgAAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\H1Link.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.FunctionBlock" Collapsed="true">
+    <Position X="44.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAiAAAAEAxAACAJAAbAACABASBAABAARkBSAABwgAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\FunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.FbdUnit" Collapsed="true">
+    <Position X="39.5" Y="12.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>ASCggJAAAISQAAAKAAQAAQBCAKAABgAYAQCACAAgAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\FbdUnit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.LibraryRoot" Collapsed="true">
+    <Position X="39" Y="9" Width="1.5" />
+    <InheritanceLine Type="DXS.PCE.ProjectExplorer.XmlTreeNodeType.FolderFarinehType" ManuallyRouted="true">
+      <Path>
+        <Point X="38.5" Y="6.941" />
+        <Point X="38.5" Y="7.497" />
+        <Point X="39.385" Y="7.497" />
+        <Point X="39.385" Y="8.625" />
+        <Point X="39.75" Y="8.625" />
+        <Point X="39.75" Y="9" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>CIIQAAAAEAQAAACAAAAAAAgAACAAAAAAEAAEAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\LibraryRoot.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.Project" Collapsed="true">
+    <Position X="46.25" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>SYAwBBJEOARBEiAAAAEAQGQgCaTCAATIUACDBDaICIA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\Project.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.ResourceBlock" Collapsed="true">
+    <Position X="46.5" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AYAkAAAAEARgAAAAIAAAAAAAACAAAEAAAAAAAAAABAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ResourceBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.ShadedFile" Collapsed="true">
+    <Position X="41.75" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgQACAAABAIAABAAAgAAAAAKAIAAgAAAIIAAAAIAQ=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ShadedFile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.ShadedFolder" Collapsed="true">
+    <Position X="44" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAAAAAABAAAAAAAAgAAAAACAAAAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ShadedFolder.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.SfcUnit" Collapsed="true">
+    <Position X="36.75" Y="12.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>gCAAAAAAEARAAAAAAAAAAAAAACAAAAAAAAAAAAAgAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\SfcUnit.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.ShadedNode" Collapsed="true">
+    <Position X="42.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIgAAAAABAAAAAAAAgCAAAABgAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ShadedNode.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.SlotConfiguration" Collapsed="true">
+    <Position X="44.25" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIhoysSQWEXAADMgEAkDIBADCTjVIACexmRABM4pewI=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\SlotConfiguration.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.EWS.DataTypes.BaseType" Collapsed="true">
+    <Position X="1.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAKAAAAAAAhCAAAqAACAABgIgAAABAAAAAAAIAgAAA=</HashCode>
+      <FileName>DataTypes\BaseType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.DataTypes.DerivedType" Collapsed="true">
+    <Position X="4.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\DerivedType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.DataTypes.ElementaryType" Collapsed="true">
+    <Position X="6.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAKAAAQAAANBAACiEACAABAAAAAABAAEQAAABAKAAA=</HashCode>
+      <FileName>DataTypes\ElementaryType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.DataTypes.Extended" Collapsed="true">
+    <Position X="8.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\Extended.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.DataTypes.GenericType" Collapsed="true">
+    <Position X="11" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAKAAAAAAABAgACgAACAAAAAAAAABAAAQAAAAACACA=</HashCode>
+      <FileName>DataTypes\GenericType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.DataTypes.LiteralVirtualType" Collapsed="true">
+    <Position X="13.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAKAAACAAAAAAAAgAACAAAAIAAAACAAAAAwAAAgAAA=</HashCode>
+      <FileName>DataTypes\LiteralType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Tahoma" Size="8.25" />
+</ClassDiagram>

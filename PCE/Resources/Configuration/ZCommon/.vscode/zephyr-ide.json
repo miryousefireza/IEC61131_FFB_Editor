@@ -1,0 +1,32 @@
+{
+  "projects": {
+    "MakeExtension": {
+      "rel_path": "",
+      "name": "MakeExtension",
+      "buildConfigs": {
+        "build/lpc400": {
+          "relBoardDir": "boards",
+          "relBoardSubDir": "farineh/lpc400",
+          "board": "lpc400",
+          "name": "build/lpc400",
+          "westBuildArgs": "",
+          "westBuildCMakeArgs": " -DCONFIG_DEBUG_OPTIMIZATIONS=y -DCONFIG_DEBUG_THREAD_INFO=y ",
+          "confFiles": {
+            "config": [],
+            "extraConfig": [],
+            "overlay": [],
+            "extraOverlay": []
+          },
+          "runnerConfigs": {}
+        }
+      },
+      "twisterConfigs": {},
+      "confFiles": {
+        "config": [],
+        "extraConfig": [],
+        "overlay": [],
+        "extraOverlay": []
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdElement" Collapsed="true">
+    <Position X="10.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>MAAABKYEAABggTxKAAAQQRAQIAIBABUIMAyAgEBfAgA=</HashCode>
+      <FileName>FFB\FBD\GoFbdElement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Northwoods.Go.GoNode" Collapsed="true">
+    <Position X="10.5" Y="1.25" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFunction" Collapsed="true">
+    <Position X="14.5" Y="5.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAQAAAgAIAAAIAABIQAAAAABABCAgAAAQQAAA=</HashCode>
+      <FileName>FFB\FBD\GoFunction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFunctionBlock" Collapsed="true">
+    <Position X="17.25" Y="5.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>jAAMAAKBCAKAAAPChAIgghNTgQGRSBMHCYiAgIZYEAA=</HashCode>
+      <FileName>FFB\FBD\GoFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFunctionFunctionBlockBase" Collapsed="true">
+    <Position X="15.75" Y="4" Width="2" />
+    <TypeIdentifier>
+      <HashCode>QEAgQKAFQAoQgA7IBAKQAgBSoAHACBNCGQyAABRdEMA=</HashCode>
+      <FileName>FFB\FBD\GoFunctionFunctionBlockBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoJump" Collapsed="true">
+    <Position X="12.25" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAAAAAARACCAAAAJQAKAAABEgAAAACDQcAAA=</HashCode>
+      <FileName>FFB\FBD\GoJump.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoLabel" Collapsed="true">
+    <Position X="3.25" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQIAAACAAARCAAIAAAJSAAAAABEABAAAiDQYAAA=</HashCode>
+      <FileName>FFB\FBD\GoLabel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoNonBlockElement" Collapsed="true">
+    <Position X="7.75" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAKAAAAAAAAAgAAAQAAAAICAAAAAAEAAAQAAIAAA=</HashCode>
+      <FileName>FFB\FBD\GoNonBlockElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoReturn" Collapsed="true">
+    <Position X="5.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQIAAACAAARCAAIAAAJSAKAACBEgAAAAiDQcAAA=</HashCode>
+      <FileName>FFB\FBD\GoReturn.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoVariable" Collapsed="true">
+    <Position X="10" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQEAQAAAAAAAC5CAAAAABaSoKAAwBAhAAACwAAcAEA=</HashCode>
+      <FileName>FFB\FBD\GoVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoExpression" Collapsed="true">
+    <Position X="7.75" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAEAAAYEAACAAC5CACIAABYSgKAEgBA1EAiWwABcAEA=</HashCode>
+      <FileName>FFB\FBD\GoExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="DXS.PCE.FFB.FBD.IGoFBDNodeElement" Collapsed="true">
+    <Position X="5.75" Y="2.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABABAAQBiAAIABEAQIAIIAAEICAABAABIAAA=</HashCode>
+      <FileName>FFB\FBD\IGoFBDElement.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.FFB.FBD.IGoFBDVisualElement" Collapsed="true">
+    <Position X="5.75" Y="1.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\IGoFBDVisualElement.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

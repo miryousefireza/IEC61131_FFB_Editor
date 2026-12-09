@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.SwitchItem" Collapsed="true">
+    <Position X="16.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAACAAAAAAAAAQCAAAAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\SwitchItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.BitEnumElement_Simple" Collapsed="true">
+    <Position X="3.25" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAAAAAAAAAACAAAAAAAAEAAAAAAIAAABA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\BitEnumElement_Simple.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.BitEnumElement_Switch" Collapsed="true">
+    <Position X="5.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAIAAAAAAAAIAABAAAAAAAAAAABEAAAAQAIAAAJA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\BitEnumElement_Switch.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.BitEnumElement_SwitchItem">
+    <Position X="9.25" Y="3.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAgAAAAIAAAAAAACAAAAAAAAAAAACAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\BitEnumElement_SwitchItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.EnumElemCollection" Collapsed="true">
+    <Position X="16.75" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEIAAEAAAAAAAAAACAAABAAAAAAAAEAAAABAAAAQABA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\EnumElemCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.EnumElemDescriptor" Collapsed="true">
+    <Position X="18.5" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAEAQAAAiAAAAAAAAAAAAAAAgAIAAABA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\EnumElemDescriptor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.ParamDisplayType" Collapsed="true">
+    <Position X="8" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAEEAACAAQAAACAAAAAAAAIAIAAABA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\ParamDisplayType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.ParamDisplayType_BitEnum" Collapsed="true">
+    <Position X="5.75" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAAAAAEEAACAEAAAAACAAAAAAAAAIAAABA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\ParamDisplayType_BitEnum.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.ParamDisplayType_Enum" Collapsed="true">
+    <Position X="8" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAABAAAAAAAQAIEEAACAAAAAAAAAEAAAAAAAIAAABA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\ParamDisplayType_Enum.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.ParamDisplayType_FFTime" Collapsed="true">
+    <Position X="10.25" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAIEEAACAAAAAAACACAAAAAAAIAAABA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\ParamDisplayType_FFTime.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.ParamDisplayType_Set" Collapsed="true">
+    <Position X="12.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAAEAAAAEEAACAAAAAAACIAAAAAgAAIAAABA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\ParamDisplayType_Set.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.ParamDisplayType_Subrange" Collapsed="true">
+    <Position X="3.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAAAAAAAIAEEAACgAACAAAAAgAAAAABAIAAARA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\ParamDisplayType_Subrange.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.ParamDisplayTypeBitEnumElement" Collapsed="true">
+    <Position X="4.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAIAAAAAAAAAAAAACAEAAAAAAAAEgAAAEAIAAAhA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\ParamDisplayTypeBitEnumElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ParamDisplayTypes.SimpleItems" Collapsed="true">
+    <Position X="15" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAEAAAAAiAAAAAAAAAAAAAAAgAAAAAAA=</HashCode>
+      <FileName>DataTypes\ParamDisplayTypes\SimpleItems.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

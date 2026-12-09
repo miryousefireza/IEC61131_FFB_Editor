@@ -1,0 +1,604 @@
+﻿using System;
+using System.Collections;
+using System.ComponentModel;
+using System.Drawing;
+using System.IO;
+using System.Windows.Forms;
+using DXS.PCE.DataTypes;
+using DXS.PCE.Main.Output;
+using DXS.PCE.Main.Splash;
+using Syncfusion.Runtime.Serialization;
+using Syncfusion.Windows.Forms.Tools;
+using System.Runtime.InteropServices;
+using Action = System.Action;
+
+
+namespace DXS.PCE.Main.Migrate
+{
+    public partial class MainFormNew : Form
+    {
+        private static MainFormNew mainPageInstance = null;
+        private Cursor pastCursor;
+
+        public void removeComponent(Control control)
+        {
+            MainManager.MainPageDockingManager.SetEnableDocking(control, false);
+        }
+
+        internal void PastCursor()
+        {
+            
+        }
+
+        internal void WaitCursor()
+        {
+            if (Cursor == Cursors.WaitCursor)
+                return;
+           
+            foreach (Form mdiChild in MdiChildren)
+            {
+                mdiChild.Cursor = Cursor;
+            }
+        }
+        internal void DefaultCursor()
+        {
+            if (Cursor == Cursors.Default)
+                return;
+            foreach (Form mdiChild in MdiChildren)
+            {
+                mdiChild.Cursor = Cursors.Default;
+            }
+        }
+
+        public Cursor LastCursor
+        {
+            get { return pastCursor; }
+        }
+
+        internal static void ShowStepMessage(string message)
+        {
+            if (MainManager.showStepMessages)
+                MessageBox.Show(message);
+        }
+
+        public MainFormNew()
+        {
+            try
+            {
+                MainManager.ShowStepMessage("MainPage Constructor Enter");
+                mainPageInstance = this;
+                ShowStepMessage("MainPage InitializeComponent Enter");
+                InitializeComponent();
+
+                SetMainManagerControls();
+                pcePropertyGrid1.PropertyValueChanged += MainManager.propertyGrid_PropertyValueChanged;
+                biExportToExcel.Enabled = MainManager.CurrentProject != null;
+                biImportFromExcel.Enabled = MainManager.CurrentProject != null;
+                
+                MainManager.ShowStepMessage("MainPage InitializeComponent Leave");
+
+                this.tabbedMDIManager.AttachToMdiContainer(this);
+                this.tabbedMDIManager.CloseOnMiddleButtonClick = true;
+                this.tabbedMDIManager.TabStyle = typeof(TabRendererOffice2007);
+                this.tabbedMDIManager.TabControlAdded +=
+                    new TabbedMDITabControlEventHandler(tabbedMDIManager_TabControlAdded);
+                this.tabbedMDIManager.ContextMenuItem.BeforePopup +=
+                    new CancelEventHandler(MainManager.ContextMenuItem_BeforePopup);
+                this.tabbedMDIManager.BeforeDropDownPopup +=
+                    new DropDownPopupEventHandler(tabbedMDIManager_BeforeDropDownPopup);
+                this.tabbedMDIManager.DropDownButtonVisible = true;
+                this.tabbedMDIManager.CloseButtonVisible = true;
+                this.tabbedMDIManager.TabControlRemoved += MainManager.Instance.RemoveTabControl;
+              
+                Closing += MainForm_Closing;
+                Closed += MainPage_Closed;
+
+#region [ Inserted from MainPage ]
+
+                Application.DoEvents();
+                CheckForIllegalCrossThreadCalls = false; // Siadati
+                Application.DoEvents();
+                SplashScreen.SetStatus("Initializing ...");
+                Application.DoEvents();
+                Activate();
+                Application.DoEvents();
+                SplashScreen.SetStatus("Finalizing ...");
+                Application.DoEvents();
+
+
+                ShowStepMessage("MainPage OpenGrammer Enter");
+                MainManager.Instance.OpenGrammar();
+                ShowStepMessage("MainPage OpenGrammer Leave");
+                Application.DoEvents();
+
+#endregion
+
+                MainManager.ErrorManager = new Error.ErrorManager(MainManager.ErrorlistView1);
+                MainManager.ErrorlistView1.ErrorManager = MainManager.ErrorManager;
+
+
+                MainOutputManager.Instance.UpdateOutputContextMenu();
+               
+
+                mainHelpProvider.HelpNamespace = Configs.HelpPath;
+                mainHelpProvider.SetShowHelp(this, true);
+
+
+                MainManager.Instance.initUndoRedoList();
+
+                MainManager.Instance.RefreshDialogDefpathes();
+                MainManager.InitDirectory = MainManager.getInitPathFromRegistry();
+
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Main Page Constructor", e.Message+": "+e.InnerException);
+            }
+            mainPageDockingManager.DockStateChanged += MainManager.Instance.mainPageDockingManager_DockStateChanged;
+            mainPageDockingManager.NewDockStateEndLoad += MainManager.Instance.mainPageDockingManager_NewDockStateEndLoad;
+        }
+
+
+        public bool getControlDockState(Control c)
+        {
+            return mainPageDockingManager.IsFloating(c);
+        }
+        public bool getControlVisibilityState(Control c)
+        {
+            return mainPageDockingManager.GetDockVisibility(c);
+        }
+
+
+        public void InitReportControlElements()
+        {
+           
+        }
+
+        private void SetMainManagerControls()
+        {
+            MainManager.BiExportToExcel = biExportToExcel;
+            MainManager.BiImportFromExcel = biImportFromExcel;
+            MainManager.BiIOPinsView = pbiIOPinsView;
+            MainManager.Instance.windowParentBarItem = pbiWindow;
+            MainManager.OpenFileDialog = openFileDialog;
+            MainManager.SaveFileDialog = saveFileDialog;
+            MainManager.Instance.BiSave = biSaveProject;
+            MainManager.Instance.BiSaveAs = biSaveAs;
+            MainManager.Instance.BiPrint = biPrint;
+            MainManager.BiBuildProject = biBuildProject;
+
+            MainManager.BarBuild = barBuild;
+            MainManager.BarEdit = barEdit;
+            MainManager.BarFile = barFile;
+            MainManager.BarHelp = barHelp;
+           
+
+            MainManager.Instance.BiReBuildProject = biRebuildProject;
+            MainManager.Instance.BiCheckPage = biCheckPage;
+            MainManager.Instance.BiCopy = biCopy;
+            MainManager.Instance.BiCut = biCut;
+            MainManager.Instance.BiPaste = biPaste;
+            MainManager.Instance.BiUndo = biUndo;
+            MainManager.Instance.BiRedo = biRedo;
+            MainManager.Instance.BiCloseProject = biCloseProject;
+            MainManager.Instance.BiCancelLoadProject = biCancelLoadProject;
+            MainManager.Instance.BiCloseCurrentPage = biCloseCurrentPage;
+            MainManager.Instance.BiFindNext = biFindNext;
+            MainManager.Instance.BiSelectAll = biSelectAll;
+            MainManager.Instance.BiSelect = biSelect;
+            MainManager.Instance.BiDelete = biDelete;
+            MainManager.Instance.BiFind = biFind;
+            MainManager.BiSelectPointer = biSelectPointer;
+            MainManager.BiSelectArea = biSelectArea;
+            MainManager.BiZoomIn = biZoomin;
+            MainManager.BiZoomOut = biZoomout;
+            MainManager.BiViewOutput = biViewOutput;
+            MainManager.BiViewErrors = biViewErrorlist;
+            MainManager.BiViewProjectExplorer = biViewProjectExplorer;
+            MainManager.BiViewPropertyGrid = biViewPropertyGrid;
+            MainManager.BiViewVariableBrowser = biViewVariableBrowser;
+            MainManager.BiViewToolbox = biViewToolbox;
+            MainManager.BiViewOutput = biViewOutput;
+            MainManager.Instance.biOpenLocalProject = biOpenLocalProject;
+            MainManager.Instance.biNewProject = biNewProject;
+            MainManager.Instance.biOpen = biOpen;
+            MainManager.pbiBuild = pbiBuild;
+            MainManager.pbiFile = pbiFile;
+            MainManager.pbiEdit = pbiEditMenu;
+            MainManager.pbiTools = pbiToolsMenu;
+            MainManager.pbiView = pbiViewMenu;
+            MainManager.pbiTools = pbiToolsMenu;
+            MainManager.tabbedMDIManager = tabbedMDIManager;
+            MainManager.Instance.mainFrameBarManager1 = mainFrameBarManager1;
+            MainManager.variableBrowser1 = variableBrowser1;
+            MainManager.OverviewUI = overviewUI1;
+            MainManager.ErrorlistView1 = errorlistView1;
+            MainManager.Instance.ProjectExplorerTree = projectExplorer1;
+            MainManager.PropertyGrid = pcePropertyGrid1;
+            MainManager.SearchResultControl = searchResultControl1;
+            MainManager.variableBrowser1 = variableBrowser1;
+            MainManager.OutputView = _outputView;
+            MainManager.ToolBox = pceToolbox1;
+            MainManager.ProgressBar = progressBarAdv1;
+            MainManager.StsCurrentUser = statusBarAdvPanel1;
+            MainManager.StsProjectName = statusBarAdvPanel2;
+            MainManager.StsProgramStatus = statusBarAdvPanel3;
+            MainManager.StsProgramSubStatus = statusBarAdvPanel4;
+            MainManager.MainPageDockingManager = mainPageDockingManager;
+            MainManager.Instance.debuggingFbdInstanceWindow1 = debuggingFbdInstanceWindow1;
+        }
+
+        private static void MainPage_Closed(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoMainPageClosed();
+        }
+
+        private void MainForm_Closing(object sender, CancelEventArgs e)
+        {
+            MainManager.DoBeforeClosing(sender, e);
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == 0x0010/*WM_CLOSE*/)
+            {
+                try
+                {
+                    AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, "PCEDockingState");
+                    mainPageDockingManager.SaveDockState(app);
+                    app.PersistNow();
+                }
+                catch (Exception e)
+                {
+                    MainManager.WriteError(e);
+                }
+
+
+            }
+            base.WndProc(ref m);
+        }
+
+        public static MainFormNew Instance
+        {
+            get
+            {
+                if (mainPageInstance == null)
+                    mainPageInstance = new MainFormNew();
+                return mainPageInstance;
+            }
+        }
+
+
+        private void newMainForm_Load(object sender, EventArgs e)
+        {
+            Main.Migrate.MainManager.DoBeforeMainFormLoad();
+        }
+
+   
+        public Project.Project CurrentProject
+        {
+            get { return MainManager.CurrentProject; }
+            set { MainManager.CurrentProject = value; }
+        }
+
+#region [ Output Event Handler ]
+
+        internal static void WriteTextToOutput(string s)
+        {
+            MainOutputManager.Instance.WriteTextToOutput(s);
+             }
+
+#endregion
+        
+        private void tabbedMDIManager_BeforeDropDownPopup(object sender, DropDownPopupEventArgs e)
+        {
+            MainManager.Instance.DoSwithTheme(sender, e);
+        }
+
+        private void tabbedMDIManager_TabControlAdded(object sender, TabbedMDITabControlEventArgs args)
+        {
+        }
+
+        private void biOpenLocalProject_Click(object sender, EventArgs e)
+        {
+            MainManager.OpenProjectDialog();
+        }
+
+        private void biCloseCurrentPage_Click(object sender, EventArgs e)
+        {
+            MainManager.CloseProject();
+        }
+
+        private void biCloseProject_Click(object sender, EventArgs e)
+        {
+            MainManager.CloseProject();
+        }
+
+        private void biCancelLoadProject_Click(object sender, EventArgs e)
+        {
+            MainManager.DoCancelLoadProject();
+        }
+
+        private void biSaveAll_Click(object sender, EventArgs e)
+        {
+            MainManager.SaveAsDialog();
+        }
+        private void biPrint_Click(object sender, EventArgs e)
+        {
+            MainManager.PrintDialog();
+        }
+        private void biUndo_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoBiUndoClick(sender, e);
+        }
+
+        private void biRedo_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoBiRedoClicked(sender, e);
+        }
+
+        private void biCut_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoCutBarItemClicked();
+        }
+
+        private void biCopy_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoCopyBarItemClicked();
+        }
+
+        private void biPaste_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoPasteBarItemClicked();
+        }
+
+        private void biDelete_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoDeleteBarItemClicked();
+        }
+
+        private void biFind_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.FindDialog();
+        }
+
+        private void biFindNext_Click(object sender, EventArgs e)
+        {
+            searchResultControl1.showNextItem();
+        }
+
+        private void biReplace_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void biSelect_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.SetSelectMode();
+        }
+
+        private void biZoomin_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoZoomIn();
+        }
+
+        private void biSelectArea_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.SetSelectRegionMode();
+        }
+
+        private void biSelectPointer_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.selectPointerItemInAllTabs();
+        }
+
+        private void biSelectAll_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoSelectAllCurrentPage();
+        }
+
+        private void biViewToolbox_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoViewToolboxClicked();
+        }
+
+        private void biViewPropertyGrid_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoViewProprtyGridClicked();
+        }
+
+      
+
+        private void biCheckPage_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.CheckCurrentPage(true);
+        }
+
+       
+
+        private void biBuildProject_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.BuildProject();
+        }
+
+        private void biRebuildProject_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.RebuildProject();
+
+        }
+        
+
+        private void biExportToExcel_Click(object sender, EventArgs e)
+        {
+           
+            MainManager.Instance.DoExportAllProjectToExcel();
+
+        }
+
+        private void biImportFromExcel_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoImportAllProjectFromExcel();
+        }
+
+        private void biExportDALInfo_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void biWindowCascade_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoOnBarClick(sender);
+        }
+
+        private void biWindowTileHorizental_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoOnBarClick(sender);
+        }
+
+        private void biAbout_Click(object sender, EventArgs e)
+        {
+            About.Aboutdlg about = new About.Aboutdlg();
+            about.Show();
+        }
+
+        private void biCloseAllWindows_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoOnBarClick(sender);
+        }
+
+        private void biWindowTileVertical_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoOnBarClick(sender);
+        }
+
+   
+        private void biNewProject_Click(object sender, EventArgs e)
+        {
+            MainManager.WriteInfo("biNewProject_Click");
+            MainManager.DoNewProjectClicked();
+        }
+
+        private void biSaveProject_Click(object sender, EventArgs e)
+        {
+            MainManager.WriteInfo("biSaveProject_Click");
+            MainManager.SaveProject(true);
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        public static extern bool SetForegroundWindow(IntPtr hwnd);
+
+      
+
+        private void biViewProjectExplorer_Click(object sender, EventArgs e)
+        {
+            MainManager.WriteInfo("biViewProjectExplorer_Click");
+            MainManager.ShowControl(projectExplorer1);
+        }
+
+        private void biViewVariableBrowser_Click(object sender, EventArgs e)
+        {
+            MainManager.WriteInfo("biViewVariableBrowser_Click");
+            MainManager.ShowControl(variableBrowser1);
+        }
+
+        private void biViewErrorlist_Click(object sender, EventArgs e)
+        {
+            MainManager.WriteInfo("biViewErrorlist_Click");
+            MainManager.ShowControl(errorlistView1);
+        }
+
+        private void biViewOutput_Click(object sender, EventArgs e)
+        {
+            MainManager.WriteInfo("biViewOutput_Click");
+            MainManager.ShowControl(_outputView);
+        }
+
+
+        private void biZoomout_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoZoomOut();
+        }
+
+        private void MainFormNew_MdiChildActivate(object sender, EventArgs e)
+        {
+            MainManager.DoMdiChildActivated(ActiveMdiChild);
+        }
+
+        private void MainFormNew_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (!e.Cancel)
+                DoMainPageClosing();
+        }
+
+        private void DoMainPageClosing()
+        {
+            MainManager.DoSaveEventLogger();
+            try
+            {
+                MdiChildActivate -= MainFormNew_MdiChildActivate;
+                tabbedMDIManager.DetachFromMdiContainer(this, false);
+                foreach (Form f in MdiChildren)
+                    f.Close();
+            }
+            catch (Exception e)
+            {
+                MainManager.WriteError(e);
+            }
+
+        }
+
+        private void biFileExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void biResetLayout_Click(object sender, EventArgs e)
+        {
+            MainManager.DoResetLayout();
+      }
+
+        private void biViewSearchResults_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoViewSearchResultClicked();
+        }
+
+
+        private void biHelpIndex_Click(object sender, EventArgs e)
+        {
+            Help.ShowHelp(this, Configs.HelpPath, HelpNavigator.Index);
+        }
+        private void biHelp_Click(object sender, EventArgs e)
+        {
+            Help.ShowHelp(this, Configs.HelpPath, HelpNavigator.TableOfContents);
+        }
+
+        private void biHelpSearch_Click(object sender, EventArgs e)
+        {
+            Help.ShowHelp(this, Configs.HelpPath, HelpNavigator.Topic);
+        }
+
+        
+
+        private void biTabbedMDI_Click(object sender, EventArgs e)
+        {
+            MainManager.Instance.DoOnBarClick(sender);
+        }
+
+
+        private void biVewOverview_Click(object sender, EventArgs e)
+        {
+            MainManager.DoViewOverviewClicked();
+        }
+      
+
+
+        private void OnSelectedNodeUpdated(object sender)
+        {
+            if (MainManager.PropertyGrid.InvokeRequired)
+                MainManager.PropertyGrid.Invoke(new Action(() => MainManager.PropertyGrid.Refresh()));
+            else
+                MainManager.PropertyGrid.Refresh();
+        }
+
+     
+
+    }
+}

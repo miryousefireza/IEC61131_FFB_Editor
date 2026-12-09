@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.DataTypes.BaseType" Collapsed="true">
+    <Position X="1.5" Y="0.5" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAACgAhCAAAqAACAABgIgAAABAAAAAAAIAgAAA=</HashCode>
+      <FileName>DataTypes\BaseType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.DerivedType" Collapsed="true">
+    <Position X="0.75" Y="1.75" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\DerivedType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ElementaryType" Collapsed="true">
+    <Position X="2.25" Y="1.75" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQCgANBAACCEACAABAAAAAABAAEQAAABAKAAA=</HashCode>
+      <FileName>DataTypes\ElementaryType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Extended" Collapsed="true">
+    <Position X="3.75" Y="1.75" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\Extended.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.GenericType" Collapsed="true">
+    <Position X="5.25" Y="1.75" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAACgABAgACAAACAAAAAAAAABAAAQAAAAACACA=</HashCode>
+      <FileName>DataTypes\GenericType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.LiteralVirtualType" Collapsed="true">
+    <Position X="6.75" Y="1.75" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACCgAAAAAAAAACAAAAIAAAACAAAAAwAAAgAAA=</HashCode>
+      <FileName>DataTypes\LiteralType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Array" Collapsed="true">
+    <Position X="1" Y="3" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAQBAAAAgAAAAAECAACAABAIAgAQAAIAAACAIAgAAQ=</HashCode>
+      <FileName>DataTypes\Array.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Derived" Collapsed="true">
+    <Position X="2.5" Y="3" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAACgABAAAECAACAARAAAAEAAAEAAAAAIAgAAI=</HashCode>
+      <FileName>DataTypes\Derived.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Enum" Collapsed="true">
+    <Position X="4" Y="3" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAAgAAAAAECAACAAAAIAgAABAIAAAQAIAAAAI=</HashCode>
+      <FileName>DataTypes\Enum.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Struct" Collapsed="true">
+    <Position X="5.5" Y="3" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AACAAEAACgQFAAAECAACAARAIAAEAAAAAAAAAIAggAI=</HashCode>
+      <FileName>DataTypes\Struct.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.SubrangeSigned" Collapsed="true">
+    <Position X="0.5" Y="4.25" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAgAACAAACAACAEAAAAgAAAAIAAAAAIAAAAA=</HashCode>
+      <FileName>DataTypes\SubrangeSigned.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.SubrangeUnsigned" Collapsed="true">
+    <Position X="7" Y="3" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAgAACAAAAAACAEAAAAgAAAAIAAAAAIAAAAA=</HashCode>
+      <FileName>DataTypes\SubrangeUnsigned.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Tahoma" Size="8.25" />
+</ClassDiagram>

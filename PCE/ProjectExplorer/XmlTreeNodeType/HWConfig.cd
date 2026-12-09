@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.EWS.ProjectExplorer.XmlTreeNodeType.RackConfiguration" Collapsed="true">
+    <Position X="34.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAoggBAEAACAiACGBACIBABAABQAAAQgAwAEIAIEAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\RackConfiguration.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.ProjectExplorer.XmlTreeNodeType.SlotConfiguration" BaseTypeListCollapsed="true">
+    <Position X="32" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BABoCEAAWEGAALAiAAEDIBACABhFIACGx2RAAMAgGgI=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\SlotConfiguration.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.1" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.EWS.ProjectExplorer.XmlTreeNodeType.ChannelConfiguration">
+    <Position X="3.5" Y="9.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAgAAAAEACAJiACAAACIBAAAIhAABAEggggAICgAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ChannelConfiguration.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="channel" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.Channel" Collapsed="true">
+    <Position X="3.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIABACAEAQAgAAAFABACAAAQAIAAAAJAAAIAAIAAAAA=</HashCode>
+      <FileName>HSENetwork\Channels.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.DIChannel" Collapsed="true">
+    <Position X="0.5" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAAAAAAAAAEAACABAAAAAAACAAAAIgAIAAAAA=</HashCode>
+      <FileName>HSENetwork\Channels.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.DOChannel" Collapsed="true">
+    <Position X="2.75" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAICAAADAAAAAggAAAKAAAAABAEIAgAEEZIAJAACAA=</HashCode>
+      <FileName>HSENetwork\Channels.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AIChannel" Collapsed="true">
+    <Position X="5" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gIAIgAAIBACACAAAAAACAAAAAACAAAAAEAIAAJAAAAA=</HashCode>
+      <FileName>HSENetwork\Channels.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AOChannel" Collapsed="true">
+    <Position X="7.25" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAICAAADAAAAAggAAAKAAAAABAEIAgAEEZIAJBACAA=</HashCode>
+      <FileName>HSENetwork\Channels.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.Card" Collapsed="true">
+    <Position X="15" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>YAQACEAEGAAQABggEAACAAAAAJgFIJCCAWZAAIAAGAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.CPUCard" Collapsed="true">
+    <Position X="1.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.CPU_100" Collapsed="true">
+    <Position X="1.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.IOCard" Collapsed="true">
+    <Position X="16.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAACAAAAAAAAAAAAEAAAAAAAAAAAAAQAAQAAAAEAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.DICard" Collapsed="true">
+    <Position X="27.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.DI_100" Collapsed="true">
+    <Position X="26.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.DI_200" Collapsed="true">
+    <Position X="28.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.DOCard" Collapsed="true">
+    <Position X="23" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.DO_100" Collapsed="true">
+    <Position X="21.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.DO_200" Collapsed="true">
+    <Position X="24" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AICard" Collapsed="true">
+    <Position X="7.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AI_100" Collapsed="true">
+    <Position X="3.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AI_200" Collapsed="true">
+    <Position X="6" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AI_300" Collapsed="true">
+    <Position X="8.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AI_400" Collapsed="true">
+    <Position X="10.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AOCard" Collapsed="true">
+    <Position X="16.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AO_100" Collapsed="true">
+    <Position X="12.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AO_200" Collapsed="true">
+    <Position X="15" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AO_300" Collapsed="true">
+    <Position X="17.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.AO_400" Collapsed="true">
+    <Position X="19.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.CardAddress">
+    <Position X="31" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAEAAAAAAAAQAAAAEAAAAgAAAAIAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.UIAddressEditor" Collapsed="true">
+    <Position X="32.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.HSENetwork.CardFactory" Collapsed="true">
+    <Position X="32.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA=</HashCode>
+      <FileName>HSENetwork\Cards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Tahoma" Size="8.25" />
+</ClassDiagram>

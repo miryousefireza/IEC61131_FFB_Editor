@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.FFD.GoFBDEditorFF" Collapsed="true">
+    <Position X="1.25" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAkAAAAAAAAEAAAAAAAAAIAEAAAAABAAAAAAAAA=</HashCode>
+      <FileName>FFD\GoFBDEditorFF.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFD.BodyFFD" Collapsed="true">
+    <Position X="1.25" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAIAQQAAAAACAAAAAAAQAAAAAAAAAAAAAAI=</HashCode>
+      <FileName>FFD\BodyFFD.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.BodyFbd" Collapsed="true">
+    <Position X="1.25" Y="2.25" Width="1.5" />
+    <AssociationLine Name="FBD" Type="DXS.PCE.FFB.FBD.Control.Fbd" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="2.375" Y="2.941" />
+        <Point X="2.375" Y="3.316" />
+        <Point X="4.25" Y="3.316" />
+        <Point X="4.25" Y="4.25" />
+      </Path>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>QAaIgpwoBAR6AwAiYAOSUEBrgEyXImQC4gIJQZAAIlQ=</HashCode>
+      <FileName>FFB\FBD\BodyFbd.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="editor" />
+      <Property Name="FBD" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdEditorBase" Collapsed="true">
+    <Position X="1.25" Y="5.25" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>arYHR7nrB/093QQ9dj/117Fv+Yrdovw2rbrtzU/+OsE=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Body" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.Fbd" Collapsed="true">
+    <Position X="3.5" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>MIhsBogEBBhAgjTDTKiSEMiwGADAAIReBgyiBAQ6DQg=</HashCode>
+      <FileName>FFB\FBD\Control\Fbd.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.ControlStrategy" Collapsed="true">
+    <Position X="6" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>jSEkg6APEhUQAqGwRAExYDiuOhQGjGAGhQgZUhB3AEg=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ControlStrategy.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="BodyFbd" />
+      <Property Name="Fbd" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.PouFarinehType" Collapsed="true">
+    <Position X="6" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QCAqqgAgEEIIAiQAAIyEAYhBIIDwSAACAEQwIIEAAgg=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\PouFarinehType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.DiskFarinehType" Collapsed="true">
+    <Position X="6" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAA4AAABEABgADQAAgQAgCARIAAUAYAAAEQAAAMAEAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\DiskFarinehType.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

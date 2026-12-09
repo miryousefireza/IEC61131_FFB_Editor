@@ -1,0 +1,131 @@
+"Name"     = 'ST Parser'
+"Author"   = 'Kambiz Ezzati'
+"Version"  = '1'
+"About"    = 'A short description of the grammar'
+
+Comment Start = '(*'
+Comment End = '*)'
+Comment Line = '//'
+
+"Start Symbol" = <common_file>
+ 
+							   
+
+! ------------------------------------------------- General Sets --------------------------------------------------------------------
+
+
+{WS}           = {Whitespace} - {CR} - {LF}
+Whitespace    = {WS}+
+EOL = {CR} | {LF} | {CR} {LF}
+
+<EOL_Closure> ::= EOL | <EOL_Closure> EOL
+
+<common_file>::=  <info_section_list> !visible_string 
+
+<info_section_list>::=	<info_section> |	<info_section><info_section_list>|	<EOL_Closure><info_section> |	<EOL_Closure> <info_section><info_section_list>
+
+
+
+<info_section>::= label <section_expression_list>
+
+!label=	'[' {Letter} ({Letter} + {Digit} + [_] + ' ')+ ']' EOL| '['  {Letter} ({Letter} + {Digit} + [_] + ' ')+  ']' {Letter} ({Letter} + {Digit} + [_])+ EOL 
+{Tail} = {Letter} + {Digit} + [_] + [' ']
+label=	'[' {Letter} ({Tail})+ ']' !| '['  {Letter} ({Letter} + {Digit} + [_] + ' ')+  ']' {Letter} ({Tail})+  
+
+
+
+!<label_string>::=	 label_component |	label_component <label_string>
+
+!label_component= ({Letter} + {Digit} + [_])+  {Whitespace}
+
+<section_expression_list>::=	<section_expression> | <section_expression> <section_expression_list>
+
+<section_expression>::=	EOL | <comment_string> EOL | <equation> EOL	| <equation> <comment_string> EOL
+
+
+<comment_string>::= visible_string
+
+!<equation> ::=	variable_name '=' <value_list> |	variable_name '='
+<equation> ::=	visible_string '=' <value_list> |	variable_name '='
+!<equation> ::=	variable_nameEqu  <value_list> |	variable_nameEqu
+
+
+!variable_name= {Letter} ({Letter} + {Digit} + [_])+  !letterterm | 	letterterm name_component_list
+!letterterm = {Letter} ({Digit}|{Letter})*
+!variable_nameEqu ={Letter} ({Digit}|{Letter})* '='
+
+{name_component} =  {Letter} + {Digit} + [_]
+
+!name_component_list = ({name_component})+			
+
+<value_list>::= 	<value_expression> |	<value_expression>	',' <value_list> | <value_list>		',' '\' EOL <value_list> 
+
+
+<value_expression>::=	<simple_value_expression>|	<simple_value_expression> '+' <simple_value_expression>				|	<simple_value_expression> '~' <simple_value_expression>				|	<simple_value_expression> '\' EOL '+' <simple_value_expression>		|	<simple_value_expression> '\' EOL '~' <simple_value_expression>		|	<simple_value_expression> '+' '\' EOL <simple_value_expression>	|	<simple_value_expression> '~' '\' EOL <simple_value_expression>	
+
+<simple_value_expression>::= integer_expression		|	floating_expression		|	<exponential_expression>	|	<visible_string_expression>	|	hexadecimal_expression	|	Boolean_expression
+
+!  integer_expression ::= digit_sequence+ | '+' digit_sequence | '-' digit_sequence
+integer_expression = {digit}+ | '+' {digit}+ | '-' {digit}+
+
+!<floating_expression>::= digit_sequence '.' digit_sequence | '+' digit_sequence '.' digit_sequence| '-' digit_sequence '.' digit_sequence
+floating_expression= {digit}+ '.' {digit}+ | '+' {digit}+ '.' {digit}+| '-' {digit}+ '.' {digit}+
+floating_expressionE= {digit}+ '.' {digit}+ 'E'| '+' {digit}+ '.' {digit}+ 'E' | '-' {digit}+ '.' {digit}+ 'E'
+integer_expressionE = {digit}+ 'E' | '+' {digit}+ 'E' | '-' {digit}+ 'E' 
+
+
+<exponential_expression>::= integer_expressionE integer_expression | floating_expressionE integer_expression
+
+<visible_string_expression> ::=	visible_string !ascii_visible_string
+
+hexadecimal_expression = '0x' {HexDigit}+ !hexadecimal_sequence!|'0X' hexadecimal_sequence
+
+!ascii_visible_string = {name_component}+ !ke ascii_visible_character_sequence | ascii_visible_character_sequence '\' EOL ascii_visible_character_sequence
+!sssdfg = ({visible_character}-[=])*
+{ascii_visible_character}={Printable} - ['['] - [']']  !one of7 bit ASCII visible characters (0x20 _ 0x7E)
+
+{visible_character}= {Printable} + {Printable Extended} + {Letter Extended}  - ['['] - [']']- ['$'|''|'"' | '/'] !	8 bit ISO Latin_1 visible characters (0x20 _ 0x7E, 0xA0 _ 0xFF)
+!{Printable} - ['$'|''|'"']+['$$'] + ['$L'] + ['$N'] + ['$P'] + ['$R'] + ['$T'] +['$l'] + ['$n'] + ['$p'] + ['$r'] + ['$t']
+
+{vis_char} = {visible_character} - [=]
+{ascii_vis_char} = {ascii_visible_character} - [=]
+
+visible_string= {letter}(	{vis_char}* |  {vis_char}* '\' EOL {vis_char}* |{vis_char}* |  {ascii_vis_char}+ '\' EOL {ascii_vis_char}* ) | '"' ({vis_char}+ | {visible_character}+ '\' EOL {visible_character}* |{ascii_visible_character}+ |  {ascii_visible_character}+ '\' EOL {ascii_visible_character}* )|'"'{letter}?(	{vis_char}* |  {vis_char}* '\' EOL {vis_char}* |{vis_char}* |  {ascii_vis_char}+ '\' EOL {ascii_vis_char}* ) | '"' ({vis_char}+ | {visible_character}+ '\' EOL {visible_character}* |{ascii_visible_character}+ |  {ascii_visible_character}+ '\' EOL {ascii_visible_character}* )'"'
+
+
+
+!visible_string={letter} {name_component}+!ke visible_character_sequence| visible_character_sequence '\' EOL visible_character_sequence
+
+!ascii_visible_character_sequence= {ascii_visible_character}+		! ascii_visible_character | ascii_visible_character ascii_visible_character_sequence
+
+!visible_character_sequence=	{visible_character}+   ! visible_character|	visible_character visible_character_sequence
+
+Boolean_expression =	'TRUE' | 'FALSE'
+
+!digit_sequence=	{digit}+
+
+!hexadecimal_sequence = {HexDigit}| {HexDigit} hexadecimal_sequence|	hexadecimal_sequence '\' EOL hexadecimal_sequence
+
+!unary_operator= [- +]
+
+!letter::= one of
+!	a b c d e f g h i j k l m n o p q r s t u v w x y z
+!	A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+
+!digit::= one of
+!	0 1 2 3 4 5 6 7 8 9
+
+!hexadecimal::= one of
+!	0 1 2 3 4 5 6 7 8 9 a b c d e f A B C D E F
+
+{OctalCharSet} = [01234567]
+
+{HexDigit} = {Digit} + [abcdefABCDEF]
+
+
+!white_space::= one of
+!	SPACE TAB
+
+!EOL::= End of line character(s) which is operating system dependent.
+
+!White spaces may be used to separate syntax elements.

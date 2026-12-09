@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<xs:schema id="F3imSettings" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="LinqToXsdF3imSettings" xmlns:Xsd="LinqToXsdF3imSettings" elementFormDefault="qualified">
+
+  <xs:element name="F3imSettings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="enableTCP" type="xs:boolean" />
+        <xs:element name="enableLRE" type="xs:boolean" />
+        <xs:element name="diagMsgInterval" type="xs:unsignedInt" />
+        <xs:element name="agingTime" type="xs:unsignedInt" />
+        <xs:element name="ip" type="xs:string" />
+        <xs:element name="ddsLanguage" type="xs:string">
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

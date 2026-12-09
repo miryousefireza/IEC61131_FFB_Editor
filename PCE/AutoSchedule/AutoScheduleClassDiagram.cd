@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.AutoSchedule.ScheduleGraph">
+    <Position X="6" Y="3" Width="2" />
+    <TypeIdentifier>
+      <HashCode>EAAAAQABAAAgAAAAgABAAAABACAAOAAAAAAAAAAoAQQ=</HashCode>
+      <FileName>AutoSchedule\ScheduleGraph.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="GraphNodes" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="DXS.PCE.AutoSchedule.ExecutionOrderSorter">
+    <Position X="12" Y="0.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAAAAAAAAAAAAAAAAAAiAAAAAAQAAAAAQACAA=</HashCode>
+      <FileName>AutoSchedule\AutoScheduleManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.AutoSchedule.BfsGraphTraverseManager">
+    <Position X="5.75" Y="0.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAACA=</HashCode>
+      <FileName>AutoSchedule\BfsGraphTraverseManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.AutoSchedule.DeviceScheduleGraph">
+    <Position X="9.75" Y="3" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAAAAAAAABAAAAAAABAiAAAAAAAAAAIAQACAA=</HashCode>
+      <FileName>AutoSchedule\DeviceScheduleGraph.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="ScheduleGraph" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.AutoSchedule.DfsGraphTraverseManager">
+    <Position X="0.5" Y="1" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAE=</HashCode>
+      <FileName>AutoSchedule\DfsGraphTraverseManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.AutoSchedule.FunctionBlockGraphNode">
+    <Position X="0.5" Y="6.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>AutoSchedule\FunctionBlockGraphNode.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.AutoSchedule.GraphNode">
+    <Position X="2.75" Y="5.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>CAAQAAAAAggAA4EBgAABAQgAAAAAgACAAAAAQAAAABE=</HashCode>
+      <FileName>AutoSchedule\GraphNode.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.AutoSchedule.GraphTraverseManager">
+    <Position X="3.5" Y="1.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAACAAAAAAA=</HashCode>
+      <FileName>AutoSchedule\GraphTraverseManager.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Graph" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.AutoSchedule.H1LinkGraphNode">
+    <Position X="7.25" Y="7.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>AutoSchedule\H1LinkGraphNode.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

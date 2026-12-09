@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.VariableBrowser.AddVariableCompositeAction" Collapsed="true">
+    <Position X="2.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>VariableBrowser\AddVariableCompositeAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.VariableTreeNode" Collapsed="true">
+    <Position X="16" Y="3.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAEAAAAAAAAAAAAAAAAAAAAAABAICAAAAABA=</HashCode>
+      <FileName>VariableBrowser\VariableTreeNode.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.DeleteVariableCompositeAction" Collapsed="true">
+    <Position X="5" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>VariableBrowser\DeleteVariableCompositeAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.GlobalDeleteVariableCompositeAction" Collapsed="true">
+    <Position X="5" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>VariableBrowser\DeleteVariableCompositeAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.MultiSelectVariableTree" Collapsed="true">
+    <Position X="6.75" Y="5.75" Width="4.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAgAAQAAAAAAAAIEAAAAAAgAAAAAAAA=</HashCode>
+      <FileName>VariableBrowser\MultiSelectVariableTree.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.CompositeVariableAction" Collapsed="true">
+    <Position X="5" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>VariableBrowser\RenameVariableCompositeAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.RenameVariableCompositeAction" Collapsed="true">
+    <Position X="7.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>VariableBrowser\RenameVariableCompositeAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.GlobalRenameVariableCompositeAction" Collapsed="true">
+    <Position X="7.25" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>VariableBrowser\RenameVariableCompositeAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.VariableBrowser">
+    <Position X="13.75" Y="1.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACIACAgAAAAAAigAIgKACGIAAAIAAAAgERQAAA=</HashCode>
+      <FileName>VariableBrowser\VariableBrowser.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.VariableTree" BaseTypeListCollapsed="true">
+    <Position X="19.5" Y="2" Width="2.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+      <Compartment Name="Events" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Delegate Name="DXS.PCE.VariableBrowser.VariableTree.HandleAfterAdd" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>VariableBrowser\VariableTree.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.VariableBrowser.VariableTree.HandleAfterDelete" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>VariableBrowser\VariableTree.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.VariableBrowser.VariableTree.HandleAfterRename" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>VariableBrowser\VariableTree.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.VariableBrowser.VariableTree.HandleAfterSelect" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>VariableBrowser\VariableTree.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.VariableBrowser.VariableTree.HandleBeforeAdd" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>VariableBrowser\VariableTree.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.VariableBrowser.VariableTree.HandleBeforeDelete" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>VariableBrowser\VariableTree.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.VariableBrowser.VariableTree.HandleBeforeRename" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>VariableBrowser\VariableTree.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>DBEAFQruKSTpDESCQgKyFIoTcBCQwEAiQAIABILQUBA=</HashCode>
+      <FileName>VariableBrowser\VariableTree.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="VariableManager" />
+      <Property Name="TreeView" />
+      <Property Name="UndoManager" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.VariableTreeCancelEventArgs" Collapsed="true">
+    <Position X="13.5" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAABAAAAAAABAhQCBIAQAAAAAAAAAgACAIAAAAEABQ=</HashCode>
+      <FileName>VariableBrowser\VariableTreeCancelEventArgs.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Action" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.VariableTreeEventArgs" Collapsed="true">
+    <Position X="10.5" Y="3.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AiAABAIgAAAAAAAAAAAAAAAAEAUAABAFAAAAAAAAAAQ=</HashCode>
+      <FileName>VariableBrowser\VariableTreeEventArgs.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Action" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.XmlTreeView.XmlTreeNode" Collapsed="true">
+    <Position X="16.5" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAgAAAABAAAAABAAAgERAQABAAAAA=</HashCode>
+      <FileName>ControlLibrary\XmlTreeView\XmlTreeNode.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableManagement.VariableManager" Collapsed="true">
+    <Position X="24.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AGzBBPEm5wcKCitFbZScIQ44jhuEDBErBYTQLShGV54=</HashCode>
+      <FileName>VariableManagement\VariableManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.XmlTreeView.MultiSelectTreeview" Collapsed="true">
+    <Position X="25.25" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IABQAAAACAAACAAAAAAAAAAAAAIAAAADIAiAAAACAAA=</HashCode>
+      <FileName>ControlLibrary\XmlTreeView\MultiSelectTreeview.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="DXS.PCE.UndoRedo.IUndoRedoStack" Collapsed="true">
+    <Position X="20" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAgAAAAIAEBgBAAqAACAiJIgAAACAoAACgCEAAAAA=</HashCode>
+      <FileName>UndoRedo\IUndoRedoStack.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="DXS.PCE.VariableBrowser.VariableTreeActions" Collapsed="true">
+    <Position X="9.75" Y="2.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAIAAAAEAAAAAgEAAAQAAAgFAQAAAAAAAQQAAgAA=</HashCode>
+      <FileName>VariableBrowser\VariableTreeActions.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

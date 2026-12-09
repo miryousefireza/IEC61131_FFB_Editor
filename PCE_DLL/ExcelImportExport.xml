@@ -1,0 +1,80 @@
+﻿<?xml version="1.0"?>
+<doc>
+<assembly>
+<name>
+ExcelImportExport
+</name>
+</assembly>
+<members>
+<member name="T:ExcelImportExport.My.Resources.Resources">
+<summary>
+  A strongly-typed resource class, for looking up localized strings, etc.
+</summary>
+</member>
+<member name="P:ExcelImportExport.My.Resources.Resources.ResourceManager">
+<summary>
+  Returns the cached ResourceManager instance used by this class.
+</summary>
+</member>
+<member name="P:ExcelImportExport.My.Resources.Resources.Culture">
+<summary>
+  Overrides the current thread's CurrentUICulture property for all
+  resource lookups using this strongly typed resource class.
+</summary>
+</member>
+<member name="M:ExcelImportExport.ExcelExporter.#ctor(System.Collections.ArrayList)">
+ <summary>
+ Creates the worksheets needed, based on sheetNames passed to it
+ </summary>
+ <param name="sheetNames">sheetNames are name of worksheets that must be passed based on the usage of exportation</param>
+</member>
+<member name="M:ExcelImportExport.ExcelExporter.WriteDataToSheet(ExcelImportExport.ExcelWorksheet,System.String)">
+ <summary>
+Pass the worksheet and it's Name to this Function
+ </summary>
+</member>
+<member name="M:ExcelImportExport.ExcelImporter.#ctor">
+ <summary>
+ must pass empty instance of hashtable
+ </summary>
+</member>
+<member name="M:ExcelImportExport.ExcelImporter.ReadExcelFile(System.String)">
+ <summary>
+ reads the excel worksheets with their standard syntax  
+ </summary>
+ <param name="fileName">full excel file, filename</param>
+ <returns>returns the worksheets in a hashtable, the hashtable key is the worksheet name</returns>
+</member>
+<member name="M:ExcelImportExport.ExcelImporter.readHeader(Microsoft.Office.Interop.Excel.Worksheet,ExcelImportExport.ExcelWorksheet)">
+ <summary>
+reads the first row of the sheet as header list
+ </summary>
+</member>
+<member name="M:ExcelImportExport.ExcelImporter.readRows(Microsoft.Office.Interop.Excel.Worksheet,ExcelImportExport.ExcelWorksheet)">
+ <summary>
+Reads the data in the worksheet and copies them into the hardware configuration sheet
+ </summary>
+</member>
+<member name="M:ExcelImportExport.ExcelWorksheet.#ctor">
+ <summary>
+ Constructor for hardware configuration worksheets
+ </summary>
+</member>
+<member name="M:ExcelImportExport.ExcelWorksheet.AddRowsToSheet(System.Collections.Hashtable)">
+ <summary>
+ Adds a Hashtable containing relative values to rows of this datasheet
+ </summary>
+ <param name="dataRow">the valuated hashtable</param>
+</member>
+<member name="M:ExcelImportExport.ExcelWorksheet.GetDataAsStringTable(System.Int32,System.Int32)">
+ <summary>
+ Returns sheet data as a string[,] for later insertion into an excel file
+ </summary>
+</member>
+<member name="M:ExcelImportExport.ExcelWorksheet.GetDataAsStringTable">
+ <summary>
+ Returns sheet data as a string[,] for later insertion into an excel file
+ </summary>
+</member>
+</members>
+</doc>

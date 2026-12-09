@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<BindingList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Bindings>
+    <Binding Command="Navigation.JumpBlockStart" Key="Alt+Up" />
+    <Binding Command="View.RemoveWaveline" Key="Ctrl+Shift+W" />
+    <Binding Command="File.SaveAs" Key="Ctrl+Shift+S" />
+    <Binding Command="General.Map" Key="Ctrl+Shift+M" />
+    <Binding Command="General.KeyMap" Key="Ctrl+Shift+K" />
+    <Binding Command="General.Test.Indent" Key="Ctrl+Shift+I" />
+    <Binding Command="Edit.Bookmarks.Toggle" Key="Ctrl+F2" />
+    <Binding Command="Edit.Bookmarks.Switch9" Key="Ctrl+Shift+9" />
+    <Binding Command="Edit.Bookmarks.Switch8" Key="Ctrl+Shift+8" />
+    <Binding Command="Edit.Bookmarks.Switch7" Key="Ctrl+Shift+7" />
+    <Binding Command="Edit.Bookmarks.Switch6" Key="Ctrl+Shift+6" />
+    <Binding Command="Edit.Bookmarks.Switch5" Key="Ctrl+Shift+5" />
+    <Binding Command="Edit.Bookmarks.Switch4" Key="Ctrl+Shift+4" />
+    <Binding Command="Edit.Bookmarks.Switch3" Key="Ctrl+Shift+3" />
+    <Binding Command="Edit.Bookmarks.Switch2" Key="Ctrl+Shift+2" />
+    <Binding Command="Edit.Bookmarks.Switch1" Key="Ctrl+Shift+1" />
+    <Binding Command="Edit.Bookmarks.Switch0" Key="Ctrl+Shift+0" />
+    <Binding Command="Edit.Undo" Key="Ctrl+Alt+Z" />
+    <Binding Command="Edit.Undo" Key="Ctrl+Z" />
+    <Binding Command="Edit.Redo" Key="Ctrl+Alt+Y" />
+    <Binding Command="Edit.Redo" Key="Ctrl+Y" />
+    <Binding Command="Clipboard.Cut" Key="Ctrl+X" />
+    <Binding Command="View.SetWaveline" Key="Ctrl+W" />
+    <Binding Command="Clipboard.Paste" Key="Ctrl+V" />
+    <Binding Command="Navigation.DocumentEnd" Key="Ctrl+Shift+End" />
+    <BindingList Key="Ctrl+T">
+      <Bindings>
+        <Binding Command="Edit.UntabifySelection" Key="Ctrl+U" />
+        <Binding Command="Edit.TabifySelection" Key="Ctrl+T" />
+      </Bindings>
+    </BindingList>
+    <Binding Command="File.Save" Key="Ctrl+S" />
+    <Binding Command="Editor.ContextPrompt" Key="Ctrl+Shift+Space" />
+    <Binding Command="Tools.GenerateHTML" Key="Ctrl+Q" />
+    <Binding Command="Printing.Print" Key="Ctrl+P" />
+    <Binding Command="File.Open" Key="Ctrl+O" />
+    <Binding Command="File.New" Key="Ctrl+N" />
+    <BindingList Key="Ctrl+M">
+      <Bindings>
+        <Binding Command="Edit.Collapsing.Off" Key="Ctrl+P" />
+        <Binding Command="Edit.Collapsing.On" Key="Ctrl+O" />
+        <Binding Command="Edit.Collapsing.Toggle" Key="Ctrl+M" />
+      </Bindings>
+    </BindingList>
+    <BindingList Key="Ctrl+K">
+      <Bindings>
+        <Binding Command="Edit.Bookmarks.Previous" Key="Ctrl+P" />
+        <Binding Command="Edit.Bookmarks.Next" Key="Ctrl+N" />
+        <Binding Command="Edit.Bookmarks.Toggle" Key="Ctrl+K" />
+        <Binding Command="Viev.ShowIndentationGuideline" Key="Ctrl+I" />
+      </Bindings>
+    </BindingList>
+    <Binding Command="Edit.Replace" Key="Ctrl+H" />
+    <Binding Command="Edit.GoTo" Key="Ctrl+G" />
+    <Binding Command="Edit.Find" Key="Ctrl+F" />
+    <Binding Command="Clipboard.Copy" Key="Ctrl+C" />
+    <Binding Command="Configuration.BindKeyboard" Key="Ctrl+B" />
+    <Binding Command="Edit.SelectAll" Key="Ctrl+A" />
+    <Binding Command="Edit.Bookmarks.Previous" Key="Shift+F2" />
+    <Binding Command="Edit.Bookmarks.Toggle9" Key="Ctrl+9" />
+    <Binding Command="Edit.Bookmarks.Toggle8" Key="Ctrl+8" />
+    <Binding Command="Edit.Bookmarks.Toggle7" Key="Ctrl+7" />
+    <Binding Command="Edit.Bookmarks.Toggle6" Key="Ctrl+6" />
+    <Binding Command="Edit.Bookmarks.Toggle5" Key="Ctrl+5" />
+    <Binding Command="Edit.Bookmarks.Toggle4" Key="Ctrl+4" />
+    <Binding Command="Edit.Bookmarks.Toggle3" Key="Ctrl+3" />
+    <Binding Command="Edit.Bookmarks.Toggle2" Key="Ctrl+2" />
+    <Binding Command="Edit.Bookmarks.Toggle1" Key="Ctrl+1" />
+    <Binding Command="Edit.Bookmarks.Toggle0" Key="Ctrl+0" />
+    <Binding Command="Navigation.MoveRightWord" Key="Ctrl+Shift+Right" />
+    <Binding Command="Edit.DeleteWord" Key="Ctrl+Del" />
+    <Binding Command="Clipboard.Copy" Key="Ctrl+Ins" />
+    <Binding Command="Navigation.DocumentStart" Key="Ctrl+Shift+Home" />
+    <Binding Command="Navigation.MoveRightWord" Key="Ctrl+Right" />
+    <Binding Command="Navigation.MoveLeftWord" Key="Ctrl+Left" />
+    <Binding Command="Navigation.DocumentStart" Key="Ctrl+Home" />
+    <Binding Command="Navigation.DocumentEnd" Key="Ctrl+End" />
+    <Binding Command="Editor.ContextChoice" Key="Ctrl+Space" />
+    <Binding Command="BookMarks.SetCustom" Key="F9" />
+    <Binding Command="Edit.Refresh" Key="F5" />
+    <Binding Command="Edit.FindNext" Key="F3" />
+    <Binding Command="Edit.Bookmarks.Next" Key="F2" />
+    <Binding Command="Edit.DeleteWordLeft" Key="Ctrl+Back" />
+    <Binding Command="Navigation.MoveLeftWord" Key="Ctrl+Shift+Left" />
+    <Binding Command="Clipboard.Cut" Key="Shift+Del" />
+    <Binding Command="Clipboard.Paste" Key="Shift+Ins" />
+    <Binding Command="View.StrikeOutSelection" Key="Alt+Shift+S" />
+    <Binding Command="Navigation.MoveDown" Key="Shift+Down" />
+    <Binding Command="Navigation.MoveRight" Key="Shift+Right" />
+    <Binding Command="Navigation.MoveUp" Key="Shift+Up" />
+    <Binding Command="Navigation.MoveLeft" Key="Shift+Left" />
+    <Binding Command="Navigation.MoveToLineStart" Key="Shift+Home" />
+    <Binding Command="Navigation.MoveToLineEnd" Key="Shift+End" />
+    <Binding Command="Navigation.MovePageDown" Key="Shift+PgDn" />
+    <Binding Command="Navigation.MovePageUp" Key="Shift+PgUp" />
+    <Binding Command="Edit.ResetSelection" Key="Shift+Escape" />
+    <Binding Command="Edit.RemoveLeadingTab" Key="Shift+Tab" />
+    <Binding Command="Edit.Backspace" Key="Shift+Back" />
+    <Binding Command="Editor.CodeSnippets" Key="Ctrl+Oemtilde" />
+    <Binding Command="Navigation.MoveDown" Key="Alt+Shift+Down" />
+    <Binding Command="Navigation.MoveRight" Key="Alt+Shift+Right" />
+    <Binding Command="Navigation.MoveUp" Key="Alt+Shift+Up" />
+    <Binding Command="Navigation.MoveLeft" Key="Alt+Shift+Left" />
+    <Binding Command="Edit.DeleteChar" Key="Del" />
+    <Binding Command="Edit.ToggleInsertMode" Key="Ins" />
+    <Binding Command="Navigation.MoveDown" Key="Down" />
+    <Binding Command="Navigation.MoveRight" Key="Right" />
+    <Binding Command="Navigation.MoveUp" Key="Up" />
+    <Binding Command="Navigation.MoveLeft" Key="Left" />
+    <Binding Command="Navigation.MoveToLineStart" Key="Home" />
+    <Binding Command="Navigation.MoveToLineEnd" Key="End" />
+    <Binding Command="Navigation.MovePageDown" Key="PgDn" />
+    <Binding Command="Navigation.MovePageUp" Key="PgUp" />
+    <Binding Command="Edit.SelectionCancel" Key="Escape" />
+    <Binding Command="Edit.Bookmarks.Clear" Key="Ctrl+Shift+F2" />
+    <Binding Command="Edit.AddLeadingTab" Key="Tab" />
+    <Binding Command="Edit.Backspace" Key="Back" />
+    <Binding Command="Navigation.JumpBlockEnd" Key="Alt+Down" />
+  </Bindings>
+</BindingList>

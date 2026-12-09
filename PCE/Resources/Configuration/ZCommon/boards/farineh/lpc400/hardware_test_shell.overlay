@@ -1,0 +1,44 @@
+
+
+&leds {
+		compatible = "gpio-leds";
+        T1S_RST: PG7 {
+			label = "T1S_RST";
+			gpios = <&gpiog 7 GPIO_ACTIVE_HIGH>;
+		};
+		T1S1_CS: PG10 {
+			label = "T1S1_CS";
+			gpios = <&gpiog 10 GPIO_ACTIVE_HIGH>;
+		};
+        T1S2_CS: PG3 {
+			label = "T1S2_CS";
+			gpios = <&gpiog 3 GPIO_ACTIVE_HIGH>;
+		};
+		KSZ_CS: PK5 {
+			label = "KSZ_CS";
+			gpios = <&gpiok 5 GPIO_ACTIVE_HIGH>;
+		};
+		
+		KSZ_RST: PB5 {
+			label = "KSZ_RST";
+			gpios = <&gpiob 5 GPIO_ACTIVE_HIGH>;
+		};
+
+		KSZ_PME: PK4 {
+			label = "KSZ_PME";
+			gpios = <&gpiok 4 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+
+&spi1 {
+	pinctrl-0 = <&spi1_sck_pg11 &spi1_miso_pg9 &spi1_mosi_pd7>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&spi2 {
+	pinctrl-0 = <&spi2_sck_pb10 &spi2_miso_pb14 &spi2_mosi_pb15>;
+	pinctrl-names = "default";
+	status = "okay";
+};

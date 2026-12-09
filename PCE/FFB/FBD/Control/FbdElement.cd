@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdElement" Collapsed="true">
+    <Position X="15.75" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ggAQKqMEDEDhhiJi0KIAQnQjABAMIhSACEREgBAuvXo=</HashCode>
+      <FileName>FFB\FBD\Control\FBDElement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDElementBase" Collapsed="true">
+    <Position X="15.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>4AAAAowAAAAChUITAAAAEKQEMCAAJAAKAABFQQQMgQM=</HashCode>
+      <FileName>FFB\FBD\Control\FBDElementBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.GraphicalEditorElement" Collapsed="true">
+    <Position X="15.75" Y="3.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgQAAAACBQICAAAAAAQAAAAIAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>DataTypes\GraphicalEditorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ProgrammingToolsElement" Collapsed="true">
+    <Position X="15.5" Y="2" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAQAAQQIgAEAEKABAgCAAAAAAAAgACQoAQA=</HashCode>
+      <FileName>DataTypes\ProgramingToolsElement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="System.Object" Collapsed="true">
+    <Position X="15.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdFunctionBlock" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="8.75" Y="10.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>jQOZ/q6WSGyuC06koQyD5C5AxJiMa0myitTeoHLgqTQ=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDJump" Collapsed="true">
+    <Position X="16" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQgIgAEAAABBABAAAAAAQAEAAAIAAIAQAEAAAAICQ=</HashCode>
+      <FileName>FFB\FBD\Control\FBDJump.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.FbdDeviceBlock" Collapsed="true">
+    <Position X="8.5" Y="9.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>mFRAAwiCIMQhLAEEgAEoMCQGqQAUBAgIDEBYCAAAYCQ=</HashCode>
+      <FileName>FFB\FBD\FbdDeviceBlock.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdFunctionFunctionBlockBase" Collapsed="true">
+    <Position X="8.5" Y="7.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>wmQgZpyIgQCiLeKH7EggIKhAuJCNBDkYaGAlHIQoPZA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdFunctionFunctionBlockBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDNonBlockElelemnt" Collapsed="true">
+    <Position X="17.25" Y="7.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAEAAAACAAAAAAACAAAAAAABAMAAABDAAAABA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDNonBlockElelemnt.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDExpression" Collapsed="true">
+    <Position X="21.75" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gABAAMgAABABAAAEADAIACQAADAJKTAYIAEECBAAMCA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDVariable" Collapsed="true">
+    <Position X="11.5" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAgIgAEAAAAgEIAAAAAAQAEBAMZIAIAQQgABAAMiI=</HashCode>
+      <FileName>FFB\FBD\Control\FBDVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDLabel" Collapsed="true">
+    <Position X="18.25" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgIACEAAABDABAAAAAAQAEAAMIAAIBQAEAAQAIDA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDLabel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDInputExpression" Collapsed="true">
+    <Position X="20.5" Y="10.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>gIBAgMgAAEAABAIBAAAIAAIAECAACDAIIAoAQAAAYDA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDInputExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDOutputExpression" Collapsed="true">
+    <Position X="23" Y="10.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>gAAAgIgAAAAABAABAAAIAAAAEAAACAAIIAAEAAAAICA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDOutputExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDText" Collapsed="true">
+    <Position X="13.75" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgIAAAAACBCABAAAAAASAEAAMIAAIBAAECAQAIDA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDText.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

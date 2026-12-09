@@ -1,0 +1,7 @@
+Not implement
+*_TO_**
+*_BCD_TO_** 
+**_TO_BCD_* 
+
+Bugs:
+CaseInsencitive

@@ -1,0 +1,6 @@
+board:
+  name: lpc300
+  full_name: LPC300 F429ZI
+  vendor: farineh
+  socs:
+    - name: stm32f429xx

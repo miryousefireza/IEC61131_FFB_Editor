@@ -1,0 +1,2586 @@
+﻿    /*
+        #region BarItem Click Events
+
+        private int listIndex = 1;
+
+        /// <summary>
+        /// Bar Item click event functions
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnBarItemClick(object sender, EventArgs e)
+        {
+            BarItem item = sender as BarItem;
+            switch (item.ID)
+            {
+                case "File_New":
+                    new NewFileDialog(this).ShowDialog();
+                    break;
+                case "File_Open":
+                    openFileDialog();
+                    break;
+                case "CloseAllWindows":
+                    closeWindows();
+                    break;
+                case "Close":
+                    if (this.ActiveMdiChild != null)
+                        this.ActiveMdiChild.Close();
+                    break;
+                case "NewHorizontalTabGroup":
+                    if (this.tabbedMDIManager.CanCreateNewHorizontalGroup())
+                        this.tabbedMDIManager.CreateNewHorizontalGroup();
+                    else
+                        MessageBox.Show("Reset window layout and then Click to create the Horizontal Group");
+                    break;
+                case "NewVerticalTabGroup":
+                    if (this.tabbedMDIManager.CanCreateNewVerticalGroup())
+                        this.tabbedMDIManager.CreateNewVerticalGroup();
+                    else
+                        MessageBox.Show("Reset window layout and then Click to create the Vertical Group");
+                    break;
+                case "TileVertical":
+                    this.LayoutMdi(MdiLayout.TileVertical);
+                    break;
+                case "TileHorizontal":
+                    this.LayoutMdi(MdiLayout.TileHorizontal);
+                    break;
+                case "Cascade":
+                    this.LayoutMdi(MdiLayout.Cascade);
+                    break;
+/*
+                case "RecentFileList":
+                    ListBarItemClickedEventArgs args = e as ListBarItemClickedEventArgs;
+                    if (recentFileListBarItem.ChildCaptions[args.IndexClicked] != "")
+                    {
+                        openFileInCodeEditor(recentFileListBarItem.ChildCaptions[args.IndexClicked]);
+                    }
+                    break;
+*/
+/*                case "Exit":
+                    this.Close();
+                    break;
+                case "WatchList":
+                    createWatchWindow();
+                    break;
+/*
+                case "SolutionExplorer":
+                    this.dockingManager1.ActivateControl(this.solutionExplorerView1);
+                    if (!this.dockingManager1.GetDockVisibility(this.solutionExplorerView1))
+                        this.dockingManager1.SetDockVisibility(this.solutionExplorerView1, true);
+                    break;
+*/
+/*                case "PropertiesWindow":
+                    this.dockingManager1.ActivateControl(this.propertiesView1);
+                    if (!this.dockingManager1.GetDockVisibility(this.propertiesView1))
+                        this.dockingManager1.SetDockVisibility(this.propertiesView1, true);
+                    break;
+/*
+                case "ClassView":
+                    this.dockingManager1.ActivateControl(this.classView1);
+                    if (!this.dockingManager1.GetDockVisibility(this.classView1))
+                        this.dockingManager1.SetDockVisibility(this.classView1, true);
+                    break;
+*/
+/*                case "ErrorList":
+                    this.dockingManager1.ActivateControl(this.errorlistView1);
+                    if (!this.dockingManager1.GetDockVisibility(this.errorlistView1))
+                        this.dockingManager1.SetDockVisibility(this.errorlistView1, true);
+                    break;
+                case "OutputWindow":
+                    this.dockingManager1.ActivateControl(this.outputWindowView1);
+                    if (!this.dockingManager1.GetDockVisibility(this.outputWindowView1))
+                        this.dockingManager1.SetDockVisibility(this.outputWindowView1, true);
+                    break;
+                case "FindResults":
+                    this.dockingManager1.ActivateControl(this.findResultsView1);
+                    if (!this.dockingManager1.GetDockVisibility(this.findResultsView1))
+                        this.dockingManager1.SetDockVisibility(this.findResultsView1, true);
+                    break;
+/*
+                case "ToolBox":
+                    this.dockingManager1.ActivateControl(this.toolBoxView1);
+                    if (!this.dockingManager1.GetDockVisibility(this.toolBoxView1))
+                        this.dockingManager1.SetDockVisibility(this.toolBoxView1, true);
+                    break;
+*/
+/*
+                case "ObjectBrowser":
+                    this.dockingManager1.ActivateControl(this.objectBrowserView1);
+                    if (!this.dockingManager1.GetDockVisibility(this.objectBrowserView1))
+                        this.dockingManager1.SetDockVisibility(this.objectBrowserView1, true);
+                    break;
+*/
+/*                case "Default":
+                    ChangeTheme(item, VisualStyle.Default);
+                    break;
+                case "Office2003":
+                    ChangeTheme(item, VisualStyle.Office2003);
+                    break;
+            }
+        }
+
+        private void closeWindows()
+        {
+            this.tabbedMDIManager.DetachFromMdiContainer(this, true);
+            foreach (Form f in this.MdiChildren)
+            {
+                f.Close();
+            }
+            this.tabbedMDIManager.AttachToMdiContainer(this);
+        }
+
+        private void createWatchWindow()
+        {
+            this.dockingManager1.LockDockPanelsUpdate();
+            watchWindow = new WatchWindowView();
+            watchWindow.Name = String.Format("Watch List{0}", listIndex++);
+            this.dockingManager1.DockControl(watchWindow, this.errorlistView1, DockingStyle.Tabbed, watchWindow.Height);
+            this.dockingManager1.ActivateControl(watchWindow);
+            this.dockingManager1.UnlockDockPanelsUpdate();
+            foreach (BarItem i in this.debugWindowsParentBarItem.Items)
+                i.Checked = false;
+            addToParentBarList(watchWindow.Name, this.debugWindowsParentBarItem, new EventHandler(OnDebugWindowClick));
+        }
+
+        private void OnDebugWindowClick(object sender, EventArgs e)
+        {
+            foreach (BarItem i in this.debugWindowsParentBarItem.Items)
+                i.Checked = false;
+            BarItem item = sender as BarItem;
+            item.Checked = true;
+            this.dockingManager1.ActivateControl(GetDockControl(item.Text));
+        }
+
+        private Control GetDockControl(string name)
+        {
+            foreach (Control c in this.dockingManager1.ControlsArray)
+                if (c.Name == name)
+                    return c;
+            return null;
+        }
+
+        #endregion
+*/
+/*
+        #region Openfile functions
+
+        private void addToParentBarList(string barItemText, ParentBarItem parentBarItem)
+        {
+            foreach (BarItem i in this.windowParentBarItem.Items)
+                i.Checked = false;
+            BarItem item = new BarItem(barItemText);
+            item.Checked = true;
+            item.ID = "myWindow" + barItemText;
+            item.MergeOrder = 0;
+            parentBarItem.Items.Add(item);
+            this.mainFrameBarManager1.Items.Add(item);
+        }
+
+        private void addToParentBarList(string barItemText, ParentBarItem parentBarItem, EventHandler eventhandler)
+        {
+            foreach (BarItem i in this.windowParentBarItem.Items)
+                i.Checked = false;
+            BarItem item = new BarItem(barItemText, eventhandler);
+            item.Checked = true;
+            item.ID = "myWindow" + barItemText;
+            item.MergeOrder = 0;
+            parentBarItem.Items.Add(item);
+            this.mainFrameBarManager1.Items.Add(item);
+        }
+
+        public bool CheckFormPresentInChildWindow(string filename)
+        {
+            bool result = false;
+            foreach (Form f in this.MdiChildren)
+            {
+                if (f.Text == filename)
+                {
+                    f.Activate();
+                    result = true;
+                    break;
+                }
+            }
+            return result;
+        }
+
+        private void ActivateChildForm(string filename)
+        {
+            foreach (Form f in this.MdiChildren)
+            {
+                if (f.Text == filename)
+                {
+                    f.Activate();
+                    break;
+                }
+            }
+        }
+
+        public Form CheckFormInChildWindow(string filename)
+        {
+            Form result = null;
+            foreach (Form f in this.MdiChildren)
+            {
+                if (f.Text == filename)
+                {
+                    f.Activate();
+                    result = f;
+                    break;
+                }
+            }
+            return result;
+        }
+
+
+        private void addToRecentList(string filePath)
+        {*/
+/*
+            if (this.recentFileListBarItem.ChildCaptions.IndexOf(filePath) == -1)
+            {
+                if (this.recentFileListBarItem.ChildCaptions.Count <= 10)
+                    this.recentFileListBarItem.ChildCaptions.Add(filePath);
+                else
+                {
+                    this.recentFileListBarItem.ChildCaptions.RemoveAt(10);
+                    StringCollection collection = this.recentFileListBarItem.ChildCaptions;
+                    this.recentFileListBarItem.ChildCaptions.Clear();
+                    foreach (string s in collection)
+                        this.recentFileListBarItem.ChildCaptions.Add(s);
+                }
+            }
+*/
+/*        }
+
+        private void OnWindowBarItemClick(object sender, EventArgs e)
+        {
+            BarItem item = sender as BarItem;
+            ActivateChildForm(item.Text);
+            foreach (BarItem i in this.windowParentBarItem.Items)
+            {
+                i.Checked = false;
+            }
+            item.Checked = true;
+        }
+
+        #endregion
+        */
+
+        #region Form Events
+
+        /// <summary>
+        /// Occurs when the Form loads
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void VSDemoMainForm_Load(object sender, System.EventArgs e)
+        {
+            this.mainFrameBarManager1.LockHostedFormForMDIChanges = true;
+            this.mainFrameBarManager1.RegisterMdiChildTypes(new Type[]
+                                                                {
+                                                                    typeof (CodeEditorBase)
+                                                                });
+            loadFromSerializer();
+            if (
+                System.IO.File.Exists(System.IO.Path.GetDirectoryName(Application.ExecutablePath) +
+                                      @"..\..\..\AssemblyInfo.cs"))
+                openFileInCodeEditor(System.IO.Path.GetDirectoryName(Application.ExecutablePath) +
+                                     @"..\..\..\AssemblyInfo.cs");
+            this.WindowState = FormWindowState.Maximized;
+            this.MdiChildActivate += new EventHandler(OnMdiChildActivate);
+            //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(this.mainToolBar, this.mainToolBar)).RowIndex = 0;
+            //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(this.bar2, this.bar2)).RowIndex = 0;
+
+            //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(codeEditorForm.bar2, codeEditorForm.bar2)).RowIndex = 1;
+            //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(codeEditorForm.bar4, codeEditorForm.bar4)).RowIndex = 1;
+
+            this.dockingManager1.CaptionButtons["CloseButton"].ImageIndex = 92;
+            ApplyThemeToChildBarManager(VisualStyle.Office2007, Office2007Theme.Blue);
+        }
+
+        /// <summary>
+        /// Occurs when the MdiChild is activated
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnMdiChildActivate(object sender, EventArgs e)
+        {
+            if (this.ActiveMdiChild != null)
+            {
+                this.ActiveMdiChild.Activate();
+                foreach (BarItem i in this.windowParentBarItem.Items)
+                {
+                    if (i.Text == this.ActiveMdiChild.Text)
+                        i.Checked = true;
+                    else
+                        i.Checked = false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Occurs when the MainForm is closing
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void VSDemoMainForm_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            this.MdiChildActivate -= new EventHandler(OnMdiChildActivate);
+            this.tabbedMDIManager.DetachFromMdiContainer(this, false);
+            foreach (Form f in this.MdiChildren)
+                f.Close();
+            serializeRecentlyViewedList();
+            this.dockingManager1.SaveDockState();
+        }
+
+        private void serializeRecentlyViewedList()
+        {
+/*
+            AppStateSerializer serializer = AppStateSerializer.GetSingleton();
+            serializer.SerializeObject("filelist", this.recentFileListBarItem.ChildCaptions, true);
+*/
+        }
+
+        #endregion
+
+        #region TabbedMDI Events
+
+        /// <summary>
+        /// Occurs when a new Form is added to the TabbedMDIManager instance
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="args"></param>
+        private TabControlAdv tabControl = null;
+
+        private void tabbedMDIManager_TabControlAdded(object sender, TabbedMDITabControlEventArgs args)
+        {
+            tabControl = args.TabControl;
+            tabControl.TabPrimitivesHost.Visible = true;
+            tabControl.TabGap = 7;
+        }
+
+        private void tabbedMDIManager_BeforeDropDownPopup(object sender, DropDownPopupEventArgs e)
+        {
+            switch (theme)
+            {
+                case "VS2005":
+                    e.ParentBarItem.Style = VisualStyle.VS2005;
+                    break;
+                case "Office2003":
+                    e.ParentBarItem.Style = VisualStyle.Office2003;
+                    break;
+                case "Office2007":
+                    e.ParentBarItem.Style = VisualStyle.Office2007;
+                    break;
+            }
+        }
+
+        private void ContextMenuItem_BeforePopup(object sender, CancelEventArgs e)
+        {
+            switch (theme)
+            {
+                case "VS2005":
+                    this.tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.VS2005;
+                    break;
+                case "Office2003":
+                    this.tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2003;
+                    break;
+                case "Office2007":
+                    this.tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+                    break;
+            }
+        }
+
+        #endregion
+
+        #region Recently used files
+
+        /// <summary>
+        /// Loads the save state of the recent file list from the serialized object
+        /// </summary>
+        private void loadFromSerializer()
+        {
+/*
+            AppStateSerializer serializer = AppStateSerializer.GetSingleton();
+            object fileList = serializer.DeserializeObject("filelist");
+            if (fileList != null)
+            {
+                System.Collections.Specialized.StringCollection collection = fileList as System.Collections.Specialized.StringCollection;
+                this.recentFileListBarItem.ChildCaptions.Clear();
+                foreach (string s in collection)
+                    if (System.IO.File.Exists(s))
+                        this.recentFileListBarItem.ChildCaptions.Add(s);
+            }
+*/
+        }
+
+        #endregion
+
+        #region About form
+
+        private void barItem14_Click(object sender, System.EventArgs e)
+        {
+//            DemoCommon.AboutForm aboutForm = new DemoCommon.AboutForm(AppDomain.CurrentDomain.GetAssemblies());
+//            aboutForm.ShowDialog();
+        }
+
+        #endregion
+
+        #region Docking Events
+
+        /// <summary>
+        /// Occurs when the dock state of the control is changed
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="arg"></param>
+        private void dockingManager1_DockStateChanged(object sender,
+                                                      Syncfusion.Windows.Forms.Tools.DockStateChangeEventArgs arg)
+        {
+            SetHotTrackFalse();
+        }
+
+        /// <summary>
+        /// Occurs when the docked control is activated
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="arg"></param>
+        private void dockingManager1_DockControlActivated(object sender,
+                                                          Syncfusion.Windows.Forms.Tools.DockActivationChangedEventArgs
+                                                              arg)
+        {
+            if (arg.Control.Name.StartsWith("Watch List"))
+            {
+                foreach (BarItem i in this.debugWindowsParentBarItem.Items)
+                {
+                    if (i.Text == arg.Control.Name)
+                        i.Checked = true;
+                    else
+                        i.Checked = false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Occurs when the docking visibility is changed
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="arg"></param>
+        private void dockingManager1_DockVisibilityChanged(object sender,
+                                                           Syncfusion.Windows.Forms.Tools.DockVisibilityChangedEventArgs
+                                                               arg)
+        {
+            if (arg.Control.Name.StartsWith("Watch List"))
+            {
+                foreach (BarItem i in this.debugWindowsParentBarItem.Items)
+                {
+                    if (i.Text == arg.Control.Name)
+                    {
+                        this.debugWindowsParentBarItem.Items.Remove(i);
+                        break;
+                    }
+                    else
+                        i.Checked = false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Sets the HotTracking of docked windows to false
+        /// </summary>
+        private void SetHotTrackFalse()
+        {
+            foreach (Control ctrl in this.dockingManager1.ControlsArray)
+            {
+                Syncfusion.Windows.Forms.Tools.DockHost dhost = ctrl.Parent as Syncfusion.Windows.Forms.Tools.DockHost;
+                if (dhost != null)
+                {
+                    Syncfusion.Windows.Forms.Tools.DockHostController dhc = dhost.InternalController as
+                                                                            Syncfusion.Windows.Forms.Tools.
+                                                                                DockHostController;
+
+                    if (dhc.ParentController is Syncfusion.Windows.Forms.Tools.DockTabController)
+                    {
+                        Syncfusion.Windows.Forms.Tools.DockTabControl docktab = (dhc.ParentController as
+                                                                                 Syncfusion.Windows.Forms.Tools.
+                                                                                     DockTabController).TabControl;
+                        docktab.HotTrack = false;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Occurs when the DockState load is finished
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void dockingManager1_NewDockStateEndLoad(object sender, System.EventArgs e)
+        {
+            SetHotTrackFalse();
+        }
+
+        #endregion
+
+        #region ThemeEffects
+
+        private Color tempForeColor;
+        private string theme = "Office2007";
+
+        private void ChangeTheme(BarItem item, VisualStyle type)
+        {
+            foreach (BarItem i in this.VisualStylesParentBarItem.Items)
+            {
+                if (i.ID == item.ID)
+                    i.Checked = true;
+                else
+                    i.Checked = false;
+            }
+            foreach (BarItem i in this.Office2007ParentBarItem.Items)
+                i.Checked = false;
+
+            switch (type)
+            {
+                case VisualStyle.Default:
+/*
+                    this.toolBoxView1.gBToolBox.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.VS2005;
+                    this.toolBoxView1.gvcSyncfusion.BackColor = Color.FromArgb(218, 216, 221);
+                    this.toolBoxView1.gvcComponents.BackColor = Color.FromArgb(218, 216, 221);
+                    this.toolBoxView1.gvcWindowsForms.BackColor = Color.FromArgb(218, 216, 221);
+                    this.toolBoxView1.gvcGeneral.BackColor = Color.FromArgb(218, 216, 221);
+*/
+
+                    this.dockingManager1.VisualStyle = VisualStyle.VS2005;
+                    this.errorlistView1.errorlistToolBar.Style = VisualStyle.VS2005;
+                    this.errorlistView1.errorlistToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+
+/*
+                    this.solutionExplorerView1.solutionExplorerToolBar.Style = VisualStyle.VS2005;
+                    this.solutionExplorerView1.solutionExplorerToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+*/
+
+/*
+                    this.classView1.classViewToolBar.Style = VisualStyle.VS2005;
+                    this.classView1.classViewToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+*/
+
+/*
+                    this.objectBrowserView1.objectBrowserToolBar.Style = VisualStyle.VS2005;
+                    this.objectBrowserView1.objectBrowserToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+*/
+
+                    this.propertiesView1.propertiesToolBar.Style = VisualStyle.VS2005;
+                    this.propertiesView1.propertiesToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+
+                    this.mainFrameBarManager1.Style = VisualStyle.VS2005;
+//                    this.projectParentBarItem.Style = VisualStyle.VS2005;
+                    this.debugParentBarItem.Style = VisualStyle.VS2005;
+                    this.tabbedMDIManager.TabStyle = typeof (TabRendererWhidbey);
+                    ApplyThemeToChildBarManager(VisualStyle.VS2005);
+                    SetColorToViewItems(SystemColors.Control, Color.Black);
+                    theme = "VS2005";
+                    break;
+                case VisualStyle.Office2003:
+/*
+                    this.toolBoxView1.gBToolBox.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.Office2003;
+                    this.toolBoxView1.gvcSyncfusion.BackColor = Color.FromArgb(218, 216, 221);
+                    this.toolBoxView1.gvcComponents.BackColor = Color.FromArgb(218, 216, 221);
+                    this.toolBoxView1.gvcWindowsForms.BackColor = Color.FromArgb(218, 216, 221);
+                    this.toolBoxView1.gvcGeneral.BackColor = Color.FromArgb(218, 216, 221);
+*/
+
+                    this.dockingManager1.VisualStyle = type;
+                    this.errorlistView1.errorlistToolBar.Style = type;
+                    this.errorlistView1.errorlistToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+
+/*
+                    this.solutionExplorerView1.solutionExplorerToolBar.Style = type;
+                    this.solutionExplorerView1.solutionExplorerToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+
+                    this.classView1.classViewToolBar.Style = type;
+                    this.classView1.classViewToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+
+                    this.objectBrowserView1.objectBrowserToolBar.Style = type;
+                    this.objectBrowserView1.objectBrowserToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+*/
+
+                    this.propertiesView1.propertiesToolBar.Style = type;
+                    this.propertiesView1.propertiesToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
+
+                    this.mainFrameBarManager1.Style = type;
+//                    this.projectParentBarItem.Style = type;
+                    this.debugParentBarItem.Style = type;
+                    this.tabbedMDIManager.TabStyle = typeof (TabRendererWhidbey);
+                    ApplyThemeToChildBarManager(VisualStyle.Office2003);
+                    theme = "Office2003";
+                    SetColorToViewItems(SystemColors.Control, Color.Black);
+                    break;
+            }
+        }
+
+        private void OnOfficeThemeSelected(object sender, System.EventArgs e)
+        {
+            BarItem item = sender as BarItem;
+            this.Office2007ParentBarItem.Checked = true;
+//            this.toolBoxView1.gBToolBox.VisualStyle = VisualStyle.Office2007;
+            this.dockingManager1.VisualStyle = VisualStyle.Office2007;
+            this.errorlistView1.errorlistToolBar.Style = VisualStyle.Office2007;
+//            this.solutionExplorerView1.solutionExplorerToolBar.Style = VisualStyle.Office2007;
+//            this.classView1.classViewToolBar.Style = VisualStyle.Office2007;
+//            this.objectBrowserView1.objectBrowserToolBar.Style = VisualStyle.Office2007;
+            this.propertiesView1.propertiesToolBar.Style = VisualStyle.Office2007;
+            this.mainFrameBarManager1.Style = VisualStyle.Office2007;
+//            this.projectParentBarItem.Style = VisualStyle.Office2007;
+            this.debugParentBarItem.Style = VisualStyle.Office2007;
+            //this.tabbedMDIManager.TabStyle = typeof(TabRendererDockingWhidbey);
+            switch (item.ID)
+            {
+                case "Blue":
+                    ApplyOffice2007Theme(Syncfusion.Windows.Forms.Office2007Theme.Blue, 220, 235, 254,
+                                         Color.MidnightBlue);
+                    this.ColorScheme = Office2007Theme.Blue;
+                    tabbedMDIManager.TabStyle = typeof (TabRendererOffice2007);
+                    tabControl.Office2007ColorScheme = Office2007Theme.Blue;
+                    tabControl.TabPanelBackColor = Color.FromArgb(191, 219, 255);
+                    break;
+                case "Black":
+                    ApplyOffice2007Theme(Syncfusion.Windows.Forms.Office2007Theme.Black, 166, 172, 181, Color.White);
+                    this.ColorScheme = Office2007Theme.Black;
+                    tabbedMDIManager.TabStyle = typeof (TabRendererOffice2007);
+                    tabControl.Office2007ColorScheme = Office2007Theme.Black;
+                    tabControl.TabPanelBackColor = Color.Black;
+                    break;
+                case "Silver":
+                    ApplyOffice2007Theme(Syncfusion.Windows.Forms.Office2007Theme.Silver, 209, 211, 225, Color.Black);
+                    this.ColorScheme = Office2007Theme.Silver;
+                    tabbedMDIManager.TabStyle = typeof (TabRendererOffice2007);
+                    tabControl.Office2007ColorScheme = Office2007Theme.Silver;
+                    tabControl.TabPanelBackColor = Color.Silver;
+                    break;
+            }
+            foreach (BarItem i in this.Office2007ParentBarItem.Items)
+            {
+                if (i.ID == item.ID)
+                    i.Checked = true;
+                else
+                    i.Checked = false;
+            }
+
+            foreach (BarItem i in this.VisualStylesParentBarItem.Items)
+                i.Checked = false;
+            theme = "Office2007";
+        }
+
+        private void ApplyOffice2007Theme(Syncfusion.Windows.Forms.Office2007Theme theme, int r, int g, int b,
+                                          Color forecolor)
+        {
+            this.mainFrameBarManager1.Office2007Theme = theme;
+//            this.projectParentBarItem.Office2007Theme = theme;
+            this.dockingManager1.Office2007Theme = theme;
+            this.debugParentBarItem.Office2007Theme = theme;
+            this.errorlistView1.errorlistToolBar.Style = VisualStyle.Office2007;
+            this.errorlistView1.errorlistToolBar.Office2007Theme = theme;
+//            this.solutionExplorerView1.solutionExplorerToolBar.Office2007Theme = theme;
+//            this.classView1.classViewToolBar.Office2007Theme = theme;
+//            this.objectBrowserView1.objectBrowserToolBar.Office2007Theme = theme;
+            this.propertiesView1.propertiesToolBar.Office2007Theme = theme;
+//            this.toolBoxView1.gBToolBox.Office2007Theme = theme;
+            SetColorToViewItems(Color.FromArgb(r, g, b), forecolor);
+            ApplyThemeToChildBarManager(VisualStyle.Office2007, theme);
+        }
+
+        private void SetColorToViewItems(Color backColor, Color forecolor)
+        {
+            tempForeColor = forecolor;
+/*
+            this.toolBoxView1.gvcSyncfusion.BackColor = backColor;
+            this.toolBoxView1.gvcSyncfusion.ForeColor = forecolor;
+            this.toolBoxView1.gvcComponents.BackColor = backColor;
+            this.toolBoxView1.gvcComponents.ForeColor = forecolor;
+            this.toolBoxView1.gvcWindowsForms.BackColor = backColor;
+            this.toolBoxView1.gvcWindowsForms.ForeColor = forecolor;
+            this.toolBoxView1.gvcGeneral.BackColor = backColor;
+            this.toolBoxView1.gvcGeneral.ForeColor = forecolor;
+*/
+        }
+
+
+
+        private void editControl1_MenuFill(object sender, EventArgs e)
+        {
+            Syncfusion.Windows.Forms.Edit.Implementation.ContextMenuManager cm =
+                (Syncfusion.Windows.Forms.Edit.Implementation.ContextMenuManager) sender;
+            switch (theme)
+            {
+                case "VS2005":
+                    cm.ContextMenuProvider.SetVisualStyle(VisualStyle.VS2005);
+                    break;
+                case "Office2003":
+                    cm.ContextMenuProvider.SetVisualStyle(VisualStyle.Office2003);
+                    break;
+                case "Office2007":
+                    cm.ContextMenuProvider.SetVisualStyle(VisualStyle.Office2007);
+                    break;
+            }
+        }
+
+        #endregion
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources =
+                new System.ComponentModel.ComponentResourceManager(typeof (NewMainForm));
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbsignalViewer =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbpropertiesView1 =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbpropertyGrid =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbprojectExplorerTree =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbdalExplorer =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbdeviceRepository1 =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccberrorlistView1 =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbfindResultsView1 =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbvariableBrowser1 =
+                new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
+            DXS.DAL.UndoManagement.UndoManager undoManager1 = new DXS.DAL.UndoManagement.UndoManager();
+            this.dockingManager1 = new Syncfusion.Windows.Forms.Tools.DockingManager(this.components);
+            this.signalViewer = new DXS.EWS.ControlLibrary.TrendViewer.SignalViewer();
+            this.propertiesView1 = new DXS.EWS.Main.Migrate.PropertiesView();
+            this.propertyGrid = new DXS.EWS.Main.EWSPropertyGrid();
+            this.projectExplorerTree = new DXS.EWS.ProjectExplorer.ProjectExplorer();
+            this.errorlistView1 = new DXS.EWS.Main.Migrate.ErrorlistView();
+            this.findResultsView1 = new DXS.EWS.Main.Migrate.FindResultsView();
+            this.dalExplorer = new DXS.DAL.DALExplorer();
+            this.deviceRepository1 = new DXS.EWS.HSENetwork.Characterization.NILikeDeviceRepository();
+            this.variableBrowser1 = new DXS.EWS.VariableBrowser.VariableBrowser();
+            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
+            this.outputWindowView1 = new DXS.EWS.Main.Migrate.OutputWindowView();
+            this.mainFrameBarManager1 = new Syncfusion.Windows.Forms.Tools.XPMenus.MainFrameBarManager(this);
+            this.mainMenuBar = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "MainMenu");
+            this.fileParentBarItem = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItemNewToolbar = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.parentBarItem2 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem9 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem10 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem1 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem2 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem3 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem4 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem11 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem8 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.parentBarItem1 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem5 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem6 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem7 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem12 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem13 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem15 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem16 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem17 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.parentBarItem3 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem45 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem18 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem21 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem44 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem20 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem43 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem19 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.parentBarItem6 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem46 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem47 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem72 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem73 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.debugParentBarItem = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.debugWindowsParentBarItem = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem83 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem84 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem85 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem77 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem78 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem79 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem80 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem81 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem82 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.parentBarItem4 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem22 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem23 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem48 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.windowParentBarItem = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem86 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem88 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem89 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem90 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem91 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem92 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.parentBarItem5 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem49 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem51 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem50 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.parentBarItem9 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem14 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.VisualStylesParentBarItem = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem24 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem25 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.Office2007ParentBarItem = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem26 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem87 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem93 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.mainToolBar = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "File");
+            this.bar2 = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "Debug");
+            this.comboBoxBarItem1 = new Syncfusion.Windows.Forms.Tools.XPMenus.ComboBoxBarItem();
+            this.comboBoxBarItem2 = new Syncfusion.Windows.Forms.Tools.XPMenus.ComboBoxBarItem();
+            this.imageList2 = new System.Windows.Forms.ImageList(this.components);
+            this.dockingImageList = new System.Windows.Forms.ImageList(this.components);
+            this.barItem27 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem28 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem29 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem30 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem31 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem32 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem33 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem34 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem35 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem36 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem37 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem38 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem39 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem40 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem41 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem42 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.splashControl1 = new Syncfusion.Windows.Forms.Tools.SplashControl();
+            this.splashPanel1 = new Syncfusion.Windows.Forms.Tools.SplashPanel();
+            this.parentBarItem7 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
+            this.barItem52 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem53 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem54 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem55 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem56 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem57 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem58 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem59 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem60 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.barItem61 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
+            this.bar1 = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "ViewToolbar");
+            ((System.ComponentModel.ISupportInitialize) (this.dockingManager1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize) (this.mainFrameBarManager1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize) (this.comboBoxBarItem1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize) (this.comboBoxBarItem2)).BeginInit();
+            this.splashPanel1.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // dockingManager1
+            // 
+            this.dockingManager1.AutoHideInterval = 350;
+            this.dockingManager1.DockLayoutStream =
+                ((System.IO.MemoryStream) (resources.GetObject("dockingManager1.DockLayoutStream")));
+            this.dockingManager1.HostControl = this;
+            this.dockingManager1.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+            this.dockingManager1.CaptionButtons.Add(
+                new Syncfusion.Windows.Forms.Tools.CaptionButton(
+                    Syncfusion.Windows.Forms.Tools.CaptionButtonType.Close, "CloseButton"));
+            this.dockingManager1.CaptionButtons.Add(
+                new Syncfusion.Windows.Forms.Tools.CaptionButton(Syncfusion.Windows.Forms.Tools.CaptionButtonType.Pin,
+                                                                 "PinButton"));
+            this.dockingManager1.CaptionButtons.Add(
+                new Syncfusion.Windows.Forms.Tools.CaptionButton(Syncfusion.Windows.Forms.Tools.CaptionButtonType.Menu,
+                                                                 "MenuButton"));
+            this.dockingManager1.CaptionButtons.Add(
+                new Syncfusion.Windows.Forms.Tools.CaptionButton(
+                    Syncfusion.Windows.Forms.Tools.CaptionButtonType.Maximize, "MaximizeButton"));
+            this.dockingManager1.CaptionButtons.Add(
+                new Syncfusion.Windows.Forms.Tools.CaptionButton(
+                    Syncfusion.Windows.Forms.Tools.CaptionButtonType.Restore, "RestoreButton"));
+            this.dockingManager1.SetDockLabel(this.signalViewer, "SignalViewer");
+            ccbsignalViewer.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.signalViewer, ccbsignalViewer);
+            this.dockingManager1.SetDockLabel(this.propertiesView1, "PropertiesView");
+            ccbpropertiesView1.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.propertiesView1, ccbpropertiesView1);
+            this.dockingManager1.SetDockLabel(this.propertyGrid, "propertyGrid");
+            ccbpropertyGrid.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.propertyGrid, ccbpropertyGrid);
+            this.dockingManager1.SetDockLabel(this.projectExplorerTree, "ProjectExplorer");
+            ccbprojectExplorerTree.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.projectExplorerTree, ccbprojectExplorerTree);
+            this.dockingManager1.SetDockLabel(this.dalExplorer, "DALExplorer");
+            ccbdalExplorer.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.dalExplorer, ccbdalExplorer);
+            this.dockingManager1.SetDockLabel(this.deviceRepository1, "BaseDeviceRepository");
+            ccbdeviceRepository1.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.deviceRepository1, ccbdeviceRepository1);
+            this.dockingManager1.SetDockLabel(this.errorlistView1, "ErrorlistView");
+            ccberrorlistView1.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.errorlistView1, ccberrorlistView1);
+            this.dockingManager1.SetDockLabel(this.findResultsView1, "FindResultsView");
+            ccbfindResultsView1.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.findResultsView1, ccbfindResultsView1);
+            this.dockingManager1.SetDockLabel(this.variableBrowser1, "VariableBrowser");
+            ccbvariableBrowser1.MergeWith(this.dockingManager1.CaptionButtons, false);
+            this.dockingManager1.SetCustomCaptionButtons(this.variableBrowser1, ccbvariableBrowser1);
+            // 
+            // signalViewer
+            // 
+            this.dockingManager1.SetEnableDocking(this.signalViewer, true);
+            this.signalViewer.Location = new System.Drawing.Point(3, 23);
+            this.signalViewer.Name = "signalViewer";
+            this.signalViewer.Size = new System.Drawing.Size(985, 142);
+            this.signalViewer.TabIndex = 45;
+            this.signalViewer.Visible = false;
+            // 
+            // propertiesView1
+            // 
+            this.dockingManager1.SetEnableDocking(this.propertiesView1, true);
+            this.propertiesView1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.propertiesView1.Location = new System.Drawing.Point(3, 23);
+            this.propertiesView1.Name = "propertiesView1";
+            this.propertiesView1.Size = new System.Drawing.Size(247, 439);
+            this.propertiesView1.TabIndex = 14;
+            // 
+            // propertyGrid
+            // 
+            this.dockingManager1.SetEnableDocking(this.propertyGrid, true);
+            this.propertyGrid.Location = new System.Drawing.Point(3, 23);
+            this.propertyGrid.Name = "propertyGrid";
+            this.propertyGrid.Size = new System.Drawing.Size(247, 439);
+            this.propertyGrid.TabIndex = 46;
+            // 
+            // projectExplorerTree
+            // 
+            this.projectExplorerTree.AllowDrop = true;
+            this.dockingManager1.SetEnableDocking(this.projectExplorerTree, true);
+            this.projectExplorerTree.Location = new System.Drawing.Point(3, 23);
+            this.projectExplorerTree.Name = "projectExplorerTree";
+            this.projectExplorerTree.Size = new System.Drawing.Size(247, 439);
+            this.projectExplorerTree.TabIndex = 51;
+            // 
+            // errorlistView1
+            // 
+            this.dockingManager1.SetEnableDocking(this.errorlistView1, true);
+            this.errorlistView1.Font =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.errorlistView1.Location = new System.Drawing.Point(3, 23);
+            this.errorlistView1.Name = "errorlistView1";
+            this.errorlistView1.Size = new System.Drawing.Size(985, 142);
+            this.errorlistView1.TabIndex = 5;
+            this.errorlistView1.Load += new System.EventHandler(this.errorlistView1_Load);
+            // 
+            // findResultsView1
+            // 
+            this.dockingManager1.SetEnableDocking(this.findResultsView1, true);
+            this.findResultsView1.Location = new System.Drawing.Point(3, 23);
+            this.findResultsView1.Name = "findResultsView1";
+            this.findResultsView1.Size = new System.Drawing.Size(985, 142);
+            this.findResultsView1.TabIndex = 8;
+            // 
+            // dalExplorer
+            // 
+            this.dalExplorer.DaLastSelect =
+                global::DXS.EWS.Properties.Resources.EWS_ProjectExplorer_NodeTypes_FunctionBlockFolder;
+            this.dockingManager1.SetEnableDocking(this.dalExplorer, true);
+            this.dalExplorer.FileAccessor = null;
+            this.dalExplorer.Location = new System.Drawing.Point(3, 23);
+            this.dalExplorer.Mode = DXS.DAL.DALExplorerModes.Configuration;
+            this.dalExplorer.Name = "dalExplorer";
+            this.dalExplorer.NodeFactory = null;
+            this.dalExplorer.Size = new System.Drawing.Size(247, 439);
+            this.dalExplorer.SourceControlStatus = DXS.DAL.SourceControlStatuses.Unbind;
+            this.dalExplorer.TabIndex = 49;
+            this.dalExplorer.UndoRedoManager = undoManager1;
+            // 
+            // deviceRepository1
+            // 
+            this.dockingManager1.SetEnableDocking(this.deviceRepository1, true);
+            this.deviceRepository1.Location = new System.Drawing.Point(3, 23);
+            this.deviceRepository1.Name = "deviceRepository1";
+            this.deviceRepository1.Size = new System.Drawing.Size(210, 439);
+            this.deviceRepository1.TabIndex = 50;
+            // 
+            // variableBrowser1
+            // 
+            this.dockingManager1.SetEnableDocking(this.variableBrowser1, true);
+            this.variableBrowser1.Location = new System.Drawing.Point(3, 23);
+            this.variableBrowser1.Name = "variableBrowser1";
+            this.variableBrowser1.Size = new System.Drawing.Size(210, 439);
+            this.variableBrowser1.TabIndex = 48;
+            this.variableBrowser1.VariableManager = null;
+            this.variableBrowser1.Load += new System.EventHandler(this.variableBrowser1_Load);
+            // 
+            // imageList1
+            // 
+            this.imageList1.ImageStream =
+                ((System.Windows.Forms.ImageListStreamer) (resources.GetObject("imageList1.ImageStream")));
+            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList1.Images.SetKeyName(0, "");
+            this.imageList1.Images.SetKeyName(1, "");
+            this.imageList1.Images.SetKeyName(2, "");
+            this.imageList1.Images.SetKeyName(3, "");
+            this.imageList1.Images.SetKeyName(4, "");
+            this.imageList1.Images.SetKeyName(5, "");
+            this.imageList1.Images.SetKeyName(6, "");
+            this.imageList1.Images.SetKeyName(7, "");
+            this.imageList1.Images.SetKeyName(8, "");
+            this.imageList1.Images.SetKeyName(9, "");
+            this.imageList1.Images.SetKeyName(10, "");
+            this.imageList1.Images.SetKeyName(11, "");
+            this.imageList1.Images.SetKeyName(12, "");
+            this.imageList1.Images.SetKeyName(13, "");
+            this.imageList1.Images.SetKeyName(14, "");
+            this.imageList1.Images.SetKeyName(15, "");
+            this.imageList1.Images.SetKeyName(16, "");
+            this.imageList1.Images.SetKeyName(17, "");
+            this.imageList1.Images.SetKeyName(18, "");
+            this.imageList1.Images.SetKeyName(19, "");
+            this.imageList1.Images.SetKeyName(20, "");
+            this.imageList1.Images.SetKeyName(21, "");
+            this.imageList1.Images.SetKeyName(22, "");
+            this.imageList1.Images.SetKeyName(23, "");
+            this.imageList1.Images.SetKeyName(24, "");
+            this.imageList1.Images.SetKeyName(25, "");
+            this.imageList1.Images.SetKeyName(26, "");
+            this.imageList1.Images.SetKeyName(27, "");
+            this.imageList1.Images.SetKeyName(28, "");
+            this.imageList1.Images.SetKeyName(29, "");
+            this.imageList1.Images.SetKeyName(30, "");
+            this.imageList1.Images.SetKeyName(31, "");
+            this.imageList1.Images.SetKeyName(32, "");
+            this.imageList1.Images.SetKeyName(33, "");
+            this.imageList1.Images.SetKeyName(34, "");
+            this.imageList1.Images.SetKeyName(35, "");
+            this.imageList1.Images.SetKeyName(36, "");
+            this.imageList1.Images.SetKeyName(37, "");
+            this.imageList1.Images.SetKeyName(38, "");
+            this.imageList1.Images.SetKeyName(39, "");
+            this.imageList1.Images.SetKeyName(40, "");
+            this.imageList1.Images.SetKeyName(41, "");
+            this.imageList1.Images.SetKeyName(42, "");
+            this.imageList1.Images.SetKeyName(43, "");
+            this.imageList1.Images.SetKeyName(44, "");
+            this.imageList1.Images.SetKeyName(45, "");
+            this.imageList1.Images.SetKeyName(46, "");
+            this.imageList1.Images.SetKeyName(47, "");
+            this.imageList1.Images.SetKeyName(48, "");
+            this.imageList1.Images.SetKeyName(49, "");
+            this.imageList1.Images.SetKeyName(50, "");
+            this.imageList1.Images.SetKeyName(51, "");
+            this.imageList1.Images.SetKeyName(52, "");
+            this.imageList1.Images.SetKeyName(53, "");
+            this.imageList1.Images.SetKeyName(54, "");
+            this.imageList1.Images.SetKeyName(55, "");
+            this.imageList1.Images.SetKeyName(56, "");
+            this.imageList1.Images.SetKeyName(57, "");
+            this.imageList1.Images.SetKeyName(58, "");
+            this.imageList1.Images.SetKeyName(59, "");
+            this.imageList1.Images.SetKeyName(60, "");
+            this.imageList1.Images.SetKeyName(61, "");
+            this.imageList1.Images.SetKeyName(62, "");
+            this.imageList1.Images.SetKeyName(63, "");
+            this.imageList1.Images.SetKeyName(64, "");
+            this.imageList1.Images.SetKeyName(65, "");
+            this.imageList1.Images.SetKeyName(66, "");
+            this.imageList1.Images.SetKeyName(67, "");
+            this.imageList1.Images.SetKeyName(68, "");
+            this.imageList1.Images.SetKeyName(69, "");
+            this.imageList1.Images.SetKeyName(70, "");
+            this.imageList1.Images.SetKeyName(71, "");
+            this.imageList1.Images.SetKeyName(72, "");
+            this.imageList1.Images.SetKeyName(73, "");
+            this.imageList1.Images.SetKeyName(74, "");
+            this.imageList1.Images.SetKeyName(75, "");
+            this.imageList1.Images.SetKeyName(76, "");
+            this.imageList1.Images.SetKeyName(77, "");
+            this.imageList1.Images.SetKeyName(78, "");
+            this.imageList1.Images.SetKeyName(79, "");
+            this.imageList1.Images.SetKeyName(80, "");
+            this.imageList1.Images.SetKeyName(81, "");
+            this.imageList1.Images.SetKeyName(82, "");
+            this.imageList1.Images.SetKeyName(83, "");
+            this.imageList1.Images.SetKeyName(84, "");
+            this.imageList1.Images.SetKeyName(85, "");
+            this.imageList1.Images.SetKeyName(86, "");
+            this.imageList1.Images.SetKeyName(87, "");
+            this.imageList1.Images.SetKeyName(88, "");
+            this.imageList1.Images.SetKeyName(89, "");
+            this.imageList1.Images.SetKeyName(90, "");
+            this.imageList1.Images.SetKeyName(91, "");
+            this.imageList1.Images.SetKeyName(92, "panels_new3_close.ico");
+            // 
+            // outputWindowView1
+            // 
+            this.outputWindowView1.Location = new System.Drawing.Point(-270, 77);
+            this.outputWindowView1.Name = "outputWindowView1";
+            this.outputWindowView1.Size = new System.Drawing.Size(1010, 166);
+            this.outputWindowView1.TabIndex = 7;
+            // 
+            // mainFrameBarManager1
+            // 
+            this.mainFrameBarManager1.BarPositionInfo =
+                ((System.IO.MemoryStream) (resources.GetObject("mainFrameBarManager1.BarPositionInfo")));
+            this.mainFrameBarManager1.Bars.Add(this.mainMenuBar);
+            this.mainFrameBarManager1.Bars.Add(this.mainToolBar);
+            this.mainFrameBarManager1.Bars.Add(this.bar2);
+            this.mainFrameBarManager1.Bars.Add(this.bar1);
+            this.mainFrameBarManager1.Categories.Add("File");
+            this.mainFrameBarManager1.Categories.Add("FileOpen");
+            this.mainFrameBarManager1.Categories.Add("Edit");
+            this.mainFrameBarManager1.Categories.Add("View");
+            this.mainFrameBarManager1.Categories.Add("Tools");
+            this.mainFrameBarManager1.Categories.Add("Build");
+            this.mainFrameBarManager1.Categories.Add("Debug");
+            this.mainFrameBarManager1.Categories.Add("Debug Windows");
+            this.mainFrameBarManager1.Categories.Add("Deployment");
+            this.mainFrameBarManager1.Categories.Add("Window");
+            this.mainFrameBarManager1.Categories.Add("Source Control");
+            this.mainFrameBarManager1.Categories.Add("Help");
+            this.mainFrameBarManager1.Categories.Add("Styles");
+            this.mainFrameBarManager1.CurrentBaseFormType = "";
+            this.mainFrameBarManager1.Font =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.mainFrameBarManager1.Form = this;
+            this.mainFrameBarManager1.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                         {
+                                                             this.parentBarItem5,
+                                                             this.parentBarItem6,
+                                                             this.barItem49,
+                                                             this.parentBarItem3,
+                                                             this.barItem51,
+                                                             this.barItem72,
+                                                             this.barItem50,
+                                                             this.parentBarItem1,
+                                                             this.barItem73,
+                                                             this.barItem18,
+                                                             this.barItem19,
+                                                             this.barItem20,
+                                                             this.fileParentBarItem,
+                                                             this.barItem21,
+                                                             this.barItem43,
+                                                             this.barItem5,
+                                                             this.barItem44,
+                                                             this.barItem45,
+                                                             this.barItemNewToolbar,
+                                                             this.barItem6,
+                                                             this.parentBarItem2,
+                                                             this.barItem7,
+                                                             this.barItem24,
+                                                             this.barItem12,
+                                                             this.barItem1,
+                                                             this.barItem2,
+                                                             this.barItem3,
+                                                             this.barItem4,
+                                                             this.barItem25,
+                                                             this.barItem11,
+                                                             this.VisualStylesParentBarItem,
+                                                             this.barItem8,
+                                                             this.Office2007ParentBarItem,
+                                                             this.debugWindowsParentBarItem,
+                                                             this.barItem26,
+                                                             this.barItem87,
+                                                             this.barItem93,
+                                                             this.barItem78,
+                                                             this.barItem77,
+                                                             this.barItem79,
+                                                             this.barItem80,
+                                                             this.barItem81,
+                                                             this.barItem82,
+                                                             this.debugParentBarItem,
+                                                             this.comboBoxBarItem1,
+                                                             this.barItem83,
+                                                             this.barItem84,
+                                                             this.barItem85,
+                                                             this.barItem86,
+                                                             this.barItem88,
+                                                             this.barItem89,
+                                                             this.barItem90,
+                                                             this.barItem91,
+                                                             this.barItem92,
+                                                             this.windowParentBarItem,
+                                                             this.barItem14,
+                                                             this.parentBarItem9,
+                                                             this.comboBoxBarItem2,
+                                                             this.barItem9,
+                                                             this.barItem10,
+                                                             this.barItem13,
+                                                             this.barItem15,
+                                                             this.barItem16,
+                                                             this.barItem17,
+                                                             this.barItem46,
+                                                             this.barItem47,
+                                                             this.parentBarItem4,
+                                                             this.barItem22,
+                                                             this.barItem23,
+                                                             this.barItem48,
+                                                             this.parentBarItem7,
+                                                             this.barItem52,
+                                                             this.barItem53,
+                                                             this.barItem54,
+                                                             this.barItem55,
+                                                             this.barItem56,
+                                                             this.barItem57,
+                                                             this.barItem58,
+                                                             this.barItem59,
+                                                             this.barItem60,
+                                                             this.barItem61
+                                                         });
+            this.mainFrameBarManager1.ResetCustomization = false;
+            this.mainFrameBarManager1.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+            this.mainFrameBarManager1.UpdateUIMFCStyle = true;
+            // 
+            // mainMenuBar
+            // 
+            this.mainMenuBar.BarName = "MainMenu";
+            this.mainMenuBar.BarStyle =
+                ((Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle)
+                 (((((Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.AllowQuickCustomizing |
+                      Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.IsMainMenu)
+                     | Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.RotateWhenVertical)
+                    | Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.Visible)
+                   | Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.UseWholeRow)));
+            this.mainMenuBar.Caption = "MainMenu";
+            this.mainMenuBar.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                {
+                                                    this.fileParentBarItem,
+                                                    this.parentBarItem7,
+                                                    this.parentBarItem1,
+                                                    this.parentBarItem3,
+                                                    this.parentBarItem6,
+                                                    this.debugParentBarItem,
+                                                    this.parentBarItem4,
+                                                    this.windowParentBarItem,
+                                                    this.parentBarItem5,
+                                                    this.parentBarItem9,
+                                                    this.VisualStylesParentBarItem
+                                                });
+            this.mainMenuBar.Manager = this.mainFrameBarManager1;
+            // 
+            // fileParentBarItem
+            // 
+            this.fileParentBarItem.CategoryIndex = 0;
+            this.fileParentBarItem.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.fileParentBarItem.ID = "&File";
+            this.fileParentBarItem.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                      {
+                                                          this.barItemNewToolbar,
+                                                          this.parentBarItem2,
+                                                          this.barItem1,
+                                                          this.barItem2,
+                                                          this.barItem3,
+                                                          this.barItem4,
+                                                          this.barItem11,
+                                                          this.barItem8
+                                                      });
+            this.fileParentBarItem.SeparatorIndices.AddRange(new int[]
+                                                                 {
+                                                                     2,
+                                                                     4,
+                                                                     7
+                                                                 });
+            this.fileParentBarItem.Text = "&File";
+            // 
+            // barItemNewToolbar
+            // 
+            this.barItemNewToolbar.CategoryIndex = 0;
+            this.barItemNewToolbar.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItemNewToolbar.ID = "New Project_1";
+            this.barItemNewToolbar.ImageIndex = 63;
+            this.barItemNewToolbar.ImageList = this.imageList1;
+            this.barItemNewToolbar.Shortcut = System.Windows.Forms.Shortcut.CtrlN;
+            this.barItemNewToolbar.Text = "&New Project";
+            // 
+            // parentBarItem2
+            // 
+            this.parentBarItem2.CategoryIndex = 0;
+            this.parentBarItem2.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.parentBarItem2.ID = "Open";
+            this.parentBarItem2.ImageIndex = 24;
+            this.parentBarItem2.ImageList = this.imageList1;
+            this.parentBarItem2.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                   {
+                                                       this.barItem9,
+                                                       this.barItem10
+                                                   });
+            this.parentBarItem2.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+            this.parentBarItem2.Text = "&Open";
+            // 
+            // barItem9
+            // 
+            this.barItem9.CategoryIndex = 1;
+            this.barItem9.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem9.ID = "Local Project";
+            this.barItem9.ImageIndex = 24;
+            this.barItem9.ImageList = this.imageList1;
+            this.barItem9.Shortcut = System.Windows.Forms.Shortcut.CtrlO;
+            this.barItem9.Text = "Local Project";
+            // 
+            // barItem10
+            // 
+            this.barItem10.CategoryIndex = 1;
+            this.barItem10.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem10.ID = "Server Project";
+            this.barItem10.Text = "Server Project";
+            // 
+            // barItem1
+            // 
+            this.barItem1.CategoryIndex = 0;
+            this.barItem1.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem1.ID = "Close";
+            this.barItem1.Text = "&Close";
+            this.barItem1.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // barItem2
+            // 
+            this.barItem2.CategoryIndex = 0;
+            this.barItem2.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem2.ID = "Close Solution";
+            this.barItem2.Text = "C&lose Project";
+            // 
+            // barItem3
+            // 
+            this.barItem3.CategoryIndex = 0;
+            this.barItem3.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem3.ID = "Save";
+            this.barItem3.ImageIndex = 30;
+            this.barItem3.ImageList = this.imageList1;
+            this.barItem3.Shortcut = System.Windows.Forms.Shortcut.CtrlS;
+            this.barItem3.Text = "&Save";
+            // 
+            // barItem4
+            // 
+            this.barItem4.CategoryIndex = 0;
+            this.barItem4.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem4.ID = "Save All";
+            this.barItem4.ImageIndex = 29;
+            this.barItem4.ImageList = this.imageList1;
+            this.barItem4.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftS;
+            this.barItem4.Text = "Save &All";
+            // 
+            // barItem11
+            // 
+            this.barItem11.CategoryIndex = 0;
+            this.barItem11.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem11.ID = "Save Project As...";
+            this.barItem11.Text = "Save Project As...";
+            // 
+            // barItem8
+            // 
+            this.barItem8.CategoryIndex = 0;
+            this.barItem8.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem8.ID = "Exit";
+            this.barItem8.Shortcut = System.Windows.Forms.Shortcut.CtrlX;
+            this.barItem8.Text = "&Exit";
+            this.barItem8.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // parentBarItem1
+            // 
+            this.parentBarItem1.CategoryIndex = 3;
+            this.parentBarItem1.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.parentBarItem1.ID = "View";
+            this.parentBarItem1.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                   {
+                                                       this.barItem5,
+                                                       this.barItem6,
+                                                       this.barItem7,
+                                                       this.barItem12,
+                                                       this.barItem13,
+                                                       this.barItem15,
+                                                       this.barItem16,
+                                                       this.barItem17
+                                                   });
+            this.parentBarItem1.Text = "&View";
+            // 
+            // barItem5
+            // 
+            this.barItem5.CategoryIndex = 3;
+            this.barItem5.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem5.ID = "Toolbox";
+            this.barItem5.Text = "&Toolbox";
+            // 
+            // barItem6
+            // 
+            this.barItem6.CategoryIndex = 3;
+            this.barItem6.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem6.ID = "Error List";
+            this.barItem6.Text = "&Error List";
+            // 
+            // barItem7
+            // 
+            this.barItem7.CategoryIndex = 3;
+            this.barItem7.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem7.ID = "Output Window";
+            this.barItem7.Text = "&Output Window";
+            // 
+            // barItem12
+            // 
+            this.barItem12.CategoryIndex = 3;
+            this.barItem12.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem12.ID = "Project Explorer";
+            this.barItem12.Text = "&Project Explorer";
+            // 
+            // barItem13
+            // 
+            this.barItem13.CategoryIndex = 3;
+            this.barItem13.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem13.ID = "Variable Explorer";
+            this.barItem13.Shortcut = System.Windows.Forms.Shortcut.CtrlM;
+            this.barItem13.Text = "&Variable Explorer";
+            // 
+            // barItem15
+            // 
+            this.barItem15.CategoryIndex = 3;
+            this.barItem15.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem15.ID = "Dal Explorer";
+            this.barItem15.Shortcut = System.Windows.Forms.Shortcut.CtrlR;
+            this.barItem15.Text = "&DAL Explorer";
+            // 
+            // barItem16
+            // 
+            this.barItem16.CategoryIndex = 3;
+            this.barItem16.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem16.ID = "Property Window";
+            this.barItem16.Text = "Proper&ty Window";
+            // 
+            // barItem17
+            // 
+            this.barItem17.CategoryIndex = 3;
+            this.barItem17.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem17.ID = "Watch Window";
+            this.barItem17.Text = "&Watch Window";
+            // 
+            // parentBarItem3
+            // 
+            this.parentBarItem3.CategoryIndex = 4;
+            this.parentBarItem3.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.parentBarItem3.ID = "Tools";
+            this.parentBarItem3.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                   {
+                                                       this.barItem45,
+                                                       this.barItem18,
+                                                       this.barItem21,
+                                                       this.barItem44,
+                                                       this.barItem20,
+                                                       this.barItem43,
+                                                       this.barItem19
+                                                   });
+            this.parentBarItem3.SeparatorIndices.AddRange(new int[]
+                                                              {
+                                                                  2,
+                                                                  4
+                                                              });
+            this.parentBarItem3.Text = "&Tools";
+            // 
+            // barItem45
+            // 
+            this.barItem45.CategoryIndex = 4;
+            this.barItem45.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem45.ID = "Open Event Viewer";
+            this.barItem45.Text = "Open E&vent Viewer";
+            // 
+            // barItem18
+            // 
+            this.barItem18.CategoryIndex = 4;
+            this.barItem18.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem18.ID = "Appearance";
+            this.barItem18.Text = "Appearance";
+            // 
+            // barItem21
+            // 
+            this.barItem21.CategoryIndex = 4;
+            this.barItem21.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem21.ID = "Import from Excel";
+            this.barItem21.Text = "Import from Excel";
+            // 
+            // barItem44
+            // 
+            this.barItem44.CategoryIndex = 4;
+            this.barItem44.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem44.ID = "Import Device Description";
+            this.barItem44.Text = "Import Device Description";
+            // 
+            // barItem20
+            // 
+            this.barItem20.CategoryIndex = 4;
+            this.barItem20.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem20.ID = "Export to Excel";
+            this.barItem20.Text = "Export to Excel";
+            // 
+            // barItem43
+            // 
+            this.barItem43.CategoryIndex = 4;
+            this.barItem43.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem43.ID = "Export Function Block Data";
+            this.barItem43.Text = "Export Function Block Data";
+            // 
+            // barItem19
+            // 
+            this.barItem19.CategoryIndex = 4;
+            this.barItem19.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem19.ID = "Export Dal Information";
+            this.barItem19.Text = "Export DAL Information";
+            // 
+            // parentBarItem6
+            // 
+            this.parentBarItem6.CategoryIndex = 5;
+            this.parentBarItem6.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.parentBarItem6.ID = "&Build";
+            this.parentBarItem6.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                   {
+                                                       this.barItem46,
+                                                       this.barItem47,
+                                                       this.barItem72,
+                                                       this.barItem73
+                                                   });
+            this.parentBarItem6.MergeOrder = 5;
+            this.parentBarItem6.SeparatorIndices.AddRange(new int[]
+                                                              {
+                                                                  2
+                                                              });
+            this.parentBarItem6.Text = "&Build";
+            // 
+            // barItem46
+            // 
+            this.barItem46.CategoryIndex = 5;
+            this.barItem46.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem46.ID = "Check Page";
+            this.barItem46.Text = "Check Page";
+            // 
+            // barItem47
+            // 
+            this.barItem47.CategoryIndex = 5;
+            this.barItem47.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem47.ID = "Check Project";
+            this.barItem47.Text = "Check Project";
+            // 
+            // barItem72
+            // 
+            this.barItem72.CategoryIndex = 5;
+            this.barItem72.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem72.ID = "Build Project";
+            this.barItem72.ImageIndex = 73;
+            this.barItem72.ImageList = this.imageList1;
+            this.barItem72.Text = "Build Project";
+            // 
+            // barItem73
+            // 
+            this.barItem73.CategoryIndex = 5;
+            this.barItem73.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem73.ID = "Rebuild Project";
+            this.barItem73.Text = "Rebuild Project";
+            // 
+            // debugParentBarItem
+            // 
+            this.debugParentBarItem.CategoryIndex = 6;
+            this.debugParentBarItem.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.debugParentBarItem.ID = "Debug";
+            this.debugParentBarItem.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                       {
+                                                           this.debugWindowsParentBarItem,
+                                                           this.barItem77,
+                                                           this.barItem78,
+                                                           this.barItem79,
+                                                           this.barItem80,
+                                                           this.barItem81,
+                                                           this.barItem82
+                                                       });
+            this.debugParentBarItem.MergeOrder = 6;
+            this.debugParentBarItem.SeparatorIndices.AddRange(new int[]
+                                                                  {
+                                                                      1,
+                                                                      5
+                                                                  });
+            this.debugParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+            this.debugParentBarItem.Text = "&Debug";
+            // 
+            // debugWindowsParentBarItem
+            // 
+            this.debugWindowsParentBarItem.CategoryIndex = 6;
+            this.debugWindowsParentBarItem.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.debugWindowsParentBarItem.ID = "Windows";
+            this.debugWindowsParentBarItem.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                              {
+                                                                  this.barItem83,
+                                                                  this.barItem84,
+                                                                  this.barItem85
+                                                              });
+            this.debugWindowsParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+            this.debugWindowsParentBarItem.Text = "Windows";
+            // 
+            // barItem83
+            // 
+            this.barItem83.CategoryIndex = 7;
+            this.barItem83.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem83.ID = "Break Points";
+            this.barItem83.ImageIndex = 75;
+            this.barItem83.ImageList = this.imageList1;
+            this.barItem83.Text = "Break Points";
+            // 
+            // barItem84
+            // 
+            this.barItem84.CategoryIndex = 7;
+            this.barItem84.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem84.ID = "Output";
+            this.barItem84.ImageIndex = 79;
+            this.barItem84.ImageList = this.imageList1;
+            this.barItem84.Text = "Output";
+            // 
+            // barItem85
+            // 
+            this.barItem85.CategoryIndex = 7;
+            this.barItem85.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem85.ID = "Immediate";
+            this.barItem85.ImageIndex = 78;
+            this.barItem85.ImageList = this.imageList1;
+            this.barItem85.Text = "Immediate";
+            // 
+            // barItem77
+            // 
+            this.barItem77.CategoryIndex = 6;
+            this.barItem77.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem77.ID = "Start Debugging";
+            this.barItem77.ImageIndex = 80;
+            this.barItem77.ImageList = this.imageList1;
+            this.barItem77.Text = "Start Debugging";
+            // 
+            // barItem78
+            // 
+            this.barItem78.CategoryIndex = 6;
+            this.barItem78.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem78.ID = "Start without Debugging";
+            this.barItem78.ImageIndex = 81;
+            this.barItem78.ImageList = this.imageList1;
+            this.barItem78.Text = "Start without Debugging";
+            // 
+            // barItem79
+            // 
+            this.barItem79.CategoryIndex = 6;
+            this.barItem79.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem79.ID = "Attach to Process";
+            this.barItem79.ImageIndex = 74;
+            this.barItem79.ImageList = this.imageList1;
+            this.barItem79.Text = "Attach to Process";
+            // 
+            // barItem80
+            // 
+            this.barItem80.CategoryIndex = 6;
+            this.barItem80.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem80.ID = "Exceptions";
+            this.barItem80.Text = "Exceptions";
+            // 
+            // barItem81
+            // 
+            this.barItem81.CategoryIndex = 6;
+            this.barItem81.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem81.ID = "Step Into";
+            this.barItem81.ImageIndex = 82;
+            this.barItem81.ImageList = this.imageList1;
+            this.barItem81.Text = "Step Into";
+            // 
+            // barItem82
+            // 
+            this.barItem82.CategoryIndex = 6;
+            this.barItem82.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem82.ID = "Step Over";
+            this.barItem82.ImageIndex = 83;
+            this.barItem82.ImageList = this.imageList1;
+            this.barItem82.Text = "Step Over";
+            // 
+            // parentBarItem4
+            // 
+            this.parentBarItem4.CategoryIndex = 8;
+            this.parentBarItem4.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.parentBarItem4.ID = "Deployment";
+            this.parentBarItem4.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                   {
+                                                       this.barItem22,
+                                                       this.barItem23,
+                                                       this.barItem48
+                                                   });
+            this.parentBarItem4.Text = "Deployment";
+            // 
+            // barItem22
+            // 
+            this.barItem22.CategoryIndex = 8;
+            this.barItem22.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem22.ID = "Update OpcDa Namespace";
+            this.barItem22.Text = "Update OpcDa Namespace";
+            // 
+            // barItem23
+            // 
+            this.barItem23.CategoryIndex = 8;
+            this.barItem23.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem23.ID = "Select Server Name";
+            this.barItem23.Text = "Select Server Name";
+            // 
+            // barItem48
+            // 
+            this.barItem48.CategoryIndex = 8;
+            this.barItem48.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem48.ID = "Download Project";
+            this.barItem48.Text = "Download Project";
+            // 
+            // windowParentBarItem
+            // 
+            this.windowParentBarItem.CategoryIndex = 8;
+            this.windowParentBarItem.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.windowParentBarItem.ID = "Windows_1";
+            this.windowParentBarItem.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                        {
+                                                            this.barItem86,
+                                                            this.barItem88,
+                                                            this.barItem89,
+                                                            this.barItem90,
+                                                            this.barItem91,
+                                                            this.barItem92
+                                                        });
+            this.windowParentBarItem.MergeOrder = 8;
+            this.windowParentBarItem.SeparatorIndices.AddRange(new int[]
+                                                                   {
+                                                                       1,
+                                                                       5
+                                                                   });
+            this.windowParentBarItem.Text = "&Windows";
+            // 
+            // barItem86
+            // 
+            this.barItem86.CategoryIndex = 9;
+            this.barItem86.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem86.ID = "Cascade";
+            this.barItem86.ImageIndex = 50;
+            this.barItem86.ImageList = this.imageList1;
+            this.barItem86.Text = "Cascade";
+            this.barItem86.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // barItem88
+            // 
+            this.barItem88.CategoryIndex = 8;
+            this.barItem88.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem88.ID = "NewHorizontalTabGroup";
+            this.barItem88.Text = "New Horizontal TabGroup";
+            this.barItem88.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // barItem89
+            // 
+            this.barItem89.CategoryIndex = 8;
+            this.barItem89.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem89.ID = "NewVerticalTabGroup";
+            this.barItem89.Text = "New Vertical TabGroup";
+            this.barItem89.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // barItem90
+            // 
+            this.barItem90.CategoryIndex = 9;
+            this.barItem90.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem90.ID = "Tile Horizontal";
+            this.barItem90.ImageIndex = 53;
+            this.barItem90.ImageList = this.imageList1;
+            this.barItem90.Text = "Tile Horizontal";
+            this.barItem90.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // barItem91
+            // 
+            this.barItem91.CategoryIndex = 9;
+            this.barItem91.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem91.ID = "TileVertical";
+            this.barItem91.ImageIndex = 88;
+            this.barItem91.ImageList = this.imageList1;
+            this.barItem91.Text = "Tile Vertical";
+            this.barItem91.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // barItem92
+            // 
+            this.barItem92.CategoryIndex = 9;
+            this.barItem92.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem92.ID = "CloseAllWindows";
+            this.barItem92.ImageIndex = 84;
+            this.barItem92.ImageList = this.imageList1;
+            this.barItem92.Text = "Close All Windows";
+            this.barItem92.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // parentBarItem5
+            // 
+            this.parentBarItem5.CategoryIndex = 10;
+            this.parentBarItem5.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.parentBarItem5.ID = "Source Control";
+            this.parentBarItem5.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                   {
+                                                       this.barItem49,
+                                                       this.barItem51,
+                                                       this.barItem50
+                                                   });
+            this.parentBarItem5.Text = "Source Control";
+            // 
+            // barItem49
+            // 
+            this.barItem49.CategoryIndex = 10;
+            this.barItem49.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem49.ID = "Bind Project to a New Server";
+            this.barItem49.Text = "Bind Project to a New Server";
+            // 
+            // barItem51
+            // 
+            this.barItem51.CategoryIndex = 10;
+            this.barItem51.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem51.ID = "Remove Project from Server";
+            this.barItem51.Text = "Remove Project from Server";
+            // 
+            // barItem50
+            // 
+            this.barItem50.CategoryIndex = 10;
+            this.barItem50.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem50.ID = "Permanently Remove from Server";
+            this.barItem50.Text = "Permanently Remove from Server";
+            // 
+            // parentBarItem9
+            // 
+            this.parentBarItem9.CategoryIndex = 9;
+            this.parentBarItem9.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.parentBarItem9.ID = "Help";
+            this.parentBarItem9.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                   {
+                                                       this.barItem14
+                                                   });
+            this.parentBarItem9.MergeOrder = 9;
+            this.parentBarItem9.Text = "&Help";
+            // 
+            // barItem14
+            // 
+            this.barItem14.CategoryIndex = 11;
+            this.barItem14.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem14.ID = "About Syncfusion";
+            this.barItem14.ImageIndex = 45;
+            this.barItem14.ImageList = this.imageList1;
+            this.barItem14.Text = "About";
+            this.barItem14.Click += new System.EventHandler(this.barItem14_Click);
+            // 
+            // VisualStylesParentBarItem
+            // 
+            this.VisualStylesParentBarItem.CategoryIndex = 12;
+            this.VisualStylesParentBarItem.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.VisualStylesParentBarItem.ID = "Styles";
+            this.VisualStylesParentBarItem.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                              {
+                                                                  this.barItem24,
+                                                                  this.barItem25,
+                                                                  this.Office2007ParentBarItem
+                                                              });
+            this.VisualStylesParentBarItem.MergeOrder = 10;
+            this.VisualStylesParentBarItem.Text = "&Visual Styles";
+            // 
+            // barItem24
+            // 
+            this.barItem24.CategoryIndex = 12;
+            this.barItem24.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem24.ID = "Default";
+            this.barItem24.Text = "Default (VS 2005)";
+            this.barItem24.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // barItem25
+            // 
+            this.barItem25.CategoryIndex = 12;
+            this.barItem25.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem25.ID = "Office2003";
+            this.barItem25.Text = "Office 2003";
+            this.barItem25.Click += new System.EventHandler(this.OnBarItemClick);
+            // 
+            // Office2007ParentBarItem
+            // 
+            this.Office2007ParentBarItem.CategoryIndex = 12;
+            this.Office2007ParentBarItem.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.Office2007ParentBarItem.ID = "Office2007Theme";
+            this.Office2007ParentBarItem.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                            {
+                                                                this.barItem26,
+                                                                this.barItem87,
+                                                                this.barItem93
+                                                            });
+            this.Office2007ParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+            this.Office2007ParentBarItem.Text = "Office2007Theme";
+            // 
+            // barItem26
+            // 
+            this.barItem26.CategoryIndex = 12;
+            this.barItem26.Checked = true;
+            this.barItem26.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem26.ID = "Blue";
+            this.barItem26.Text = "Blue";
+            this.barItem26.Click += new System.EventHandler(this.OnOfficeThemeSelected);
+            // 
+            // barItem87
+            // 
+            this.barItem87.CategoryIndex = 12;
+            this.barItem87.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem87.ID = "Black";
+            this.barItem87.Text = "Black";
+            this.barItem87.Click += new System.EventHandler(this.OnOfficeThemeSelected);
+            // 
+            // barItem93
+            // 
+            this.barItem93.CategoryIndex = 12;
+            this.barItem93.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem93.ID = "Silver";
+            this.barItem93.Text = "Silver";
+            this.barItem93.Click += new System.EventHandler(this.OnOfficeThemeSelected);
+            // 
+            // mainToolBar
+            // 
+            this.mainToolBar.BarName = "File";
+            this.mainToolBar.BarStyle =
+                ((Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle)
+                 ((((Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.AllowQuickCustomizing |
+                     Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.RotateWhenVertical)
+                    | Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.Visible)
+                   | Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.DrawDragBorder)));
+            this.mainToolBar.Caption = "MainToolBar";
+            this.mainToolBar.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                {
+                                                    this.barItemNewToolbar,
+                                                    this.parentBarItem2,
+                                                    this.barItem3,
+                                                    this.barItem4,
+                                                    this.barItem52,
+                                                    this.barItem53,
+                                                    this.barItem54,
+                                                    this.barItem55,
+                                                    this.barItem56,
+                                                    this.barItem57,
+                                                    this.barItem60,
+                                                    this.barItem61
+                                                });
+            this.mainToolBar.Manager = this.mainFrameBarManager1;
+            this.mainToolBar.SeparatorIndices.AddRange(new int[]
+                                                           {
+                                                               4,
+                                                               8,
+                                                               10
+                                                           });
+            // 
+            // bar2
+            // 
+            this.bar2.BarName = "Debug";
+            this.bar2.Caption = "debugToolBar";
+            this.bar2.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                         {
+                                             this.barItem77,
+                                             this.comboBoxBarItem1,
+                                             this.comboBoxBarItem2
+                                         });
+            this.bar2.Manager = this.mainFrameBarManager1;
+            this.bar2.MenuItemMergeOrder = 5;
+            this.bar2.SeparatorIndices.AddRange(new int[]
+                                                    {
+                                                        0
+                                                    });
+            // 
+            // comboBoxBarItem1
+            // 
+            this.comboBoxBarItem1.CategoryIndex = 6;
+            this.comboBoxBarItem1.ChoiceList.AddRange(new string[]
+                                                          {
+                                                              "Debug",
+                                                              "Release",
+                                                              "Configuration Manager.."
+                                                          });
+            this.comboBoxBarItem1.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.comboBoxBarItem1.ID = "debugCombo";
+            this.comboBoxBarItem1.ImageIndex = 18;
+            this.comboBoxBarItem1.ImageList = this.imageList1;
+            this.comboBoxBarItem1.MinWidth = 70;
+            this.comboBoxBarItem1.PaintStyle = Syncfusion.Windows.Forms.Tools.XPMenus.PaintStyle.ImageAndText;
+            this.comboBoxBarItem1.TextBoxValue = "Debug";
+            // 
+            // comboBoxBarItem2
+            // 
+            this.comboBoxBarItem2.CategoryIndex = 6;
+            this.comboBoxBarItem2.ChoiceList.AddRange(new string[]
+                                                          {
+                                                              "AnyCPU",
+                                                              "Configuration Manager.."
+                                                          });
+            this.comboBoxBarItem2.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.comboBoxBarItem2.ID = "_1";
+            this.comboBoxBarItem2.MinWidth = 100;
+            this.comboBoxBarItem2.TextBoxValue = "AnyCPU";
+            // 
+            // imageList2
+            // 
+            this.imageList2.ImageStream =
+                ((System.Windows.Forms.ImageListStreamer) (resources.GetObject("imageList2.ImageStream")));
+            this.imageList2.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList2.Images.SetKeyName(0, "");
+            this.imageList2.Images.SetKeyName(1, "");
+            this.imageList2.Images.SetKeyName(2, "");
+            // 
+            // dockingImageList
+            // 
+            this.dockingImageList.ImageStream =
+                ((System.Windows.Forms.ImageListStreamer) (resources.GetObject("dockingImageList.ImageStream")));
+            this.dockingImageList.TransparentColor = System.Drawing.Color.Transparent;
+            this.dockingImageList.Images.SetKeyName(0, "");
+            this.dockingImageList.Images.SetKeyName(1, "");
+            this.dockingImageList.Images.SetKeyName(2, "");
+            this.dockingImageList.Images.SetKeyName(3, "");
+            this.dockingImageList.Images.SetKeyName(4, "");
+            this.dockingImageList.Images.SetKeyName(5, "");
+            this.dockingImageList.Images.SetKeyName(6, "");
+            this.dockingImageList.Images.SetKeyName(7, "");
+            this.dockingImageList.Images.SetKeyName(8, "");
+            this.dockingImageList.Images.SetKeyName(9, "");
+            this.dockingImageList.Images.SetKeyName(10, "");
+            this.dockingImageList.Images.SetKeyName(11, "");
+            this.dockingImageList.Images.SetKeyName(12, "");
+            this.dockingImageList.Images.SetKeyName(13, "");
+            this.dockingImageList.Images.SetKeyName(14, "");
+            this.dockingImageList.Images.SetKeyName(15, "");
+            this.dockingImageList.Images.SetKeyName(16, "");
+            this.dockingImageList.Images.SetKeyName(17, "");
+            this.dockingImageList.Images.SetKeyName(18, "");
+            this.dockingImageList.Images.SetKeyName(19, "");
+            this.dockingImageList.Images.SetKeyName(20, "");
+            this.dockingImageList.Images.SetKeyName(21, "");
+            this.dockingImageList.Images.SetKeyName(22, "");
+            this.dockingImageList.Images.SetKeyName(23, "");
+            this.dockingImageList.Images.SetKeyName(24, "");
+            this.dockingImageList.Images.SetKeyName(25, "");
+            this.dockingImageList.Images.SetKeyName(26, "");
+            this.dockingImageList.Images.SetKeyName(27, "");
+            this.dockingImageList.Images.SetKeyName(28, "");
+            this.dockingImageList.Images.SetKeyName(29, "");
+            this.dockingImageList.Images.SetKeyName(30, "");
+            this.dockingImageList.Images.SetKeyName(31, "");
+            this.dockingImageList.Images.SetKeyName(32, "");
+            this.dockingImageList.Images.SetKeyName(33, "");
+            this.dockingImageList.Images.SetKeyName(34, "");
+            this.dockingImageList.Images.SetKeyName(35, "");
+            this.dockingImageList.Images.SetKeyName(36, "");
+            this.dockingImageList.Images.SetKeyName(37, "");
+            this.dockingImageList.Images.SetKeyName(38, "");
+            this.dockingImageList.Images.SetKeyName(39, "");
+            this.dockingImageList.Images.SetKeyName(40, "");
+            this.dockingImageList.Images.SetKeyName(41, "");
+            this.dockingImageList.Images.SetKeyName(42, "");
+            this.dockingImageList.Images.SetKeyName(43, "");
+            this.dockingImageList.Images.SetKeyName(44, "");
+            this.dockingImageList.Images.SetKeyName(45, "");
+            this.dockingImageList.Images.SetKeyName(46, "");
+            this.dockingImageList.Images.SetKeyName(47, "");
+            this.dockingImageList.Images.SetKeyName(48, "");
+            this.dockingImageList.Images.SetKeyName(49, "");
+            this.dockingImageList.Images.SetKeyName(50, "");
+            this.dockingImageList.Images.SetKeyName(51, "");
+            this.dockingImageList.Images.SetKeyName(52, "");
+            this.dockingImageList.Images.SetKeyName(53, "");
+            this.dockingImageList.Images.SetKeyName(54, "");
+            this.dockingImageList.Images.SetKeyName(55, "");
+            this.dockingImageList.Images.SetKeyName(56, "");
+            this.dockingImageList.Images.SetKeyName(57, "");
+            this.dockingImageList.Images.SetKeyName(58, "");
+            this.dockingImageList.Images.SetKeyName(59, "");
+            this.dockingImageList.Images.SetKeyName(60, "");
+            this.dockingImageList.Images.SetKeyName(61, "");
+            this.dockingImageList.Images.SetKeyName(62, "");
+            this.dockingImageList.Images.SetKeyName(63, "");
+            this.dockingImageList.Images.SetKeyName(64, "");
+            this.dockingImageList.Images.SetKeyName(65, "");
+            this.dockingImageList.Images.SetKeyName(66, "");
+            this.dockingImageList.Images.SetKeyName(67, "");
+            this.dockingImageList.Images.SetKeyName(68, "");
+            this.dockingImageList.Images.SetKeyName(69, "");
+            this.dockingImageList.Images.SetKeyName(70, "");
+            this.dockingImageList.Images.SetKeyName(71, "");
+            this.dockingImageList.Images.SetKeyName(72, "");
+            this.dockingImageList.Images.SetKeyName(73, "");
+            this.dockingImageList.Images.SetKeyName(74, "");
+            this.dockingImageList.Images.SetKeyName(75, "");
+            this.dockingImageList.Images.SetKeyName(76, "");
+            this.dockingImageList.Images.SetKeyName(77, "");
+            this.dockingImageList.Images.SetKeyName(78, "");
+            // 
+            // barItem27
+            // 
+            this.barItem27.CategoryIndex = 4;
+            this.barItem27.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem27.ID = "Quick Find";
+            this.barItem27.Shortcut = System.Windows.Forms.Shortcut.CtrlF;
+            this.barItem27.Text = "Quick Find";
+            // 
+            // barItem28
+            // 
+            this.barItem28.CategoryIndex = 4;
+            this.barItem28.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem28.ID = "Quick Replace";
+            this.barItem28.Shortcut = System.Windows.Forms.Shortcut.CtrlH;
+            this.barItem28.Text = "Quick Replace";
+            // 
+            // barItem29
+            // 
+            this.barItem29.CategoryIndex = 4;
+            this.barItem29.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem29.ID = "Find in Files";
+            this.barItem29.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftF;
+            this.barItem29.Text = "Find in Files";
+            // 
+            // barItem30
+            // 
+            this.barItem30.CategoryIndex = 4;
+            this.barItem30.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem30.ID = "Replace in Files";
+            this.barItem30.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftH;
+            this.barItem30.Text = "Replace in Files";
+            // 
+            // barItem31
+            // 
+            this.barItem31.CategoryIndex = 4;
+            this.barItem31.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem31.ID = "Find Symbol";
+            this.barItem31.Shortcut = System.Windows.Forms.Shortcut.AltF12;
+            this.barItem31.Text = "Find Symbol";
+            // 
+            // barItem32
+            // 
+            this.barItem32.CategoryIndex = 5;
+            this.barItem32.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem32.ID = "Toggle Bookmark";
+            this.barItem32.Text = "Toggle Bookmark";
+            // 
+            // barItem33
+            // 
+            this.barItem33.CategoryIndex = 5;
+            this.barItem33.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem33.ID = "Enable Bookmark";
+            this.barItem33.Text = "Enable All Bookmarks";
+            // 
+            // barItem34
+            // 
+            this.barItem34.CategoryIndex = 5;
+            this.barItem34.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem34.ID = "Enable Bookmark_1";
+            this.barItem34.Text = "Enable Bookmark";
+            // 
+            // barItem35
+            // 
+            this.barItem35.CategoryIndex = 5;
+            this.barItem35.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem35.ID = "Previous Bookmark";
+            this.barItem35.Text = "Previous Bookmark";
+            // 
+            // barItem36
+            // 
+            this.barItem36.CategoryIndex = 5;
+            this.barItem36.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem36.ID = "Next Bookmark";
+            this.barItem36.Text = "Next Bookmark";
+            // 
+            // barItem37
+            // 
+            this.barItem37.CategoryIndex = 5;
+            this.barItem37.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem37.ID = "Clear Bookmarks";
+            this.barItem37.Text = "Clear Bookmarks";
+            // 
+            // barItem38
+            // 
+            this.barItem38.CategoryIndex = 5;
+            this.barItem38.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem38.ID = "Previous Bookmark in Folder";
+            this.barItem38.Text = "Previous Bookmark in Folder";
+            // 
+            // barItem39
+            // 
+            this.barItem39.CategoryIndex = 5;
+            this.barItem39.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem39.ID = "Next Bookmark in Folder";
+            this.barItem39.Text = "Next Bookmark in Folder";
+            // 
+            // barItem40
+            // 
+            this.barItem40.CategoryIndex = 5;
+            this.barItem40.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem40.ID = "Previous Bookmark in Document";
+            this.barItem40.Text = "Previous Bookmark in Document";
+            // 
+            // barItem41
+            // 
+            this.barItem41.CategoryIndex = 5;
+            this.barItem41.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem41.ID = "Next Bookmark in Document";
+            this.barItem41.Text = "Next Bookmark in Document";
+            // 
+            // barItem42
+            // 
+            this.barItem42.CategoryIndex = 5;
+            this.barItem42.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem42.ID = "Clear Bookmarks in Document";
+            this.barItem42.Text = "Clear Bookmarks in Document";
+            // 
+            // splashControl1
+            // 
+            this.splashControl1.AutoMode = false;
+            this.splashControl1.CustomSplashPanel = this.splashPanel1;
+            this.splashControl1.HideHostForm = true;
+            this.splashControl1.HostForm = this;
+            this.splashControl1.UseCustomSplashPanel = true;
+            // 
+            // splashPanel1
+            // 
+            this.splashPanel1.BackgroundColor =
+                new Syncfusion.Drawing.BrushInfo(Syncfusion.Drawing.GradientStyle.Vertical,
+                                                 System.Drawing.SystemColors.Highlight,
+                                                 System.Drawing.SystemColors.HighlightText);
+            this.splashPanel1.BackgroundImage =
+                ((System.Drawing.Image) (resources.GetObject("splashPanel1.BackgroundImage")));
+            this.splashPanel1.BorderType = Syncfusion.Windows.Forms.Tools.SplashBorderType.None;
+            this.splashPanel1.Controls.Add(this.outputWindowView1);
+            this.splashPanel1.DiscreetLocation = new System.Drawing.Point(0, 0);
+            this.splashPanel1.Location = new System.Drawing.Point(1004, 154);
+            this.splashPanel1.Name = "splashPanel1";
+            this.splashPanel1.Size = new System.Drawing.Size(430, 230);
+            this.splashPanel1.TabIndex = 25;
+            this.splashPanel1.Text = "splashPanel1";
+            // 
+            // parentBarItem7
+            // 
+            this.parentBarItem7.CategoryIndex = 2;
+            this.parentBarItem7.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.parentBarItem7.ID = "Edit";
+            this.parentBarItem7.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                                   {
+                                                       this.barItem60,
+                                                       this.barItem61,
+                                                       this.barItem52,
+                                                       this.barItem53,
+                                                       this.barItem54,
+                                                       this.barItem55,
+                                                       this.barItem56,
+                                                       this.barItem57,
+                                                       this.barItem58,
+                                                       this.barItem59
+                                                   });
+            this.parentBarItem7.SeparatorIndices.AddRange(new int[]
+                                                              {
+                                                                  2,
+                                                                  6,
+                                                                  9
+                                                              });
+            this.parentBarItem7.Text = "&Edit";
+            // 
+            // barItem52
+            // 
+            this.barItem52.CategoryIndex = 2;
+            this.barItem52.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem52.ID = "Cut";
+            this.barItem52.Shortcut = System.Windows.Forms.Shortcut.CtrlX;
+            this.barItem52.Text = "Cut";
+            // 
+            // barItem53
+            // 
+            this.barItem53.CategoryIndex = 2;
+            this.barItem53.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem53.ID = "Copy";
+            this.barItem53.Shortcut = System.Windows.Forms.Shortcut.CtrlC;
+            this.barItem53.Text = "Copy";
+            // 
+            // barItem54
+            // 
+            this.barItem54.CategoryIndex = 2;
+            this.barItem54.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem54.ID = "Paste";
+            this.barItem54.Shortcut = System.Windows.Forms.Shortcut.CtrlV;
+            this.barItem54.Text = "Paste";
+            // 
+            // barItem55
+            // 
+            this.barItem55.CategoryIndex = 2;
+            this.barItem55.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem55.ID = "Delete";
+            this.barItem55.Text = "Delete";
+            // 
+            // barItem56
+            // 
+            this.barItem56.CategoryIndex = 2;
+            this.barItem56.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem56.ID = "Find";
+            this.barItem56.Shortcut = System.Windows.Forms.Shortcut.CtrlF;
+            this.barItem56.Text = "Find";
+            // 
+            // barItem57
+            // 
+            this.barItem57.CategoryIndex = 2;
+            this.barItem57.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem57.ID = "Find Next";
+            this.barItem57.Shortcut = System.Windows.Forms.Shortcut.F3;
+            this.barItem57.Text = "Find Next";
+            // 
+            // barItem58
+            // 
+            this.barItem58.CategoryIndex = 2;
+            this.barItem58.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem58.ID = "Replace";
+            this.barItem58.Shortcut = System.Windows.Forms.Shortcut.CtrlH;
+            this.barItem58.Text = "Replace";
+            // 
+            // barItem59
+            // 
+            this.barItem59.CategoryIndex = 2;
+            this.barItem59.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem59.ID = "Select All";
+            this.barItem59.Shortcut = System.Windows.Forms.Shortcut.CtrlA;
+            this.barItem59.Text = "Select All";
+            // 
+            // barItem60
+            // 
+            this.barItem60.CategoryIndex = 2;
+            this.barItem60.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem60.ID = "Undo";
+            this.barItem60.Shortcut = System.Windows.Forms.Shortcut.CtrlZ;
+            this.barItem60.Text = "&Undo";
+            // 
+            // barItem61
+            // 
+            this.barItem61.CategoryIndex = 2;
+            this.barItem61.CustomTextFont =
+                new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular,
+                                        System.Drawing.GraphicsUnit.Point, ((byte) (0)));
+            this.barItem61.ID = "Redo";
+            this.barItem61.Shortcut = System.Windows.Forms.Shortcut.CtrlY;
+            this.barItem61.Text = "&Redo";
+            // 
+            // bar1
+            // 
+            this.bar1.BarName = "ViewToolbar";
+            this.bar1.Caption = "ViewToolbar";
+            this.bar1.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[]
+                                         {
+                                             this.barItem5,
+                                             this.barItem6,
+                                             this.barItem7,
+                                             this.barItem12,
+                                             this.barItem13,
+                                             this.barItem15,
+                                             this.barItem16,
+                                             this.barItem17
+                                         });
+            this.bar1.Manager = this.mainFrameBarManager1;
+            // 
+            // NewMainForm
+            // 
+            this.AutoScaleBaseSize = new System.Drawing.Size(5, 13);
+            this.ClientSize = new System.Drawing.Size(1016, 734);
+            this.Controls.Add(this.splashPanel1);
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.Icon = ((System.Drawing.Icon) (resources.GetObject("$this.Icon")));
+            this.IsMdiContainer = true;
+            this.Name = "NewMainForm";
+            this.Text = "Engineering Workstation IDE";
+            this.Load += new System.EventHandler(this.VSDemoMainForm_Load);
+            this.Closing += new System.ComponentModel.CancelEventHandler(this.VSDemoMainForm_Closing);
+            ((System.ComponentModel.ISupportInitialize) (this.dockingManager1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize) (this.mainFrameBarManager1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize) (this.comboBoxBarItem1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize) (this.comboBoxBarItem2)).EndInit();
+            this.splashPanel1.ResumeLayout(false);
+            this.ResumeLayout(false);
+        }
+
+        #endregion
+

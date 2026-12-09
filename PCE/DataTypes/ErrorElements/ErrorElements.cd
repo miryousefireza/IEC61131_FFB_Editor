@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.ErrorElementBase" Collapsed="true">
+    <Position X="18" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAgAAAAABAAAAAAAAAAAAAAAAAAAEAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\ErrorElementBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.DeviceErrorElement" Collapsed="true">
+    <Position X="6.25" Y="2.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAAAAAAkAEABAAAAAAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>DataTypes\ErrorElements\DeviceErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.VariableErrorElement" Collapsed="true">
+    <Position X="18.75" Y="5.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAABAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\VariableErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.EditorErrorElementBase" Collapsed="true">
+    <Position X="18" Y="2.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAAAgAAAAAAAAAAAAAAAEAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\EditorErrorElementBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.ErrorDoubleClickedArgs" Collapsed="true">
+    <Position X="32.25" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAQAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\ErrorDoubleClickedArgs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.ErrorElementCollection" Collapsed="true">
+    <Position X="34" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAEAAAAAAAgAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\ErrorElementCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.FBDErrorElement" Collapsed="true">
+    <Position X="21.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAABAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\FBDErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.FBDExecutionErrorElement" Collapsed="true">
+    <Position X="21.25" Y="6.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\FBDErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.GeneralErrorElement" Collapsed="true">
+    <Position X="14" Y="3.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\GeneralErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.GraphicalErrorElement" Collapsed="true">
+    <Position X="21.75" Y="3.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\GraphicalErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.GraphicalWarningElement" Collapsed="true">
+    <Position X="8.75" Y="3.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\GraphicalWarningElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.HmiConnectivityErrorElement" Collapsed="true">
+    <Position X="24" Y="5.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAQAAgAAABAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\HmiConnectivityErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.LadderErrorElement" Collapsed="true">
+    <Position X="27" Y="5.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAABAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\LadderErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.OccurErrorArgs" Collapsed="true">
+    <Position X="32.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAAAAAAAQAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\OccurErrorArgs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.ScheduleErrorElement" Collapsed="true">
+    <Position X="29.5" Y="2.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAAAAAAgAAABIAAAAAAAAACAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\ScheduleErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.SFCErrorElement" Collapsed="true">
+    <Position X="16.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAABAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\SFCErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.TextualEditorElement" Collapsed="true">
+    <Position X="34" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEEAgAgAAAAAAAAAAAEQAAAACAAAAAAAAAABQoAQA=</HashCode>
+      <FileName>DataTypes\ErrorElements\TextualErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.ErrorElements.TextualErrorElement" Collapsed="true">
+    <Position X="11.5" Y="3.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAAAgAAAAAAAAAAAIAAAAAAQAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\TextualErrorElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="DXS.PCE.DataTypes.ErrorElements.ErrorWarningTypeEnum" Collapsed="true">
+    <Position X="32.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAAABAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\ErrorElementBase.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Delegate Name="DXS.PCE.DataTypes.ErrorElements.OccurError" Collapsed="true">
+    <Position X="32.25" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DataTypes\ErrorElements\ErrorDoubleClickedArgs.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

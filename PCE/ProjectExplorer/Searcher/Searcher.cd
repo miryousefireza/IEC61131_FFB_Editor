@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.ProjectExplorer.Searcher.SearchedBlockInstanceItem" Collapsed="true">
+    <Position X="8.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAQAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Searcher\SearchedBlockInstanceItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Searcher.SearchedFBDNonBlockElelemntItem" Collapsed="true">
+    <Position X="13.5" Y="4.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAAAIAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Searcher\SearchedFBDNonBlockElelemntItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Searcher.SearchedProjectItem" Collapsed="true">
+    <Position X="7.5" Y="2.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAAAACACAAIAAAAAAAQAACgCAAAIAgAEAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Searcher\SearchedProjectItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Searcher.SearchedSFCElementItem" Collapsed="true">
+    <Position X="10.5" Y="4.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAQAAAAsAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Searcher\SearchedSFCElementItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Searcher.SearchedPinItem" Collapsed="true">
+    <Position X="5.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAAAAAAoAAAAAAAAAAAAAAABAAAAAAEAAA=</HashCode>
+      <FileName>ProjectExplorer\Searcher\SearchedPinItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Searcher.SearchedPinUsageItem" Collapsed="true">
+    <Position X="2.25" Y="4.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAoAAEAAAAAAAAAIAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Searcher\SearchedPinUsageItem.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

@@ -1,0 +1,50 @@
+<HmiAuthOperation>
+  <Group Name="Operations.Run.Switch" Icon="0">
+    <Operation Name="Load" Icon="1" />
+    <Operation Name="Back" Icon="1" />
+    <Operation Name="Forward" Icon="1" />
+    <Operation Name="Faceplate" Icon="1" />
+    <Operation Name="Close" Icon="1" />
+    <Operation Name="RunApplication" Icon="1" />
+    <Operation Name="HideLayer" Icon="1" />
+    <Operation Name="ShowLayer" Icon="1" />
+    <Operation Name="WriteValue" Icon="1" />
+    <Operation Name="RunScript" Icon="1" />
+    <Operation Name="HornOff" Icon="1" />
+  </Group>
+  <Group Name="Operations.Run.GroupSwitch" Icon="0">
+    <Operation Name="WriteValue" Icon="1" />
+  </Group>
+  <Group Name="Operations.Run.DataEntry" Icon="0">
+    <Operation Name="Slider" Icon="1" />
+    <Operation Name="Dialer" Icon="1" />
+    <Operation Name="Text" Icon="1" />
+  </Group>
+  <Group Name="Operations.Run.Toolbar" Icon="0">
+    <Operation Name="OpenProject" Icon="1" />
+    <Operation Name="PreviousPage" Icon="1" />
+    <Operation Name="NextPage" Icon="1" />
+    <Operation Name="CloseApplication" Icon="1" />
+    <Operation Name="Home" Icon="1" />
+    <Operation Name="Refresh" Icon="1" />
+    <Operation Name="Print" Icon="1" />
+    <Operation Name="ZoomToFit" Icon="1" />
+    <Operation Name="ZoomIn" Icon="1" />
+    <Operation Name="ZoomOut" Icon="1" />
+    <Operation Name="Zoom" Icon="1" />
+    <Operation Name="OpenEventLog" Icon="1" />
+    <Operation Name="ViewDesign" Icon="1" />
+    <Operation Name="NodeMonitoring" Icon="1" />
+    <Operation Name="Deployment" Icon="1" />
+    <Operation Name="Logoff" Icon="1" />
+    <Operation Name="Reports" Icon="1" />
+  </Group>
+  <Group Name="Operations.Run.Alarm" Icon="0">
+    <Operation Name="Acknowledge" Icon="1" />
+  </Group>
+  <Group Name="Operations.Run.HPIItems" Icon="0">
+    <Operation Name="Page" Icon="1" />
+    <Operation Name="Script" Icon="1" />
+    <Operation Name="DataServerNode" Icon="1" />
+  </Group>
+</HmiAuthOperation>

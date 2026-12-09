@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.FFB.SFC.SFC" Collapsed="true">
+    <Position X="14.75" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>KghABBhEAQQAAiiOCQCSiAQRAKCYgAAkAQoASABAARE=</HashCode>
+      <FileName>FFB\SFC\SFC.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCElement" Collapsed="true">
+    <Position X="12.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gkZACoyEwYhGXyJamRC5UBQBDAKcwKAmAQQBSATsERA=</HashCode>
+      <FileName>FFB\SFC\SFCElement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFCLD.SFCLDElement" Collapsed="true">
+    <Position X="12.5" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>YmJATDAgzIRAGwTAQxOdktwCAQCYgEElCDqDYgAEgDI=</HashCode>
+      <FileName>FFB\SFCLD\SFCLDElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCLoop" Collapsed="true">
+    <Position X="19.25" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAgEAAAAAiAACQAAAAAAAAAAAAAAAQQACAAAAQA=</HashCode>
+      <FileName>FFB\SFC\SFCLoop.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCJump" Collapsed="true">
+    <Position X="10.25" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAgEAAAAAiAACQAAAAAAAAAAEAAEgAQCCEAAgQA=</HashCode>
+      <FileName>FFB\SFC\SFCJump.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCMacroStep" Collapsed="true">
+    <Position X="21.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEBAAAgEAAAAAiAECAAIBAQAAAAAQAAAAAQASAAAAQA=</HashCode>
+      <FileName>FFB\SFC\SFCMacroStep.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCOR" Collapsed="true">
+    <Position X="12.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAgEAAAAAiAACQAAAAAAAAAIQAAAAQABCAAAAQA=</HashCode>
+      <FileName>FFB\SFC\SFCOR.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCORBranch" Collapsed="true">
+    <Position X="5.75" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAACAACAAAAAAAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>FFB\SFC\SFCORBranch.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCBranch" Collapsed="true">
+    <Position X="7" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAgEAAAAAwAACQAAEAAAAAAAQAAAAQYBCAAAAQA=</HashCode>
+      <FileName>FFB\SFC\SFCBranch.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCStep" Collapsed="true">
+    <Position X="1.25" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAgEAABAAigGWQAAAgQCQAAEAAAAABYBSAQNIQA=</HashCode>
+      <FileName>FFB\SFC\SFCStep.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCActivable" Collapsed="true">
+    <Position X="1.25" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQBAAAAAAAAAAAAAAAAAEQAIAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\SFC\SFCActivable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCANDBranch" Collapsed="true">
+    <Position X="8" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAACAACAAAAAAAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>FFB\SFC\SFCANDBranch.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCComment" Collapsed="true">
+    <Position X="17" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAgEAAAAAiAACAAAAAAAAAAAAAAAAAAACAAAAQA=</HashCode>
+      <FileName>FFB\SFC\SFCComment.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCAND" Collapsed="true">
+    <Position X="3.5" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAgEAAAAAiAACQQAAAAAAAAAQAAAAQABCAAAAQA=</HashCode>
+      <FileName>FFB\SFC\SFCAND.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.SFC.SFCTransitionBlock" Collapsed="true">
+    <Position X="23.75" Y="4" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AABEAAgEEADABgieCAAAAAQAIBAMAkQQIAVEaCAEAQA=</HashCode>
+      <FileName>FFB\SFC\SFCTransitionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

@@ -1,0 +1,35 @@
+
+
+&spi1 {
+	pinctrl-0 = <&spi1_sck_pg11 &spi1_miso_pg9 &spi1_mosi_pd7>;
+	pinctrl-names = "default";
+	status = "okay";
+	cs-gpios = <&gpiog 10 GPIO_ACTIVE_LOW>;
+
+	lan8651:lan865x_spi1@0 {
+				compatible = "microchip,lan865x";
+				reg = <0x0>;
+				spi-max-frequency = <DT_FREQ_M(25)>;
+				int-gpios = <&gpiog 6 GPIO_ACTIVE_LOW>;
+				rst-gpios = <&gpiog 7 GPIO_ACTIVE_LOW>;
+				status = "okay";
+				local-mac-address = [ CA 2F B7 10 23 78];
+				lan865x_mdio: lan865x_mdio {
+					compatible = "microchip,lan865x-mdio";
+					status = "okay";
+					#address-cells = <1>;
+					#size-cells = <0>;
+					ethernet-phy@0 {
+						compatible = "microchip,t1s-phy";
+						reg = <0x0>;
+						plca-enable;
+						plca-node-id = <0>;
+						plca-node-count = <8>;
+						plca-burst-count = <0>;
+						plca-burst-timer = <0x80>;
+						plca-to-timer = <0x20>;
+						status = "okay";
+					};
+				};
+			};
+};

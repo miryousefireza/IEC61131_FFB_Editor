@@ -1,0 +1,791 @@
+
+/*
+ * Copyright (c) 2017 Linaro Limited
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <st/h7/stm32h753Xi.dtsi>
+#include <st/h7/stm32h753bitx-pinctrl.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	model = "Farineh h753";
+	compatible = "st,stm32h753bi";
+
+	chosen {
+		zephyr,console = &usart1;
+		zephyr,shell-uart = &usart1;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,dtcm = &dtcm;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,canbus = &fdcan1;
+	};
+
+	aliases {
+		// watchdog0 = &iwdg;
+		die-temp0 = &die_temp;
+		volt-sensor0 = &vref;
+		volt-sensor1 = &vbat;
+		i2c0 = &i2c4;
+		eeprom-0 = &eeprom0;
+		rtc = &rtc;
+		eth-0= &mac;
+		i2cexp = &i2c4;
+		dacspi = &spi3;
+		led0 = &panel_led0;
+		led1 = &panel_led1;
+		led2 = &panel_led2;
+		lanrst = &lan8742_rst;
+		fieldi2c = &i2c4;
+		sensor0 = &hdc20800;
+		fieldspi = &spi3;
+		// sdhc0 = &sdmmc1;
+	};
+		sdram1: sdram@c0000000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		device_type = "memory";
+		reg = <0xc0000000 DT_SIZE_M(32)>;
+		zephyr,memory-region = "SDRAM1";
+		// zephyr,memory-attr = <( DT_MEM_ARM(ATTR_MPU_RAM_NOCACHE) )>;
+		zephyr,memory-attr = <( DT_MEM_ARM(ATTR_MPU_RAM) )>;
+		// zephyr,memory-region-mpu = "RAM";		
+	};
+	
+	leds: leds {
+		compatible = "gpio-leds";
+		panel_led0: led_0 {
+			gpios = <&gpioj 0 GPIO_ACTIVE_HIGH>;
+			label = "User LED0";
+		};
+		panel_led1: led_1 {
+			gpios = <&gpioj 1 GPIO_ACTIVE_HIGH>;
+			label = "User LED1";
+		};
+		panel_led2: led_2 {
+			gpios = <&gpioj 2 GPIO_ACTIVE_HIGH>;
+			label = "User LED2";
+		};
+		field_led0: led_3 {
+			gpios = <&gpioa 0 GPIO_ACTIVE_HIGH>;
+			label = "Field LED0";
+		};
+		field_led1: led_4 {
+			gpios = <&gpioh 11 GPIO_ACTIVE_HIGH>;
+			label = "Field LED1";
+		};
+		field_led2: led_5 {
+			gpios = <&gpioh 12 GPIO_ACTIVE_HIGH>;
+			label = "Field LED2";
+		};
+		field_led3: led_6 {
+			gpios = <&gpioi 0 GPIO_ACTIVE_HIGH>;
+			label = "Field LED3";
+		};
+		field_led4: led_7 {
+			gpios = <&gpioj 8 GPIO_ACTIVE_HIGH>;
+			label = "Field LED4";
+		};
+		field_led5: led_8 {
+			gpios = <&gpioj 6 GPIO_ACTIVE_HIGH>;
+			label = "Field LED5";
+		};
+		field_led6: led_9 {
+			gpios = <&gpiok 0 GPIO_ACTIVE_HIGH>;
+			label = "Field LED6";
+		};
+		field_led7: led_10 {
+			gpios = <&gpioi 2 GPIO_ACTIVE_HIGH>;
+			label = "Field LED7";
+		};
+
+		CN1_Pin11: PA0 {
+			label = "CN1_Pin11";
+			gpios = <&gpioa 0 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin17: PA15 {
+			label = "CN1_Pin17";
+			gpios = <&gpioa 15 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin12: PA4 {
+			label = "CN4_Pin12";
+			gpios = <&gpioa 4 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin8: PA8 {
+			label = "CN4_Pin8";
+			gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin17: PB0 {
+			label = "CN2_Pin17";
+			gpios = <&gpiob 0 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin18: PB6 {
+			label = "CN2_Pin18";
+			gpios = <&gpiob 6 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin6: PB7 {
+			label = "CN4_Pin6";
+			gpios = <&gpiob 7 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin1: PB8 {
+			label = "CN2_Pin1";
+			gpios = <&gpiob 8 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin2: PB9 {
+			label = "CN2_Pin2";
+			gpios = <&gpiob 9 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin6: PC8 {
+			label = "CN2_Pin6";
+			gpios = <&gpioc 8 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin7: PC9 {
+			label = "CN2_Pin7";
+			gpios = <&gpioc 9 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin8: PC10 {
+			label = "CN2_Pin8";
+			gpios = <&gpioc 10 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin9: PC11 {
+			label = "CN2_Pin9";
+			gpios = <&gpioc 11 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin4: PC12 {
+			label = "CN2_Pin4";
+			gpios = <&gpioc 12 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin1: PC13 {
+			label = "CN3_Pin1";
+			gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin5: PD2 {
+			label = "CN2_Pin5";
+			gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
+		};
+		FDCAN2_Standby: PD3 {
+			label = "FDCAN2_Standby";
+			gpios = <&gpiod 3 GPIO_ACTIVE_HIGH>;
+		};
+		FDCAN1_Standby: PD4 {
+			label = "FDCAN1_Standby";
+			gpios = <&gpiod 4 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin6: PD6 {
+			label = "CN3_Pin6";
+			gpios = <&gpiod 6 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin15: PD11 {
+			label = "CN1_Pin15";
+			gpios = <&gpiod 11 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin7: PE3 {
+			label = "CN4_Pin7";
+			gpios = <&gpioe 3 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin1: PE4 {
+			label = "CN4_Pin1";
+			gpios = <&gpioe 4 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin3: PF6 {
+			label = "CN3_Pin3";
+			gpios = <&gpiof 6 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin5: PF10 {
+			label = "CN3_Pin5";
+			gpios = <&gpiof 10 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin2: PH2 {
+			label = "CN4_Pin2";
+			gpios = <&gpioh 2 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR5: PH3 {
+			label = "Buffered_ADDR5";
+			gpios = <&gpioh 3 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin16: PH5 {
+			label = "CN1_Pin16";
+			gpios = <&gpioh 5 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin15: PH6 {
+			label = "CN2_Pin15";
+			gpios = <&gpioh 6 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin19: PH7 {
+			label = "CN2_Pin19";
+			gpios = <&gpioh 7 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin11: PH8 {
+			label = "CN4_Pin11";
+			gpios = <&gpioh 8 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin5: PH9 {
+			label = "CN4_Pin5";
+			gpios = <&gpioh 9 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin14: PH10 {
+			label = "CN1_Pin14";
+			gpios = <&gpioh 10 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin9: PH11 {
+			label = "CN1_Pin9";
+			gpios = <&gpioh 11 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin12: PH12 {
+			label = "CN1_Pin12";
+			gpios = <&gpioh 12 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin10: PH13 {
+			label = "CN4_Pin10";
+			gpios = <&gpioh 13 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin4: PH14 {
+			label = "CN4_Pin4";
+			gpios = <&gpioh 14 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin2: PH15 {
+			label = "CN3_Pin2";
+			gpios = <&gpioh 15 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin13: PI0 {
+			label = "CN1_Pin13";
+			gpios = <&gpioi 0 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin4: PI1 {
+			label = "CN3_Pin4";
+			gpios = <&gpioi 1 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin20: PI2 {
+			label = "CN3_Pin20";
+			gpios = <&gpioi 2 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin13: PI3 {
+			label = "CN4_Pin13";
+			gpios = <&gpioi 3 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin10: PI4 {
+			label = "CN3_Pin10";
+			gpios = <&gpioi 4 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR3: PI5 {
+			label = "Buffered_ADDR3";
+			gpios = <&gpioi 5 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin3: PI6 {
+			label = "CN4_Pin3";
+			gpios = <&gpioi 6 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin13: PI7 {
+			label = "CN3_Pin13";
+			gpios = <&gpioi 7 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin11: PI8 {
+			label = "CN2_Pin11";
+			gpios = <&gpioi 8 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin16: PI10 {
+			label = "CN3_Pin16";
+			gpios = <&gpioi 10 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin12: PI11 {
+			label = "CN2_Pin12";
+			gpios = <&gpioi 11 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin15: PI12 {
+			label = "CN3_Pin15";
+			gpios = <&gpioi 12 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin13: PI13 {
+			label = "CN2_Pin13";
+			gpios = <&gpioi 13 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin18: PI14 {
+			label = "CN3_Pin18";
+			gpios = <&gpioi 14 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin14: PI15 {
+			label = "CN2_Pin14";
+			gpios = <&gpioi 15 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin20: PJ3 {
+			label = "CN2_Pin20";
+			gpios = <&gpioj 3 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin14: PJ4 {
+			label = "CN4_Pin14";
+			gpios = <&gpioj 4 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR2: PJ9 {
+			label = "Buffered_ADDR2";
+			gpios = <&gpioj 9 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin17: PJ6 {
+			label = "CN3_Pin17";
+			gpios = <&gpioj 6 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR4: PJ7 {
+			label = "Buffered_ADDR4";
+			gpios = <&gpioj 7 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin10: PJ8 {
+			label = "CN1_Pin10";
+			gpios = <&gpioj 8 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_Addr0: PJ10 { 
+			gpios =  <&gpioj 10 GPIO_ACTIVE_HIGH>; 
+			label = "Buffered_Addr0";
+		};
+		CN2_Pin3: PJ13 {
+			label = "CN2_Pin3";
+			gpios = <&gpioj 13 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin14: PJ14 {
+			label = "CN3_Pin14";
+			gpios = <&gpioj 14 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin16: PJ15 {
+			label = "CN2_Pin16";
+			gpios = <&gpioj 15 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin19: PK0 {
+			label = "CN3_Pin19";
+			gpios = <&gpiok 0 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin9: PK1 {
+			label = "CN4_Pin9";
+			gpios = <&gpiok 1 GPIO_ACTIVE_HIGH>;
+		};
+		lan8742_rst: PK2 {
+			label = "lan8742_rst";
+			gpios = <&gpiok 2 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR1: PK3 {
+			label = "Buffered_ADDR1";
+			gpios = <&gpiok 3 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin10: PK6 {
+			label = "CN2_Pin10";
+			gpios = <&gpiok 6 GPIO_ACTIVE_HIGH>;
+		};
+
+		T1S1_CS: PG10 {
+			label = "T1S1_CS";
+			gpios = <&gpiog 10 GPIO_ACTIVE_HIGH>;
+		};
+
+		KSZ_CS: PK5 {
+			label = "KSZ_CS";
+			gpios = <&gpiok 5 GPIO_ACTIVE_HIGH>;
+		};
+		
+		KSZ_RST: PB5 {
+			label = "KSZ_RST";
+			gpios = <&gpiob 5 GPIO_ACTIVE_HIGH>;
+		};
+
+		KSZ_PME: PK4 {
+			label = "KSZ_PME";
+			gpios = <&gpiok 4 GPIO_ACTIVE_HIGH>;
+		};
+
+		rs485_1_enable: PJ5 {
+			label = "RS485_1_ENABLE";
+			gpios = <&gpioj 5 GPIO_ACTIVE_HIGH>;
+		};
+
+		rs485_2_enable: PB1 {
+			label = "RS485_2_ENABLE";
+			gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
+		};
+	};
+	
+};
+
+
+
+&fmc {
+	pinctrl-0 = <&fmc_sdnwe_pc0
+	&fmc_sdnras_pf11
+	&fmc_nbl1_pe1
+	&fmc_nbl0_pe0
+	&fmc_sdne0_pc2_c
+	&fmc_sdclk_pg8
+	&fmc_sdcke0_pc3_c
+	&fmc_sdncas_pg15
+	&fmc_a15_pg5
+	&fmc_a14_pg4
+	&fmc_a0_pf0
+	&fmc_a1_pf1
+	&fmc_a2_pf2
+	&fmc_a3_pf3
+	&fmc_a4_pf4
+	&fmc_a5_pf5
+	&fmc_a6_pf12
+	&fmc_a7_pf13
+	&fmc_a8_pf14
+	&fmc_a9_pf15
+	&fmc_a10_pg0
+	&fmc_a11_pg1
+	&fmc_a12_pg2
+	&fmc_d0_pd14
+	&fmc_d1_pd15
+	&fmc_d2_pd0
+	&fmc_d3_pd1
+	&fmc_d4_pe7
+	&fmc_d5_pe8
+	&fmc_d6_pe9
+	&fmc_d7_pe10
+	&fmc_d8_pe11
+	&fmc_d9_pe12
+	&fmc_d10_pe13
+	&fmc_d11_pe14
+	&fmc_d12_pe15
+	&fmc_d13_pd8
+	&fmc_d14_pd9
+	&fmc_d15_pd10>;
+	pinctrl-names = "default";
+	status = "okay";
+		sdram {
+		status = "okay";
+		power-up-delay = <100>;
+		num-auto-refresh = <1>;
+		mode-register = <0x220>;
+		refresh-rate = <1855>;
+		bank@0 {
+			reg = <0>;
+			st,sdram-control = <STM32_FMC_SDRAM_NC_9
+			STM32_FMC_SDRAM_NR_13
+			STM32_FMC_SDRAM_MWID_16
+			STM32_FMC_SDRAM_NB_4
+			STM32_FMC_SDRAM_CAS_2
+			STM32_FMC_SDRAM_SDCLK_PERIOD_2
+			STM32_FMC_SDRAM_RBURST_DISABLE
+			STM32_FMC_SDRAM_RPIPE_2>;
+			st,sdram-timing = <5 5 3 15 10 18 2>;
+		};
+	};
+};
+
+&clk_lsi {
+	status = "okay";
+};
+
+&clk_hsi48 {
+	status = "okay";
+};
+
+&clk_hse {
+	hse-bypass;
+	clock-frequency = <DT_FREQ_M(25)>;
+	status = "okay";
+};
+
+
+
+// &clk_hse {
+// 	clock-frequency = <DT_FREQ_M(25)>; /* X1: 25MHz */
+// 	status = "okay";
+// };
+
+&pll {
+	div-m = <5>;
+	mul-n = <192>;
+	div-p = <2>;
+	div-q = <15>;
+	div-r = <4>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+&pll2 {
+	div-m = <5>;
+	mul-n = <192>;
+	div-p = <2>;
+	div-q = <12>;
+	div-r = <4>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+
+&rcc {
+	clocks = <&pll>;  /* Set pll as SYSCLK source */
+	clock-frequency = <DT_FREQ_M(480)>; /* SYSCLK runs at 480MHz */
+	d1cpre = <1>;
+	hpre = <2>;
+	d1ppre = <2>;
+	d2ppre1 = <2>;
+	d2ppre2 = <2>;
+	d3ppre = <2>;
+};
+
+&rtc {
+	clocks = <&rcc STM32_CLOCK_BUS_APB4 0x00010000>,
+	         <&rcc STM32_SRC_LSI RTC_SEL(2)>;
+	status = "okay";
+};
+
+
+&sdmmc1 {
+	compatible = "st,stm32-sdmmc";
+	status = "okay";
+	pinctrl-0 = <&sdmmc1_d0_pc8 &sdmmc1_d1_pc9
+		     &sdmmc1_d2_pc10 &sdmmc1_d3_pc11
+		     &sdmmc1_ck_pc12 &sdmmc1_cmd_pd2>;
+	pinctrl-names = "default";
+	cd-gpios = <&gpioj 13 GPIO_ACTIVE_LOW>;
+	pwr-gpios = <&gpiob 8 GPIO_ACTIVE_LOW>;
+	disk-name = "SD";
+
+	//  sdhc0: sdhc@0 {
+    //             compatible = "zephyr,sdhc-spi-slot";
+    //             reg = <0>;
+    //             status = "okay";
+                // mmc {
+                //     compatible = "zephyr,sdmmc-disk";
+                //     disk-name = "SD";
+                //     status = "okay";
+                // };
+	// bus-width=<4>;
+
+// 	mmc {
+// 	compatible = "zephyr,sdmmc-disk";
+// 	disk-name = "SD";
+// 	status = "okay";
+// };
+};
+
+
+&i2c4 {
+	pinctrl-0 = <&i2c4_scl_pd12 &i2c4_sda_pd13>;
+	pinctrl-names = "default";
+	status = "okay";
+	// clock-frequency = <I2C_BITRATE_FAST>;
+	clock-frequency = <DT_FREQ_K(100)>;
+
+	eeprom0: eeprom@52 {
+		compatible = "st,m24256", "st,m24xxx", "atmel,at24";
+		reg = <0x52>;
+		status = "okay";
+		size = <65536>;
+		pagesize = <128>;
+		address-width = <16>;
+		// timeout = <10>;
+		timeout = <6>;
+	};
+
+	hdc20800: hdc2080@40 {
+		compatible = "ti,hdc2080";
+		reg = <0x40>;
+		label = "HDC2080";
+		status = "okay";
+	};
+};
+
+
+&fdcan1 {
+	status = "okay";
+	pinctrl-0 = <&fdcan1_rx_pi9 &fdcan1_tx_pa12>;
+	pinctrl-names = "default";
+	clocks = <&rcc STM32_CLOCK_BUS_APB1_2 0x00000100>,
+		<&rcc STM32_SRC_PLL2_Q FDCAN_SEL(2)>;
+};
+
+&fdcan2 {
+	status = "okay";
+	pinctrl-0 = <&fdcan2_rx_pb12 &fdcan2_tx_pb13>;
+	pinctrl-names = "default";
+	clocks = <&rcc STM32_CLOCK_BUS_APB1_2 0x00000100>,
+		<&rcc STM32_SRC_PLL2_Q FDCAN_SEL(2)>;
+};
+
+&dma1 {
+	status = "okay";
+};
+
+&dma2 {
+	status = "okay";
+};
+
+&dmamux1 {
+	status = "okay";
+};
+
+&usart1 {
+	pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+	pinctrl-names = "default";
+	current-speed = <921600>;
+	status = "okay";
+};
+
+&usart2 {
+	pinctrl-0 = <&usart2_tx_pd5 &usart2_rx_pa3>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+
+&usart6 {
+	pinctrl-0 = <&usart6_tx_pc6 &usart6_rx_pc7>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+
+
+&spi3 {
+	pinctrl-0 = <&spi3_sck_pb3 &spi3_miso_pb4 &spi3_mosi_pb2>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&spi4 {
+	pinctrl-0 = <&spi4_sck_pe2 &spi4_miso_pe5 &spi4_mosi_pe6>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&spi5 {
+	pinctrl-0 = <&spi5_sck_pf7 &spi5_miso_pf8 &spi5_mosi_pf9>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&spi6 {
+	pinctrl-0 = <&spi6_sck_pa5 &spi6_miso_pa6 &spi6_mosi_pg14>;
+	pinctrl-names = "default";
+	status = "okay";
+	cs-gpios = <&gpiok 7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+
+	at45db1: at45db321e@0 {
+		compatible = "atmel,at45";
+		reg = <0>;
+		spi-max-frequency = <DT_FREQ_M(40)>;
+		jedec-id = [ 1f 28 00  ];
+		size = <67108864>;
+		sector-size = <262144>;
+		block-size = <2048>;
+		page-size = <256>;
+		use-udpd;
+		enter-dpd-delay = <1000>;
+		exit-dpd-delay = <180000>;
+		status = "okay";
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+			lfs1_partition: partition@0 {
+				reg = <0x0 DT_SIZE_M(8)>;
+				label = "lfs1_partition";
+			};
+		};
+	};
+};
+
+/ {
+	fstab {
+		compatible = "zephyr,fstab";
+		lfs1: lfs1 {
+			compatible = "zephyr,fstab,littlefs";
+			read-size = <16>;
+			prog-size = <16>;
+			cache-size = <64>;
+			lookahead-size = <32>;
+			block-cycles = <512>;
+			partition = <&lfs1_partition>;
+			mount-point = "/lfs1";
+		};
+	};
+};
+
+
+&mac {
+	status = "okay";
+	pinctrl-0 = <&eth_rxd0_pc4
+	&eth_rxd1_pc5
+	&eth_ref_clk_pa1
+	&eth_crs_dv_pa7
+	&eth_tx_en_pb11
+	&eth_txd0_pg13
+	&eth_txd1_pg12>;
+	pinctrl-names = "default";
+	// phy-connection-type = "rmii";
+	// phy-handle = <&eth_phy>;
+};
+
+
+&mdio {
+	status = "okay";
+	pinctrl-0 = <&eth_mdio_pa2 &eth_mdc_pc1>;
+	pinctrl-names = "default";
+
+	eth_phy: ethernet-phy@0 {
+		compatible = "ethernet-phy";
+		reg = <0x00>;
+	};
+};
+
+
+
+&flash0 {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		/* 128KB for bootloader */
+		boot_partition: partition@0 {
+			label = "mcuboot";
+			reg = <0x00000000 DT_SIZE_K(128)>;
+			read-only;
+		};
+
+		/* storage: 128KB for settings */
+		storage_partition: partition@20000 {
+			label = "storage";
+			reg = <0x00020000 DT_SIZE_K(128)>;
+		};
+
+		/* application image slot: 256KB */
+		slot0_partition: partition@40000 {
+			label = "image-0";
+			reg = <0x00040000 DT_SIZE_K(256)>;
+		};
+
+		/* backup slot: 256KB */
+		slot1_partition: partition@80000 {
+			label = "image-1";
+			reg = <0x00080000 DT_SIZE_K(256)>;
+		};
+
+		/* swap slot: 128KB */
+		scratch_partition: partition@c0000 {
+			label = "image-scratch";
+			reg = <0x000c0000 DT_SIZE_K(128)>;
+		};
+
+	};
+};
+
+&die_temp {
+	status = "okay";
+};
+
+&vref {
+	status = "okay";
+};
+
+&vbat {
+	status = "okay";
+};
+
+&backup_sram {
+	status = "okay";
+};
+
+&rng {
+	status = "okay";
+};

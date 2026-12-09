@@ -1,0 +1,122 @@
+	  <lexems>
+	  <lexem BeginBlock="'" EndBlock="'" Type="String" IsComplex="true" autoComplete="false">
+      </lexem>
+      <lexem BeginBlock="&quot;" EndBlock="&quot;" Type="String" IsComplex="true">
+      </lexem>
+      <lexem BeginBlock="(*" EndBlock="*)" Type="Custom" FormatName="" autoComplete="false" IsComplex="true" />
+      <lexem BeginBlock="{" EndBlock="}" Type="KeyWord" autoComplete="false" IsComplex="true" IsCollapsable="true" CollapseName="{...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="action" EndBlock="end_action" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Action...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="array" EndBlock="of" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Array...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="case" EndBlock="end_case;" ContinueBlock="of" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Case...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="configuration" EndBlock="end_configuration" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Configuration...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="for" EndBlock="end_for;" ContinueBlock="do" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...For...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="function" EndBlock="end_function" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Function...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="function_block" EndBlock="end_function_block" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Function_Block...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="if" EndBlock="end_if;" ContinueBlock="then" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...If...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="initial_step" EndBlock="end_step" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Initial_Step...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="program" EndBlock="end_program" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Program...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="repeat" EndBlock="end_repeat;" ContinueBlock="until" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Repeat...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="resource" EndBlock="end_resource" ContinueBlock="on" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Resource...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="step" EndBlock="end_step" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Step...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="struct" EndBlock="end_struct" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Struct...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="transition" EndBlock="end_transition" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Transition...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="type" EndBlock="end_type" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Type...}" ID="255" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="var" EndBlock="end_var" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Var...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="var_external" EndBlock="end_var" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Var_external}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="var_global" EndBlock="end_var" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Var_global}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="var_in_out" EndBlock="end_var" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Var_in_out}" Indent="true" IndentationGuideline="true">
+        <SubLexems>
+          <lexem BeginBlock="\n" IsBeginRegex="true" />
+        </SubLexems>
+      </lexem>
+      <lexem BeginBlock="var_output" EndBlock="end_var" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Var_output}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="var_temp" EndBlock="end_var" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...Var_temp}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="while" EndBlock="end_while;" ContinueBlock="do" Type="KeyWord" IsComplex="true" IsCollapsable="true" CollapseName="{...While}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="-" Type="Operator" />
+      <lexem BeginBlock="#" Type="Custom" FormatName="Numericliterals" />
+      <lexem BeginBlock="*" Type="Operator" />
+      <lexem BeginBlock="**" Type="Operator" />
+      <lexem BeginBlock="." Type="Operator" />
+      <lexem BeginBlock="[0-9]+" Type="Number" IsBeginRegex="true" />
+      <lexem BeginBlock="+" Type="Operator" />
+      <lexem BeginBlock="at" Type="KeyWord" />
+      <lexem BeginBlock="bool" Type="KeyWord" />
+      <lexem BeginBlock="byte" Type="KeyWord" />
+      <lexem BeginBlock="d#" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="date" Type="KeyWord" />
+      <lexem BeginBlock="date#" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="date_and_time" Type="KeyWord" />
+      <lexem BeginBlock="day_and_time#" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="dint" Type="Custom" FormatName="" />
+      <lexem BeginBlock="do" Type="KeyWord" />
+      <lexem BeginBlock="dt" Type="KeyWord" />
+      <lexem BeginBlock="dt#" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="dword" Type="KeyWord" />
+      <lexem BeginBlock="else" IsComplex="true"/>
+      <lexem BeginBlock="elsif" Type="KeyWord" />
+      <lexem BeginBlock="en" Type="KeyWord" />
+      <lexem BeginBlock="eno" Type="KeyWord" />
+      <lexem BeginBlock="exit" Type="KeyWord" />
+      <lexem BeginBlock="f_edge" Type="KeyWord" />
+      <lexem BeginBlock="false" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="int" Type="KeyWord" />
+      <lexem BeginBlock="lint" Type="KeyWord" />
+      <lexem BeginBlock="lreal" Type="KeyWord" />
+      <lexem BeginBlock="lword" Type="KeyWord" />
+      <lexem BeginBlock="non_retain" Type="KeyWord" />
+      <lexem BeginBlock="not" />
+      <lexem BeginBlock="of" Type="KeyWord" />
+      <lexem BeginBlock="r_edge" Type="KeyWord" />
+      <lexem BeginBlock="read_only" Type="KeyWord" />
+      <lexem BeginBlock="read_write" Type="KeyWord" />
+      <lexem BeginBlock="real" Type="KeyWord" />
+      <lexem BeginBlock="retain" Type="KeyWord" />
+      <lexem BeginBlock="return" Type="KeyWord" />
+      <lexem BeginBlock="sint" Type="KeyWord" />
+      <lexem BeginBlock="string" Type="KeyWord" />
+      <lexem BeginBlock="t#" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="task" Type="KeyWord" />
+      <lexem BeginBlock="then" Type="KeyWord" />
+      <lexem BeginBlock="time" Type="KeyWord" />
+      <lexem BeginBlock="time_of_day" Type="KeyWord" />
+      <lexem BeginBlock="time_of_day#" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="tod" Type="KeyWord" />
+      <lexem BeginBlock="tod#" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="true" Type="Custom" FormatName="DirectVariables" />
+      <lexem BeginBlock="udint" Type="KeyWord" />
+      <lexem BeginBlock="uint" Type="KeyWord" />
+      <lexem BeginBlock="ulint" Type="KeyWord" />
+      <lexem BeginBlock="usint" Type="KeyWord" />
+      <lexem BeginBlock="var_access" EndBlock="end_var" Type="KeyWord"  IsCollapsable="true" CollapseName="{...Var_access...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="var_config" EndBlock="end_var" Type="KeyWord" IsCollapsable="true" CollapseName="{...Var_config...}" Indent="true" IndentationGuideline="true">
+      </lexem>
+      <lexem BeginBlock="var_input" EndBlock="end_var" Type="KeyWord" IsCollapsable="true" CollapseName="{...Var_input...}" Indent="true" IndentationGuideline="true">
+       </lexem>
+      <lexem BeginBlock="with" Type="KeyWord" />
+      <lexem BeginBlock="word" Type="KeyWord" />
+      <lexem BeginBlock="wstring" Type="KeyWord" />
+	  </lexems>

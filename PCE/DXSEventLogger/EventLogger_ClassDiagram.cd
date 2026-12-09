@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.EventLogger.LogManager.CategoryConfig">
+    <Position X="10.25" Y="4.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAATAAgAQAQAAAAAYBABQAAAAIAIEGQAACAAA=</HashCode>
+      <FileName>LogManager\CategoryConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EventLogger.LogManager.CategoryItem">
+    <Position X="7.25" Y="0.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAQgAAIAEAAAAAAAQAAAAIAQAAAAAAECgIAAAA=</HashCode>
+      <FileName>LogManager\CategoryItem.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="CategoryConfig" />
+    </ShowAsAssociation>
+    <ShowAsCollectionAssociation>
+      <Property Name="Logs" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="DXS.EventLogger.LogManager.LogItem">
+    <Position X="10.25" Y="0.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAAAAAACQAAAAQAAAgAEAABAIAAKAAhAAA=</HashCode>
+      <FileName>LogManager\LogItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EventLogger.LogManager.GridLogItem">
+    <Position X="12.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAAAAAACAAAAAAAAAgAEAQBCQAAKAAAAQA=</HashCode>
+      <FileName>LogManager\LogItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EventLogger.LogManager.LogManager">
+    <Position X="3.75" Y="0.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAGAgAIEAIEAApCBEAhAQYoAAACAEABSAAFAAACAAA=</HashCode>
+      <FileName>LogManager\LogManager.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="CategoryItems" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="DXS.EventLogger.ViewManager.FrmAddCategory">
+    <Position X="4.25" Y="18.5" Width="1.75" />
+    <Members>
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAABAAAACAAAACACAYgAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ViewManager\FrmAddCategory.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EventLogger.ViewManager.FrmCategoryProperties">
+    <Position X="7.25" Y="15.25" Width="3" />
+    <Members>
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>CCBACoAQICAADHEgIYClQoQKgAAAFAgIAiSQAEAgCAA=</HashCode>
+      <FileName>ViewManager\FrmCategoryProperties.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EventLogger.ViewManager.FrmLogClearPassword">
+    <Position X="4" Y="16.25" Width="2" />
+    <Members>
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAgAAAAAACAABBAAAACAAAACAAAYAAACAAAAAAAAAAA=</HashCode>
+      <FileName>ViewManager\FrmLogClearPassword.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EventLogger.ViewManager.FrmLogControl">
+    <Position X="7.5" Y="11.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAASAAAAAAACCIAAACBAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>ViewManager\FrmLogControl.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="ucLogControl1" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.EventLogger.ViewManager.UcLogControl">
+    <Position X="11.25" Y="10.75" Width="3" />
+    <Members>
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+    </Members>
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>KQBDjNCwAKEUHWkAAACQeBICJhMCKQIIFAABMADSAAc=</HashCode>
+      <FileName>ViewManager\UcLogControl.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EventLogger.EventLoggerIntrface">
+    <Position X="4" Y="11.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAEAgAQAAAAAAAAQEAAAAAgBAAEAHIBSBAEAAACAAE=</HashCode>
+      <FileName>EventLoggerIntrface.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="FrmLogControl" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.EventLogger.FileManager.LogFileManager">
+    <Position X="3.75" Y="8" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAAAAAAEAAAAAAAAAAAQAAAAABAAQAQAABCAE=</HashCode>
+      <FileName>FileManager\LogFileManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="DXS.EventLogger.LogManager.LogType">
+    <Position X="13" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAQAAQAAAAAAABAAAgAAAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>LogManager\LogItem.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

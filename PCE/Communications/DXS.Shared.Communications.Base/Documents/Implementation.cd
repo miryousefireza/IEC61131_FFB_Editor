@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Comment CommentText="Override: (From)base.Text&#xD;&#xA;Imp.       : (Form)base.Load event&#xD;&#xA;Imp.       : ICommandReciever.CommandRecieved event&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;">
+    <Position X="1.185" Y="5.656" Height="0.542" Width="3.023" />
+  </Comment>
+  <Comment CommentText="Italic methods are abstract.">
+    <Position X="5.372" Y="5.667" Height="0.521" Width="2.544" />
+  </Comment>
+  <Class Name="DXS.Shared.Communications.Base.CommandSender">
+    <Position X="5.5" Y="3.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAEAAAEEAAAARAAAAAAAAAAAAgAAAAAA=</HashCode>
+      <FileName>CommandSender.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.135" />
+  </Class>
+  <Class Name="DXS.Shared.Communications.Base.CommandReceiver">
+    <Position X="1" Y="3.25" Width="3.5" />
+    <Members>
+      <Method Name="CommandReceiver" Hidden="true" />
+      <Method Name="CommandReceiverLoad" Hidden="true" />
+      <Field Name="components" Hidden="true" />
+      <Method Name="Dispose" Hidden="true" />
+      <Method Name="InitializeComponent" Hidden="true" />
+    </Members>
+    <InheritanceLine Type="System.Windows.Forms.Form" FixedToPoint="true">
+      <Path>
+        <Point X="3.875" Y="1.63" />
+        <Point X="3.875" Y="3.25" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAgCAAAAAAAYCAAAACAAAAAAAAAAAASAAAAAA=</HashCode>
+      <FileName>CommandReceiver.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.1" />
+  </Class>
+  <Class Name="System.Windows.Forms.Form" Collapsed="true">
+    <Position X="3.25" Y="1" Width="1.25" />
+    <TypeIdentifier />
+  </Class>
+  <Interface Name="DXS.Shared.Communications.Base.ICommandReceiver" Collapsed="true">
+    <Position X="1" Y="1" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ICommandReceiver.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.Shared.Communications.Base.ICommandSender" Collapsed="true">
+    <Position X="5.5" Y="1" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAEAAAEEAAAARAAAAAAAAAAAAgAAAAAA=</HashCode>
+      <FileName>ICommandSender.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Tahoma" Size="8.25" />
+</ClassDiagram>

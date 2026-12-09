@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<F3imSettings xmlns="LinqToXsdF3imSettings">
+  <enableTCP>false</enableTCP>
+  <enableLRE>true</enableLRE>
+  <diagMsgInterval>1500</diagMsgInterval>
+  <agingTime>7000</agingTime>
+  <ip>224.0.0.34</ip>
+  <ddsLanguage>|en|</ddsLanguage>
+</F3imSettings>

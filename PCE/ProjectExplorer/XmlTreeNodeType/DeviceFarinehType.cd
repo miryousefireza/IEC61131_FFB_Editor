@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.DeviceFarinehType" Collapsed="true">
+    <Position X="6.75" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>oJk7k5z0XBGBoigPvUhDGMBBAaFFJUPIgMqLl1BJiFA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\DeviceFarinehType.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.GeneralH1Device" Collapsed="true">
+    <Position X="4.5" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAEARAgiAAEAAAAAAABAAAACAAgAAgAgAAAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\H1DeviceFarinehType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.GeneralHseDevice" Collapsed="true">
+    <Position X="7.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AMKooJAUG+RCAmFELkuqBbvCEUCu6wj5oRCCewJIUQA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\GeneralHseDevice.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.GeneralLinkingDevice" Collapsed="true">
+    <Position X="5.5" Y="4.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AEAAAAAEEARAAgAABEAAEAAAAAAAAAAAgCAAEgAAAEA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\GeneralLinkingDevice.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.Modbus.ModbusGatewayDevice" Collapsed="true">
+    <Position X="9" Y="4.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>GAAgAAIAEAIAAABAAAIAAAAAAEBBIAAIACAAAAACAAA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\Modbus\ModbusGatewayDevice.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

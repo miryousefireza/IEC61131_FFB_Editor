@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.Schedule" Collapsed="true">
+    <Position X="7.25" Y="7" Width="2.75" />
+    <AssociationLine Name="DeviceScheduleView" Type="DXS.PCE.ControlLibrary.Schedule.DeviceScheduleView" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="8.969" Y="7" />
+        <Point X="8.969" Y="1.816" />
+        <Point X="7.75" Y="1.816" />
+        <Point X="7.75" Y="1.441" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-1.515" Y="0.151" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="RelatedDeviceScheduleControl" Type="System.Collections.Generic.List&lt;T&gt;">
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.629" Y="0.469" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AAAiiIIAEARAAgAQAgAQIAwAAAAVACAoAQAAAAABAAI=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\Schedule.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="ScheduleEditor" />
+      <Property Name="DeviceScheduleView" />
+      <Property Name="ScheduleEditorPage" />
+      <Property Name="RelatedDeviceScheduleControl" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.ScheduleCollection" Collapsed="true">
+    <Position X="9.5" Y="5.5" Width="1.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>YKGwSJIEAARDRBEQAO8SIAAACCBoACAQQAABBAAAACA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ScheduleCollection.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="DeviceSchedules" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.ScheduleEditor" Collapsed="true">
+    <Position X="10.25" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>GCICBAjABHEEBAAAQgCwACABQISQAAgCAQAoSAEQEEA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\ScheduleEditor.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="System.Collections.Generic.List&lt;T&gt;" Collapsed="true">
+    <Position X="6.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.Schedule.DeviceScheduleView" Collapsed="true">
+    <Position X="6.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AzYKqIZjQjRVEcgBGiWiGSoCHJyQOACcMGW3KMxjXyY=</HashCode>
+      <FileName>ControlLibrary\Schedule\DeviceScheduleView.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.Schedule.FFBSchedulePanel" Collapsed="true">
+    <Position X="6.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>wAAAAAAAAAQQAAAAAAAgAAAAIgAAIAAAAAgACAAAAAA=</HashCode>
+      <FileName>ControlLibrary\Schedule\FFBSchedulePanel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.Schedule.ScheduleChart" Collapsed="true">
+    <Position X="10" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAIAAAAACAEAAAAAAaCAQACAAAAAAAAEAAAAEAAEEA=</HashCode>
+      <FileName>ControlLibrary\Schedule\ScheduleChart.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="DeviceSchedule" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.Schedule.CSSchedule">
+    <Position X="3.5" Y="6.5" Width="2.25" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <AssociationLine Name="DeviceScheduleControl" Type="DXS.PCE.ControlLibrary.Schedule.DeviceScheduleControl">
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-1.315" Y="0.19" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="FunctionBlockScheduleItems" Type="System.Collections.Generic.List&lt;T&gt;" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="5.185" Y="6.5" />
+        <Point X="5.185" Y="6" />
+        <Point X="6.5" Y="6" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.595" Y="-0.338" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AIIApAAAAAAAEQAAQBQiRAIAgSAAgEAUBgAJAAVCQBA=</HashCode>
+      <FileName>ControlLibrary\Schedule\CSSchedule.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="DeviceScheduleControl" />
+      <Property Name="FunctionBlockScheduleItems" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.Schedule.DeviceScheduleControl">
+    <Position X="4.25" Y="2.25" Width="2" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <AssociationLine Name="CSSchedules" Type="System.Collections.Generic.List&lt;T&gt;" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="6.25" Y="3.187" />
+        <Point X="6.49" Y="3.187" />
+        <Point X="6.49" Y="5.34" />
+        <Point X="6.34" Y="5.34" />
+        <Point X="6.34" Y="5.609" />
+        <Point X="6.5" Y="5.609" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="0.212" Y="-0.224" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="DeviceFarinehType" Type="DXS.PCE.ProjectExplorer.XmlTreeNodeType.DeviceFarinehType" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="4.25" Y="3.438" />
+        <Point X="3.875" Y="3.438" />
+        <Point X="3.875" Y="5.346" />
+        <Point X="3.5" Y="5.346" />
+      </Path>
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.97" Y="1.469" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>IwoyH6+SwBBIFMUUIjERB4EQAiA4BUO8MCQtlAVBTRI=</HashCode>
+      <FileName>ControlLibrary\Schedule\DeviceScheduleControl.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="CSSchedules" />
+      <Property Name="DeviceScheduleView" />
+      <Property Name="DeviceScheduleControlViewManager" />
+      <Property Name="DeviceFarinehType" />
+      <Property Name="UndoManager" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.Schedule.DeviceScheduleControlViewManager" Collapsed="true">
+    <Position X="1" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgACABAAAAAAIAAABBAAAiAQAAAQAACEIBALEAQACAA=</HashCode>
+      <FileName>ControlLibrary\Schedule\DeviceScheduleControl.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.XmlTreeNodeType.DeviceFarinehType" Collapsed="true">
+    <Position X="2" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>oJk7k5z0XBGBoigPvUhDGMBBAaFFJUPIgMqLl1BJiFA=</HashCode>
+      <FileName>ProjectExplorer\XmlTreeNodeType\DeviceFarinehType.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.Main.Page" Collapsed="true">
+    <Position X="7.25" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQgAAAAAQAAEIAAAACAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Main\Docking\EditorPage.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="DXS.PCE.UndoRedo.IUndoRedoStack" Collapsed="true">
+    <Position X="3.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAgAAAAIAEBgBAAqAACAiJIgAAACAoAACgCEAAAAA=</HashCode>
+      <FileName>UndoRedo\IUndoRedoStack.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

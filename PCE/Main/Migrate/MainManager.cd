@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.Main.Migrate.MainManager" BaseTypeListCollapsed="true">
+    <Position X="5" Y="1.5" Width="3.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegateString" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteToOtputDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.LoadDeploymentExplorerNewTheread" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteInfoWithLogSaveNoInvokeDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteMonitoringInfoDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteToOtputDelegateWithColor" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegateWriteExceptionToLogOption" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorTextWithLogDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorAdditionalMessageDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>7/++3//39/+fP//f/9//v/9///v337//33arff/f/X8=</HashCode>
+      <FileName>Main\Migrate\MainManager.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

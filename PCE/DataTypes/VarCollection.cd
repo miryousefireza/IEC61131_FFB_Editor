@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.DataTypes.VarCollection">
+    <Position X="7" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gVJEkVCAAEYAQBhAGJEmVAAAAAWAQkAMAgACIIAQ4DA=</HashCode>
+      <FileName>DataTypes\VarCollection.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="varClass" />
+    </ShowAsAssociation>
+  </Class>
+  <Enum Name="DXS.PCE.DataTypes.VariableClass">
+    <Position X="11" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQgAAAAAAAAAAAAJAAIAEABAAAAIAAQIgAEBkAA=</HashCode>
+      <FileName>DataTypes\TypeDefs.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

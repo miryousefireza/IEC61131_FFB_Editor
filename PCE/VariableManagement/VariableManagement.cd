@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.VariableManagement.BaseTypes" Collapsed="true">
+    <Position X="15.75" Y="1.25" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Enum Name="DXS.PCE.VariableManagement.BaseTypes.TIECLanguage" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>VariableManagement\BaseTypes.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>ACIhABRUAIQAAQIAECQAIAIAJiBgiMFAgAsAQAkAdBI=</HashCode>
+      <FileName>VariableManagement\BaseTypes.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableManagement.VariableManagerFF" Collapsed="true">
+    <Position X="10.25" Y="4" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAABAABA=</HashCode>
+      <FileName>VariableManagement\VariableManagerFF.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableManagement.InstanceVariableManager" Collapsed="true">
+    <Position X="12.75" Y="4" Width="2" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAgAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>VariableManagement\InstanceVariableManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableManagement.VariableManager" Collapsed="true">
+    <Position X="11.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AGzBBPEm5wcKCitFbZScIQ44jhuEDFErBYzQLShGV54=</HashCode>
+      <FileName>VariableManagement\VariableManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableManagement.VariableManagerBase" Collapsed="true">
+    <Position X="11.5" Y="1" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>IgAEAiQeSQ0IF4CCCJADBoQQQAEEHAEKoICgAKhkwQA=</HashCode>
+      <FileName>VariableManagement\VariableManagerBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="DXS.PCE.VariableManagement.IVariableManagerContainer" Collapsed="true">
+    <Position X="15.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAA=</HashCode>
+      <FileName>VariableManagement\IVariableManagerContainer.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

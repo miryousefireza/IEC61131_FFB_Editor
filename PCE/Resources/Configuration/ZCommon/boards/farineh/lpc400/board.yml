@@ -1,0 +1,6 @@
+board:
+  name: lpc400
+  full_name: LPC400 H753BI
+  vendor: farineh
+  socs:
+    - name: stm32h753xx

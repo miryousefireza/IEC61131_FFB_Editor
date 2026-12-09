@@ -1,0 +1,48 @@
+using System.Collections;
+using DXS.PCE.Builder.Parser.calitha.goldparser.content;
+using DXS.PCE.Builder.Parser.calitha.goldparser.structure;
+
+namespace DXS.PCE.Builder.Parser.calitha.goldparser.content
+{
+    /// <summary>
+    /// LALRStateTable is a list of records the define LALR states.
+    /// </summary>
+    public class LALRStateTable : IEnumerable
+    {
+        private IList list;
+
+        public LALRStateTable(CGTStructure structure, int start, int count)
+        {
+            list = new ArrayList();
+            for (int i = start; i < start + count; i++)
+            {
+                LALRStateRecord lalrState = new LALRStateRecord(structure.Records[i]);
+                list.Add(lalrState);
+            }
+        }
+
+        public LALRStateRecord this[int index]
+        {
+            get { return Get(index); }
+        }
+
+        public int Count
+        {
+            get { return list.Count; }
+        }
+
+        #region IEnumerable Members
+
+        public IEnumerator GetEnumerator()
+        {
+            return list.GetEnumerator();
+        }
+
+        #endregion
+
+        public LALRStateRecord Get(int index)
+        {
+            return list[index] as LALRStateRecord;
+        }
+    }
+}

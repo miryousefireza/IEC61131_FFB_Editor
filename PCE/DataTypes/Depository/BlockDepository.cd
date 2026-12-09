@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.DataTypes.Depository.BlockDepository" Collapsed="true">
+    <Position X="4.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>JiAEgIA0AQAo4ACBKESABAAEAGABRISUwABwAIAAQAQ=</HashCode>
+      <FileName>DataTypes\Depository\BlockDepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Depository.CompositeInstanceDepository" Collapsed="true">
+    <Position X="8" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAACAAAAAAAEABAAAAAQAAAAAAgAAQ=</HashCode>
+      <FileName>DataTypes\Depository\CompositeBlockDepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Depository.CompositeBlockDepository" Collapsed="true">
+    <Position X="6.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAACAAAAAAAEABAAAAAQAAAAAAgAAQ=</HashCode>
+      <FileName>DataTypes\Depository\CompositeInstanceDepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Depository.DeviceLoader" Collapsed="true">
+    <Position X="4.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAEAAAA=</HashCode>
+      <FileName>DataTypes\Depository\DeviceLoader.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Depository.FunctionBlockDepository" Collapsed="true">
+    <Position X="6.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>kCAVEIAgAQASQAAACJBECASUISJAABEAwCAAAASAJAQ=</HashCode>
+      <FileName>DataTypes\Depository\FunctionBlockDepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Depository.FunctionDepository" Collapsed="true">
+    <Position X="8" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAQAQAAQEAACiAAAAIAAyJAAAAAQASMAACAAAA=</HashCode>
+      <FileName>DataTypes\Depository\FunctionDepository.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DataTypes.Depository.PouExcelToXml" Collapsed="true">
+    <Position X="4.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACCAAIAAAQIAAAAAAAACAAAAAAAAACAAAIAIBABAAAA=</HashCode>
+      <FileName>DataTypes\Depository\PouExcelToXml.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

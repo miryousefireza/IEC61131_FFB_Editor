@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Network ForceAutoSwitch="False">
+  <Node name="FFC-SW-07">
+    <Package PkgDefId="1" />
+    <Package PkgDefId="2">
+      <Prop id="16" value="50010" />
+      <Prop id="17" value="True" />
+      <Prop id="13" value="False" />
+      <Prop id="18" value="False" />
+      <Prop id="14" value="50002" />
+      <Prop id="15" value="" />
+      <Prop id="19" value="" />
+      <Prop id="29" value="False" />
+      <Prop id="28" value="False" />
+      <Prop id="45" value="True" />
+      <Prop id="46" value="" />
+      <Prop id="52" value="" />
+    </Package>
+    <Package PkgDefId="5">
+      <Prop id="3" value="50001" />
+      <Prop id="4" value="False" />
+      <Prop id="5" value="" />
+      <Prop id="6" value="" />
+      <Prop id="26" value="False" />
+      <Prop id="27" value="" />
+      <Prop id="30" value="True" />
+      <Prop id="31" value="" />
+      <Prop id="49" value="" />
+      <Prop id="50" value="0" />
+    </Package>
+  </Node>
+  <Node name="ANONYMOUS" />
+</Network>

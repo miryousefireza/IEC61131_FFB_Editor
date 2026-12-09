@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdEditorBase" BaseTypeListCollapsed="true">
+    <Position X="6.5" Y="2.25" Width="1.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+      <Compartment Name="Events" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>arYHR7nrB/093QQ9dj/117Fv+Yrdovw2rbrtzU/+OsE=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Body" />
+      <Property Name="Fbd" />
+      <Property Name="UndoManager" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.BodyFbd">
+    <Position X="3.5" Y="4.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>QAaIgpwoBAR6AwAiYAOSUEBrgEyXImQC4gIJQZAAIlQ=</HashCode>
+      <FileName>FFB\FBD\BodyFbd.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Elements" />
+      <Property Name="Editor" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.Fbd" Collapsed="true">
+    <Position X="9.5" Y="8.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>MIhsBogEBBhAgjTDTKiSEMiwGADAAIReBgyiBAQ6DQg=</HashCode>
+      <FileName>FFB\FBD\Control\Fbd.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="System.Collections.Generic.List&lt;T&gt;" Collapsed="true">
+    <Position X="3.5" Y="2.75" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdElement" Collapsed="true">
+    <Position X="5" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ggAQKqMEDEDhhiJi0KIAQnQjABAMIhSACEREgBAuvXo=</HashCode>
+      <FileName>FFB\FBD\Control\FBDElement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Interface Name="DXS.PCE.UndoRedo.IUndoRedoStack" Collapsed="true">
+    <Position X="9.5" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAgAAAAIAEBgBAAqAACAiJIgAAACAoAACgCEAAAAA=</HashCode>
+      <FileName>UndoRedo\IUndoRedoStack.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

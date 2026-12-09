@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.Main.Migrate.MainFormNew" Collapsed="true">
+    <Position X="22" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>t+/8hie773lNPZ//nKOb7erX9ve/X377/NP8v8Y/1ns=</HashCode>
+      <FileName>Main\Migrate\MainFormNew.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Main.Migrate.MainManager" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="8.75" Y="2" Width="13.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegateString" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteToOtputDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.LoadDeploymentExplorerNewTheread" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteInfoWithLogSaveNoInvokeDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteMonitoringInfoDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteToOtputDelegateWithColor" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegateWriteExceptionToLogOption" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorTextWithLogDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorAdditionalMessageDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>7/++3//39/+fP//f/9//v/9///v337//33arff/f/X8=</HashCode>
+      <FileName>Main\Migrate\MainManager.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="BiExportToExcel" />
+      <Property Name="BiImportFromExcel" />
+      <Property Name="BiProjectSecurityManager" />
+      <Property Name="BiGeneralSecurityManager" />
+      <Property Name="BiLogin" />
+      <Property Name="BiLogout" />
+      <Property Name="BiSelectPointer" />
+      <Property Name="BiSelectArea" />
+      <Property Name="BiZoomIn" />
+      <Property Name="BiZoomOut" />
+      <Property Name="BiViewToolbox" />
+      <Property Name="BiViewOutput" />
+      <Property Name="BiViewErrors" />
+      <Property Name="BiViewPropertyGrid" />
+      <Property Name="BiViewVariableBrowser" />
+      <Property Name="BiViewProjectExplorer" />
+      <Property Name="BiViewTrend" />
+      <Property Name="BiViewWatch" />
+      <Property Name="BiViewTagExplorer" />
+      <Property Name="BiViewSmartExplorer" />
+      <Property Name="BiViewOnlineBrowser" />
+      <Property Name="BiViewSearchResults" />
+      <Property Name="BiIOPinsView" />
+      <Property Name="BiMonitoringState" />
+      <Property Name="BiStartDebugging" />
+      <Property Name="BiStopDebugging" />
+      <Property Name="BiPauseDebugging" />
+      <Property Name="BiSaveAs" />
+      <Property Name="BiPrint" />
+      <Property Name="BiSave" />
+      <Property Name="BiBuildProject" />
+      <Property Name="BiReBuildProject" />
+      <Property Name="BiCheckPage" />
+      <Property Name="BiCheckProject" />
+      <Property Name="BiCopy" />
+      <Property Name="BiCut" />
+      <Property Name="BiPaste" />
+      <Property Name="BiUndo" />
+      <Property Name="BiRedo" />
+      <Property Name="BiCloseCurrentPage" />
+      <Property Name="BiFindNext" />
+      <Property Name="BiSelectAll" />
+      <Property Name="BiSelect" />
+      <Property Name="BiBindProject" />
+      <Property Name="BiUnbindProject" />
+      <Property Name="BiDownloadProject" />
+      <Property Name="BiStopSimulation" />
+      <Property Name="BiCloseProject" />
+      <Property Name="BiCancelLoadProject" />
+      <Property Name="biOpenLocalProject" />
+      <Property Name="biOpenServerProject" />
+      <Property Name="biNewProject" />
+      <Property Name="biOnline" />
+      <Property Name="biOffline" />
+      <Property Name="BiDelete" />
+      <Property Name="BiFind" />
+      <Property Name="BiWorkSpace" />
+      <Property Name="BiBinding" />
+      <Property Name="BiBindProjectToServer" />
+      <Property Name="BiUnbindProjectFromServer" />
+      <Property Name="BiDeleteProjectFromServer" />
+      <Property Name="BiSynchronization" />
+      <Property Name="BiViewPendingChanges" />
+      <Property Name="BiGetLatestVersion" />
+      <Property Name="BiGetSpecificVersion" />
+      <Property Name="BiCheckInProject" />
+      <Property Name="BiCheckInDal" />
+      <Property Name="BiRestorationPoint" />
+      <Property Name="BiCreateRestorationPoint" />
+      <Property Name="BiRestoretoCheckPoint" />
+      <Property Name="BiHpiCommunication" />
+      <Property Name="BiHpiCommunicationProvide" />
+      <Property Name="BiHpiCommunicationRecieve" />
+      <Property Name="biMonitoringState" />
+      <Property Name="biOpen" />
+      <Property Name="biViewDeviceRepository" />
+      <Property Name="biViewDeploymentView" />
+      <Property Name="biGeneralSecurity" />
+      <Property Name="biProjectSecurity" />
+      <Property Name="BarBuild" />
+      <Property Name="BarFile" />
+      <Property Name="BarEdit" />
+      <Property Name="BarSecurity" />
+      <Property Name="BarHelp" />
+      <Property Name="BarOnline" />
+      <Property Name="BarMainMenu" />
+      <Property Name="BarSelect" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Syncfusion.Windows.Forms.Tools.XPMenus.Bar" Collapsed="true">
+    <Position X="13.5" Y="11.5" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Syncfusion.Windows.Forms.Tools.XPMenus.BarItem">
+    <Position X="2.25" Y="1.75" Width="3" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem" Collapsed="true">
+    <Position X="13.5" Y="9.25" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

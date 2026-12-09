@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Font Name="Tahoma" Size="8.25" />
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDElementBase" Collapsed="true">
+    <Position X="4.25" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDElementBase.cs</FileName>
+      <HashCode>oAAEAAAAAAEAhAABAAAAVIAEMACAJARKACABAAQIAQE=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FbdElement" Collapsed="true">
+    <Position X="3.25" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDElement.cs</FileName>
+      <HashCode>gAIQAKAEBADghCBA0KIAQFQiAAAMAhCACAAAgAACIRg=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDPin" Collapsed="true">
+    <Position X="5.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDPin.cs</FileName>
+      <HashCode>BEIIAKQAAAAoBgIFAAYAAAQAMAAEAAQICCRgACBAKgA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+</ClassDiagram>

@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.Main.Migrate.MainFormNew">
+    <Position X="11.75" Y="6.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <AssociationLine Name="CurrentProject" Type="DXS.PCE.Project.Project">
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="0.039" Y="0.308" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>t+/8hie773lNPZ//nKOb7erX9ve/X377/NP8v8Y/1ns=</HashCode>
+      <FileName>Main\Migrate\MainFormNew.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="CurrentProject" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.Project.Project" Collapsed="true">
+    <Position X="11.75" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CKAsgQAgDQCUAALIAhACCAQQQUEEECBIAUAhAArAgKI=</HashCode>
+      <FileName>Project\Project.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.Main.Migrate.MainManager" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="11.75" Y="13.25" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <NestedTypes>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegateString" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteToOtputDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.LoadDeploymentExplorerNewTheread" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteInfoWithLogSaveNoInvokeDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteMonitoringInfoDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteToOtputDelegateWithColor" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegateWriteExceptionToLogOption" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorTextWithLogDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorAdditionalMessageDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="DXS.PCE.Main.Migrate.MainManager.WriteErrorDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Main\Migrate\MainManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <AssociationLine Name="ErrorManager" Type="DXS.PCE.Main.Error.ErrorManager">
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.786" Y="0.32" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="PCEHSEBrowser" Type="DXS.PCE.DeviceConnectivity.frmPCEHSEBrowser">
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.888" Y="0.183" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <AssociationLine Name="TagExplorer" Type="DXS.DAL.DALExplorer">
+      <MemberNameLabel ManuallyPlaced="true">
+        <Position X="-0.932" Y="0.539" />
+      </MemberNameLabel>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>7/++3//39/+fP//f/9//v/9///v337//33arff/f/X8=</HashCode>
+      <FileName>Main\Migrate\MainManager.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="OnlineBrowser" />
+      <Property Name="ErrorManager" />
+      <Property Name="ToolBox" />
+      <Property Name="WatchManager" />
+      <Property Name="MainPage" />
+      <Property Name="MainSession" />
+      <Property Name="OverviewUI" />
+      <Property Name="ErrorlistView1" />
+      <Property Name="DesktopManager" />
+      <Property Name="PCEHSEBrowser" />
+      <Property Name="CurrentProject" />
+      <Property Name="ProgressBar" />
+      <Property Name="ProjectExplorerTree" />
+      <Property Name="PropertyGrid" />
+      <Property Name="RackViews" />
+      <Property Name="SignalViewer" />
+      <Property Name="PceEventLogger" />
+      <Property Name="SmartExplorer" />
+      <Property Name="TagExplorer" />
+      <Property Name="variableBrowser1" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="FFNetBrowser.OnlineBrowser" Collapsed="true">
+    <Position X="5.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="DXS.PCE.Main.Error.ErrorManager" Collapsed="true">
+    <Position X="11.75" Y="19.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAEAAAAAAAAFAAAIABAACAAaAAAAAxgEBA=</HashCode>
+      <FileName>Main\Error\ErrorManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Main.Toolbox.PCEToolbox" Collapsed="true">
+    <Position X="17.75" Y="13.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABBRgEAJSCVARgFEDALcCCBCAAQAQAAAAEEMAAAAAAQ=</HashCode>
+      <FileName>Main\Toolbox\PCEToolbox.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Main.Watch.WatchManager" Collapsed="true">
+    <Position X="5.75" Y="13.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACAACAAAABFDAAgAQAAAJAARAAAAARAKAAAAAUEA=</HashCode>
+      <FileName>Main\Watch\WatchManager.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.FieldBus.Foundation.Session" Collapsed="true">
+    <Position X="14.75" Y="17.25" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="DXS.PCE.Main.Overview.OverviewUI" Collapsed="true">
+    <Position X="8.75" Y="17.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAACAAAAAAAACAAQACCAAAAAAAAEAAAABAAAA=</HashCode>
+      <FileName>Main\Overview\OverviewUI.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Main.Migrate.ErrorlistView" Collapsed="true">
+    <Position X="14.75" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIACCDkAADAgiAJQAITAWgACDJkQggAEACACIABAUCA=</HashCode>
+      <FileName>Main\Error\ErrorlistView.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Main.Docking.DesktopManager" Collapsed="true">
+    <Position X="8.75" Y="9.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BCAABAAgECEACAAgAAIRgAAECQBhEhAEQCQAEAAgAAI=</HashCode>
+      <FileName>Main\Docking\DesktopManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DeviceConnectivity.frmPCEHSEBrowser" Collapsed="true">
+    <Position X="11.75" Y="17.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAEEAQAALApEwAAAACQEAACAAAAQAEAAABABGggBSA=</HashCode>
+      <FileName>DeviceConnectivity\frmPCEOnlineBrowserMainForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Syncfusion.Windows.Forms.Tools.ProgressBarAdv" Collapsed="true">
+    <Position X="14.75" Y="15.25" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ProjectExplorer" Collapsed="true">
+    <Position X="14.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IFQDFACgCSSAXglAggCKQAgCRmFWiRFAQMFQUAyIcRA=</HashCode>
+      <FileName>ProjectExplorer\ProjectExplorer.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Main.Property.PCEPropertyGrid" Collapsed="true">
+    <Position X="8.75" Y="15.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAgAAABAAAAAAAAGAAIAIAAAAAAA=</HashCode>
+      <FileName>Main\Property\PCEPropertyGrid.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="System.Collections.Generic.List&lt;T&gt;" Collapsed="true">
+    <Position X="8.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.Main.TrendViewer.SignalViewer" Collapsed="true">
+    <Position X="14.75" Y="13.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACIAgAAAAKECAAAAQAKAIIACQAAQEABCAAYAAAIAAAA=</HashCode>
+      <FileName>Main\TrendViewer\SignalViewer.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.Logging.PCEEventLogger" Collapsed="true">
+    <Position X="8.75" Y="13.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAQAAAAAAAAQQAAAAAAFAAAABAAAAAAAECCAAA=</HashCode>
+      <FileName>Logging\PCEEventLogger.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.DAL.DALExplorer" Collapsed="true">
+    <Position X="11.75" Y="15.25" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.VariableBrowser.VariableBrowser" Collapsed="true">
+    <Position X="11.75" Y="11.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACIACAgAAAAAAigAIgKACGIAAAIAAAAgERQAAA=</HashCode>
+      <FileName>VariableBrowser\VariableBrowser.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

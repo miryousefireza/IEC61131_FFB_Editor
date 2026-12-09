@@ -1,0 +1,644 @@
+/*
+ * Copyright (c) 2017 Linaro Limited
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <st/f4/stm32f429Xi.dtsi>
+#include <st/f4/stm32f429zitx-pinctrl.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <zephyr/dt-bindings/memory-attr/memory-attr.h>
+#include <zephyr/dt-bindings/memory-attr/memory-attr-arm.h>
+#include <zephyr/dt-bindings/memory-attr/memory-attr-sw.h>
+
+/ {
+	model = "STMicroelectronics STM32F429ZI-NUCLEO board";
+	compatible = "st,stm32f429zi-nucleo";
+
+	chosen {
+		zephyr,console = &usart6;
+		zephyr,shell-uart = &usart6;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,ccm = &ccm0;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,canbus = &can1;		
+	};
+
+	
+
+	sdram1: memory@c0000000 
+	{
+		compatible = "zephyr,memory-region", "mmio-sram";
+		device_type = "memory";
+		reg = <0xc0000000 DT_SIZE_M(16)>;
+		zephyr,memory-region = "SDRAM1";
+	};
+
+	aliases {
+		// sw0 = &user_button;
+		watchdog0 = &iwdg;
+		die-temp0 = &die_temp;
+		volt-sensor0 = &vref;
+		volt-sensor1 = &vbat;
+		fieldi2c = &i2c2;
+		eeprom-0 = &eeprom0;
+		rtc = &rtc;
+		eth-0= &mac;
+		i2cexp = &i2c2;
+		fieldspi = &spi2;
+	};
+
+	leds: leds {
+		compatible = "gpio-leds";
+		panel_led0: led_0 {
+			gpios = <&gpioe 2 GPIO_ACTIVE_HIGH>;
+			label = "User LED0";
+		};
+		panel_led1: led_1 {
+			gpios = <&gpioe 3 GPIO_ACTIVE_HIGH>;
+			label = "User LED1";
+		};
+		panel_led2: led_2 {
+			gpios = <&gpioe 4 GPIO_ACTIVE_HIGH>;
+			label = "User LED2";
+		};
+		panel_led3: led_3 {
+			gpios = <&gpioe 5 GPIO_ACTIVE_HIGH>;
+			label = "User LED3";
+		};
+		panel_led4: led_4 {
+			gpios = <&gpioe 6 GPIO_ACTIVE_HIGH>;
+			label = "User LED4";
+		};
+		CN1_Pin11: PF7 {
+			label = "CN1_Pin11";
+			gpios = <&gpiof 7 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin17: PA3 {
+			label = "CN1_Pin17";
+			gpios = <&gpioa 3 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin12: PE11 {
+			label = "CN4_Pin12";
+			gpios = <&gpioe 11 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin8: PD12 {
+			label = "CN4_Pin8";
+			gpios = <&gpiod 12 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin17: PA9 {
+			label = "CN2_Pin17";
+			gpios = <&gpioa 9 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin18: PA10 {
+			label = "CN2_Pin18";
+			gpios = <&gpioa 10 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin6: PD10 {
+			label = "CN4_Pin6";
+			gpios = <&gpiod 10 GPIO_ACTIVE_HIGH>;
+		};
+		// CN2_Pin1: PB8 { //NOT CONNECT
+		// 	label = "CN2_Pin1";
+		// 	gpios = <&gpiob 8 GPIO_ACTIVE_HIGH>;
+		// };
+		CN2_Pin2: PG7 {
+			label = "CN2_Pin2";
+			gpios = <&gpiog 7 GPIO_ACTIVE_HIGH>;
+		};
+		// CN2_Pin6: PE2 {
+		// 	label = "CN2_Pin6";
+		// 	gpios = <&gpioe 2 GPIO_ACTIVE_HIGH>;
+		// };
+		// CN2_Pin7: PE3 {
+		// 	label = "CN2_Pin7";
+		// 	gpios = <&gpioe 3 GPIO_ACTIVE_HIGH>;
+		// };
+		// CN2_Pin8: PE4 {
+		// 	label = "CN2_Pin8";
+		// 	gpios = <&gpioe 4 GPIO_ACTIVE_HIGH>;
+		// };
+		// CN2_Pin9: PE5 {
+		// 	label = "CN2_Pin9";
+		// 	gpios = <&gpioe 5 GPIO_ACTIVE_HIGH>;
+		// };
+		// CN2_Pin4: PE15 {
+		// 	label = "CN2_Pin4";
+		// 	gpios = <&gpioe 15 GPIO_ACTIVE_HIGH>;
+		// };
+		// CN3_Pin1: PC13 { // Connected to SDRAM Address
+		// 	label = "CN3_Pin1";
+		// 	gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+		// };
+		// CN2_Pin5: PE6 {
+		// 	label = "CN2_Pin5";
+		// 	gpios = <&gpioe 6 GPIO_ACTIVE_HIGH>;
+		// };
+		// CAN_LB1: PA14 { // Commented for Jlink
+		// 	label = "CAN_LB1";
+		// 	gpios = <&gpioa 14 GPIO_ACTIVE_HIGH>;
+		// };
+		// CAN_LB2: PA15 { // Commented for Jlink
+		// 	label = "CAN_LB2";
+		// 	gpios = <&gpioa 15 GPIO_ACTIVE_HIGH>;
+		// };
+		// CN3_Pin6: PD6 { // Connected to SDRAM Address
+		// 	label = "CN3_Pin6";
+		// 	gpios = <&gpiod 6 GPIO_ACTIVE_HIGH>;
+		// };
+		CN1_Pin15: PC8 {
+			label = "CN1_Pin15";
+			gpios = <&gpioc 8 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin7: PD13 {
+			label = "CN4_Pin7";
+			gpios = <&gpiod 13 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin1: PB1 {
+			label = "CN4_Pin1";
+			gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
+		};
+		// CN3_Pin3: PF6 {// Connected to SDRAM Address
+		// 	label = "CN3_Pin3";
+		// 	gpios = <&gpiof 6 GPIO_ACTIVE_HIGH>;
+		// };
+		// CN3_Pin5: PF10 {// Connected to SDRAM Address
+		// 	label = "CN3_Pin5";
+		// 	gpios = <&gpiof 10 GPIO_ACTIVE_HIGH>;
+		// };
+		CN4_Pin2: PB0 {
+			label = "CN4_Pin2";
+			gpios = <&gpiob 0 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR5: PE15 {
+			label = "Buffered_ADDR5";
+			gpios = <&gpioe 15 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin16: PA5 {
+			label = "CN1_Pin16";
+			gpios = <&gpioa 5 GPIO_ACTIVE_HIGH>;
+		};
+		// CN2_Pin15: PG9 {
+		// 	label = "CN2_Pin15";
+		// 	gpios = <&gpiog 9 GPIO_ACTIVE_HIGH>;
+		// };
+		CN2_Pin19: PB15 {
+			label = "CN2_Pin19";
+			gpios = <&gpiob 15 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin11: PE12 {
+			label = "CN4_Pin11";
+			gpios = <&gpioe 12 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin5: PD9 {
+			label = "CN4_Pin5";
+			gpios = <&gpiod 9 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin14: PHA6 {
+			label = "CN1_Pin14";
+			gpios = <&gpioa 6 GPIO_ACTIVE_HIGH>;
+		};
+		// CN1_Pin9: PB10 {
+		// 	label = "CN1_Pin9";
+		// 	gpios = <&gpiob 10 GPIO_ACTIVE_HIGH>;
+		// };
+		CN1_Pin12: PC13 {
+			label = "CN1_Pin12";
+			gpios = <&gpioc 13 GPIO_ACTIVE_HIGH>;
+		};
+		// CN4_Pin10: PH13 {  //Connected to SDRAM_DQM
+		// 	label = "CN4_Pin10";
+		// 	gpios = <&gpioh 13 GPIO_ACTIVE_HIGH>;
+		// };
+		CN4_Pin4: PB2 {
+			label = "CN4_Pin4";
+			gpios = <&gpiob 2 GPIO_ACTIVE_HIGH>;
+		};
+		// CN3_Pin2: PH15 {// Connected to SDRAM Address
+		// 	label = "CN3_Pin2";
+		// 	gpios = <&gpioh 15 GPIO_ACTIVE_HIGH>;
+		// };
+		CN1_Pin13: PG9 {
+			label = "CN1_Pin13";
+			gpios = <&gpiog 9 GPIO_ACTIVE_HIGH>;
+		};
+		// CN3_Pin4: PI1 { // Connected to SDRAM Address
+		// 	label = "CN3_Pin4";
+		// 	gpios = <&gpioi 1 GPIO_ACTIVE_HIGH>;
+		// };
+		CN3_Pin20: PG12 {
+			label = "CN3_Pin20";
+			gpios = <&gpiog 12 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin13: PE14 {
+			label = "CN4_Pin13";
+			gpios = <&gpioe 14 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin10: PA4 { //Connected to CAN2_CS_NSS
+			label = "CN3_Pin10";
+			gpios = <&gpioa 4 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR3: PE5 {
+			label = "Buffered_ADDR3";
+			gpios = <&gpioe 5 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin3: PB3 {
+			label = "CN4_Pin3";
+			gpios = <&gpiob 3 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin13: PC11 {
+			label = "CN3_Pin13";
+			gpios = <&gpioc 11 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin11: PD5 {
+			label = "CN2_Pin11";
+			gpios = <&gpiod 5 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin16: PD6 {
+			label = "CN3_Pin16";
+			gpios = <&gpiod 6 GPIO_ACTIVE_HIGH>;
+		};
+		// CN2_Pin12: PI11 { // Connected to Microcontroller Reset
+		// 	label = "CN2_Pin12";
+		// 	gpios = <&gpioi 11 GPIO_ACTIVE_HIGH>;
+		// };
+		CN3_Pin15: PD2 {
+			label = "CN3_Pin15";
+			gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin13: PD7 {
+			label = "CN2_Pin13";
+			gpios = <&gpiod 7 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin18: PF9 {
+			label = "CN3_Pin18";
+			gpios = <&gpiof 9 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin14: PC14 {
+			label = "CN2_Pin14";
+			gpios = <&gpioc 14 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin20: PA0 { //Connected to CAN2_INT
+			label = "CN2_Pin20";
+			gpios = <&gpioa 0 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin14: PD8 {
+			label = "CN4_Pin14";
+			gpios = <&gpiod 8 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR2: PE4 {
+			label = "Buffered_ADDR2";
+			gpios = <&gpioe 4 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin17: PF10 {
+			label = "CN3_Pin17";
+			gpios = <&gpiof 10 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR4: PE6 {
+			label = "Buffered_ADDR4";
+			gpios = <&gpioe 6 GPIO_ACTIVE_HIGH>;
+		};
+		CN1_Pin10: PB9 {
+			label = "CN1_Pin10";
+			gpios = <&gpiob 9 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_Addr0: PE2 { 
+			gpios =  <&gpioe 2 GPIO_ACTIVE_HIGH>; 
+			label = "Buffered_Addr0";
+		};
+		CN2_Pin3: PG6 {
+			label = "CN2_Pin3";
+			gpios = <&gpiog 6 GPIO_ACTIVE_HIGH>;
+		};
+		// CN3_Pin14: PA15 { //Connected to CAN_LB2
+		// 	label = "CN3_Pin14";
+		// 	gpios = <&gpioa 15 GPIO_ACTIVE_HIGH>;
+		// };
+		CN2_Pin16: PG10 {
+			label = "CN2_Pin16";
+			gpios = <&gpiog 10 GPIO_ACTIVE_HIGH>;
+		};
+		CN3_Pin19: PF8 {
+			label = "CN3_Pin19";
+			gpios = <&gpiof 8 GPIO_ACTIVE_HIGH>;
+		};
+		CN4_Pin9: PE1 {
+			label = "CN4_Pin9";
+			gpios = <&gpioe 1 GPIO_ACTIVE_HIGH>;
+		};
+		Buffered_ADDR1: PE3 {
+			label = "Buffered_ADDR1";
+			gpios = <&gpioe 3 GPIO_ACTIVE_HIGH>;
+		};
+		CN2_Pin10: PD4 {
+			label = "CN2_Pin10";
+			gpios = <&gpiod 4 GPIO_ACTIVE_HIGH>;
+		};
+		BPA_OE: PG14 {
+			label = "BPA_OE";
+			gpios = <&gpiog 14 GPIO_ACTIVE_HIGH>;
+		};
+		// LEDs_LE: PA13 { // Connected to JLink TMS
+		// 	label = "LEDs_LE";
+		// 	gpios = <&gpioa 13 GPIO_ACTIVE_HIGH>;
+		// };
+	};
+};
+
+
+
+&fmc {
+	pinctrl-0 = <&fmc_nbl0_pe0 
+		    &fmc_sdclk_pg8 &fmc_sdnwe_pc0 &fmc_sdcke0_pc3 &fmc_sdne0_pc2 &fmc_sdnras_pf11 &fmc_sdncas_pg15 &fmc_d0_pd14 
+			&fmc_d1_pd15 &fmc_d2_pd0 &fmc_d3_pd1 &fmc_d4_pe7 &fmc_d5_pe8 &fmc_d6_pe9 &fmc_d7_pe10 &fmc_a0_pf0 &fmc_a1_pf1
+		    &fmc_a2_pf2	&fmc_a3_pf3 &fmc_a4_pf4 &fmc_a5_pf5 &fmc_a6_pf12 &fmc_a7_pf13 &fmc_a8_pf14 &fmc_a9_pf15 &fmc_a10_pg0
+		    &fmc_a11_pg1 &fmc_a12_pg2 &fmc_a14_pg4 &fmc_a15_pg5 >;
+	pinctrl-names = "default";
+	status = "okay";
+
+	sdram {
+		status = "okay";
+
+		power-up-delay = <100>;
+		num-auto-refresh = <1>;
+		mode-register = <0x220>;
+		refresh-rate = <1386>;
+
+		bank@0 {
+			reg = <0>;
+
+			st,sdram-control = <STM32_FMC_SDRAM_NC_10
+						STM32_FMC_SDRAM_NR_12
+						STM32_FMC_SDRAM_MWID_8
+						STM32_FMC_SDRAM_NB_4
+						STM32_FMC_SDRAM_CAS_2
+						STM32_FMC_SDRAM_SDCLK_PERIOD_2
+						STM32_FMC_SDRAM_RBURST_DISABLE
+						STM32_FMC_SDRAM_RPIPE_2>;
+			st,sdram-timing = <2 7 5 6 2 2 2>;
+		};
+	};
+};
+
+
+
+&clk_lsi {
+	status = "okay";
+};
+
+&clk_hse {
+	clock-frequency = <DT_FREQ_M(8)>; /* STLink 8MHz clock */
+	status = "okay";
+};
+
+&pll {
+	div-m = <8>;
+	mul-n = <336>;
+	div-p = <2>;
+	div-q = <7>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(168)>; /* highest value to get a precise USB clock */
+	ahb-prescaler = <1>;
+	apb1-prescaler = <4>;
+	apb2-prescaler = <2>;
+};
+
+&adc1 {
+	pinctrl-0 = <&adc1_in0_pa0>;
+	pinctrl-names = "default";
+	st,adc-clock-source = "SYNC";
+	st,adc-prescaler = <2>;
+	status = "okay";
+};
+
+&die_temp {
+	status = "okay";
+};
+
+&dac1 {
+	status = "okay";
+	pinctrl-0 = <&dac_out1_pa4>;
+	pinctrl-names = "default";
+};
+
+&i2c1 {
+	pinctrl-0 = <&i2c1_scl_pb8 &i2c1_sda_pb7>;
+	pinctrl-names = "default";
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+	
+	eeprom0: eeprom@52 {
+		compatible = "st,m24256", "st,m24xxx", "atmel,at24";
+		reg = <0x52>;
+		status = "okay";
+		size = <65536>;
+		pagesize = <128>;
+		address-width = <16>;
+		timeout = <6>;
+	};
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_scl_pb10 &i2c2_sda_pb11>;
+	pinctrl-names = "default";
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;
+
+	panelLed: pLed@29 {
+		reg = <0x29>;
+	};
+	expander: expander@28 {
+		reg = <0x28>;
+	};
+
+};
+
+// &spi1 {
+// 	pinctrl-0 = <&spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7>;
+// 	pinctrl-names = "default";
+// 	cs-gpios = <&gpiob 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+// 	status = "okay";
+
+// };
+
+&spi2 {
+ 	compatible = "st,stm32-spi";
+	pinctrl-0 = <&spi2_sck_pd3 &spi2_miso_pb14 &spi2_mosi_pb15>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+
+
+&spi3 {
+	pinctrl-0 = <&spi3_sck_pc10 &spi3_miso_pc11 &spi3_mosi_pc12>;
+	pinctrl-names = "default";
+	status = "okay";
+	cs-gpios = <&gpiob 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+
+		at45db1: at45db321e@0 {
+			compatible = "atmel,at45";
+			reg = <0>;
+			spi-max-frequency = <DT_FREQ_M(40)>;
+			jedec-id = [1f 27 01];
+			size = <33554432>;
+			sector-size = <65536>;
+			block-size = <4096>;
+			page-size = <512>;
+			use-udpd;
+			enter-dpd-delay = <1000>;
+			exit-dpd-delay = <180000>;
+			status = "okay";
+
+			partitions {
+				compatible = "fixed-partitions";
+				#address-cells=<1>;
+				#size-cells=<1>;
+				lfs1_partition: partition@0 {
+					reg = <0x0 DT_SIZE_M(4)>;
+					label = "lfs1_partition";
+				};
+			};
+	};
+};
+
+
+/ {
+	fstab {
+		compatible = "zephyr,fstab";
+		lfs1: lfs1 {
+			compatible = "zephyr,fstab,littlefs";
+			read-size = <16>;
+			prog-size = <16>;
+			cache-size = <64>;
+			lookahead-size = <32>;
+			block-cycles = <512>;
+			partition = <&lfs1_partition>;
+			mount-point = "/lfs1";
+		};
+	};
+};
+
+
+
+&usart3 {
+	pinctrl-0 = <&usart3_tx_pd8 &usart3_rx_pd9>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+&usart6 {
+	pinctrl-0 = <&usart6_tx_pc6 &usart6_rx_pc7>;
+	pinctrl-names = "default";
+	current-speed = <921600>;
+	status = "okay";
+};
+
+zephyr_udc0: &usbotg_fs {
+	pinctrl-0 = <&usb_otg_fs_dm_pa11 &usb_otg_fs_dp_pa12>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&timers1 {
+	st,prescaler = <10000>;
+	status = "okay";
+
+	pwm1: pwm {
+		status = "okay";
+		pinctrl-0 = <&tim1_ch3_pe13>;
+		pinctrl-names = "default";
+	};
+};
+
+&rtc {
+	clocks = <&rcc STM32_CLOCK_BUS_APB1 0x10000000>,
+		 <&rcc STM32_SRC_LSI RTC_SEL(2)>;
+	status = "okay";
+};
+
+&iwdg {
+	status = "okay";
+};
+
+&rng {
+	status = "okay";
+};
+
+&dma2 {
+	status = "okay";
+};
+
+&flash0 {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		/* 32KB for bootloader */
+		boot_partition: partition@0 {
+			label = "mcuboot";
+			reg = <0x00000000 DT_SIZE_K(32)>;
+			read-only;
+		};
+
+		/*
+		 * nvs subsystem requires 2 sectors with a max total of 32K
+		 * On F4 series, the only option is to use the following
+		 * partition, which is compatible with mcuboot usage.
+		 * Keep it commented in order it is not used by CI.
+		 *
+		 * storage_partition: partition@8000 {
+		 *	label = "storage";
+		 *	reg = <0x0008000 DT_SIZE_K(32)>;
+		 * };
+		 */
+
+		/* application image slot: 256KB */
+		slot0_partition: partition@20000 {
+			label = "image-0";
+			reg = <0x00020000 DT_SIZE_K(256)>;
+		};
+
+		/* backup slot: 256KB */
+		slot1_partition: partition@60000 {
+			label = "image-1";
+			reg = <0x00060000 DT_SIZE_K(256)>;
+		};
+
+		/* swap slot: 128KB */
+		scratch_partition: partition@a0000 {
+			label = "image-scratch";
+			reg = <0x000a0000 DT_SIZE_K(128)>;
+		};
+
+	};
+};
+
+&vref {
+	status = "okay";
+};
+
+&vbat {
+	status = "okay";
+};
+
+&backup_sram{
+	status = "okay";
+};
+
+&can1 {
+	 pinctrl-0 = <&can1_rx_pa11 &can1_tx_pa12>;
+	 pinctrl-names = "default"; status = "okay";
+	};
+&can2 { 
+	pinctrl-0 = <&can2_rx_pb5 &can2_tx_pb6>; 
+	pinctrl-names = "default"; status = "okay";
+};

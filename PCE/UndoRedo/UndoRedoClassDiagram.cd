@@ -1,0 +1,601 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.UndoRedo.Action" Collapsed="true">
+    <Position X="75.75" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.PropertyChangedAction" Collapsed="true">
+    <Position X="69" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AEAAEAAEAAAgBAAAgAAAAAABAAAAAAAAAAAAEAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.LogicalPropertyChangedAction" Collapsed="true">
+    <Position X="66.75" Y="12.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.GraphicalPropertyChangedAction" Collapsed="true">
+    <Position X="70.25" Y="12.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariablePropertyChangedAction" Collapsed="true">
+    <Position X="72.5" Y="12.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.LogicalVariablePropertyChangedAction" Collapsed="true">
+    <Position X="66.75" Y="13.75" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.GraphicalLogicalVariablePropertyChangedAction" Collapsed="true">
+    <Position X="65.75" Y="15" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.GraphicalLogicalPropertyChangedAction" Collapsed="true">
+    <Position X="69.5" Y="15" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.GoChangedAction" Collapsed="true">
+    <Position X="78.75" Y="10.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAAAAAAAAAgBAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.GoInsertElementAction" Collapsed="true">
+    <Position X="66" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAAAAAAABAAAAAAAAAEAAAAABAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.GoFBDDeleteElementAction" Collapsed="true">
+    <Position X="74.75" Y="10.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAAAAgBAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ScheduleBarResetAction" Collapsed="true">
+    <Position X="77" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAAAAAAABAAAACAAAAAAAAAgAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ScheduleChangedAction" Collapsed="true">
+    <Position X="0.5" Y="1.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAgAAAAAAAAAAAAAAABAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ScheduleItemChangeAction" Collapsed="true">
+    <Position X="69.75" Y="3.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAgAAEAABAAAACAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.DependentUndoRedoAction" Collapsed="true">
+    <Position X="71.5" Y="1.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAAAAAkBCBAAAAAAAABAAAAAAAAAIAACAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.DeviceScheduleCycleTimeChanged" Collapsed="true">
+    <Position X="77" Y="1.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAAAAgBAAAAAAAAAQBAAAAAAAAEIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.RemoveDeviceScheduleAction" Collapsed="true">
+    <Position X="84" Y="1.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAAAAABAAAAAAAAAABAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.DeviceDeleteAction" Collapsed="true">
+    <Position X="51" Y="4.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAAAAAAQBAAAAAAAAAIAAAAAAAUA=</HashCode>
+      <FileName>UndoRedo\Action.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.CompositeUndoRedoAction" Collapsed="true">
+    <Position X="1.75" Y="0.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACJAIgBCBAAAAAAAABAAEAAAAICIAACAAgAAA=</HashCode>
+      <FileName>UndoRedo\CompositeUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ForceRefreshScheduleUndoRedoAction" Collapsed="true">
+    <Position X="62.25" Y="1.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAAAAAAABAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ForceRefreshScheduleUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ForceSaveAction" Collapsed="true">
+    <Position X="79.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAAAAAAABAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ForceSaveAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.GraphicalForceSaveAction" Collapsed="true">
+    <Position X="84.5" Y="3.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAAAAAAABAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ForceSaveAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.InstanceVarMgrUndoManager" Collapsed="true">
+    <Position X="0.5" Y="10.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\InstanceVarMgrUndoManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.LDFBBindVariableAction" Collapsed="true">
+    <Position X="73.25" Y="3.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AQAAEAAEAAAABAAAAAAAAAABAAAIAAAAAIABAAAAAAA=</HashCode>
+      <FileName>UndoRedo\LDFBBindVariableAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ProjectTreeUndoRedoStack" Collapsed="true">
+    <Position X="7.5" Y="10.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABAAAAgAAAAAICAAAAAAAAACEAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ProjectTreeUndoRedoStack.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.PropertyGridStack" Collapsed="true">
+    <Position X="122.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\PropertyGridStack.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ScheduleUndoManager" Collapsed="true">
+    <Position X="3" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ScheduleUndoManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.SingleUndoRedoAction" Collapsed="true">
+    <Position X="61" Y="0.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AACAAASCABAghCBAAAAAAAAFAAEAAAAIAIAICAAAAAA=</HashCode>
+      <FileName>UndoRedo\SingleUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.UndoRedoException" Collapsed="true">
+    <Position X="124" Y="0.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\UndoRedoException.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.UndoRedoStack" Collapsed="true">
+    <Position X="4" Y="9.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABogAAAAIAEBiBYAqAADAipqgAAACIoAACgKEgAAAA=</HashCode>
+      <FileName>UndoRedo\UndoRedoStack.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ActionIndexPair" Collapsed="true">
+    <Position X="118.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAQ=</HashCode>
+      <FileName>UndoRedo\UndoRedoStack.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VersionedUndoManager" Collapsed="true">
+    <Position X="5.25" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AQAAABAAAAAABgQAAgQQBAgNKQAAAAAIAAiAAECAQEA=</HashCode>
+      <FileName>UndoRedo\VersionedUndoManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VersionStack" Collapsed="true">
+    <Position X="118.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIBAAAAQAAAABAAAIAAgAAABAAAAAAQAAAAAIgBAKAI=</HashCode>
+      <FileName>UndoRedo\VersionStack.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.ActionVersionPair" Collapsed="true">
+    <Position X="120.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAAAAAAQAAAAAAAAAAAAEAgAAAAAAACIAEAIAAAAAQ=</HashCode>
+      <FileName>UndoRedo\VersionStack.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorAddDeployedFbdActionPropagatingToTree" Collapsed="true">
+    <Position X="49.5" Y="9.75" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorAddFbdAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorAddDeployedFbdAction" Collapsed="true">
+    <Position X="47.25" Y="8.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorAddFbdAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorAddFbdActionPropagatingToTree" Collapsed="true">
+    <Position X="49.5" Y="8.25" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorAddFbdAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorAddFbdAction" Collapsed="true">
+    <Position X="48.25" Y="6.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAAAAAAABASAAAAAgAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorAddFbdAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorAssignDeviceAction" Collapsed="true">
+    <Position X="58.75" Y="3.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAgAgRAAAAAAAAAABAAAAAAAAAIAAEAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorAssignDeviceAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorCopyFbdAction" Collapsed="true">
+    <Position X="60" Y="2.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAAAAAAEBAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorCopyFbdAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorDeleteDeployedFbdAction" Collapsed="true">
+    <Position X="66.75" Y="3.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorDeleteFbdAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorDeleteFbdAction" Collapsed="true">
+    <Position X="66.75" Y="1.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAAAAEAABAAQAAAAAAIAAAAAgAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorDeleteFbdAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorMoveFbdAction" Collapsed="true">
+    <Position X="74.5" Y="1.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAJgBAAAAAAAAAABAQAAAAAAAIAEAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorMoveFbdAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.EditorRelinkAction" Collapsed="true">
+    <Position X="81.25" Y="1.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAAAgBAAAAAAIAAABAAAQAAAAAIAAgAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\EditorRelinkAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Editor.TextualEditorAction" Collapsed="true">
+    <Position X="86.75" Y="1.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAAAAAAABAQAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Editor\TextualEditorAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.RackViewPluginAction" Collapsed="true">
+    <Position X="55" Y="6.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQAAABBAAAAAAAAABAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\RackViewPluginAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.RackViewPlugOutAction" Collapsed="true">
+    <Position X="54.25" Y="4.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAQAAABBAAAAAACAABAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\RackViewPlugOutAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.TreeAddAction" Collapsed="true">
+    <Position X="57.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AiAAAAIgAAAgBAAAAADAAAARAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\TreeAddAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.TreeCompositeUndoRedoAction" Collapsed="true">
+    <Position X="2.75" Y="1.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\TreeCompositeUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.TreeDeleteAction" Collapsed="true">
+    <Position X="64.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAAAgBAAAAACAAAABAAAAAAAAAIAAAAEAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\TreeDeleteAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.TreeExcludeAction" Collapsed="true">
+    <Position X="69" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAAAAgBAAAAAAAAAABAAAAAAAAEIAAAAAAAAQ=</HashCode>
+      <FileName>UndoRedo\Tree\TreeExcludeAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.TreeIncludeAction" Collapsed="true">
+    <Position X="75.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAAAAgBAAAAAAAAAARAAAAAAAAEIAAAAAAAAQ=</HashCode>
+      <FileName>UndoRedo\Tree\TreeExcludeAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.TreeMoveAction" Collapsed="true">
+    <Position X="81.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAgBBAAAAAAAAABAAAAABAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\TreeMoveAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.TreeNodeRenameAction" Collapsed="true">
+    <Position X="88" Y="3.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAIAAAAgBAAAAACAAAABEASAABAFAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\TreeNodeRenameAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.Tree.XmlTreeUndoRedoAction" Collapsed="true">
+    <Position X="52.75" Y="2.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\XmlTreeUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.VariableAction" Collapsed="true">
+    <Position X="57.5" Y="8.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeAddAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.VariableTreeAddAction" Collapsed="true">
+    <Position X="56.5" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAgAAAgBAAAAAAAAAgRAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeAddAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.GlobalVariableTreeAddAction" Collapsed="true">
+    <Position X="56.5" Y="12.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeAddAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.VariableTreeDeleteAction" Collapsed="true">
+    <Position X="58.75" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAgBAAAAAAAAAgBAAAAAAAAAIAAAAAAAAE=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeDeleteAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.GlobalVariableTreeDeleteAction" Collapsed="true">
+    <Position X="58.75" Y="12.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeDeleteAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.VariableTreeMoveAction" Collapsed="true">
+    <Position X="61.75" Y="10.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAgBBAAAAAAAAABAAAAABAAAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeMoveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.GlobalVariableTreeMoveAction" Collapsed="true">
+    <Position X="61.75" Y="12.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeMoveAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.VariableTreeRenameAction" Collapsed="true">
+    <Position X="54.25" Y="10.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAAAAAAABAAAIABAEAIAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeRenameAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.UndoRedo.VariableTree.GlobalVariableTreeRenameAction" Collapsed="true">
+    <Position X="53.75" Y="12.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeRenameAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Interface Name="DXS.PCE.UndoRedo.IBIEditorRelatedAction" Collapsed="true">
+    <Position X="118.75" Y="2.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\BIEditorRelatedPropertyChangedAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.IEditorPropagatingActionToTree" Collapsed="true">
+    <Position X="120.5" Y="2.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ForceRefreshScheduleUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.IForceRefreshScheduleAction" Collapsed="true">
+    <Position X="122.25" Y="2.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ForceRefreshScheduleUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.IForceSaveAction" Collapsed="true">
+    <Position X="124" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ForceSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.IToBeSavedAction" Collapsed="true">
+    <Position X="122.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ForceSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.IUndoRedoAction" Collapsed="true">
+    <Position X="118.75" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACAAAgBCBAAAAAAAABAAEAAAAIAIAACAAAAAA=</HashCode>
+      <FileName>UndoRedo\IUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.ILogicalAction" Collapsed="true">
+    <Position X="120.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\IUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.IGraphicalAction" Collapsed="true">
+    <Position X="118.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\IUndoRedoAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.IUndoRedoSource" Collapsed="true">
+    <Position X="120.5" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\IUndoRedoSource.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.IUndoRedoStack" Collapsed="true">
+    <Position X="122.25" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAgAAAAIAEBgBAAqAACAiJIgAAACAoAACgCEAAAAA=</HashCode>
+      <FileName>UndoRedo\IUndoRedoStack.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.Tree.ITreePropagatingAction" Collapsed="true">
+    <Position X="124" Y="3.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\Tree\ITreePropagatingAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.VariableTree.IVariableAction" Collapsed="true">
+    <Position X="0.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeAddAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.UndoRedo.VariableTree.IGlobalVariableAction" Collapsed="true">
+    <Position X="0.5" Y="4.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\VariableTree\VariableTreeAddAction.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="DXS.PCE.UndoRedo.ActionType" Collapsed="true">
+    <Position X="118.75" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAQAQAAAAAAAAAEAAAAAIAAAAgAAAABAAJg=</HashCode>
+      <FileName>UndoRedo\IUndoRedoStack.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.UndoRedo.ChangeManagement.ChangePointType" Collapsed="true">
+    <Position X="120.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAA=</HashCode>
+      <FileName>UndoRedo\ChangeManagement\ChangeRegistry.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

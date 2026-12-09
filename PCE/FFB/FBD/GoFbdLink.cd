@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdLink">
+    <Position X="9.25" Y="2.75" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Properties" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <AssociationLine Name="FbdElementBase" Type="DXS.PCE.FFB.FBD.Control.FBDElementBase" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="10.75" Y="2.875" />
+        <Point X="11.125" Y="2.875" />
+        <Point X="11.125" Y="2.596" />
+        <Point X="12.25" Y="2.596" />
+      </Path>
+    </AssociationLine>
+    <AssociationLine Name="DestPin" Type="DXS.PCE.FFB.FBD.Control.FbdInputPin" FixedFromPoint="true" FixedToPoint="true">
+      <Path>
+        <Point X="10.75" Y="4" />
+        <Point X="11.125" Y="4" />
+        <Point X="11.125" Y="4.625" />
+        <Point X="12.25" Y="4.625" />
+      </Path>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AAQiAYgAwAAEIBIAEEAQUgIAQCIISDAASICAgAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdLink.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="FbdElementBase" />
+      <Property Name="DestPin" />
+      <Property Name="FbdLink" />
+      <Property Name="GoFbdEditor" />
+      <Property Name="SourcePin" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Northwoods.Go.GoLink" Collapsed="true">
+    <Position X="9.25" Y="1" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDElementBase" Collapsed="true">
+    <Position X="12.25" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>4AAAAowAAAAChUITAAAAEKQEMCAAJAAKAABFQQQMgQM=</HashCode>
+      <FileName>FFB\FBD\Control\FBDElementBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdInputPin" Collapsed="true">
+    <Position X="12.25" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>wCAAgIgAAAAABAIBAACAAAQAEAAAIAAIAAAFCCAAIAA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdInputPin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdLink" Collapsed="true">
+    <Position X="12.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>4BAQoqoAADDgZnARDiKoBCQMOBCCIRiogIBVAIAyIJ4=</HashCode>
+      <FileName>FFB\FBD\Control\FbdLink.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdEditorBase" Collapsed="true">
+    <Position X="6.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>arYHR7nrB/093QQ9dj/117Fv+Yrdovw2rbrtzU/+OsE=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdOutputPin" Collapsed="true">
+    <Position X="9.25" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QCEAgIABAAAABAIBAAQAIAQAEAAAIAAAAAAFAAIAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdOutputPin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

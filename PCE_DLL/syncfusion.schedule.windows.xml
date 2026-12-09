@@ -1,0 +1,2590 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Syncfusion.Schedule.Windows</name>
+    </assembly>
+    <members>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.AlertForm">
+            <summary>
+            Displays appointment reminder alerts.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.#ctor">
+            <summary>
+            Default Constructor
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AlertForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.ResetAlertWindow">
+            <summary>
+            Clears all events and data used by this AlertWindow and closes it.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.SetDataInfo(Syncfusion.Windows.Forms.Schedule.ScheduleControl)">
+            <summary>
+            Informs the form of the active IScheduleAppointmentList and the IDataProvider. 
+            </summary>
+            <param name="schedule">The ScheduleControl.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.AdjustAlertList">
+            <summary>
+            Creates a list of items that require alerts at the time of thge call.
+            </summary>
+            <remarks>
+            This method is called when ScheduleControl.EnableAlerts is set true.
+            </remarks>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AlertForm.Grid">
+            <summary>
+            GridControl that lists the alert items.
+            </summary>
+            <remarks>
+            You can directly access this GridControl to change its look. Here is some code that
+            changes its look.
+            </remarks>
+            <example>
+            <code lang="C#">
+                this.ScheduleControl1.AlertWindow.BackColor = Color.FromArgb(240, 240, 255);
+                this.ScheduleControl1.AlertWindow.Grid.TableStyle.BackColor = Color.FromArgb(100, 240, 240, 255);
+                this.ScheduleControl1.AlertWindow.Grid.Properties.BackgroundColor = Color.FromArgb(100, Color.Blue);
+                Syncfusion.Windows.Forms.Grid.GridStyleInfo headerStyle =
+                           this.ScheduleControl1.AlertWindow.Grid.BaseStylesMap["Header"].StyleInfo;
+                headerStyle.Interior = new Syncfusion.Drawing.BrushInfo(Syncfusion.Drawing.GradientStyle.Vertical, Color.Blue, Color.White);
+                this.ScheduleControl1.AlertWindow.Grid.Refresh();
+            </code>
+            <code lang="VB">
+                Me.ScheduleControl1.AlertWindow.BackColor = Color.FromArgb(240, 240, 255)
+                Me.ScheduleControl1.AlertWindow.Grid.TableStyle.BackColor = Color.FromArgb(100, 240, 240, 255)
+                Me.ScheduleControl1.AlertWindow.Grid.Properties.BackgroundColor = Color.FromArgb(100, Color.Blue)
+                Dim headerStyle As Syncfusion.Windows.Forms.Grid.GridStyleInfo = _
+                                        Me.ScheduleControl1.AlertWindow.Grid.BaseStylesMap("Header").StyleInfo
+                headerStyle.Interior = New Syncfusion.Drawing.BrushInfo(Syncfusion.Drawing.GradientStyle.Vertical, Color.Blue, Color.White)
+                Me.ScheduleControl1.AlertWindow.Grid.Refresh()
+            </code>
+            </example>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AlertForm.labelSubject">
+            <summary>
+            The Label that displays the Subject of the item.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AlertForm.labelTime">
+            <summary>
+            The Label that displays the StartTime of the item.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AlertForm.buttonDismissAll">
+            <summary>
+            The Button that dismisses all the listed items.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AlertForm.buttonSnooze">
+            <summary>
+            The Button that removes the AlertWindow and redisplays it in a specified period, SnoozeTime.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AlertForm.buttonDismiss">
+            <summary>
+            The Button that dismisses the selected item.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.OnVisibleChanged(System.EventArgs)">
+            <summary>
+            Overrided to sound a beep when an alert appears.
+            </summary>
+            <param name="e">The event arguments.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.OnAlertSounding(System.ComponentModel.CancelEventArgs)">
+            <summary>
+            Raises the <see cref="F:Syncfusion.Windows.Forms.Schedule.AlertForm.AlertSounding" /> event.
+            </summary>
+            <param name="e">A CanceEventArgs object.</param>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AlertForm.AlertSounding">
+            <summary>
+            Raised when an AlertWindow is made visible and SoundAlert is true.
+            </summary>
+            <remarks>
+            You can use this event to apply custom notification sounds if desired. Setting 
+            e.Cancel = true will prevent the default MessageBeep. The sender object will
+            be the ALertForm, and you can index it to retrieve the current IScheduleAppointments
+            waiting in the alert list. You can use <see cref="P:Syncfusion.Windows.Forms.Schedule.AlertForm.Count" /> to get the number of items
+            in the current alert list.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AlertForm.OnClosing(System.ComponentModel.CancelEventArgs)">
+            <summary>
+            Overriden to make sure timer is off and hide the form instead of closing it.
+            </summary>
+            <param name="e">The CancelEventArgs.</param>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.AlertForm.Item(System.Int32)">
+            <summary>
+            Gets the i-th IScheduleAppointment in the alert list.
+            </summary>
+            <param name="i">An integer between 0 and <see cref="P:Syncfusion.Windows.Forms.Schedule.AlertForm.Count" />.</param>
+            <returns>An IScheduleAppointment.</returns>
+            <remarks>
+            If the indexer is outside the valid number of items in the alert list, null is returned.
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.AlertForm.Count">
+            <summary>
+            Gets the number of items in the current alert list.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.AlertForm.AlertStrings">
+            <summary>
+            Gets or sets the strings used as part of the alert window.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.AlertForm.CheckTimerIntervalInMinutes">
+            <summary>
+            The time interval (in minutes) between checks for any item needing an alert.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.AlertForm.SnoozeMinutes">
+            <summary>
+            Gets or sets the number of minutes that pressing the Snooze Button will hide the Alert window. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.AlertForm.SoundAlert">
+            <summary>
+            Gets or sets whether a MeesageBeep should sound when the AlertWindow is shown.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.AppointmentForm">
+            <summary>
+            Displays a form allowing a user to edit information in a <see cref="T:Syncfusion.Schedule.IScheduleAppointment" />.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AppointmentForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AppointmentForm.#ctor">
+            <summary>
+            Constructor
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AppointmentForm.OnLoad(System.EventArgs)">
+            <summary>
+            Overridden to conditionally display the recurring event button.
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AppointmentForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AppointmentForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AppointmentForm.SetDataProvider(Syncfusion.Schedule.IScheduleDataProvider,Syncfusion.Schedule.IScheduleAppointment,System.Int32,System.String)">
+            <summary>
+            Initializes the form using the <see cref="T:Syncfusion.Schedule.IScheduleDataProvider" /> that provides
+            the data for the ScheduleControl. 
+            </summary>
+            <param name="provider">The IScheduleDataProvider object.</param>
+            <param name="item">The current item to be displayed on this form.</param>
+            <param name="minimumTimeSlot">The time increment used in the time dropdowns.</param>
+            <param name="format">The time format used in the time dropdowns.</param>
+            <remarks>
+            IScheduleDataProvider is the object that provides the data to the ScheduleControl.
+            This includes items like the DropLists that provide the options for many of the
+            properties you see in IScheduleAppointments inaddition to the IScheduleAppointments themselves. This
+            method uses the information from the IScheduleDataProvider to populate the controls
+            on this form.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.AppointmentForm.SetDataProvider(Syncfusion.Schedule.IScheduleDataProvider,Syncfusion.Schedule.IScheduleAppointment)">
+            <summary>
+            Initializes the form using the <see cref="T:Syncfusion.Schedule.IScheduleDataProvider" /> that provides
+            the data for the ScheduleControl. 
+            </summary>
+            <param name="provider">The IScheduleDataProvider object.</param>
+            <param name="item">The current item to be displayed on this form.</param>
+            <remarks>
+            IScheduleDataProvider is the object that provides the data to the ScheduleControl.
+            This includes items like the DropLists that provide the options for many of the
+            properties you see in IScheduleAppointments inaddition to the IScheduleAppointments themselves. This
+            method uses the information from the IScheduleDataProvider to populate the controls
+            on this form.
+            </remarks>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.AppointmentForm.DisplayStrings">
+            <summary>
+            Holds various strings used in the AppointmentForm.
+            </summary>
+            <remarks>
+            Modifying the strings in this array will affect the display of the AppointmentForm.
+            You can use these strings to localize the labels that appear on the form.
+            </remarks>
+            <example>
+            Here are the default values of this string array.
+            <code lang="C#">
+            public static string[] DisplayStrings = new string[]
+            						{	"Subject:",        // 0
+            							"Location:",       // 1
+            							"Show time as:",   // 2
+            							"Reminder:",       // 3
+                                        "All Day Event",    // 4
+                                        "End Time:",       // 5
+                                        "Start Time:",     // 6
+                                        "Label:",          // 7
+                                        "subject",          // 8
+                                        "Cancel",           // 9
+                                        "Save and Close",   // 10
+                                        "Enter Appointment" // 11
+            						};
+            </code>
+            <code lang="VB">
+            		    Public Shared DisplayStrings() As String = _
+                               {"Subject:", "Location:", _
+                                "Show time as:", "Reminder:", _
+                                "All Day Event", "End Time:", _
+                                "Start Time:", "Label:", _
+                                "subject", "Cancel", _
+                                "Save and Close", "Enter Appointment"}
+            </code>
+            </example>
+        </member>
+        <member name="T:Syncfusion.ScheduleWindowsAssembly">
+            <exclude />
+            <summary>
+             This class holds the name of the Syncfusion.Grid.Windows assembly and provides a helper 
+             routine that helps with resolving types when loading a serialization stream and when 
+             the framework probes for assemblies by reflection. 
+             </summary>
+        </member>
+        <member name="F:Syncfusion.ScheduleWindowsAssembly.Name">
+            <summary>
+            The full name of this assembly without version information: "Syncfusion.Grid.Windows"
+            </summary>
+        </member>
+        <member name="F:Syncfusion.ScheduleWindowsAssembly.Assembly">
+            <summary>
+            A reference to the <see cref="T:System.Reflection.Assembly" /> for the Grid assembly.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.ScheduleWindowsAssembly.RootNamespace">
+            <summary>
+            The root namespace of this assembly. Used internally for locating resources within the assembly.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.ScheduleWindowsAssembly.AssemblyResolver(System.Object,System.ResolveEventArgs)">
+            <summary>
+            This delegate helps with resolving types and can be used as a eventhandler
+            for a <see cref="E:System.AppDomain.AssemblyResolve" /> event.
+            </summary>
+            <param name="sender">The source of the event.</param>
+            <param name="e">The event data with information about the type.</param>
+            <returns>A reference to the assembly where the type is located.</returns>
+            <remarks>
+            Use this handler when reading back types from a serialization stread
+            saved with an earlier version of this assembly.
+            </remarks>
+            <example>
+            <code lang="C#">
+            		public static GridModel LoadSoap(Stream s)
+            		{
+            			try
+            			{
+            				AppDomain.CurrentDomain.AssemblyResolve += new ResolveEventHandler(GridBaseAssembly.AssemblyResolver);
+            				SoapFormatter b = new SoapFormatter();
+            				b.AssemblyFormat = FormatterAssemblyStyle.Simple;
+            				GridModel t = b.Deserialize(s) as GridModel;
+            				t.Modified = false;
+            				return t;
+            			}
+            			finally
+            			{
+            				AppDomain.CurrentDomain.AssemblyResolve -= new ResolveEventHandler(GridBaseAssembly.AssemblyResolver);
+            			}
+            		}
+            
+            </code>
+            </example>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ColorComboBox">
+            <summary>
+            A dropdown list with colors assoicated with each list item.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ColorComboBox.#ctor">
+            <summary>
+            Constructor
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ColorComboBox.DrawEditPortion(System.Windows.Forms.PaintEventArgs)">
+            <summary>
+            Overridden to draw color if ShowColor is true.
+            </summary>
+            <param name="e">The PaintEventArgs.</param>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ColorComboBox.ShowColor">
+            <summary>
+            Gets or sets whether or not a color splotch should be drawn in the dropdown.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.EdgeCellModel">
+            <summary>
+            Used for the cell in on the edge of the navigation calendars.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.EdgeCellRenderer">
+            <summary>
+            Used for the cell in on the edge of the navigation calendars.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.GridInCellModel">
+            <summary>
+            Used for the cell in the AllDay panel at the top of the calendar.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.GridInCellRenderer">
+            <summary>
+            Used for the cell in the AllDay panel at the top of the calendar.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.CellEmbeddedGrid">
+            <summary>
+            Used for the cell in the AllDay panel at the top of the calendar.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.NavigationCalendar">
+            <summary>
+            Displays one or more calendars that can be use to select particular dates 
+            or date ranges to be displayed in the ScheduleControl.
+            </summary>
+            <remarks>
+            This class has DateValueChanging and DateValueChanged events that let you listen
+            for changes in the date that determines which month is displayed in the top-most 
+            calendar. 
+            
+            As you size this control, additional calendars with subsequent months will be
+            displyed, allowing your user to see multiple months in this navigation tool.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.#ctor">
+            <summary>
+            The class contructor.
+            </summary>
+            <remarks>
+            NavigationCalendar is derived Panel that displays muliple calendars using
+            a GridControl. You can use a derived GridControl by overriding the 
+            CreateCalendarGrid method and returning an instance of your derived
+            GrodControl.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.SetDateValue(System.DateTime)">
+            <summary>
+            Sets the value of the DateValue property without raising DateValueChanging
+            or DateValueChanged events.
+            </summary>
+            <param name="dt">The new date value.</param>
+            <remarks>The property DateValue is used to determine the Month that appears
+            in the top most calendar. All other dates in the calendars are determines by this month.
+            This method allows the DateValue value to change without raising the normal change events.</remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.AdjustSelectionsByMonth(System.Int32)">
+            <summary>
+            Shifts selected dates by month offsets.
+            </summary>
+            <param name="offSet">The number of months by which the dates in SelectedDates will be adjusted.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.OnDateValueChanging(System.DateTime,System.DateTime)">
+            <summary>
+            Raises a cancelable event before a change to DateValue occurs.
+            </summary>
+            <param name="oldValue">Existing value of DateValue</param>
+            <param name="newValue">Proposed value of DateValue</param>
+            <returns>Whether or not the change should take place.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.OnDateValueChanged">
+            <summary>
+            Raises a notification event that the DateValue has changed.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.OnSizeChanged(System.EventArgs)">
+            <summary>
+            Used to position the GridControl in the panel.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.CreateCalendarGrid">
+            <summary>
+            Override this method to make this control use an
+            instance of your derived GridControl class.
+            </summary>
+            <returns>The GridControl used to display the calendars.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.MondayBeforeDate(System.DateTime)">
+            <summary>
+            Returns the date of the Monday prior to the passed-in date.
+            </summary>
+            <param name="dt">The date.</param>
+            <returns>The date of the Monday prior to the passed-in date.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.SundayAfterDate(System.DateTime)">
+            <summary>
+            Returns the Sunday after the given date.
+            </summary>
+            <param name="dt">The date.</param>
+            <returns>The Sunday following the given date.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.FirstDayOfMonth(System.DateTime)">
+            <summary>
+            Returns the date of the first day of month of the passed-in date.
+            </summary>
+            <param name="dt">A date.</param>
+            <returns>The first day of the month containing the passed-in date.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.BeginUpdate">
+            <summary>
+            Suspends the drawing of this NavigationCalendar instance.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.EndUpdate">
+            <summary>
+            Resumes drawing of this NavigationCalendar instance.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.BeginInit">
+            <summary>
+            Empty ISupportInitialize.BeginInit implementation
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.EndInit">
+            <summary>
+            Empty ISupportInitialize.EndInit implementation
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.DateValueChanging">
+            <summary>
+            A cancelable event raised before the <see cref="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.DateValue" /> property changes.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.DateValueChanged">
+            <summary>
+            A notification event raised after the <see cref="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.DateValue" /> property changed.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.DateValue">
+            <summary>
+            Gets/sets the date value for the navigation control.
+            </summary>
+            <remarks>
+            This value is used to determine the month displayed in
+            the topmost calendar (and hence the other calendars as
+            well.) Before this value changes, the cancelable DateValueChanging
+            is raised.
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.BottomRightDate">
+            <summary>
+            Gets the date value in the bottom-rightmost active-month cell of the navigation control.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.TopLeftDate">
+            <summary>
+            Gets the date value in the top-left cell of the navigation control.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.Today">
+            <summary>
+            Gets or sets the DateTime value of the current day
+            </summary>
+            <remarks>
+            By default, this value is set to DateTime.MinValue. When
+            Today is DateTime.MinValue, the Today is not marked in the
+            navigation calendars.
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.CalenderGrid">
+            <summary>
+             Returns the GridControl that is used to display the calendars.
+             </summary>
+            <returns>The GridControl.</returns>
+            <remarks>
+             Use this method to access the GridControl used for the calendars. For examples,
+             you can get the date in the top-left most cell with this code.
+             </remarks>
+            <example>
+             The following code changes border information for cells:
+             <code lang="C#">
+            
+            			//row 2 is the first row holding dates in the display grid
+                     DateTime dt = (DateTime) this.CalenderGrid[2,1].CellValue;
+             </code>
+             <code lang="VB">
+                     'row 2 is the first row holding dates in the display grid
+                     Dim dt as DateTime = Me.CalenderGrid(2,1).CellValue
+             </code>
+             </example>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.ShowWeekNumbers">
+            <summary>
+            Indicates whether week numbers should be displayed to the left of the navigation calendars.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.NavigationCalendar.SelectedDates">
+            <summary>
+            Gets the DateSelections collection that holds the dates selected in the navigation calendars.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.DateValueChangingEventHandler">
+            <summary>
+            Represents a method that handles an event with <see cref="T:Syncfusion.Windows.Forms.Schedule.DateValueEventArgs" /> arguments 
+            which is raised when a DateValue is about to change.
+            </summary>
+            <param name="sender">The source of the event.</param>
+            <param name="e">Contains the event data.</param>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.DateValueChangedEventHandler">
+            <summary>
+            Represents a method that handles an event with <see cref="T:Syncfusion.Windows.Forms.Schedule.DateValueEventArgs" /> arguments 
+            which is raised when a DateValue has changed.
+            </summary>
+            <param name="sender">The source of the event.</param>
+            <param name="e">Contains the event data.</param>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.DateValueEventArgs">
+            <summary>
+            Events arguments for the both the DateValueChanging
+            and the DateValueChanged events.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateValueEventArgs.#ctor(System.DateTime,System.DateTime)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="oldDate">The value of ScheduleControl.DateValue</param>
+            <param name="proposedDate">The value of ScheduleControl.DateValue
+            after the change if the event is not cancelled.</param>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.DateValueEventArgs.ProposedDate">
+            <summary>
+            The new value for ScheduleControl.DateValue.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.DateValueEventArgs.OldDate">
+            <summary>
+            The existing value of ScheduleControl.DateValue.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.SelectionsChangedEventHandler">
+            <summary>
+            Represents a method that handles an event  
+            which is raised when ScheduleControl.Selections has changed.
+            </summary>
+            <param name="sender">The source of the event.</param>
+            <param name="e">Contains the event data.</param>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.DateSelections">
+            <summary>
+            Holds a collection of DateTime objects.
+            </summary>
+            <remarks>
+            This class hold the dates that are the currently selected dates for 
+            the ScheduleControl. As your user clicks and drags in the NavigationControl
+            panel, an instance of this class holds the currently selected dates.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.Add(System.Object)">
+            <summary>
+            Conditionally adds an object to the collection.
+            </summary>
+            <param name="t">The object to be added.</param>
+            <remarks>
+            This collection will only hold unique occurrences of each date.
+            This Add method hides the ArrayList.Add method to make
+            sure no duplicates are added. It also raises the 
+            SelectionsChanged event.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.AddRange(System.Collections.ICollection)">
+            <summary>
+            Adds a collection of objects to this collection.
+            </summary>
+            <param name="timeArray">The collection to be added.</param>
+            <remarks>
+            This method raises the 
+            SelectionsChanged event.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.Clear">
+            <summary>
+            Clears this collection.
+            </summary>
+            <remarks>
+            This method raises the 
+            SelectionsChanged event.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.Remove(System.DateTime)">
+            <summary>
+            Removes a DateTime from this collection.
+            </summary>
+            <param name="dt">The date to be removed.</param>
+            <remarks>
+            This method raises the 
+            SelectionsChanged event.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.RemoveAt(System.Int32)">
+            <summary>
+            Removes a item from this collection.
+            </summary>
+            <param name="index">The index of the item to be removed.</param>
+            <remarks>
+            This method raises the 
+            SelectionsChanged event.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.RemoveRange(System.Int32,System.Int32)">
+            <summary>
+            Removes a range of items from this collection.
+            </summary>
+            <param name="index">The index of the first item to be removed.</param>
+            <param name="count">The number of items to be removed.</param>
+            <remarks>
+            This method raises the 
+            SelectionsChanged event.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.BeginUpdate">
+            <summary>
+            Suspends the collection from raising the <see cref="E:Syncfusion.Windows.Forms.Schedule.DateSelections.SelectionsChanged" /> event.
+            </summary>
+            <remarks>
+            You can call this method before making a series of additions/removals 
+            from this collection. This will prevent any listener to SelectionsChanged from
+            seeing these changes. You can then use EndUpdate to resume the
+            SelectionsChanged event being raised.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.EndUpdate(System.Boolean)">
+            <summary>
+            Resumes the raising of the <see cref="E:Syncfusion.Windows.Forms.Schedule.DateSelections.SelectionsChanged" /> event. 
+            </summary>
+            <param name="ignoreSelectionsChanged">False if you want the SelectionsChanged event
+            to be raised to alert event listeners to the current state of the collection.
+            </param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.EndUpdate">
+            <summary>
+            Resumes the raising of the <see cref="E:Syncfusion.Windows.Forms.Schedule.DateSelections.SelectionsChanged" /> event. 
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.DateSelections.OnSelectionsChanged">
+            <summary>
+            Raises the SelectionsChanged event.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.DateSelections.Item(System.Int32)">
+            <summary>
+            Returns the DateTime value at position i in this collection.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.DateSelections.SelectionsChanged">
+            <summary>
+            Occurs when items in the collection are added or removed.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.RecurringEditConfirmationForm">
+            <summary>
+            Displays a confirmation dialog for editing a recurring appointment.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.RecurringEditConfirmationForm.#ctor">
+            <summary>
+            default contructor
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.RecurringEditConfirmationForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.RecurringEditConfirmationForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.RecurringEditConfirmationForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.RecurringEditConfirmationForm.Result">
+            <summary>
+            Gets the edit action specified by the user in this dialog.
+            </summary>
+            <remarks>This is the return value to indicate what choice the user made 
+            in the dialog.</remarks>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.RecurringForm">
+            <summary>
+            Form which displays the recurring appointment information.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.RecurringForm.#ctor">
+            <summary>
+            Default constructor.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.RecurringForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.RecurringForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.RecurringForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ScheduleControl">
+            <summary>
+            ScheduleControl is a UserControl derived class that provides the basic scheduling functionality.
+            It serves as a wrapper class for a ScheduleGrid and a NavigationCalendar that work together to provide
+            this scheduling functionality.
+            </summary>
+            <remarks>
+            To use the ScheduleControl, place it on Form or UserControl, and then set its <see cref="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.DataSource" />
+            property to an object that implements <see cref="T:Syncfusion.Schedule.IScheduleDataProvider" /> that provides a data store
+            for the schedule items that you want to use in the ScheduleControl. If you do not set ScheduleControl.DataSource,
+            then an IScheduleDataProvider implementation based on ArrayLists will be used. See 
+            <see cref="T:Syncfusion.Schedule.ArrayListDataProvider" /> for more information.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.#ctor">
+            <summary>
+            Default Constructor
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.CreateNavigationCalendar">
+            <summary>
+            Override this method to have a derived ScheduleControl use a
+            derived NavigationCalendar.
+            </summary>
+            <returns>A NavigationCalendar object that this ScheduleControl
+            will use as its Calendar object.
+            </returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.AddControlToNavigationPanel(System.Windows.Forms.Control)">
+            <summary>
+            Adds a Control to the NavigationPanel underneath the NavigationCalendar.
+            </summary>
+            <param name="c">The Control to be added.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.RemoveControlFromNavigationPanel(System.Windows.Forms.Control)">
+            <summary>
+            Removes a Control to the NavigationPanel underneath the NavigationCalendar.
+            </summary>
+            <param name="c">The Control to be removed.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.SetNavigationPanelPosition(Syncfusion.Schedule.CalendarNavigationPanelPosition)">
+            <summary>
+            Sets the position of the NavigationPanel.
+            </summary>
+            <param name="newPosition">Specifies the left or right position of the NavigationPanel, 
+            or whether the NavigationPanel is hidden.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.GetScheduleHost">
+            <summary>
+            Returns the ScheduleGrid that holds the schedule.
+            </summary>
+            <returns>A ScheduleGrid.</returns>
+            <remarks>
+            The <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleGrid" /> is a GridControl drived class that displays the
+            IScheduleAppointments. The appearance and layout of this grid varies with the
+            <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleViewType" />.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.CreateScheduleGrid(Syncfusion.Windows.Forms.Schedule.NavigationCalendar,Syncfusion.Windows.Forms.Schedule.ScheduleControl,System.DateTime)">
+            <summary>
+            Creates the ScheduleGrid used by this ScheduleControl.
+            </summary>
+            <param name="calendar">The NavigationCalendar to be used by this ScheduleControl.</param>
+            <param name="schedule">The ScheduleControl that is the parent of this ScheduleGrid.</param>
+            <param name="theDate">The initial DateTime to be displayed.</param>
+            <returns>ScheduleGrid used by this ScheduleControl.</returns>
+            <remarks>
+            Override this method if you want your ScheduleControl to use a derived ScheduleGrid.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.GetItemAtPoint(System.Drawing.Point,Syncfusion.Schedule.ItemHitType@)">
+            <summary>
+            Returns information about the IScheduleAppointment, if any, under the point.
+            </summary>
+            <param name="pt">The Point to be tested.</param>
+            <param name="hit">Returns information regarding the the location of the point.</param>
+            <returns>The IScheduleAppointment under the point. Returns null if no item under the point.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ResetProvider(Syncfusion.Windows.Forms.Schedule.ScheduleViewType)">
+            <summary>
+            Resets any actively displayed schedules and 
+            re-displays them using the passed in schedule type.
+            </summary>
+            <param name="t">The ScheduleViewType that will be used to display 
+            the current schedule items.
+            </param>
+            <remarks>Use this method to change the current ScheduleViewType
+            to a new ScheduleViewType.</remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.SpanOnlyPrimeTimeChanged">
+            <summary>
+            Changes the currently loaded span appointments start/end time 
+            with respect to SpanOnlyPrimeTime property at runtime.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.RaiseItemChanging(Syncfusion.Schedule.ScheduleAppointmentCancelEventArgs)">
+            <summary>
+            Raises an ItemChanging event.
+            </summary>
+            <param name="e">The event arguments.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.RaiseItemChanged(Syncfusion.Schedule.ScheduleAppointmentEventArgs)">
+            <summary>
+            Raises an ItemChanged event.
+            </summary>
+            <param name="e">The event arguments.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.RaiseParseDisplayItem(Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventArgs)">
+            <internalonly />
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.OnParseDisplayItem(Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventArgs)">
+            <summary>
+            Raises the <see cref="!:ParseDislayItem" /> event.
+            </summary>
+            <param name="e">The event argument.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.OnItemChanging(Syncfusion.Schedule.ScheduleAppointmentCancelEventArgs)">
+            <summary>
+            Raises an ItemChanging event.
+            </summary>
+            <param name="e">The event arguments.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.OnItemChanged(Syncfusion.Schedule.ScheduleAppointmentEventArgs)">
+            <summary>
+            Raises an ItemChanged event.
+            </summary>
+            <param name="e">The event arguments.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.OnSetupContextMenu">
+            <summary>
+            Sets up the context menu associated with the ScheduleControl.
+            </summary>
+            <remarks>Override this method to create your own context menus.</remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.DefaultWindowsFormsContextMenu">
+            <summary>
+            Returns a default ContextMenu implementing standard set of menu items.
+            </summary>
+            <returns>A ContextMenu.</returns>
+            <remarks>
+            If you use this default implementation of a ContextMenu, you can dynamically
+            cancel the execution of a menu selection by subscribing to the 
+            GetScheduleHost().ScheduleAppointmentClick event and setting e.Cancel = true when 
+            e.clickType is RightClick.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.PerformSwitchToScheduleViewTypeClick(Syncfusion.Windows.Forms.Schedule.ScheduleViewType)">
+            <summary>
+            Switches the display to the specified ScheduleViewType.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.SwitchToScheduleViewTypeDay(System.DateTime)">
+            <summary>
+            Switches the display to the specified date with ScheduleViewType.Day.
+            </summary>
+            <param name="date">The requested date.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.PerformDeleteItemClick">
+            <summary>
+            Displays a Dialog allowing you to delete an IScheduleAppointment.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.PerformEditItemClick">
+            <summary>
+            Displays a Dialog allowing you to edit an IScheduleAppointment.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.PerformNewItemClick">
+            <summary>
+            Displays a Dialog allowing you to enter a new IScheduleAppointment.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.PerformNewAllDayItemClick">
+            <summary>
+            Displays a Dialog allowing you to enter a new AllDay IScheduleAppointment.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleControl.OnScheduleAppointmentClick(Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventArgs)">
+            <summary>
+            Raises a ScheduleAppointmentClick event.
+            </summary>
+            <param name="e"></param>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.Calendar">
+            <summary>
+            Gets the NavigationCalendar associated with is SceduleControl.
+            </summary>
+            <remarks>
+            The NavigationCalendar is a derive GridControl that displays
+            one or more Calendars that let the user select dates to be displayed
+            in the ScheduleControl.
+            
+            If you want to use a derived NavigationCalendar, then you can do so 
+            by overriding CreateNavigationCalendar and returning an instance of 
+            your derived NavigationCalendar.
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.CaptionPanel">
+            <summary>
+            Gets or sets the Panel that holds the caption above the Calendar. This panel may hold two navigation buttons and <see cref="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.HeaderLabel" />.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ItemChanging">
+            <summary>
+            A cancelable event raised before an IScheduleAppointment is modified.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ItemChanged">
+            <summary>
+            A notification event raised after an IScheduleAppointment is modified.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ParseDisplayItem">
+            <summary>
+            Occurs each time when the ScheduleGrid.ParseDisplayItem is called to set the display text for a ScheduleAppointment.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.EnableAlerts">
+            <summary>
+            Indicates whether the alerts should be raised as appointment time approaches.
+            </summary>
+            <remarks>
+            Setting this property to true dynamically creates the AlertWindow used by this ScheduleControl.
+            Setting it to false will dispose of the associated AlertWindow.
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.EnableAlertsChanged">
+            <summary>
+            A notification event that is raised after ShowTime is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.AlertWindow">
+            <summary>
+            Gets the AlertForm that displays the alerts.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.HeaderLabel">
+            <summary>
+            Gets or sets the Label Control that serves as the caption 
+            at the top of the ScheduleControl.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.NavigationPanel">
+            <summary>
+            A Panel where you can place additional controls and have them appear adjacent to the ScheduleControl.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.NavigationPanelFillWithCalendar">
+            <summary>
+            Gets or sets whether the Calendar occuppies the entire <see cref="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.NavigationPanel" /> 
+            and sizes dynamically as the ScheduleControl is sized.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.NavigationPanelPosition">
+            <summary>
+            Indicates the location of the <see cref="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.NavigationPanel" />.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.Appearance">
+            <summary>
+            Gets or sets a <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance" /> object that controls
+            the visual properties of the ScheduleControl.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.DataSource">
+            <summary>
+            <see cref="T:Syncfusion.Schedule.IScheduleDataProvider" /> data source for this ScheduleControl.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ScheduleType">
+            <summary>
+            Gets or sets the whether a daily, weekly or monthly schdule is displayed.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.Culture">
+            <summary>
+            Gets/sets the culture used for the date formatting.
+            </summary>
+            <remarks>Defaults to the CultureInfo.InvariantCulture setting.</remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.SetupContextMenu">
+            <summary>
+            Subscribe to this event to set up your own Context menu for the ScheduleControl.
+            </summary>
+            <remarks>
+            This menu allows you to control the Context menu that is displayed when your user
+            right clicks the DayContainerPanel that hosts the items in the ScheduleControl. Your 
+            event handler code should set the Context menu for the ScheduleGrid returned by
+            ScheduleControl.GetScheduleHost. After doing so, your code should set e.Cancel = true.
+            Otherwise, the default implementation of a Windows Forms ContextMenu will override your
+            settings.
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ItemSelected">
+            <summary>
+            Gets whether an ISchedule item has input focus (i.e., has been clicked)
+            </summary>
+            <remarks>
+            You can use this property to determine whether meus items should be enabled.
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ScheduleAppointmentClick">
+            <summary>
+            Occurs when you click/doubleclick an item.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.FillPanel">
+            <summary>
+            Layout panel
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.FillPanel.#ctor">
+            <summary>
+            Constructor
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ScheduleViewType">
+            <summary>
+            Enumerates the possible display types you can see in a ScheduleControl.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleViewType.Day">
+            <summary>
+            Displays a single day of IScheduleAppointment objects in the ScheduleControl.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleViewType.WorkWeek">
+            <summary>
+            Displays a five day workweek of IScheduleAppointment objects in the ScheduleControl.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleViewType.Week">
+            <summary>
+            Displays a seven day week of IScheduleAppointment objects in the ScheduleControl.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleViewType.Month">
+            <summary>
+            Displays a month of IScheduleAppointment objects in the ScheduleControl.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleViewType.CustomWeek">
+            <summary>
+            Displays a variable number of days of IScheduleAppointment objects in the ScheduleControl.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance">
+            <summary>
+            Specifies the colors and fonts used in a ScheduleControl
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.#ctor">
+            <summary>
+            Default Constructor. Only present to support XML serialization.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.#ctor(Syncfusion.Windows.Forms.Schedule.ScheduleControl)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="schedule">The ScheduleControl associated with this appearance object.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>
+            Initializes a new <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance" /> from a serialization stream.
+            </summary>
+            <param name="info">An object that holds all the data needed to serialize or deserialize this instance.</param>
+            <param name="context">Describes the source and destination of the serialized stream specified by info. </param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.AttachSchedule(Syncfusion.Windows.Forms.Schedule.ScheduleControl)">
+            <summary>
+            Attaches an Appearance object to a particular ScheduleControl.
+            </summary>
+            <param name="schedule">The Appearance object.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.LoadBinary(System.String)">
+            <summary>
+            Creates an instance of <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance" /> that was
+            previously serialized as a binary file.
+            </summary>
+            <param name="fileName">The serialized filename.</param>
+            <returns>A ScheduleAppearance.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.LoadXML(System.String)">
+            <summary>
+            Creates an instance of <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance" /> that was
+            previously serialized as a XML file.
+            </summary>
+            <param name="fileName">The serialized filename.</param>
+            <returns>A ScheduleAppearance.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SaveXML(System.String)">
+            <summary>
+            Saves this Appearance object in an XML file 
+            with the specified filename.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SaveBinary(System.String)">
+            <summary>
+            Saves this Appearance object in binary format to a file 
+            with the specified filename.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SaveBinary(System.IO.Stream)">
+            <summary>
+            Saves this Appearance object to a stream in binary format.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.GetObjectData(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+            <summary>
+            Implements the ISerializable interface and returns the data needed to serialize the Appearance object.
+            </summary>
+            <param name="info">A SerializationInfo object containing the information required to serialize the Appearance object.</param>
+            <param name="context">A StreamingContext object containing the source and destination of the serialized stream.</param>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.timeBigFontSize">
+            <summary>
+            size of the font for the large text in the time col display
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ToString">
+            <override cref="M:System.Object.ToString"/>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.PrimeTimeCellColor">
+            <summary>
+            Gets / sets the prime time cells in the Calender.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.PrimeTimeCellColorChanged">
+            <summary>
+            A notification event that is raised after PrimeTimeCellColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.PrimeTimeCellColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NonPrimeTimeCellColor">
+            <summary>
+            Gets / sets the non-prime time cells in the Calender.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NonPrimeTimeCellColorChanged">
+            <summary>
+            A notification event that is raised after PrimeTimeCellColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NonPrimeTimeCellColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WorkWeekHeaderBackColor">
+            <summary>
+            Gets / sets the backcolor of header cells in a WorkWeek view.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WorkWeekHeaderBackColorChanged">
+            <summary>
+            A notification event that is raised after WorkWeekHeaderBackColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WorkWeekHeaderBackColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WorkWeekHeaderForeColor">
+            <summary>
+            Gets / sets the forecolor of header cells in a WorkWeek view.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WorkWeekHeaderForeColorChanged">
+            <summary>
+            A notification event that is raised after WorkWeekHeaderForeColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WorkWeekHeaderForeColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MonthWeekHeaderBackColor">
+            <summary>
+            Gets / sets the backcolor of header cells in a Month or Week view.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MonthWeekHeaderBackColorChanged">
+            <summary>
+            A notification event that is raised after MonthWeekHeaderBackColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MonthWeekHeaderBackColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MonthWeekHeaderForeColor">
+            <summary>
+            Gets / sets the forecolor of header cells in a Month or Week view.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MonthWeekHeaderForeColorChanged">
+            <summary>
+            A notification event that is raised after MonthWeekHeaderForeColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MonthWeekHeaderForeColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.AllDayBackColor">
+            <summary>
+            Gets / sets the backcolor of the AllDay row in the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.AllDayBackColorChanged">
+            <summary>
+            A notification event that is raised after AllDayBackColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.AllDayBackColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ClickItemBorderColor">
+            <summary>
+            Gets/sets the border color for a clicked item.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ClickItemBorderColorChanged">
+            <summary>
+            A notification event that is raised after ClickItemBorderColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ClickItemBorderColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DragColor">
+            <summary>
+            Gets/sets the drag border color for a dragging item.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DragColorChanged">
+            <summary>
+            A notification event that is raised after DragColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DragColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeBackColor">
+            <summary>
+            Gets / sets the backcolor of the Time column in the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeBackColorChanged">
+            <summary>
+            A notification event that is raised after TimeBackColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeBackColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeBigFontSize">
+            <summary>
+            Gets / sets the size of the larger font used in the Time column in the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeBigFontSizeChanged">
+            <summary>
+            A notification event that is raised after TimeBigFontSize is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeLittleFontSize">
+            <summary>
+            Gets / sets the size of the smaller font used in the Time column in the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeLittleFontSizeChanged">
+            <summary>
+            A notification event that is raised after LittleFontSize is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeTextColor">
+            <summary>
+            Gets / sets the color of the text shown in the Time column in the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeTextColorChanged">
+            <summary>
+            A notification event that is raised after TimeTextColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeTextColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TextColor">
+            <summary>
+            Gets / sets the color of the basic text shown in the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TextColorChanged">
+            <summary>
+            A notification event that is raised after TextColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TextColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarBackColor">
+            <summary>
+            Gets / sets the BackColor of the navigation calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarBackColorChanged">
+            <summary>
+            A notification event that is raised after NavigationCalendaBackColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarBackColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarWeekNumberColor">
+            <summary>
+            Gets / sets the color of the week numbers in the navigation calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarWeekNumberColorChanged">
+            <summary>
+            A notification event that is raised after NavigationCalendarWeekNumberColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarWeekNumberColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarArrowColor">
+            <summary>
+            Gets / sets the color of the Arrows in the navigation calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarArrowColorChanged">
+            <summary>
+            A notification event that is raised after NavigationCalendarArrowColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarArrowColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarTodayColor">
+            <summary>
+            Gets / sets the color of the text of Today in the navigation calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarTodayColorChanged">
+            <summary>
+            A notification event that is raised after NavigationCalendarTodayColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarTodayColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarDisabledTextColor">
+            <summary>
+            Gets / sets the color of the disabled text in the navigation calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarDisabledTextColorChanged">
+            <summary>
+            A notification event that is raised after NavigationCalendarDisabledTextColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarDisabledTextColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarTextColor">
+            <summary>
+            Gets / sets the color of the header color in the navigation calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarTextColorChanged">
+            <summary>
+            A notification event that is raised after NavigationCalendarTextColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarTextColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarHeaderColor">
+            <summary>
+            Gets / sets the color of the header in the navigation calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarHeaderColorChanged">
+            <summary>
+            A notification event that is raised after NavigationCalendarHeaderColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarHeaderColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarSelectionColor">
+            <summary>
+            Gets / sets the color of the selection color in the navigation calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarSelectionColorChanged">
+            <summary>
+            A notification event that is raised after NavigationCalendarSelectionColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.NavigationCalendarSelectionColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SplitterBackColor">
+            <summary>
+            Gets / sets the back color of the two splitters in the ScheduleControl.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SplitterBackColorChanged">
+            <summary>
+            A notification event that is raised after SplitterBackColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SplitterBackColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.CaptionBackColor">
+            <summary>
+            Gets / sets the color of the caption area above the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.CaptionBackColorChanged">
+            <summary>
+            A notification event that is raised after CaptionBackColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.CaptionBackColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SolidBorderColor">
+            <summary>
+            Gets / sets the color of the solid lines in the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SolidBorderColorChanged">
+            <summary>
+            A notification event that is raised after SolidBorderColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.SolidBorderColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MarkColumnColor">
+            <summary>
+            Gets / sets the color of the thick solid line next to the Time Column the Day View in the calendar.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MarkColumnColorChanged">
+            <summary>
+            A notification event that is raised after MarkColumnColor is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MarkColumnColorString">
+            <remarks>
+                Internal only
+            </remarks>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ThemesEnabled">
+            <summary>
+            Gets / sets the whether Themes are enabled.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ThemesEnabledChanged">
+            <summary>
+            A notification event that is raised after ThemesEnabled is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ShowCaption">
+            <summary>
+            Gets / sets whether the Caption Panel above the Calendar is visible.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ShowCaptionChanged">
+            <summary>
+            A notification event that is raised after ShowCaption is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ShowCaptionButtons">
+            <summary>
+            Gets / sets whether navigation buttons are shown on the Caption Panel.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ShowCaptionButtonsChanged">
+            <summary>
+            A notification event that is raised after ShowCaptionButtons is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.PrimeTimeStart">
+            <summary>
+            Gets / sets the time (0 to 23 in hours) when prime time color starts being used in the display.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.PrimeTimeStartChanged">
+            <summary>
+            A notification event that is raised after PrimeTimeStart is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.PrimeTimeEnd">
+            <summary>
+            Gets / sets the time (0 to 23 in hours) when the prime time color stops being used in the display.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.PrimeTimeEndChanged">
+            <summary>
+            A notification event that is raised after PrimeTimeEnd is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ScheduleAppointmentTipFormat">
+            <summary>
+            Defines the text that is displayed for schedule item tips.
+            </summary>
+            <remarks>You can use tokens defined in ScheduleGrid.DisplayItemFormatStrings
+            to control the determine the text displayed. The default
+            value is "[subject]\r\n\r\n[content]".</remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ScheduleAppointmentTipFormatChanged">
+            <summary>
+            A notification event that is raised after ScheduleAppointmentTipFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DayItemFormat">
+            <summary>
+             Gets/sets the display format of a schedule item displayed in a Day/WorkWeek view.
+             </summary>
+            <remarks>
+             Choose from these tokens.
+             "allday", "end", "label", "location", "marker", "owner", "reminder", "subject", "start", "no closing delimiter error", "starttime", "endtime", "startdate", "enddate" 
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DayItemFormatChanged">
+            <summary>
+            A notification event that is raised after DayItemFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WeekMonthItemFormat">
+            <summary>
+             Gets/sets the display format of a schedule item shown in a Week/Month view.
+             </summary>
+            <remarks>
+             Choose from these tokens.
+             "allday", "end", "label", "location", "marker", "owner", "reminder", "subject", "start", "no closing delimiter error", "starttime", "endtime", "startdate", "enddate" 
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WeekMonthItemFormatChanged">
+            <summary>
+            A notification event that is raised after DayItemFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.FullWeekHeaderFormat">
+            <summary>
+             Gets/sets the display format of header of a day in a Week view.
+             </summary>
+            <remarks>
+             The default format is "D", the long date format.
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.FullWeekHeaderFormatChanged">
+            <summary>
+            A notification event that is raised after FullWeekHeaderFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WorkWeekHeaderFormat">
+            <summary>
+             Gets/sets the display format of header of a day in a WorkWeek view.
+             </summary>
+            <remarks>
+             The default format is "d", the short date format.
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.WorkWeekHeaderFormatChanged">
+            <summary>
+            A notification event that is raised after WorkWeekHeaderFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.AllDayItemFormat">
+            <summary>
+             Gets/sets the display format of an AllDay item.
+             </summary>
+            <remarks>
+             Choose from these tokens.
+             "allday", "end", "label", "location", "marker", "owner", "reminder", "subject", "start", "no closing delimiter error", "starttime", "endtime", "startdate", "enddate" 
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.AllDayItemFormatChanged">
+            <summary>
+            A notification event that is raised after DayItemFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DateTimeFormat">
+            <summary>
+            Gets or sets the format string used when formatting any of
+            the tokens from DisplayItemFormatStrings that represents combined 
+            date and time values.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DateTimeFormatChanged">
+            <summary>
+            A notification event that is raised after DateTimeFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DateFormat">
+            <summary>
+            Gets or sets the format string used when formatting any of
+            the tokens from DisplayItemFormatStrings that represents a 
+            date only value.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DateFormatChanged">
+            <summary>
+            A notification event that is raised after DateFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeFormat">
+            <summary>
+            Gets or sets the format string used when formatting any of
+            the tokens from DisplayItemFormatStrings that represents combined 
+            a time only value.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.TimeFormatChanged">
+            <summary>
+            A notification event that is raised after TimeFormat is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MonthShowFullWeek">
+            <summary>
+            Gets or sets whether Month view shows seven columns or six columns with Saturday/Sunday stacked."
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.MonthShowFullWeekChanged">
+            <summary>
+            A notification event that is raised after MonthShowFullWeek is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ScheduleAppointmentTipsEnabled">
+            <summary>
+            Gets or sets whether tips should be displayed when you hoover over
+            an item in a schedule.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ScheduleAppointmentTipsEnabledChanged">
+            <summary>
+            A notification event that is raised after ScheduleAppointmentTipsEnabled is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.Hours24">
+            <summary>
+            Gets/sets whether time column is displayed using a 24 hour format.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.Hours24Changed">
+            <summary>
+            A notification event that is raised after Hours24 is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DayMonthCutoff">
+            <summary>
+            Get or sets the maximum number of days that can appear side by side in a Day style calendar
+            </summary>
+            <remarks>
+            The default value is 9. So, if you select more than 8 dates in the navigation calendar, the dates
+            cannot be displayed side by side in the ScheduleControl.
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DayMonthCutoffChanged">
+            <summary>
+            A notification event that is raised after DayMonthCutoff is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DivisionsPerHour">
+            <summary>
+            Gets or sets the number of time divisions that appear in a Day, Custom or WorkWeek view.
+            </summary>
+            <remarks>
+            The number of divisions determnes the minimum time that can be used for an appointment. The default value
+            is 2 indicating you can have two 30-minute appointments per hour. If you want to allow three 20-minutes, 
+            or four 15-minutes appointments per hour, then set this value to 3 or 4. 
+            This value must be 1, 2, 3, 4, 6, 10, 12, 15, 20 or 30.
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.DivisionsPerHourChanged">
+            <summary>
+            A notification event that is raised after DivisionsPerHour is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ShowTime">
+            <summary>
+            Indicates whether the Time Column should appear in the ScheduleControl.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ShowTimeChanged">
+            <summary>
+            A notification event that is raised after ShowTime is modified. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.VisualStyle">
+            <summary>
+            Specifies the VisualStyle for this ScheduleControl. The setting only applies
+            if <see cref="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.ThemesEnabled" /> is true.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleAppearance.VisualStyleChanged">
+            <summary>
+            A notification event that is raised after VisualStyle is modified. 
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ScheduleGrid">
+            <summary>
+            Grid that holds the schedule items, possibly for multiple days.
+            </summary>
+            <remarks>
+            ScheduleGrid is a GridControl derived class that serves as the container for
+            the schedule items being displayed. Depending upon the ScheduleViewType
+            being displayed, this grid may show a single day's items or multiple days' 
+            items. It has class members to reference the navigation calendars.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.#ctor">
+            <summary>
+            Default constructor
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.#ctor(Syncfusion.Windows.Forms.Schedule.NavigationCalendar,Syncfusion.Windows.Forms.Schedule.ScheduleControl,System.DateTime)">
+            <summary>
+            Constructor that initializes controls needed by the ScheduleGrid.
+            </summary>
+            <param name="calendar">The <see cref="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.Calendar" /> used to determine the dates displayed.</param>
+            <param name="schedule">Gets the <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleControl" /> that hosts this ScheduleGrid.</param>
+            <param name="theDate">The date used to set the initial display.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify 
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.OnSizeChanged(System.EventArgs)">
+            <summary>
+            Overridden to center text at the top of the grid.
+            </summary>
+            <param name="e">Event arguments.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SetupChildControls">
+            <summary>
+            Initialzes the <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleGrid" /> through its GridControl properties and events.
+            </summary>
+            <remarks>
+            This methods initializes to various GridControl properties, celltypes and mousecontrollers to 
+            support the functionality in ScheduleGrid.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.GetBitmap(System.String)">
+            <summary>
+            Gets the bitmap drawn.
+            </summary>
+            <param name="bmpName">Name of the bitmap.</param>
+            <returns>Bitmap.</returns>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.ScheduleAppointmentFromRange">
+            <summary>
+            Maps a GridRangeInfo to an IScheduleAppointment through GetLookupKey
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.GetLookupKey(System.Int32,System.Int32)">
+            <summary>
+            Produces the lookup key that maps GridRangeInfo to an IScheduleAppointment
+            </summary>
+            <param name="rowIndex">the top-most row of the GridRangeInfo</param>
+            <param name="colIndex">the left-most column of the GridrangeInfo</param>
+            <returns>A value unique to the passed in parameters</returns>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.useTable">
+            <summary>
+            Used to track occupied cells and conflicts. The 
+            triples are(dayPanel, gridrow, confictCount).
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.knownConflicts">
+            <summary>
+            Tracks the known conflicts per dayPanel. ie; knownConflicts[i] is
+            the largest number of conflicts for any timeslot in the ith dayPanel.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.holes">
+            <summary>
+            A hole is a range to the right of a long IScheduleAppointment with conflicts
+            which is not occupied by one of the conflicting IScheduleAppointments. Such
+            wholes are treated as a coveredrange in the grid.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.allDayItems">
+            <summary>
+            A list of lists of AllDay items. ie., allDayItems[i] is an arraylist holding
+            all the AllDay items for the ith dayPanel.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SetupCoveredCells">
+            <summary>
+            Implements the algorithm that sets up the covered cells in the grid 
+            to represent the times assoicated with each IScheduleAppointment. It handles 
+            conflict allocations as well. 
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.MarkHolesAsRanges">
+            <summary>
+            Computes GridRangeInfo's in a conflicted time-span that does not have 
+            any appointments displayed in them. ie-holes in the dayPanel next to 
+            occupied cells.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DisplayUseTable">
+            <summary>
+            Used only for debug purposes to display the use table.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SetDataToDayPanels">
+            <summary>
+            Gets IScheduleAppointments from the IDateProvider based on the parameters passed in through
+            the <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleGrid" /> constructor and uses these IScheduleAppointments to populate
+            this ScheduleGrid with day panels.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.OnGridSetUpCompleted(System.EventArgs)">
+            <summary>
+            Raises the GridSetUpCompleted event.
+            </summary>
+            <param name="e">The EventArgs.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.OnSetDefaultItemProperties(Syncfusion.Schedule.IScheduleAppointment)">
+            <summary>
+            Sets inital default values on a schedule item and raises the <see cref="E:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SetDefaultItemProperties" /> event
+            to allow listeners the option of setting default values.
+            </summary>
+            <param name="item">The <see cref="T:Syncfusion.Schedule.ScheduleAppointmentEventArgs" /> holding the proposed current value of the schedule item.</param>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.allDayGrids">
+            <summary>
+            Array on cell grids that hold the allday appointments at top of a ScheduleGrid
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.displayDate">
+            <summary>
+            The date that determines the daterange displayed in the ScheduleGrid.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.displayDates">
+            <summary>
+            The determining dates of the daypanels that are in this ScheduleGrid.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.activePanel">
+            <summary>
+            The active daypanel
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.numberPanels">
+            <summary>
+            number of daypanels in this ScheduleGrid
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.alphaBlendSelectionColor">
+            <summary>
+            Color used to mark selections in an individual daypanel.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.timeWidth">
+            <summary>
+            Width of the time column on the left side of the ScheduleGrid
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.topOccupiedMargin">
+            <summary>
+            width of the top-most cell border of an occupied range in a daypanel.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.rowHeight0">
+            <summary>
+            Height of row0 (row 0)
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.allDayGridDefaultRowHeight">
+            <summary>
+            default height of the rows inside the embedded allday grids.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.rowHeightAllDayRow">
+            <summary>
+            height of the cell that holds the embedded allday grids.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.allDayRow">
+            <summary>
+            row holding the allday grids
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.row0">
+            <summary>
+            the caption row
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.row0BrushInfo">
+            <summary>
+            caches the brushinfo used to draw the caption row gradient
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.markWidth">
+            <summary>
+            width of the occupied marker column
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.markCol">
+            <summary>
+            col index of the marker column
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.timeCol">
+            <summary>
+            col index of the time col
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.noBottomBorder">
+            <summary>
+            BorderStyle.None border - used in marker column
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.solidBorder">
+            <summary>
+            a solid border - used in time column
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.columnHeaderText">
+            <summary>
+            holds text used in the Schedule.HeaderLabel
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.longHeaderFormat">
+            <summary>
+            long date format
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.monthHeaderFormat">
+            <summary>
+            long Month Year used in HeaderLabel
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.weekHeaderFormat">
+            <summary>
+            long date format used in HeaderLabel
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DATEFORMAT_WEEK_MONTH_NEWMONTH">
+            <summary>
+            format for the date as it appears weekly headers at new months inside the grid 
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DATEFORMAT_WEEK_MONTH_NEWYEAR">
+            <summary>
+            format for the date as it appears weekly headers at new years inside the grid 
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.resetTimeRects">
+            <summary>
+            internal flag indicates whether the space required for displaying the large and small text in the time col needs to be reset.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.timeLargeSize">
+            <summary>
+            size of the large text in the time col display
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.timeSmallSize">
+            <summary>
+            size of the small text in the time col display
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid._scheduleDataList">
+            <summary>
+            holds the currently loaded IScheduleAppointment objects
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.coveredCells">
+            <summary>
+            holds the covered cells used in marking schedule items in the daypanels
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.calendar">
+            <summary>
+            The NavigationCalendar used to determine the dates displayed in this ScheduleGrid.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.schedule">
+            <summary>
+            The ScheduleControl that hosts this ScheduleGrid.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.Grid_QueryColWidth(System.Object,Syncfusion.Windows.Forms.Grid.GridRowColSizeEventArgs)">
+            <summary>
+            determines colwidths dynamically
+            </summary>
+            <param name="sender"></param>
+            <param name="e">GridRowColSizeEventArgs</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.Grid_QueryRowHeight(System.Object,Syncfusion.Windows.Forms.Grid.GridRowColSizeEventArgs)">
+            <summary>
+            determines the row heights dynamcially
+            </summary>
+            <param name="sender"></param>
+            <param name="e">GridRowColSizeEventArgs</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.Grid_QueryCellInfo(System.Object,Syncfusion.Windows.Forms.Grid.GridQueryCellInfoEventArgs)">
+            <summary>
+            provides cell look and values dynamically
+            </summary>
+            <param name="sender"></param>
+            <param name="e">GridQueryCellInfoEventArgs</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SetRangeInCalendar(System.DateTime)">
+            <summary>
+            Returns the dates to be displayed in the ScheduleGrid
+            </summary>
+            <param name="dt">The base date that determines other dates depending 
+            upon <see cref="T:Syncfusion.Windows.Forms.Schedule.ScheduleViewType" />.</param>
+            <returns></returns>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DisplayItemFormatStrings">
+            <summary>
+             Strings that are used to define the text that is displayed in the ScheduleControl.
+             </summary>
+            <remarks> You can control the information that is displayed within a cell within
+             a schedule control by setting properties like: AllDayItemFormat, WeekMonthItemFormat 
+             and DayItemFormat. DisplayItemFormatStrings holds the token codes that you can use
+             to represent the format string. Here is a list of the supported tokens and what they
+             represent froma an IScheduleAppointment:
+             [end]			IScheduleAppointment.EndTime (both date and time)
+             [label]			IScheduleAppointment.LabelValue
+             [location]		IScheduleAppointment.LocationValue
+             [marker]		IScheduleAppointment.MarkerValue
+             [owner]			IScheduleAppointment.Owner
+             [reminder]		IScheduleAppointment.Reminder
+             [subject]		IScheduleAppointment.Subject
+             [start]			IScheduleAppointment.StartTime (both date and time)
+             [allday]		IScheduleAppointment.AllDay (true or false)
+             [starttime]		IScheduleAppointment.StartTime (time only)
+             [endtime]		IScheduleAppointment.EndTime (time only)
+             [startdate]		IScheduleAppointment.StartTime (date only)
+             [enddate]		IScheduleAppointment.EndTime (date only)
+             [content]		IScheduleAppointment.Content  
+             </remarks>
+            <example>
+             Here is some sample code.
+             <code lang="C#">
+            
+            			//display only subject in weekly view
+                     scheduleControl1.WeekMonthItemFormat = "[subject]";
+            			//display only subject  and time in weekly view
+                     scheduleControl1.WeekMonthItemFormat = "[subject] [starttime]";
+            			//display time Re:subject in weekly view
+                     scheduleControl1.WeekMonthItemFormat = "[starttime] Re:[subject]";
+             </code>
+             <code lang="VB">
+            			'display only subject in weekly view
+                     scheduleControl1.WeekMonthItemFormat = "[subject]" 
+            			'display only subject  and time in weekly view
+                     scheduleControl1.WeekMonthItemFormat = "[subject] [starttime]" 
+            			'display time Re:subject in weekly view
+                     scheduleControl1.WeekMonthItemFormat = "[starttime] Re:[subject]" 
+             </code>
+             </example>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.ParseDisplayItem(Syncfusion.Schedule.IScheduleAppointment,System.String)">
+            <summary>
+             Returns a string containing information on the IScheduleAppointment.
+             </summary>
+            <param name="item">The IScheduleAppointment.</param>
+            <param name="format">The format string containing tokens from <see cref="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DisplayItemFormatStrings" />.</param>
+            <returns>A formatted string.</returns>
+            <example>
+             Here is a code snippet that returns a string holding the start time and 
+             subject of someItem separated by a comma.
+             <code lang="C#">
+            
+            			//get a string holding the starttime and subject
+                     string s = scheduleControl1.Grid.ParseDisplayItem(someItem, "[starttime],[subject]");
+             </code>
+             <code lang="VB">
+            			'get a string holding the starttime and subject
+                     Dim s as string = ScheduleControl1.Grid.ParseDisplayItem(someItem, "[starttime],[subject]") 
+             </code>
+             </example>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.GetTimeDisplayText(System.Int32)">
+            <summary>
+            Provides the time string to e displayed in the time column.
+            </summary>
+            <param name="rowIndex">Grid row index, normally 2 through 50.</param>
+            <returns>The string to be displayed. 
+            Characters after | will be displayed in small text.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DisplayRecurringAppointmentEditConfirmation">
+            <summary>
+            Displays a dialog to determine the specific action desired by 
+            the user when a recurring appointment is edited.
+            </summary>
+            <returns>A <see cref="T:Syncfusion.Schedule.RecurringAppointmentEditAction" /> value.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SetExceptDates(Syncfusion.Schedule.IRecurringScheduleAppointment,System.Boolean)">
+            <summary>
+            Set the expected dates when the SpanOnlyPrimeTime is changed at runtime.
+            </summary>
+            <param name="item">IRecurringScheduleAppointment item.</param>
+            <param name="spanOnlyPrimeTime">SpanOnlyPrimeTime.</param>
+            <returns>True if there was any change in the item start or end time. False otherwise.</returns>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.CheckSpanOnlyPrimeTime">
+            <summary>
+            Changes the currently loaded span appointments start/end time 
+            with respect to SpanOnlyPrimeTime property at runtime.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.ShowAppointmentForm(Syncfusion.Schedule.IScheduleAppointment,System.Boolean,System.Int32)">
+            <summary>
+            Displays a form that allows the user to edit an appointment.
+            </summary>
+            <param name="item">The appointment to be edited.</param>
+            <param name="existingItem">True if the item being edited already existed.</param>
+            <param name="panel">An integer that provides the 0-based index of the day if
+            the ScheduleViewType is a Day, WorkWeek or Custom. If the view type is some other value,
+            panel is ignored.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.OnMouseMove(System.Windows.Forms.MouseEventArgs)">
+            <summary>
+            Overridden to manage tooltip that displays IScheduleAppointment information
+            as the user hoovers the mouse over an item.
+            </summary>
+            <param name="e">The event arguments.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.OnCellCursor(Syncfusion.Windows.Forms.Grid.GridCellCursorEventArgs)">
+            <summary>
+            Overriden to show drop cursor while moving an appointment in a Month or Week
+            display.
+            </summary>
+            <param name="e">The event arguments.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SwitchTo(Syncfusion.Windows.Forms.Schedule.ScheduleViewType,System.Boolean)">
+            <summary>
+            Switches the display to the requested ScheduleViewType.
+            </summary>
+            <param name="t">The ScheduleViewType.</param>
+            <param name="force">Whether or not the display should be reset if the current ScheduleViewType is the same as the requested ScheduleViewType.</param>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.MaxLimitOnDisplayDays">
+            <summary>
+            Maximum number of days displayable as a ScheduleViewType.CustomWeek display.
+            </summary>
+            <remarks>If you select more days than this limit, the latter selections
+            will be ignored.
+            </remarks>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SetHeaderLabel">
+            <summary>
+            Initializes the labels from <see cref="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DisplayStrings" />that appear in headers of the ScheduleGrid.
+            </summary>
+            <remarks>
+            Call this method after you make any modifications to <see cref="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DisplayStrings" /> to make the
+            ScheduleGrid use the modified DisplayStrings.
+            </remarks>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DisplayStrings">
+            <summary>
+            Holds various strings used in the ScheduleGrid control.
+            </summary>
+            <remarks>
+            You can change the strings used on the ScheduleGrid by changing the values
+            in this string array.
+            </remarks>
+            <example>
+            Here are the default values of this string array.
+            <code lang="C#">
+            public static string[] DisplayStrings = new string[]
+            						{	"no closing delimiter error",          // 0
+            							"(none)",                              // 1
+            							"Week starting ",                      // 2
+            							"Starting ",                                    // 3  
+                                        " Double Click to Add All Day Event"   // 4
+            						};
+            </code>
+            <code lang="VB">
+            		    Public Shared DisplayStrings() As String = _
+                               {"no closing delimiter error", _
+                                "(none)", _
+                                "Week starting ", _
+                                "Starting ", _
+                                " Double Click to Add All Day Event"  _
+                               }
+            </code>
+            </example>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.MoreItemsBitmap">
+            <summary>
+            Gets the bitmap drawn when day on a Week or Month ScheduleViewType has more items
+            than can be displayed in the grid cell for that day.
+            </summary>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.GridSetUpCompleted">
+            <summary>
+            Raised when the GridControl that displays the multiple day panels
+            has completed its formatting and has been populated.
+            </summary>
+            <remarks>
+            This event is an notification event that this GridControl 
+            has been fully initialized. At this point, you can modify any of
+            the GridControl's standard poperties, and your change will take precedence
+            over the existing settings.
+            </remarks>
+        </member>
+        <member name="E:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SetDefaultItemProperties">
+            <summary>
+            Allows you to set the default properties on a new schedule items.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.Calendar">
+            <summary>
+            Gets the NavigationCalendar used to determine the dates displayed.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.Schedule">
+            <summary>
+            Gets the ScheduleControl that hosts this ScheduleGrid.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DataSource">
+            <summary>
+            The IScheduleDataProvider data source for this ScheduleControl.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.ScheduleType">
+            <summary>
+            Gets/sets the whether a daily, weekly or monthly schdule is displayed.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DateTimeFormat">
+            <summary>
+            Gets the format string used when formatting any of
+            the tokens from DisplayItemFormatStrings that represents combined 
+            date and time values.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.DateFormat">
+            <summary>
+            Gets the format string used when formatting any of
+            the tokens from DisplayItemFormatStrings that represents a 
+            date only value.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.TimeFormat">
+            <summary>
+            Gets the format string used when formatting any of
+            the tokens from DisplayItemFormatStrings that represents combined 
+            a time only value.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleGrid.SpanOnlyPrimeTime">
+            <summary>
+            Gets or sets whether appointments that span multiple days should
+            only appear during prime time.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventHandler">
+            <summary>
+            Event delegate for the <see cref="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ParseDisplayItem" /> event 
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventArgs">
+            <summary>
+            Provides data about the <see cref="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ParseDisplayItem" /> event.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventArgs.#ctor">
+            <summary>
+            Default constructor.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventArgs.#ctor(Syncfusion.Schedule.IScheduleAppointment,System.String)">
+            <summary>
+            Initialize a new object with ScheduleAppointment item and the display format string.
+            </summary>
+            <param name="item">ScheduleAppointment item.</param>
+            <param name="format">Format string.</param>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventArgs.Format">
+            <summary>
+            Gets or sets the format string to be applied to the display message.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventArgs.FormattedText">
+            <summary>
+            Gets or sets the formatted display text for the ScheduleAppointment item.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ParseDisplayItemEventArgs.Item">
+            <summary>
+            Gets the ScheduleAppointment item.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.TranparentLabel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.TranparentLabel.#ctor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.TranparentLabel.OnPaint(System.Windows.Forms.PaintEventArgs)">
+            <override cref="M:System.Windows.Forms.Control.OnPaint(System.Windows.Forms.PaintEventArgs)"/>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.TranparentLabel.OnPaintBackground(System.Windows.Forms.PaintEventArgs)">
+            <override cref="M:System.Windows.Forms.Control.OnPaintBackground(System.Windows.Forms.PaintEventArgs)"/>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.TranparentLabel.RightText">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.TranparentLabel.LeftText">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.TranparentLabel.BoxColor">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventHandler">
+            <summary>
+            Event delegate for the ScheduleAppointmentClick event 
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventArgs">
+            <summary>
+            Used by the <see cref="E:Syncfusion.Windows.Forms.Schedule.ScheduleControl.ScheduleAppointmentClick" /> event, ScheduleAppointmentClickEvent holds references 
+            to the IScheduleAppointment that was clicked as as other information such as whether it was a single
+            click or double click.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventArgs.#ctor">
+            <summary>
+            Default constructor.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventArgs.#ctor(Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickType,Syncfusion.Schedule.IScheduleAppointment,Syncfusion.Windows.Forms.Schedule.ScheduleViewType,System.DateTime)">
+            <summary>
+            Holds ScheduleAppointmentClick event information such as the item clicked, the type of click and the time of the click.
+            </summary>
+            <param name="clickType">The ScheduleAppointmentClickType that describes the click.</param>
+            <param name="item">The IScheduleAppointment that was clicked. May be null.</param>
+            <param name="type">The active ScheduleViewType.</param>
+            <param name="clickDateTime">The calendar time slot of the click.</param>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventArgs.Type">
+            <summary>
+            Calendar Type.
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventArgs.ClickType">
+            <summary>
+            The type of item click
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventArgs.Item">
+            <summary>
+            Schedule itenm under the click point
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickEventArgs.ClickDateTime">
+            <summary>
+            Get or sets the time slot that was clicked.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickType">
+            <summary>
+            Enumerates possible types of clicks on a calendar.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickType.RightClick">
+            <summary>
+            A right click.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickType.LeftClick">
+            <summary>
+            A left click.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickType.RightDblClick">
+            <summary>
+            A right double click.
+            </summary>
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleAppointmentClickType.LeftDblClick">
+            <summary>
+            A left double click.
+            </summary>
+        </member>
+        <member name="T:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController">
+            <summary>
+            Used to handle mouse interactions.
+            </summary>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.GetAllowFixFocus">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.#ctor(Syncfusion.Windows.Forms.Grid.GridControlBase)">
+            <summary>
+            Initializes a new ScheduleResizeCellsMouseController and attaches it to a grid.
+            </summary>
+            <param name="grid">The grid control.</param>
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.MouseHoverEnter">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.MouseHover(System.Windows.Forms.MouseEventArgs)">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.MouseHoverLeave(System.EventArgs)">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.MouseDown(System.Windows.Forms.MouseEventArgs)">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.MouseMove(System.Windows.Forms.MouseEventArgs)">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.MouseUp(System.Windows.Forms.MouseEventArgs)">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.CancelMode">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.HitTest(System.Windows.Forms.MouseEventArgs,Syncfusion.Windows.Forms.IMouseController)">
+        </member>
+        <member name="F:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.AutoScrollTimeInterval">
+            <summary>
+            Time interval in milliseconds of the between scrolls during a ScheduleAppointment
+            drag when the item is at a visible border. 
+            </summary>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.Name">
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleResizeCellsMouseController.Cursor">
+        </member>
+        <member name="M:Syncfusion.Windows.Forms.Schedule.ScheduleDragLineWindow.OnPaint(System.Windows.Forms.PaintEventArgs)">
+            <override cref="M:System.Windows.Forms.Control.OnPaint(System.Windows.Forms.PaintEventArgs)"/>
+        </member>
+        <member name="P:Syncfusion.Windows.Forms.Schedule.ScheduleDragLineWindow.CreateParams">
+            <override cref="P:System.Windows.Forms.Control.CreateParams"/>
+        </member>
+    </members>
+</doc>

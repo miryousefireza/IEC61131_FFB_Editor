@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Font Name="Tahoma" Size="8.25" />
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDElementBase" Collapsed="true">
+    <Position X="6.25" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDElementBase.cs</FileName>
+      <HashCode>IAFEAAAAAgEAhAgBAAAABgAAMACAJARKACABAAAAIBE=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDElement" Collapsed="true">
+    <Position X="3.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDElement.cs</FileName>
+      <HashCode>gAIQCKBADADgxADg0KIAQNQiAAAMEACACBAAgAACIQg=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDPin" Collapsed="true">
+    <Position X="10" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDPin.cs</FileName>
+      <HashCode>BEJIAKQAAAAoBAIEAAQBAAQAMAAEAAAICCRgACBAKgA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDInOutPin" Collapsed="true">
+    <Position X="7.75" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDInoutPin.cs</FileName>
+      <HashCode>AAAAAIAAAAAIBAABAAQAAAAAAACAAAQIgCAACAAAABA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDInputPin" Collapsed="true">
+    <Position X="10" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDInputPin.cs</FileName>
+      <HashCode>AAAAAIAAAAAIAAIBAAAAAAAAAAAAAAQIACAACAAAIBA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDOutputPin" Collapsed="true">
+    <Position X="12.25" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDOutputPin.cs</FileName>
+      <HashCode>AAAAAIAAAAAABAIBAAQABAAAAACAAAQAgCAAAAAAABA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDFunction_FunctionBlockBase" Collapsed="true">
+    <Position X="1" Y="4" Width="2.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDFunction_FunctionBlockBase.cs</FileName>
+      <HashCode>AkBAUACIAQCBDACBAAoARAAAMAEFABBZZIAwCAAgOAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDNonBlockElelemnt" Collapsed="true">
+    <Position X="4.75" Y="4" Width="2" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDNonBlockElelemnt.cs</FileName>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAACAAAAIAAAAAAAAAAA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDFunction" Collapsed="true">
+    <Position X="0.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDFunction.cs</FileName>
+      <HashCode>EQAAAJAAAAAgMACAEFIAAAMBCAgAAAQQASAQAAAAiBA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.EWS.FFB.FBD.Control.FBDFunctionBlock" Collapsed="true">
+    <Position X="2.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+      <HashCode>AAAJAIIAAACgAACAAAAgQgEAIAIEAAUQATAAICAAODA=</HashCode>
+    </TypeIdentifier>
+  </Class>
+</ClassDiagram>

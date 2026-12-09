@@ -1,0 +1,59 @@
+Missing explicit HintPath dependencies from the supplied source tree
+
+Count: 54
+
+These are required by the legacy PCE_1.csproj but were not found at the paths currently specified. Do not replace proprietary binaries with guessed substitutes.
+- ..\PCE_DLL\antlr.runtime.dll
+- ..\PCE_DLL\Archivist.dll
+- ..\PCE_DLL\AutorizationNetApi.dll
+- ..\PCE_DLL\CallStack.dll
+- ..\PCE_DLL\DataControlsAE.dll
+- ..\PCE_DLL\DepConstants.dll
+- ..\PCE_DLL\DepMgt.dll
+- ..\PCE_DLL\DevComponents.DotNetBar2.dll
+- ..\PCE_DLL\DevExpress.Data.v16.2.dll
+- ..\PCE_DLL\DevExpress.Xpo.v16.2.dll
+- ..\PCE_DLL\DXS.DDSWrapper.dll
+- ..\PCE_DLL\DXS.PCE.CommandManager.dll
+- ..\..\..\PCE_SFC_ZEF\sourcecodepce\PCE_DLL\DXS.PCE.TableReport.dll
+- ..\PCE_DLL\Dxs.XlsxInterchange.dll
+- ..\PCE_DLL\EventLogger.dll
+- ..\PCE_DLL\EventViewer.dll
+- ..\PCE_DLL\ExcelImportExport.dll
+- ..\PCE_DLL\FileProvider.dll
+- ..\PCE_DLL\FunctionBlockSimulationAPIWrapper.dll
+- ..\PCE_DLL\ICSharpCode.SharpZipLib.dll
+- ..\PCE_DLL\protobuf-net.dll
+- ..\PCE_DLL\XMLHelper.dll
+- ..\PCE_DLL\Interop.AZROLESLib.dll
+- ..\PCE_DLL\Interop.Excel.dll
+- ..\PCE_DLL\Janus\Janus.Data.v3.dll
+- ..\PCE_DLL\Janus\Janus.Windows.Common.v3.dll
+- ..\PCE_DLL\Janus\Janus.Windows.GridEX.v3.dll
+- ..\PCE_DLL\LINQtoXSD.dll
+- ..\PCE_DLL\Northwoods.Go.DLL
+- ..\PCE_DLL\OnlineBrowser.dll
+- ..\PCE_DLL\OnlineBrowserClasses.dll
+- ..\PCE_DLL\OSProgress.dll
+- ..\PCE_DLL\ParameterBrowser.dll
+- ..\PCE_DLL\PathAppProvider.dll
+- ..\PCE_DLL\PCELINQtoXSD.dll
+- ..\PCE_DLL\ScriptEventLogger.dll
+- ..\PCE_DLL\SerializationInterface.dll
+- ..\PCE_DLL\SimpleControls.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\SourceCodeTab.dll
+- ..\PCE_DLL\StringTemplate.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.compression.base.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.core.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.edit.windows.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.grouping.base.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.shared.base.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.shared.windows.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.tools.base.dll
+- C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.tools.windows.dll
+- ..\PCE_DLL\Variables.dll
+- ..\PCE_DLL\Xi.Client.CommonDialogs.dll
+- ..\PCE_DLL\Xml.Schema.Linq.dll
+- ..\PCE_DLL\XmlHandling.dll
+- ..\PCE_DLL\Xstream.Core.dll
+- ..\PCE_DLL\ZetaCompressionLibrary.dll

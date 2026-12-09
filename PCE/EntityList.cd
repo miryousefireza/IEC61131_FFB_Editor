@@ -1,0 +1,1265 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.Builder.ExpressionParser">
+    <Position X="1.5" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAICAAAgAAiAAABAgAoAAAGCAIIQEAAAAAAIAADA=</HashCode>
+      <FileName>Builder\ExpressionParser.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.Parser.Symbol">
+    <Position X="6.5" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAAAAAAAAAAAAAAAQAACAAAAAAAQAAAAAAAAA=</HashCode>
+      <FileName>Builder\Parser\Verifier.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.Parser.SymbolTable">
+    <Position X="9" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Builder\Parser\Verifier.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.Parser.Verifier">
+    <Position X="4.25" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAIwBAAEAAAQAEAASIAARAEBiAAFEAABAAEAAAIAA=</HashCode>
+      <FileName>Builder\Parser\Verifier.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Composite.BodyComposite">
+    <Position X="14" Y="2.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAACAAAAAAAAAAA=</HashCode>
+      <FileName>Composite\BodyComposite.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Composite.CompositeBlock" BaseTypeListCollapsed="true">
+    <Position X="6.25" Y="4.25" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>CAABqooAGEAIIACkQAQAECREABAEJQAQCETUCCAAGgA=</HashCode>
+      <FileName>Composite\CompositeBlock.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.Composite.ComposedPropertyDesc" Collapsed="true">
+    <Position X="12.75" Y="4.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAJAAQAgAQQAAAAAAAAgAAAAQAAAACAAAAAAA=</HashCode>
+      <FileName>Composite\CompositeBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Composite.ComposedMemberDescriptor">
+    <Position X="10.25" Y="2.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Composite\CompositeBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Composite.SmartComposedPropertyDesc" Collapsed="true">
+    <Position X="10" Y="4.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAJAAQAgAQQAAAAAAAAgAAAAQAAAACAAAAAAA=</HashCode>
+      <FileName>Composite\CompositeBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Composite.GoCompositeBlock">
+    <Position X="10.5" Y="5.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAKACACAAABChAIAEoNSAQGQSREDCACAgARYEAA=</HashCode>
+      <FileName>Composite\GoCompositeBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ControlLibrary.Schedule.CSSchedule">
+    <Position X="13.75" Y="11.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AIIApAAAAAAAEQAAQBQiRAIAgSAAgEAUBgAJAAVCQBA=</HashCode>
+      <FileName>ControlLibrary\Schedule\CSSchedule.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DeviceConnectivity.DeviceConnectivityManager">
+    <Position X="2.75" Y="16" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgAAAAAQAAAAAABAAAAAQAAAAAAgAAA=</HashCode>
+      <FileName>DeviceConnectivity\DeviceConnectivityManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DiagnosticManagement.DiagnosticManager">
+    <Position X="6.75" Y="16.5" Width="2.5" />
+    <NestedTypes>
+      <Delegate Name="DXS.PCE.DiagnosticManagement.DiagnosticManager.DoReadCardsStateDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>DiagnosticManagement\DiagnosticManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAAAAAAAAAAAA=</HashCode>
+      <FileName>DiagnosticManagement\DiagnosticManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ProjectImportExport">
+    <Position X="4.25" Y="19" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BGACECYAFBBEAQAIBCAKEAIDFgKAgQAASOxCQAIAkUA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportExport.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Reporting.ControlStrategyReport">
+    <Position X="9" Y="22.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAUIQAAAAAAAAIAAACAAAAAAAAAgAAAAAIAAA=</HashCode>
+      <FileName>ProjectExplorer\Reporting\ControlStrategyReport.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Reporting.CSReportFiller">
+    <Position X="13" Y="22.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>BwAAAAAAAAAAAAAAAAAAQAAAAAAACAAAAAACAAAAABA=</HashCode>
+      <FileName>ProjectExplorer\Reporting\CSReportFiller.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Reporting.CSReportTree">
+    <Position X="6" Y="22.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAACAAAAAAAAAAAgAAAAAAQAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Reporting\CSReportTree.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Reporting.DISConnectivityReport">
+    <Position X="16" Y="22.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAABAAUAACAAAAAAAAAAAAAAAAIAAACAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Reporting\DISConnectivityReport.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Reporting.HardwareConfigReportTree">
+    <Position X="19.25" Y="22.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Reporting\HardwareConfigReportTree.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Reporting.ReportControlWrapper">
+    <Position X="23.25" Y="23.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Reporting\ReportControl.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Reporting.ReportControl">
+    <Position X="26.25" Y="22.25" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="DXS.PCE.ProjectExplorer.Reporting.ReportControl.RefreshTableViewDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>ProjectExplorer\Reporting\ReportControl.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>CCKABQrCRGEEBAAAQgCxgCATQIPQAAgAxgDISAGYEEA=</HashCode>
+      <FileName>ProjectExplorer\Reporting\ReportControl.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Reporting.ReportDataCollector">
+    <Position X="30.5" Y="21.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAIAA=</HashCode>
+      <FileName>ProjectExplorer\Reporting\ReportDataCollector.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.AddFileSaveAction">
+    <Position X="33.75" Y="21.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>ProjectExplorer\Save\AddFileSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.AddFolderSaveAction" Collapsed="true">
+    <Position X="39.5" Y="28.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\AddFolderSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.AddSaveAction" Collapsed="true">
+    <Position X="31.5" Y="27" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\AddSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.DeleteFileSaveAction" Collapsed="true">
+    <Position X="34.5" Y="28.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\DeleteFileSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.DeleteFolderSaveAction" Collapsed="true">
+    <Position X="36.75" Y="28.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\DeleteFolderSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.DeleteSaveAction" Collapsed="true">
+    <Position X="35.75" Y="27" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\DeleteSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.MoveFileSaveAction" Collapsed="true">
+    <Position X="42.25" Y="28.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\MoveFileSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.MoveFolderSaveAction" Collapsed="true">
+    <Position X="44.5" Y="28.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\MoveFolderSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.MoveSaveAction" Collapsed="true">
+    <Position X="43.5" Y="27" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAAAAAAAAAAAAAAgAAAAAAgAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\MoveSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.PouEditSaveAction" Collapsed="true">
+    <Position X="28" Y="27" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAACAAAAAAAIAgAAIAAAAAAAAAQ=</HashCode>
+      <FileName>ProjectExplorer\Save\PouEditSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.RenameFarinehTypeSaveAction" Collapsed="true">
+    <Position X="46.75" Y="28.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAAAAAIAEAAAABAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\RenameFarinehTypeSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.RenameFolderSaveAction" Collapsed="true">
+    <Position X="49" Y="28.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\RenameFolderSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.RenameSaveAction" Collapsed="true">
+    <Position X="48" Y="27" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAACCAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\RenameSaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.Save.SaveAction">
+    <Position X="31.5" Y="25.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\Save\SaveAction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DownloadManager" Collapsed="true">
+    <Position X="34.25" Y="29.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>Azwh2gUQ8pNSENAySEAxjqZMZJPUEBLQWBkoCB8aSE0=</HashCode>
+      <FileName>DownloadManagement\DownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.WatchdogManager">
+    <Position X="30.75" Y="29.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAgASAgCRAAAAABAAAAAAAAAAKAIAAAAAAAAAA=</HashCode>
+      <FileName>DownloadManagement\DownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DownloadWatchdogManager">
+    <Position X="31.25" Y="31" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAA=</HashCode>
+      <FileName>DownloadManagement\DownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DownloadPlanner" Collapsed="true">
+    <Position X="37.25" Y="29.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>wAQCwClAUoJIUNDSAACQCAUCMtABFbCQIQEAAACwRkA=</HashCode>
+      <FileName>DownloadManagement\DownloadPlanner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.BlockDownloadManager">
+    <Position X="40.25" Y="33.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAAAAIAA=</HashCode>
+      <FileName>DownloadManagement\BlockDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DomainDownloadManager">
+    <Position X="37" Y="35.5" Width="2.75" />
+    <NestedTypes>
+      <Delegate Name="DXS.PCE.DownloadManagement.DomainDownloadManager.DownloadDomainDelegate" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>DownloadManagement\DomainDownloadManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAAAAIAAAABAAAAAAAAEEAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>DownloadManagement\DomainDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.CSDownloadManager">
+    <Position X="32.75" Y="45.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>DAAAAAABUwAAohVYzEgQCgAAAEAAOAFAAAFBiAYwAAA=</HashCode>
+      <FileName>DownloadManagement\CSDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DownloadConfigurationFileManager">
+    <Position X="38" Y="42.5" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>AEAgAAgAAAAwgEAAAABgAAAAAEgAIAAAAAAAgAAAAAI=</HashCode>
+      <FileName>DownloadManagement\CSDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DownloadCheckManager">
+    <Position X="43" Y="38.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACAAAAAAAAAAAAAAAAAAAREAAACAAAAAAAAsA=</HashCode>
+      <FileName>DownloadManagement\DownloadCheckManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DownloadCompareManager">
+    <Position X="41.5" Y="36.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAgACAAIAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DownloadManagement\DownloadCompareManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.HardwareDownloadManager">
+    <Position X="37.5" Y="40.5" Width="3.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAACAAA=</HashCode>
+      <FileName>DownloadManagement\HardwareDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DownloadProgressManager" Collapsed="true">
+    <Position X="37" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DownloadManagement\DownloadProgressManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.LinkDownloadManager" Collapsed="true">
+    <Position X="40.5" Y="38.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAgIAAAAAAAAIAAABAAAAAAACAAgAAAAAAAAIAAA=</HashCode>
+      <FileName>DownloadManagement\LinkDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.OfflineLink">
+    <Position X="40.75" Y="47.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>CBANGAgCCAAIAAAEgAAIEAAAUBCBAIAAgQCgAggABQA=</HashCode>
+      <FileName>DownloadManagement\OfflineLink.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.ParameterDownloadManager" Collapsed="true">
+    <Position X="37" Y="39.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ADAAABACAAAAAEAAAAAAACAAAAAAEAAAEAEAAAQAAEA=</HashCode>
+      <FileName>DownloadManagement\ParameterDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.ScheduleDownloadManager" Collapsed="true">
+    <Position X="38.75" Y="39.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAACQAAAACUgQAAAgRAgAEAAAAEAIAAQEAAAQACEA=</HashCode>
+      <FileName>DownloadManagement\ScheduleDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownloadPlanner">
+    <Position X="37" Y="46.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AIAEAAghAAAAAAACBQABBQAQAAAAAACAQhAgAAABAQA=</HashCode>
+      <FileName>DownloadManagement\SmartDownloadPlanner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownloadValidationManager">
+    <Position X="34.5" Y="40.5" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AMABgIAAAEEAAAAAAAEAAAAAGDgAAAAAAAAAABIAAAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownloadPlanner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.DownloadAction">
+    <Position X="31.75" Y="40.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AQABEAAACAAAABAECgIAgQAAIAAAQAAAAAAAAACAAAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownloadPlanner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownloadAction">
+    <Position X="29.25" Y="44" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownloadPlanner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.ResetDeviceAction" Collapsed="true">
+    <Position X="30.5" Y="41.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownloadPlanner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.TestDownloadManager">
+    <Position X="29.25" Y="45.75" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>ADEWAAAYAIgAEAoKUEAAAIgQSACAIBCCAIhABRAAAQQ=</HashCode>
+      <FileName>DownloadManagement\TestDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.VerifyLogItem">
+    <Position X="29.5" Y="36" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAABMEACAAA=</HashCode>
+      <FileName>DownloadManagement\TestDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.VerifyLogLink">
+    <Position X="29.75" Y="39.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIIAAAABAAAEAIAAACAAAAAAAQEAAAAAAEAMEQABAA=</HashCode>
+      <FileName>DownloadManagement\TestDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.VerifyLogParameter" Collapsed="true">
+    <Position X="32.75" Y="38.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIQAAAACAAAAgAAAAAAgAAAAABEAAAAAAAAMFAABgA=</HashCode>
+      <FileName>DownloadManagement\TestDownloadManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.BlockParameterConfig">
+    <Position X="29.25" Y="57" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAAADQBAAACAAAAAEAAAgAAAAAEAAgAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\BlockParameterConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.BlockParameterItemConfig">
+    <Position X="38.25" Y="58.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAACAAAAAAgEACAAAAAEABAAAAAgAEAAgAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\BlockParameterConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceSmartDownloadPlanner">
+    <Position X="60" Y="57" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>fpDKEQchSkwVCAwHXjED5iIkxQiIBQrLIFRha0IlhR4=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceSmartDownloadPlanner.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceConfiguration">
+    <Position X="53" Y="58.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAACBAAAAAAAAQAACAlCAAAAAiEAEwEAAAQASA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceCsConfig">
+    <Position X="50.25" Y="58.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAICAAAAAAAAACAAAAAABAAAAAAAAAAAgAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceCsConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceDomainConfig">
+    <Position X="32.25" Y="57.25" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAICAAAAAAgAACAAAAAABAAAAAAIEEAAgBA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceDomainConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceFunctionBlockConfig">
+    <Position X="40.75" Y="58.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAICAAAEAIAAACAAABAEBBAAAAAAGEAAwFA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceFunctionBlockConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceLinkConfig">
+    <Position X="43.5" Y="58.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAAAAACGAACACDBBCAAAISSAoAABAACQAIApRA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceLinkConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.PublisherSubscriberLinkConfig">
+    <Position X="47.75" Y="58.5" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAIACAAAAAAAAACAAAADAAAAABEAAABAAgQA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceLinkConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceRackConfig">
+    <Position X="52.5" Y="57" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAQCAAAAAAAAACAAAAAAAAAAAggAEAAAgAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceRackConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceScheduleConfig">
+    <Position X="35.5" Y="57.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAICAAAAAAABACAAAAAAAAAAAAAAAAAAgAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceScheduleConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.ScheduleConfigItems">
+    <Position X="55.75" Y="58.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAIAAAAAAAAAAAAAMAAEAAAAAAAAAEACAAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceScheduleConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.DeviceSlotConfig">
+    <Position X="45.5" Y="58.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAQQAABAAACAAQEoAAAAIAgAAAEAAgAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\DeviceSlotConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.IDeviceConfig">
+    <Position X="45" Y="54.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAACAAAAAAAAACEAAAAAAAAAAAAAAAAAgAA=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\IDeviceConfig.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.DownloadManagement.SmartDownload.SmartDownloadProgress">
+    <Position X="57.5" Y="57" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>gAAACAAABABCAASAAAIIQAEIIAAAAAAEAAIQAAKAAAI=</HashCode>
+      <FileName>DownloadManagement\SmartDownload\SmartDownloadProgress.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.Fbd">
+    <Position X="63.75" Y="60" Width="2" />
+    <TypeIdentifier>
+      <HashCode>MIhsBogEBBhAgjTDTKiSEMiwGADAAIReBgyiBAQ6DQg=</HashCode>
+      <FileName>FFB\FBD\Control\Fbd.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdElement">
+    <Position X="45.75" Y="63" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>ggAQKqMEDEDhhiJi0KIAQnQjABAMIhSACEREgBAuvXo=</HashCode>
+      <FileName>FFB\FBD\Control\FBDElement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdElementCollection">
+    <Position X="57" Y="71.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AEIAAEAAAABAAAAECAAABAAQEAAAAAAQAAAAAAAQAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDElementCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.ChannelCollection" Collapsed="true">
+    <Position X="86.75" Y="81" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\ChannelCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.ExpressionEditor" Collapsed="true">
+    <Position X="92" Y="81" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgAAAABAAAAAAAAAAAAAAAEAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\ExpressionEditor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDAccessvariable" Collapsed="true">
+    <Position X="71.25" Y="107.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDAccessvariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdCancelEventArgs" Collapsed="true">
+    <Position X="86.75" Y="82" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdCancelEventArgs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDConnection" Collapsed="true">
+    <Position X="88.5" Y="82" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAACBAACAiUAAAYBAAAAAAAAAAAIAAYBA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDConnection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDElementBase" Collapsed="true">
+    <Position X="70" Y="81" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>4AAAAowAAAAChUITAAAAEKQEMCAAJAAKAABFQQQMgQM=</HashCode>
+      <FileName>FFB\FBD\Control\FBDElementBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDExpression">
+    <Position X="62.5" Y="107.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>gABAAMgAABABAAAEADAIACQAADAJKTAYIAEECBAAMCA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDExternalVariable">
+    <Position X="73.5" Y="107.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>BQAACAAAAFAAAgAIAAAAAAAAABCBKSAYAAAkCAEASAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDExternalVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.ExternalVariableExpressionEditor" Collapsed="true">
+    <Position X="85" Y="82" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgAAAABAAAAAAAAAAAAAAAEAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDExternalVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDFunction">
+    <Position X="83" Y="104.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>hAAAoIiAAAQAIAiElEAIAQaACBIEIQgSGAGlEBAAACA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdFunctionBlock" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="92" Y="82" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>jQOZ/q6WSGyuC06koQyD5C5AxJiMa0myitTeoHLgqTQ=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.UISmartObjectSelector" Collapsed="true">
+    <Position X="85" Y="85" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.UISmartInstanceSelector" Collapsed="true">
+    <Position X="92" Y="84" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.SmartInstanceSelectorItem" Collapsed="true">
+    <Position X="90.25" Y="84" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAEAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.ChannelSelector" Collapsed="true">
+    <Position X="88.5" Y="81" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.ModbusRTUSelector" Collapsed="true">
+    <Position X="86.75" Y="84" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.ScheduleItemTypeConvertor" Collapsed="true">
+    <Position X="88.5" Y="84" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdFunctionFunctionBlockBase">
+    <Position X="83.75" Y="99.75" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>wmQgZpyIgQCiLeKH7EggIKhAuJCNBDkYaGAlHIQoPZA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdFunctionFunctionBlockBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.BlockTagEditor" Collapsed="true">
+    <Position X="85" Y="81" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdFunctionFunctionBlockBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdExecutionOrderSortManager" Collapsed="true">
+    <Position X="90.25" Y="82" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAgQgSAAAAAAAAAAIAAAAABFIAAEAAAAAAAMAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdFunctionFunctionBlockBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDGlobalVariable">
+    <Position X="75.75" Y="107.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDGlobalVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDInputExpression">
+    <Position X="57.75" Y="106" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>gIBAgMgAAEAABAIBAAAIAAIAECAACDAIIAoAQAAAYDA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDInputExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.CSNameEditor" Collapsed="true">
+    <Position X="90.25" Y="81" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FBDInputExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdInputPin">
+    <Position X="52" Y="84" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>wCAAgIgAAAAABAIBAACAAAQAEAAAIAAIAAAFCCAAIAA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdInputPin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDInputVariable">
+    <Position X="65.5" Y="106.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABgEJAAAAAAQAEAAEBAAAAAAkAABAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDInputVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDInternalVariable">
+    <Position X="71.25" Y="106" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAQAEBgEJBAAAAAQAEAAGAACAAiAkAAAgIAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDInternalVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDJump">
+    <Position X="59.75" Y="104" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAQgIgAEAAABBABAAAAAAQAEAAAIAAIAQAEAAAAICQ=</HashCode>
+      <FileName>FFB\FBD\Control\FBDJump.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDJumpLabelTypeConverter" Collapsed="true">
+    <Position X="85" Y="83" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FBDJumpLabelTypeConverter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDLabel">
+    <Position X="80.5" Y="105.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAgIACEAAABDABAAAAAAQAEAAMIAAIBQAEAAQAIDA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDLabel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdLink" Collapsed="true">
+    <Position X="59.5" Y="82.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>4BAQoqoAADDgZnARDiKoBCQMOBCCIRiogIBVAIAyIJ4=</HashCode>
+      <FileName>FFB\FBD\Control\FbdLink.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdLinkImpl" Collapsed="true">
+    <Position X="59.5" Y="84" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdLink.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDLocalVariable">
+    <Position X="68" Y="104.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDLocalVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDNonBlockElelemnt">
+    <Position X="65.75" Y="101.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAEAAAACAAAAAAACAAAAAAABAMAAABDAAAABA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDNonBlockElelemnt.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDOutputExpression">
+    <Position X="55.5" Y="106" Width="2" />
+    <TypeIdentifier>
+      <HashCode>gAAAgIgAAAAABAABAAAIAAAAEAAACAAIIAAEAAAAICA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDOutputExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FbdOutputPin">
+    <Position X="54.25" Y="84" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QCEAgIABAAAABAIBAAQAIAQAEAAAIAAAAAAFAAIAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FbdOutputPin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDOutputVariable">
+    <Position X="78" Y="106" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAABgEJAAAAAAQAEAAEBAAAAAAkAABAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDOutputVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDPin">
+    <Position X="53" Y="82.5" Width="1.5" />
+    <NestedTypes>
+      <Enum Name="DXS.PCE.FFB.FBD.Control.FBDPin.StatusErrorEnum" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>FFB\FBD\Control\FBDPin.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Enum>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>hEIAHq4ASAggBgIkAAaCJAQAsDAEICIIAERlAChkKAI=</HashCode>
+      <FileName>FFB\FBD\Control\FBDPin.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDPinAddAction" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="86.75" Y="83" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAiBAAAAAAAAAARAAAAAAAAAIAAAAAAAAI=</HashCode>
+      <FileName>FFB\FBD\Control\FBDPinAddAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDPinRemoveAction" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="88.5" Y="83" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAAAAAAQBAAAAAAAAAIAAAAAAAAM=</HashCode>
+      <FileName>FFB\FBD\Control\FBDPinRemoveAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDPinRenameAction" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="90.25" Y="83" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgBAAAAAAAAAABAAAAAAAEAKAAAAAAAAI=</HashCode>
+      <FileName>FFB\FBD\Control\FBDPinRenameAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDReturn">
+    <Position X="53.25" Y="104.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgIAAAAAABAABAAAAAAQAEAAAIAAIAAAEAAAAACA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDReturn.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDTempVariable">
+    <Position X="68" Y="107.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDTempVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDText">
+    <Position X="62.25" Y="104.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgIAAAAACBCABAAAAAASAEAAMIAAIBAAECAQAIDA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDText.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBDVariable">
+    <Position X="71.25" Y="104.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAgIgAEAAAAgEIAAAAAAQAEBAMZIAIAQQgABAAMiI=</HashCode>
+      <FileName>FFB\FBD\Control\FBDVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FBTypeConverter" Collapsed="true">
+    <Position X="92" Y="83" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FBTypeConverter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.Control.FunctionTypeConverter" Collapsed="true">
+    <Position X="85" Y="84" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>FFB\FBD\Control\FunctionTypeConverter.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.BodyFbd" Collapsed="true">
+    <Position X="128.25" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAaIgpwoBAR6AwAiYAOSUEBrgEyXImQC4gIJQZAAIlQ=</HashCode>
+      <FileName>FFB\FBD\BodyFbd.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.InOutPinView" Collapsed="true">
+    <Position X="131.75" Y="83.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEAAAABAAAABAAAAAQAAAAAAAAAAgAAAAIAAAAAA=</HashCode>
+      <FileName>FFB\FBD\InOutPinView.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.CustomPort" Collapsed="true">
+    <Position X="130" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\CustomPort.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.DeleteElementAction" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="131.75" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAAAAgBAAAAAAAAAABAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\DeleteElementAction.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.ExpressionFrame" Collapsed="true">
+    <Position X="43.5" Y="92.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACAAAAAACAAABAAAgAAAAAAEIAAAABAAAAA=</HashCode>
+      <FileName>FFB\FBD\ExpressionFrame.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.FbdDeviceBlock">
+    <Position X="125.75" Y="187.25" Width="2" />
+    <TypeIdentifier>
+      <HashCode>mFRAAwiCIMQhLAEEgAEoMCQGqQAUBAgIDEBYCAAAYCQ=</HashCode>
+      <FileName>FFB\FBD\FbdDeviceBlock.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.FrameBase" Collapsed="true">
+    <Position X="42.5" Y="91.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAiAAAAIgAAAAIAAACAAAAgAAAAAACAIAAAgAAKAhA=</HashCode>
+      <FileName>FFB\FBD\FBDFrameBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.FBFrame" Collapsed="true">
+    <Position X="41.25" Y="94.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAAACAAAAAAEAAAIBAAACAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\FBFrame.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.FunctionFrame" Collapsed="true">
+    <Position X="41.25" Y="92.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAACAAAAAgAIAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\FunctionFrame.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoElementCollection" Collapsed="true">
+    <Position X="130" Y="82.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoElementCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoExpression" Collapsed="true">
+    <Position X="65.75" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAEAAAYEAACAAC5CACIAABYSgKAEgBA1EAiWwABcAEA=</HashCode>
+      <FileName>FFB\FBD\GoExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdEditorBase" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="131.75" Y="82.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>arYHR7nrB/093QQ9dj/117Fv+Yrdovw2rbrtzU/+OsE=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.ElementEventArgs" Collapsed="true">
+    <Position X="133.5" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAgAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdElement" Collapsed="true">
+    <Position X="52.25" Y="81.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>MAAABKYEAABggTxKAAAQQRAQIAIBABUIMAyAgEBfAgA=</HashCode>
+      <FileName>FFB\FBD\GoFbdElement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdLink" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="133.5" Y="82.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQiAYgAwAAEIBIAEEAQUgIAQCIISDAASICAgAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdLink.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdPin" Collapsed="true">
+    <Position X="128.25" Y="83.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABgIJCAOCAqALKAAICQKRYCOCAoAoAAAAAgAAqAgA=</HashCode>
+      <FileName>FFB\FBD\GoFbdPin.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoCustomizedText" Collapsed="true">
+    <Position X="128.25" Y="82.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAEAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdText.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFbdText" Collapsed="true">
+    <Position X="70.25" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAACAAARCAgIAAAJTAAAAABEBBIAAiDQYAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdText.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFBPinCollection" Collapsed="true">
+    <Position X="130" Y="83.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAACAAABAAAAAAAAAAAAAAAAAAAABA=</HashCode>
+      <FileName>FFB\FBD\GoFBPinCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFunction" Collapsed="true">
+    <Position X="60.5" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAQAAAgAIAAAIAABIQAAAAABABCAgAAAQQAAA=</HashCode>
+      <FileName>FFB\FBD\GoFunction.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFunctionBlock" Collapsed="true">
+    <Position X="58.25" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>jAAMAAKBCAKAAAPChAIgghNTgQGRSBMHCYiAgIZYEAA=</HashCode>
+      <FileName>FFB\FBD\GoFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoFunctionFunctionBlockBase" Collapsed="true">
+    <Position X="52.25" Y="83.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QEAgQKAFQAoQgA7IBAKQAgBSoAHACBNCGQyAABRdEMA=</HashCode>
+      <FileName>FFB\FBD\GoFunctionFunctionBlockBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoJump" Collapsed="true">
+    <Position X="63.5" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAAAAAARACCAAAAJQAKAAABEgAAAACDQcAAA=</HashCode>
+      <FileName>FFB\FBD\GoJump.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoLabel" Collapsed="true">
+    <Position X="68" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQIAAACAAARCAAIAAAJSAAAAABEABAAAiDQYAAA=</HashCode>
+      <FileName>FFB\FBD\GoLabel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoNonBlockElement" Collapsed="true">
+    <Position X="69" Y="83.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAKAAAAAAAAAgAAAQAAAAICAAAAAAEAAAQAAIAAA=</HashCode>
+      <FileName>FFB\FBD\GoNonBlockElement.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoReturn" Collapsed="true">
+    <Position X="72.5" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQIAAACAAARCAAIAAAJSAKAACBEgAAAAiDQcAAA=</HashCode>
+      <FileName>FFB\FBD\GoReturn.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.FFB.FBD.GoVariable" Collapsed="true">
+    <Position X="74.75" Y="84.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQEAQAAAAAAAC5CAAAAABaSoKAAwBAhAAACwAAcAEA=</HashCode>
+      <FileName>FFB\FBD\GoVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Versioning.FullVersion">
+    <Position X="58.5" Y="94.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAABAAAAAAAAAAGgAAQAoAAGAAAAAAAAAACAAAAEBA=</HashCode>
+      <FileName>Versioning\FullVersion.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Interface Name="DXS.PCE.FFB.FBD.IGoFBDNodeElement" Collapsed="true">
+    <Position X="41.25" Y="96.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABABAAQBiAAIABEAQIAIIAAEICAABAABIAAA=</HashCode>
+      <FileName>FFB\FBD\IGoFBDElement.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="DXS.PCE.FFB.FBD.IGoFBDVisualElement" Collapsed="true">
+    <Position X="41.25" Y="95.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\IGoFBDVisualElement.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExportingParameterType" Collapsed="true">
+    <Position X="11.25" Y="17" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAEAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportExport.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExportingParameterSelectedType" Collapsed="true">
+    <Position X="9.5" Y="17" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAIAAAAAAAAI=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportExport.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.EdgeStatus" Collapsed="true">
+    <Position X="86.75" Y="86.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAEAABA=</HashCode>
+      <FileName>FFB\FBD\Control\EdgeStatus.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.ExpressionDirection" Collapsed="true">
+    <Position X="88.5" Y="86.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAIAAAAEAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\ExpressionDirection.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.FBDActions" Collapsed="true">
+    <Position X="90.25" Y="86.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAIAAAAAAAAAAAAAAAAAAAAAIAAAAAABAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDActions.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.FbdElementType" Collapsed="true">
+    <Position X="92" Y="86.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IQAAAAIAEgAAAIQCAAAQAAIAAQAEAAAAAAAAGAEAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDElement.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.ParamReadWriteType" Collapsed="true">
+    <Position X="86.75" Y="87" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDExternalVariable.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.IOBlockType" Collapsed="true">
+    <Position X="85" Y="87" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAQAAAAAAAAAAAAAAAAgAAAAAEAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.ActualExecutionTimeTypeEnum" Collapsed="true">
+    <Position X="85" Y="86.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAABAAAAAAEAAAAAAAAAAAAAAAAAACAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.ReadBitsType" Collapsed="true">
+    <Position X="88.5" Y="87" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAACAAAAAQAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Control.ReadRegisterType" Collapsed="true">
+    <Position X="90.25" Y="87" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\Control\FBDFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.IOPinViewableText" Collapsed="true">
+    <Position X="130" Y="85" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACAAAAAAABAAAAAAAIAAAAAAAAAAAAAAAAAAAAIA=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.LinkShape" Collapsed="true">
+    <Position X="131.75" Y="85" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAABAAAAAAAAAAAIAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdLink.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.FFB.FBD.Direction" Collapsed="true">
+    <Position X="128.25" Y="85" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACACAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdPin.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Delegate Name="DXS.PCE.FFB.FBD.FindTagForElement" Collapsed="true">
+    <Position X="131.75" Y="86" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Delegate Name="DXS.PCE.FFB.FBD.ElementAddedEvent" Collapsed="true">
+    <Position X="128.25" Y="86" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Delegate Name="DXS.PCE.FFB.FBD.ElementDeletingEvent" Collapsed="true">
+    <Position X="130" Y="86" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAEAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Delegate Name="DXS.PCE.FFB.FBD.FunctionBlockDropHandler" Collapsed="true">
+    <Position X="133.5" Y="86" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAQAAAAAIAAAAAAAAAAAAA=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Delegate Name="DXS.PCE.FFB.FBD.GoFBDElementDeleted" Collapsed="true">
+    <Position X="128.25" Y="86.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAgA=</HashCode>
+      <FileName>FFB\FBD\GoFbdEditorBase.cs</FileName>
+    </TypeIdentifier>
+  </Delegate>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

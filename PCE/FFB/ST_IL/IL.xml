@@ -1,0 +1,670 @@
+<?xml version="1.0"?>
+<ArrayOfConfigLanguage xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ConfigLanguage name="IL" CaseInsensitive="true">
+    <formats>
+      <format name="Text" Font="Courier New, 10pt" ForeColor="" FontColor="Black" BackColor="">
+        <LineColor />
+      </format>
+      <format name="Whitespace" Font="Courier New, 10pt" ForeColor="" FontColor="Black" BackColor="">
+        <LineColor />
+      </format>
+      <format name="KeyWord" Font="Courier New, 10pt" ForeColor="" FontColor="Blue" BackColor="">
+        <LineColor />
+      </format>
+      <format name="String" Font="Courier New, 10pt, style=Bold" ForeColor="" FontColor="Red" BackColor="">
+        <LineColor />
+      </format>
+      <format name="Number" Font="Courier New, 10pt, style=Bold" ForeColor="" FontColor="Navy" BackColor="">
+        <LineColor />
+      </format>
+      <format name="Operator" Font="Courier New, 10pt" ForeColor="" FontColor="DarkCyan" BackColor="">
+        <LineColor />
+      </format>
+      <format name="Comment" Font="Courier New, 10pt, style=Bold" ForeColor="" FontColor="Green" BackColor="">
+        <LineColor />
+      </format>
+      <format name="PreprocessorKeyword" Font="Courier New, 10pt" ForeColor="" FontColor="Gray" BackColor="">
+        <LineColor />
+      </format>
+      <format name="SelectedText" Font="Courier New, 10pt" ForeColor="" FontColor="HighlightText" BackColor="Highlight">
+        <LineColor />
+      </format>
+      <format name="CommentXML" Font="Courier New, 10pt, style=Bold" ForeColor="'Empty'" FontColor="Gray" BackColor="'Empty'">
+        <LineColor />
+      </format>
+      <format name="CollapsedText" Font="Courier New, 10pt" ForeColor="Gray" FontColor="Black" BackColor="White">
+        <LineColor />
+      </format>
+    </formats>
+    <one-char>,</one-char>
+    <extensions>
+      <extension>il</extension>
+      <extension>txt</extension>
+    </extensions>
+    <lexems>
+      <lexem BeginBlock="'" EndBlock="'" ContinueBlock="" Type="String" IsComplex="true" OnlyLocalSublexems="true" ID="-1729" NextID="0" DropContextChoiseList="false">
+        <SubLexems>
+          <lexem BeginBlock="$" EndBlock="" ContinueBlock="" Type="Operator" ID="-1747" NextID="0" DropContextChoiseList="false">
+            <SubLexems />
+            <References />
+          </lexem>
+        </SubLexems>
+        <References />
+      </lexem>
+      <lexem BeginBlock="&quot;" EndBlock="&quot;" ContinueBlock="" Type="String" IsComplex="true" OnlyLocalSublexems="true" ID="-1727" NextID="0" DropContextChoiseList="false">
+        <SubLexems>
+          <lexem BeginBlock="$" EndBlock="" ContinueBlock="" Type="Operator" ID="-1748" NextID="0" DropContextChoiseList="false">
+            <SubLexems />
+            <References />
+          </lexem>
+        </SubLexems>
+        <References />
+      </lexem>
+      <lexem BeginBlock="&amp;N" EndBlock="" ContinueBlock="" Type="Operator" IsComplex="true" OnlyLocalSublexems="true" ID="-2547" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="(" EndBlock=")" ContinueBlock="" Type="Operator" IsComplex="true" CollapseName="(...)" ID="-1725" NextID="0" DropContextChoiseList="false">
+        <SubLexems>
+          <lexem BeginBlock="\n" EndBlock="" ContinueBlock="" IsBeginRegex="true" ID="-1726" NextID="0" DropContextChoiseList="false">
+            <SubLexems />
+            <References />
+          </lexem>
+        </SubLexems>
+        <References />
+      </lexem>
+      <lexem BeginBlock="&amp;" EndBlock="" ContinueBlock="" Type="Operator" ID="-7142" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock=":" EndBlock="" ContinueBlock="" Type="Operator" ID="-1640" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="[0-9]+" EndBlock="" ContinueBlock="" Type="Number" IsBeginRegex="true" ID="-1742" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="[0-9]+" EndBlock="[0-9]+" ContinueBlock="." Type="Number" IsBeginRegex="true" IsEndRegex="true" ID="-1743" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      	      
+      <lexem BeginBlock="ACTION" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2820" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ACTION_CONTROL" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2819" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ADD" EndBlock="" ContinueBlock="" Type="Operator" ID="-7121" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="AND" EndBlock="" ContinueBlock="" Type="Operator" ID="-7138" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANDN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2546" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2761" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_BIT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2769" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_DATE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2771" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_DERIVED" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2763" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_ELEMENTARY" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2764" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_INT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2768" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_MAGNITUDE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2765" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_NUM" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2766" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_REAL" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2767" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ANY_STRING" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2770" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ARRAY" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2835" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="AT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2785" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="BOOL" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2738" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="BYTE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2756" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CAL" EndBlock="" ContinueBlock="" Type="Operator" ID="-2543" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CALC" EndBlock="" ContinueBlock="" Type="Operator" ID="-2555" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CALN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2552" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CD" EndBlock="" ContinueBlock="" Type="Operator" ID="-2559" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CLK" EndBlock="" ContinueBlock="" Type="Operator" ID="-2556" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CONFIGURATION" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2827" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CONSTANT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2784" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTD" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2797" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTD_DINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2798" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTD_LINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2799" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTD_UDINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2800" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTD_ULINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2801" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTU" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2792" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTU_DINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2793" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTU_LINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2794" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTU_UDINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2795" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTU_ULINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2796" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTUD" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2802" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTUD_DINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2803" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTUD_LINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2804" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CTUD_ULINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2805" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="CU" EndBlock="" ContinueBlock="" Type="Operator" ID="-2557" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="DATE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2750" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="DATE_AND_TIME" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2753" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="DINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2741" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="DIV" EndBlock="" ContinueBlock="" Type="Operator" ID="-7124" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="DT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2754" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="DWORD" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2758" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_ACTION" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2821" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_CONFIGURATION" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2828" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_FUNCTION" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2832" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_FUNCTION_BLOCK" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2834" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_PROGRAM" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2810" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_RESOURCE" EndBlock="" ContinueBlock="" Type="Operator" ID="-6425" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_RESOURCE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2547" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_STEP" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2812" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_STRUCT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2837" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_TRANSITION" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2814" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="END_TYPE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2735" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="EQ" EndBlock="" ContinueBlock="" Type="Operator" ID="-7150" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="F_EDGE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2787" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="F_TRIG" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2789" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="FALSE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2736" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="FROM" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2817" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="FUNCTION" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2831" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="FUNCTION_BLOCK" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2833" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="GE" EndBlock="" ContinueBlock="" Type="Operator" ID="-7149" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="GT" EndBlock="" ContinueBlock="" Type="Operator" ID="-7148" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="IN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2560" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="INITIAL_STEP" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2815" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="INT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2740" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="JMP" EndBlock="" ContinueBlock="" Type="Operator" ID="-2541" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="JMPC" EndBlock="" ContinueBlock="" Type="Operator" ID="-2553" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="JMPN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2550" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="LD" EndBlock="" ContinueBlock="" Type="Operator" ID="-2537" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="LDN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2544" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="LE" EndBlock="" ContinueBlock="" Type="Operator" ID="-7151" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="LINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2742" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="LREAL" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2748" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="LT" EndBlock="" ContinueBlock="" Type="Operator" ID="-7152" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="LWORD" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2759" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="MOD" EndBlock="" ContinueBlock="" Type="Operator" ID="-7125" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="MUL" EndBlock="" ContinueBlock="" Type="Operator" ID="-7122" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="NE" EndBlock="" ContinueBlock="" Type="Operator" ID="-7153" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="NON_RETAIN" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2783" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="NOT" EndBlock="" ContinueBlock="" Type="Operator" ID="-7141" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="OR" EndBlock="" ContinueBlock="" Type="Operator" ID="-7139" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ORN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2548" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="PROGRAM" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2809" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="PT" EndBlock="" ContinueBlock="" Type="Operator" ID="-2561" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="PV" EndBlock="" ContinueBlock="" Type="Operator" ID="-2558" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="R" EndBlock="" ContinueBlock="" Type="Operator" ID="-2540" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="R_EDGE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2786" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="R_TRIG" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2788" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="R1" EndBlock="" ContinueBlock="" Type="Operator" ID="-2563" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="READ_ONLY" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2826" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="READ_WRITE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2825" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="REAL" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2747" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="RESOURCE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2822" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="RET" EndBlock="" ContinueBlock="" Type="Operator" ID="-2542" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="RETAIN" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2782" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="RETC" EndBlock="" ContinueBlock="" Type="Operator" ID="-2554" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="RETN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2551" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="RS" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2791" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="S" EndBlock="" ContinueBlock="" Type="Operator" ID="-2539" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="S1" EndBlock="" ContinueBlock="" Type="Operator" ID="-2562" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="SINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2739" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="SR" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2790" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ST" EndBlock="" ContinueBlock="" Type="Operator" ID="-2538" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="STEP" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2811" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="STN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2545" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="STRING" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2755" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="STRUCT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2836" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="SUB" EndBlock="" ContinueBlock="" Type="Operator" ID="-7123" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TASK" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2829" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TIME" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2749" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TIME_OF_DAY" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2751" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TOD" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2752" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TOF" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2808" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TON" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2807" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TP" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2806" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TRANSITION" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2813" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TRIGGER" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2719" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TRUE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2722" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="TYPE" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2734" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="UDINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2745" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="UINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2744" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="ULINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2746" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="USINT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2743" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2772" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR_ACCESS" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2779" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR_CONFIG" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2781" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR_EXTERNAL" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2777" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR_GLOBAL" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2778" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR_IN_OUT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2776" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR_INPUT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2773" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR_OUTPUT" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2775" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="VAR_TEMP" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2780" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="WITH" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2830" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="WORD" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2757" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="WSTRING" EndBlock="" ContinueBlock="" Type="KeyWord" ID="-2760" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="XOR" EndBlock="" ContinueBlock="" Type="Operator" ID="-7140" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+      <lexem BeginBlock="XORN" EndBlock="" ContinueBlock="" Type="Operator" ID="-2549" NextID="0" DropContextChoiseList="false">
+        <SubLexems />
+        <References />
+      </lexem>
+    </lexems>
+    <splits>
+      <split>&amp;</split>
+      <split>&amp;N</split>
+      <split>,</split>
+      <split>:</split>
+    </splits>
+  </ConfigLanguage>
+
+</ArrayOfConfigLanguage>

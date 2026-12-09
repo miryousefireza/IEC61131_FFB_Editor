@@ -1,0 +1,20 @@
+<!ELEMENT tree-node-types (tree-node-type*)>
+
+<!ELEMENT tree-node-type (class?, method?, child-type*)>
+<!ATTLIST tree-node-type 
+  delete (enable) #IMPLIED
+  name CDATA #REQUIRED
+  icon CDATA #IMPLIED
+  save (disable) #IMPLIED
+  rename (disable) #IMPLIED
+  >
+
+<!ELEMENT class (#PCDATA)>
+<!ELEMENT method (#PCDATA)>
+
+<!ELEMENT child-type (#PCDATA)>
+<!ATTLIST child-type
+  add CDATA #IMPLIED
+  drop (enable) #IMPLIED
+  availability (true) #IMPLIED
+  >

@@ -1,0 +1,26 @@
+identifier: lpc300
+name: Farineh LPC300
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+  - xtools
+ram: 192
+flash: 2048
+supported:
+  - netif:eth
+  - i2c
+  - spi
+  - gpio
+  - pwm
+  - counter
+  - usb_device
+  - watchdog
+  - adc
+  - dac
+  - dma
+  - rtc
+  - usbd
+  - memc
+vendor: farineh

@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Types"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="LinqToXsdTypes"
+    xmlns:Xsd="LinqToXsdTypes"
+    elementFormDefault="qualified">
+  
+	<xs:element name="variable">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:type"/>
+				<xs:element ref="Xsd:initialValue" minOccurs="0"/>
+				<xs:choice minOccurs="0">
+					<xs:element ref="Xsd:EnumDisplay"/>
+					<xs:element ref="Xsd:SetDisplay"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="validRange" type="xs:string" use="required"/>
+			<xs:attribute name="unitType" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="None"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="storageType" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="None"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="size" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="relativeIndex" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:int">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="readOnly" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="False"/>
+						<xs:enumeration value="True"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="rangeCheck" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="False"/>
+						<xs:enumeration value="True"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="paramDisplayTypeName">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="name" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">						
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="multiplicity" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="modified" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="False"/>
+						<xs:enumeration value="True"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="model" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="None"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="minCount" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="maxCount" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="isBuiltIn" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="False"/>
+						<xs:enumeration value="True"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="exportToDal" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="False"/>
+						<xs:enumeration value="True"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="exportToAE" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="False"/>
+						<xs:enumeration value="True"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="address" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="DefaultValue">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="value">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:initialValue" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="repetitionValue">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="member">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">						
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="type">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:derived"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="structValue">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:value" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="struct">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:variable" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="simpleValue">
+		<xs:complexType>
+			<xs:attribute name="value">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="paramDisplayType">
+		<xs:complexType>
+			<xs:choice>
+				<xs:element ref="Xsd:BitEnumDisplay"/>
+				<xs:element ref="Xsd:EnumDisplay"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="initialValue">
+		<xs:complexType>
+			<xs:choice>
+				<xs:element ref="Xsd:arrayValue"/>
+				<xs:element ref="Xsd:simpleValue"/>
+				<xs:element ref="Xsd:structValue"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="dimension">
+		<xs:complexType>
+			<xs:attribute name="upper" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:short">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="lower" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="derived">
+		<xs:complexType>
+			<xs:attribute name="name" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="dataTypes">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:paramDisplayType" maxOccurs="unbounded"/>
+				<xs:element ref="Xsd:dataType" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="dataType">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:baseType"/>
+				<xs:element ref="Xsd:EnumDisplay" minOccurs="0"/>
+				<xs:element ref="Xsd:SetDisplay" minOccurs="0"/>
+				<xs:element ref="Xsd:initialValue" minOccurs="0"/>
+				<xs:element ref="Xsd:FFTimeDisplay" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="name" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">						
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="IsVisible" type="xs:boolean"/>
+			<xs:attribute name="IsUserDefined" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="False"/>
+						<xs:enumeration value="True"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="baseType">
+		<xs:complexType>
+			<xs:choice>
+				<xs:element ref="Xsd:LREAL"/>
+				<xs:element ref="Xsd:array"/>
+				<xs:element ref="Xsd:derived"/>
+				<xs:element ref="Xsd:struct"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="arrayValue">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:value" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="array">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:dimension"/>
+				<xs:element ref="Xsd:baseType"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SwitchBitEnumElem">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:BitEnum_switchItem" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="toBit" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="fromBit" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="depenencyBitsTo" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="depenencyBitsFrom" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SimpleBitEnumElem">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:EnumDisplay"/>
+			</xs:sequence>
+			<xs:attribute name="toBit" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="fromBit" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="SetDisplay">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:EnumElem" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="LREAL">
+		<xs:complexType/>
+	</xs:element>
+	<xs:element name="FFTimeDisplay" type="xs:string"/>
+	<xs:element name="EnumElem">
+		<xs:complexType>
+			<xs:attribute name="Value" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:int">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="Title" type="xs:string" use="required"/>
+			<xs:attribute name="Selectable">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="False"/>
+						<xs:enumeration value="True"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="Hint" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="EnumDisplay">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:EnumElem" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="Name">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BitEnum_switchItem">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Xsd:EnumDisplay"/>
+			</xs:sequence>
+			<xs:attribute name="dependencyValue" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+						<xs:enumeration value="0"/>
+						<xs:enumeration value="1"/>
+						<xs:enumeration value="2"/>
+						<xs:enumeration value="3"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BitEnumDisplay">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="Xsd:SimpleBitEnumElem"/>
+					<xs:element ref="Xsd:SwitchBitEnumElem"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="Name" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

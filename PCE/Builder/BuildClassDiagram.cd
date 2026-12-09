@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.Builder.CodeGenerator.CodeGenerator">
+    <Position X="29.25" Y="2.25" Width="3.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>IEBiAXFBM0tNAAQUBIFgCBCCFU1QghdVAGGEAKAA4IM=</HashCode>
+      <FileName>Builder\CodeGenerator\CodeGenerator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.FFBBase.FFBBaseCodeGenerator">
+    <Position X="11.25" Y="1.25" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>gAAACCYAAAAIACAAAAAAVCFAIAAAAAIAAAFAAgAABAA=</HashCode>
+      <FileName>Builder\FFBBase\FFBBaseCodeGenerator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.FFBBase.FFBBaseCodeGeneratorParameters">
+    <Position X="15.25" Y="1.25" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>oAAAgBAAAAAAAAIAAECQACEAAQBAAAAAAAAhGAQAAAA=</HashCode>
+      <FileName>Builder\FFBBase\FFBBaseCodeGenerator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.FFBBase.FFBBaseCode">
+    <Position X="7" Y="1.25" Width="3.5" />
+    <TypeIdentifier>
+      <HashCode>ku1NDAHkNpXLpUiCMkKDg4MiAAjkCYBO4qphEKIQtZM=</HashCode>
+      <FileName>Builder\FFBBase\FFBBaseCode.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.PouCodeGenerator">
+    <Position X="18" Y="1.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAgAAAAAAAAAA=</HashCode>
+      <FileName>Builder\PouCodeGenerator.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.ExpressionParser">
+    <Position X="23.5" Y="1.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAICAAAgAAiAAABAgAoAAAGCAIIQEAAAAAAIAADA=</HashCode>
+      <FileName>Builder\ExpressionParser.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Parser" />
+      <Property Name="VariableManager" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="DXS.PCE.Builder.Compiler.CompilerClass">
+    <Position X="21" Y="1.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>CYAxgQgSAAooAAMiQUNhAYoAAAjEksEAARZkSUBBCQA=</HashCode>
+      <FileName>Builder\Compiler\CompilerClass.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.Builder.Parser.calitha.goldparser.LALRParser" Collapsed="true">
+    <Position X="26.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QQAyIRIBAhiEHggEABIAoBQAAKGiIsqQIYHhABKAAGg=</HashCode>
+      <FileName>Builder\Parser\calitha\goldparser\LALRParser.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.VariableManagement.VariableManager" Collapsed="true">
+    <Position X="24" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AGzBBPEm5wcKCitFbZScIQ44jhuEDFErBYzQLShGV54=</HashCode>
+      <FileName>VariableManagement\VariableManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

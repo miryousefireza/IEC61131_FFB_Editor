@@ -1,0 +1,1 @@
+west build -b lpc300 -- -DBOARD_ROOT=C:\ZF\zephyrprojectcd  -DCONFIG_DEBUG_OPTIMIZATIONS=y -DCONFIG_DEBUG_THREAD_INFO=y

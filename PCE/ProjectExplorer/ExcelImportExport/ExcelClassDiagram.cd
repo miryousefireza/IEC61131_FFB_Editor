@@ -1,0 +1,313 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ConnectedLink" Collapsed="true">
+    <Position X="35" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAACAgAAAAIAAAAAAAAAAAAgCAAAAAgAAAAAAAg=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ConnectedLink.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.LocatedBlock" Collapsed="true">
+    <Position X="38.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAAAAAAAAACAIAAAACAAAAAAAACAAAAAAABAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\LocatedBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExportToExcel" Collapsed="true">
+    <Position X="28.5" Y="18.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIBAAQAAAAAAAABACAAAAAACAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ProjectExportToExcel" Collapsed="true">
+    <Position X="28.5" Y="21.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ControlStrategyExportToExcel" Collapsed="true">
+    <Position X="29.75" Y="20" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ParameterExportToExcel" Collapsed="true">
+    <Position X="30.75" Y="21.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.DevicesExportToExcel" Collapsed="true">
+    <Position X="32.75" Y="20" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.HardwareConfigurationExportToExcel" Collapsed="true">
+    <Position X="23.75" Y="19.75" Width="2.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.FolderExportToExcel" Collapsed="true">
+    <Position X="26" Y="21.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ScheduleExportToExcel" Collapsed="true">
+    <Position X="27.25" Y="19.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ProjectImportExport">
+    <Position X="21.75" Y="17.25" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>BGACECYAVBBkIQAKBGAKEAIDFgKAgQAASOxKQQcQkUA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportExport.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ImportFromExcel" Collapsed="true">
+    <Position X="14.25" Y="18" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>DABKMAAAAQgQDAIUMBAAAABAkSAggggAAAAAAwQ9Awg=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ProjectImportFromExcel" Collapsed="true">
+    <Position X="12" Y="21" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAQAAAAAAAAAAAAAgAAAAAAAAAIAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ControlSterategyImportFromExcel" Collapsed="true">
+    <Position X="13.25" Y="19.5" Width="2.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAQAAAAAAAAAAAAAgAAAAAAAAAIAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ParameterImportFromExcel" Collapsed="true">
+    <Position X="14.75" Y="21" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAACQAAAAAAAAAAAAAgAAAAAAAAAIAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.DevicesImportFromExcel" Collapsed="true">
+    <Position X="16.25" Y="19.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAQAAAAAAAAAAAAAgAAAAAAAAAIAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.HardwareConfigurationImportFromExcel" Collapsed="true">
+    <Position X="17.25" Y="21" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAQAAAAAAAAAAAAAgAAAAAAAEAIAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.FolderImportFromExcel" Collapsed="true">
+    <Position X="19" Y="19.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAQAAAAAAAAAAAAAgAAAAAAAAAIAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ScheduleImportFromExcel" Collapsed="true">
+    <Position X="10.5" Y="19.5" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AACAAAAAAAAAAAAQAAAAAAAAAAAAAgAAAAAAAAAIAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportFromExcel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.VarToXmlTool" Collapsed="true">
+    <Position X="36.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAQAAAAAABAAAAEIAAAAEAhCAGICDEgAABiAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\VarToXmlTool.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.SelectedExportParameter" Collapsed="true">
+    <Position X="35" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAABAAAQAAAkAAAAAAACAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\VarToXmlTool.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExportDataParameters" Collapsed="true">
+    <Position X="36.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAEQAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\VarToXmlTool.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.ExcelSheetRow">
+    <Position X="11.75" Y="0.5" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAAAAAAAAAAAAAABAAAABAAQAAABAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\ExcelSheetRow.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowChannel">
+    <Position X="15.25" Y="4.5" Width="2.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>IAAQAABkEAAkQCAAAEAAAEAQAAhAAgACAAASAEICBAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowChannel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowControlStrategy">
+    <Position X="19.5" Y="4.25" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAAAAAQAAAAEAAAAAABAAEAAAAAAAAAAQAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowControlStrategy.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowDeviceFarinehType">
+    <Position X="0.5" Y="4.25" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAAAAAAAEAAAAhAgAAAkEAAEEAACQA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowDeviceFarinehType.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowFbdFunctionBlock">
+    <Position X="4.25" Y="4.25" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAgAgiAAAAgJEQAABoEAhAACADEBBAAQQAEAACQAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFbdFunctionBlock.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowFBDInputExpression">
+    <Position X="7.75" Y="4.25" Width="3.25" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAAKAAAAABAAAABoEAkAAAABBABAQAAAAgAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFBDInputExpression.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowFbdLabel">
+    <Position X="10.25" Y="12" Width="2.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAJCAEAAABAEAABoEAgACAADAABAAAAAAAAQCAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFbdLabel.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowFbdLink">
+    <Position X="13.5" Y="12.5" Width="2.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AQggAAAAACAAAAAcCAAAEASAABBAAQAAABAAQABIAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFbdLink.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowParameterValue">
+    <Position X="17.5" Y="11" Width="3" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>gAAAEACAAAhAAAAAAEEEAEAAOADMAAAEQAAoAEAAQAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowParameterValue.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowRack">
+    <Position X="2" Y="9" Width="2.25" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAACAAAEAAAABAAAABAAgAEEIAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowRack.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowScheduleItem">
+    <Position X="6" Y="9" Width="2.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AIAAAAAAJBAAEQAEEIQAAEAAoIDgSAAAAAAAAEABAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowScheduleItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SheetRowSlot">
+    <Position X="12" Y="4.25" Width="2.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AQAAAAQQHBAACQAIACAwgEBARAhIhCCSgKggEEAMBAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowSlot.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DXS.PCE.ProjectExplorer.ExcelImportExport.Export.ExcelExportBase">
+    <Position X="21.75" Y="14.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\Export\ExcelExportBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ParameterType" Collapsed="true">
+    <Position X="38.5" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAIAAAAEABAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectExportToExcel.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExportingParameterType" Collapsed="true">
+    <Position X="36.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAEAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportExport.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExportingParameterSelectedType" Collapsed="true">
+    <Position X="35" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAIAAAAAAAAI=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ProjectImportExport.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DXS.PCE.ProjectExplorer.ExcelImportExport.ExcelImportExportData.SourceBlockType" Collapsed="true">
+    <Position X="35" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAA=</HashCode>
+      <FileName>ProjectExplorer\ExcelImportExport\ExcelImportExportData\SheetRowFbdLink.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
