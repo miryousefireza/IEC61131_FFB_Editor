@@ -491,8 +491,10 @@ namespace DXS.PCE.Modern.Models
 
         private static XDocument ParseXml(byte[] payload, XmlReaderSettings settings)
         {
+            var encoding = DetectSourceEncoding(payload);
             using (var stream = new MemoryStream(payload, writable: false))
-            using (var reader = XmlReader.Create(stream, settings))
+            using (var textReader = new StreamReader(stream, encoding, detectEncodingFromByteOrderMarks: true))
+            using (var reader = XmlReader.Create(textReader, settings))
                 return XDocument.Load(reader, LoadOptions.PreserveWhitespace);
         }
 
