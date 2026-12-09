@@ -461,8 +461,8 @@ namespace DXS.PCE.Main.Migrate
 
         internal static OverviewUI OverviewUI { get; set; }
 
-        internal static BarItem BiExportToExcel { get; set; }
-        internal static BarItem BiImportFromExcel { get; set; }
+        internal static Action<bool> SetExportToExcelEnabled { get; set; }
+        internal static Action<bool> SetImportFromExcelEnabled { get; set; }
 
         public static BarItem BiLogin { get; set; }
         public static BarItem BiLogout { get; set; }
@@ -1102,8 +1102,8 @@ namespace DXS.PCE.Main.Migrate
                 Instance.UpdateButtonsEnabled();
                 Instance.UpdateFormCaption();
                 FileAccessor = null;
-                BiImportFromExcel.Enabled = false;
-                BiExportToExcel.Enabled = false;
+                SetImportFromExcelEnabled?.Invoke(false);
+                SetExportToExcelEnabled?.Invoke(false);
                 ClearErrorList();
                 PastCursor();
                 OverviewManager.GoOverview.Observed = null;
@@ -1883,8 +1883,8 @@ namespace DXS.PCE.Main.Migrate
 
                 //CurrentProject.CompLoadPous();
                
-                BiImportFromExcel.Enabled = true;
-                BiExportToExcel.Enabled = true;
+                SetImportFromExcelEnabled?.Invoke(true);
+                SetExportToExcelEnabled?.Invoke(true);
                 // WriteInfo("ComponentInitTime was " + componentInitime.ToString());
                 BuildInProgress = false;
                             
@@ -3921,8 +3921,8 @@ namespace DXS.PCE.Main.Migrate
             PastCursor();
 
             MainManager.IsLargeProject = false;
-            BiImportFromExcel.Enabled = true;
-            BiExportToExcel.Enabled = true;
+            SetImportFromExcelEnabled?.Invoke(true);
+            SetExportToExcelEnabled?.Invoke(true);
 
             MainManager.WriteInfo("DoNewProjectClicked Done!");
            
