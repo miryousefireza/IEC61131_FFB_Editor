@@ -417,6 +417,24 @@ namespace DXS.PCE.Main.Migrate
             return this.MdiChildren;
         }
 
+        bool IMdiWindowLayoutHost.CloseMdiChild(Form child)
+        {
+            if (child == null)
+                return false;
+
+            foreach (Form mdiChild in this.MdiChildren)
+            {
+                if (mdiChild == child)
+                {
+                    mdiChild.Close();
+                    mdiChild.Dispose();
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         void IMdiWindowLayoutHost.SelectMdiChildTab(Form child)
         {
             if (child == null)
