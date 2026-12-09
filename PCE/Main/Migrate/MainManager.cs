@@ -127,6 +127,11 @@ namespace DXS.PCE.Main.Migrate
         Cursor GetLastCursor();
         bool IsMainWindowInvokeRequired();
         IAsyncResult BeginInvokeOnMainWindow(Delegate method, params object[] args);
+        void CloseMainWindow();
+        void SetMainWindowState(FormWindowState state);
+        void SubscribeMdiChildActivate(EventHandler handler);
+        void ActivateMainWindowNormally();
+        void SetMainWindowIcon(Icon icon);
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
@@ -4056,7 +4061,7 @@ namespace DXS.PCE.Main.Migrate
                     //          MainPage.arrLayoutMdi(MdiLayout.ArrangeIcons);
                     break;
                 case "Exit":
-                    MainPage.Close();
+                    WindowLayoutHost?.CloseMainWindow();
                     break;
                 case "Default":
                     ChangeTheme(barItemID, DockingHostVisualStyle.Vs2005);
@@ -4604,8 +4609,8 @@ public static void DoCommandLineRun(string []args)
                 WindowLayoutHost?.LockHostedFormForMdiChanges();
 
 
-                MainPage.WindowState = FormWindowState.Maximized;
-                MainPage.MdiChildActivate += Instance.OnMdiChildActivate;
+                WindowLayoutHost?.SetMainWindowState(FormWindowState.Maximized);
+                WindowLayoutHost?.SubscribeMdiChildActivate(Instance.OnMdiChildActivate);
                 //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(this.mainToolBar, this.mainToolBar)).RowIndex = 0;
                 //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(this.bar2, this.bar2)).RowIndex = 0;
 
@@ -4631,7 +4636,7 @@ public static void DoCommandLineRun(string []args)
                 Application.DoEvents();
                 MainManager.Instance.getDefaultDirectory();
                 ShowStepMessage("MainPage Avtivate enter");
-                MainPage.Activate();
+                WindowLayoutHost?.ActivateMainWindowNormally();
                 ShowStepMessage("MainPage InitializeToolbars enter");
                 MainManager.Instance.InitializeToolbars();
                 ShowStepMessage("MainPage InitializeToolbars leave");
@@ -4667,7 +4672,7 @@ public static void DoCommandLineRun(string []args)
                 //                MainPage.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
 #else
                     WindowLayoutHost?.SetMainWindowText( "MAPIDE");
-                    MainPage.Icon = ((System.Drawing.Icon)(IconManager.GetIcon("MAPIDE64_64.ico")));
+                    WindowLayoutHost?.SetMainWindowIcon((Icon)(IconManager.GetIcon("MAPIDE64_64.ico")));
 #endif
 #endif
 
