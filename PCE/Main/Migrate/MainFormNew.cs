@@ -134,8 +134,8 @@ namespace DXS.PCE.Main.Migrate
             {
                 MessageBox.Show("Main Page Constructor", e.Message+": "+e.InnerException);
             }
-            mainPageDockingManager.DockStateChanged += (sender, args) => MainManager.Instance.mainPageDockingManager_DockStateChanged(sender, EventArgs.Empty);
-            mainPageDockingManager.NewDockStateEndLoad += MainManager.Instance.mainPageDockingManager_NewDockStateEndLoad;
+            mainPageDockingManager.DockStateChanged += (sender, args) => MainManager.Instance.OnDockLayoutChanged(sender, EventArgs.Empty);
+            mainPageDockingManager.NewDockStateEndLoad += MainManager.Instance.OnDockLayoutLoaded;
         }
 
 
