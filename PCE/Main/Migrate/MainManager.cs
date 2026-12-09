@@ -2426,7 +2426,7 @@ namespace DXS.PCE.Main.Migrate
             WindowLayoutHost?.RestoreTabGroupStates();
         }
 
-        public void mainPageDockingManager_DockStateChanged(object sender, DockStateChangeEventArgs arg)
+        public void mainPageDockingManager_DockStateChanged(object sender, EventArgs e)
         {
             
             try
