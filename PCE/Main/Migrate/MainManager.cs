@@ -114,6 +114,8 @@ namespace DXS.PCE.Main.Migrate
         void LayoutMdi(MdiLayout layout);
         Form[] GetMdiChildren();
         Form GetActiveMdiChild();
+        Cursor GetCursor();
+        void SetCursor(Cursor cursor);
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
@@ -338,8 +340,8 @@ namespace DXS.PCE.Main.Migrate
 
         public static Cursor Cursor
         {
-            get { return MainFormNew.Instance.Cursor; }
-            set { MainFormNew.Instance.Cursor = value; }
+            get { return WindowLayoutHost?.GetCursor(); }
+            set { WindowLayoutHost?.SetCursor(value); }
         }
 
         internal static IMdiWindowLayoutHost WindowLayoutHost { get; set; }
