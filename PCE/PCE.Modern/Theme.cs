@@ -3,7 +3,7 @@ using System.Drawing;
 namespace DXS.PCE.Modern
 {
     /// <summary>Centralized native WinForms palette with runtime light/dark switching.</summary>
-    internal static class Theme
+    public static class Theme
     {
         public static bool IsDark { get; private set; } = true;
 

@@ -8,4 +8,10 @@
     <AssemblyName>DXS.PCE.NativeEditor</AssemblyName>
     <RootNamespace>DXS.PCE.NativeEditor</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/Language/Iec61131LexicalScanner.cs" Link="Language/Iec61131LexicalScanner.cs" />
+    <Compile Include="../PCE.Modern/Controls/CodeEditorView.cs" Link="Controls/CodeEditorView.cs" />
+    <Compile Include="../PCE.Modern/Theme.cs" Link="Theme.cs" />
+    <ProjectReference Include="../PCE.Completion.Contracts/PCE.Completion.Contracts.csproj" />
+  </ItemGroup>
 </Project>
