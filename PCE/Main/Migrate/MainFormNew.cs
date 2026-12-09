@@ -278,8 +278,8 @@ namespace DXS.PCE.Main.Migrate
 
         private void SetMainManagerControls()
         {
-            MainManager.BiExportToExcel = biExportToExcel;
-            MainManager.BiImportFromExcel = biImportFromExcel;
+            MainManager.SetExportToExcelEnabled = enabled => biExportToExcel.Enabled = enabled;
+            MainManager.SetImportFromExcelEnabled = enabled => biImportFromExcel.Enabled = enabled;
             MainManager.BiIOPinsView = pbiIOPinsView;
             MainManager.OpenFileDialog = openFileDialog;
             MainManager.SaveFileDialog = saveFileDialog;
