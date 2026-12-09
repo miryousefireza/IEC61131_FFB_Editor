@@ -288,10 +288,6 @@ namespace DXS.PCE.Main.Migrate
             MainManager.Instance.BiPrint = biPrint;
             MainManager.BiBuildProject = biBuildProject;
 
-            MainManager.BarBuild = barBuild;
-            MainManager.BarEdit = barEdit;
-            MainManager.BarFile = barFile;
-            MainManager.BarHelp = barHelp;
            
 
             MainManager.Instance.BiReBuildProject = biRebuildProject;
