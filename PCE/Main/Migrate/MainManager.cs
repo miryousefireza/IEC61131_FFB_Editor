@@ -4503,85 +4503,15 @@ namespace DXS.PCE.Main.Migrate
 
         internal void ChangeTheme(string itemID, VisualStyle type)
         {
-            foreach (BarItem i in VisualStylesParentBarItem.Items)
-            {
-                if (i.ID == itemID)
-                    i.Checked = true;
-                else
-                    i.Checked = false;
-            }
-            foreach (BarItem i in Office2007ParentBarItem.Items)
-                i.Checked = false;
-
             switch (type)
             {
                 case VisualStyle.Default:
-                    /*
-                                        this.toolBoxView1.gBToolBox.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.VS2005;
-                                        this.toolBoxView1.gvLadderToolbox.BackColor = Color.FromArgb(218, 216, 221);
-                                        this.toolBoxView1.gvcComponents.BackColor = Color.FromArgb(218, 216, 221);
-                                        this.toolBoxView1.gvcWindowsForms.BackColor = Color.FromArgb(218, 216, 221);
-                                        this.toolBoxView1.gvcGeneral.BackColor = Color.FromArgb(218, 216, 221);
-                    */
-
                     WindowLayoutHost?.SetDockingVisualStyle(DockingHostVisualStyle.Vs2005);
-
-                    /*
-                                        this.solutionExplorerView1.solutionExplorerToolBar.Style = VisualStyle.VS2005;
-                                        this.solutionExplorerView1.solutionExplorerToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
-                    */
-
-                    /*
-                                        this.classView1.classViewToolBar.Style = VisualStyle.VS2005;
-                                        this.classView1.classViewToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
-                    */
-
-                    /*
-                                        this.objectBrowserView1.objectBrowserToolBar.Style = VisualStyle.VS2005;
-                                        this.objectBrowserView1.objectBrowserToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
-                    */
-
-
-                    mainFrameBarManager1.Style = VisualStyle.VS2005;
-                    //                    this.projectParentBarItem.Style = VisualStyle.VS2005;
-                    debugParentBarItem.Style = VisualStyle.VS2005;
-                    tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
-                    SetColorToViewItems(SystemColors.Control, Color.Black);
                     theme = "VS2005";
                     break;
                 case VisualStyle.Office2003:
-                    /*
-                                        this.toolBoxView1.gBToolBox.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.Office2003;
-                                        this.toolBoxView1.gvLadderToolbox.BackColor = Color.FromArgb(218, 216, 221);
-                                        this.toolBoxView1.gvcComponents.BackColor = Color.FromArgb(218, 216, 221);
-                                        this.toolBoxView1.gvcWindowsForms.BackColor = Color.FromArgb(218, 216, 221);
-                                        this.toolBoxView1.gvcGeneral.BackColor = Color.FromArgb(218, 216, 221);
-                    */
-
-                    WindowLayoutHost?.SetDockingVisualStyle(type == VisualStyle.Office2003
-                        ? DockingHostVisualStyle.Office2003
-                        : type == VisualStyle.Office2007
-                            ? DockingHostVisualStyle.Office2007
-                            : DockingHostVisualStyle.Vs2005);
-
-                    /*
-                                        this.solutionExplorerView1.solutionExplorerToolBar.Style = type;
-                                        this.solutionExplorerView1.solutionExplorerToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
-
-                                        this.classView1.classViewToolBar.Style = type;
-                                        this.classView1.classViewToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
-
-                                        this.objectBrowserView1.objectBrowserToolBar.Style = type;
-                                        this.objectBrowserView1.objectBrowserToolBar.BackgroundColor = new Syncfusion.Drawing.BrushInfo();
-                    */
-
-
-                    mainFrameBarManager1.Style = type;
-                    //                    this.projectParentBarItem.Style = type;
-                    debugParentBarItem.Style = type;
-                    tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
+                    WindowLayoutHost?.SetDockingVisualStyle(DockingHostVisualStyle.Office2003);
                     theme = "Office2003";
-                    SetColorToViewItems(SystemColors.Control, Color.Black);
                     break;
             }
         }
