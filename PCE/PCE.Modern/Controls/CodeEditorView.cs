@@ -14,7 +14,7 @@ namespace DXS.PCE.Modern.Controls
     /// <summary>A native WinForms ST/IL editor surface. The lexer and editor commands are
     /// deliberately isolated from the legacy editor implementation so language services can
     /// be migrated without changing the document host.</summary>
-    internal sealed class CodeEditorView : UserControl
+    internal sealed class CodeEditorView : UserControl, IEditorSurface
     {
         private readonly RichTextBox editor = new();
         private readonly Panel gutter = new();
