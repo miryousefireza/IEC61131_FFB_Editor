@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
 using System.Drawing;
 namespace DXS.PCE.Modern.Forms
 {
@@ -797,7 +798,7 @@ namespace DXS.PCE.Modern.Forms
 
         private void OpenProjectFolder()
         {
-            using var dialog = new FolderBrowserDialog { Description = "Select an IEC 61131-3 project folder", UseDescriptionForTitle = true };
+            using var dialog = new FolderBrowserDialog { Description = "Select an IEC 61131-3 project folder" };
             if (dialog.ShowDialog(this) != DialogResult.OK) return;
             activeLegacyProject = null;
             activeProjectFolder = Path.GetFullPath(dialog.SelectedPath);
