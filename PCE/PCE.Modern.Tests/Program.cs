@@ -384,7 +384,7 @@ namespace DXS.PCE.Modern.Tests
                 : 0;
             var decoded = encoding.GetString(bytes, offset, bytes.Length - offset);
             decoded = System.Text.RegularExpressions.Regex.Replace(decoded,
-                @"(<\\?xml[^>]*?)\\s+encoding=([\""'][^\""']+[\""'])",
+                @"(<\?xml[^>]*?)\s+encoding=([""'][^""']+[""'])",
                 "$1", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
             using (var textReader = new StringReader(decoded))
             using (var reader = System.Xml.XmlReader.Create(textReader, new System.Xml.XmlReaderSettings
