@@ -18,6 +18,7 @@ namespace DXS.PCE.Modern.Controls
         private Encoding fileEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
         private string newline = Environment.NewLine;
         private byte[]? lastSavedContentHash;
+        private readonly Action<string>? legacyPouSave;
 
         public CodeEditorView Editor { get; }
 
@@ -51,6 +52,7 @@ namespace DXS.PCE.Modern.Controls
         public int CurrentLine => Editor.CurrentLine;
         public int CurrentColumn => Editor.CurrentColumn;
         public IReadOnlyCollection<int> BreakpointLines => Editor.BreakpointLines;
+        public IReadOnlyList<EditorDiagnostic> Diagnostics => Editor.Diagnostics;
 
         public event EventHandler SourceTextChanged
         {
@@ -66,6 +68,8 @@ namespace DXS.PCE.Modern.Controls
 
         public void NavigateToPosition(int lineNumber, int columnNumber) =>
             Editor.NavigateToPosition(lineNumber, columnNumber);
+        public void SetDiagnostics(IEnumerable<EditorDiagnostic> diagnostics) => Editor.SetDiagnostics(diagnostics);
+        public bool NavigateToDiagnostic(int diagnosticIndex) => Editor.NavigateToDiagnostic(diagnosticIndex);
         public void UndoEdit() => Editor.UndoEdit();
         public void RedoEdit() => Editor.RedoEdit();
         public void CutText() => Editor.CutText();
@@ -82,9 +86,31 @@ namespace DXS.PCE.Modern.Controls
         public void ResetZoom() => Editor.ResetZoom();
         public string? FilePath { get; private set; }
         public bool IsDirty => isDirty;
+        public bool IsLegacyPouDocument => legacyPouSave != null;
         public string DocumentTitle => Path.GetFileName(FilePath ?? "Untitled.st") + (isDirty ? " *" : string.Empty);
 
         public event EventHandler? DocumentChanged;
+
+        public EditorDocumentView(IPouSourceDocument legacyPou)
+        {
+            if (legacyPou == null) throw new ArgumentNullException(nameof(legacyPou));
+            if (!legacyPou.CanEdit) throw new InvalidOperationException("This compressed POU is read-only.");
+
+            Dock = DockStyle.Fill;
+            FilePath = Path.GetFullPath(legacyPou.FilePath);
+            legacyPouSave = legacyPou.SaveSourceText;
+            Editor = new CodeEditorView();
+            Editor.SetDocumentLanguage(legacyPou.Language);
+            Editor.SourceTextChanged += (_, _) =>
+            {
+                if (!loading) SetDirty(true);
+            };
+            Controls.Add(Editor);
+            loading = true;
+            Editor.SourceText = legacyPou.SourceText;
+            loading = false;
+            SetDirty(false);
+        }
 
         public EditorDocumentView(string? filePath = null, string? initialText = null)
         {
@@ -112,6 +138,13 @@ namespace DXS.PCE.Modern.Controls
         public bool Save()
         {
             if (string.IsNullOrWhiteSpace(FilePath)) return false;
+
+            if (legacyPouSave != null)
+            {
+                legacyPouSave(Editor.SourceText);
+                SetDirty(false);
+                return true;
+            }
 
             // Refuse to overwrite a file that changed outside this editor since it was
             // loaded/saved. This protects engineering source from silent lost updates.
@@ -159,6 +192,8 @@ namespace DXS.PCE.Modern.Controls
 
         public void SaveAs(string path)
         {
+            if (legacyPouSave != null)
+                throw new InvalidOperationException("Save As is not supported for a legacy POU document because its project identity and references must be updated by the legacy project model.");
             var previousPath = FilePath;
             var previousHash = lastSavedContentHash;
             FilePath = Path.GetFullPath(path);

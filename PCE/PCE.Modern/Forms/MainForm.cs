@@ -530,8 +530,10 @@ namespace DXS.PCE.Modern.Forms
         {
             foreach (TabPage tab in workspaceTabs.TabPages)
             {
-                if (tab.Tag is ReadOnlyFileTabInfo existing &&
-                    string.Equals(existing.FilePath, fullPath, StringComparison.OrdinalIgnoreCase))
+                if ((tab.Tag is ReadOnlyFileTabInfo existing &&
+                    string.Equals(existing.FilePath, fullPath, StringComparison.OrdinalIgnoreCase)) ||
+                    (tab.Tag is EditorDocumentView openDocument &&
+                    string.Equals(openDocument.FilePath, fullPath, StringComparison.OrdinalIgnoreCase)))
                 {
                     workspaceTabs.SelectedTab = tab;
                     return;
@@ -592,8 +594,10 @@ namespace DXS.PCE.Modern.Forms
         {
             foreach (TabPage tab in workspaceTabs.TabPages)
             {
-                if (tab.Tag is ReadOnlyFileTabInfo existing &&
-                    string.Equals(existing.FilePath, fullPath, StringComparison.OrdinalIgnoreCase))
+                if ((tab.Tag is ReadOnlyFileTabInfo existing &&
+                    string.Equals(existing.FilePath, fullPath, StringComparison.OrdinalIgnoreCase)) ||
+                    (tab.Tag is EditorDocumentView openDocument &&
+                    string.Equals(openDocument.FilePath, fullPath, StringComparison.OrdinalIgnoreCase)))
                 {
                     workspaceTabs.SelectedTab = tab;
                     return;
@@ -603,6 +607,18 @@ namespace DXS.PCE.Modern.Forms
             try
             {
                 var document = LegacyPouSourceDocument.Load(fullPath);
+                if (document.CanEdit)
+                {
+                    var editableDocument = new EditorDocumentView(document);
+                    AddDocumentTab(editableDocument);
+                    SetStatus("Opened editable " + document.Language + " POU: " + document.PouName);
+                    AddOutput("Opened legacy POU source for editing: " + document.FilePath);
+                    AddOutput("Only the existing ST/IL body is editable. POU identity, interface variables, actions and transitions remain unchanged.");
+                    AddOutput("Saving updates the original plain-XML POU atomically and checks for external file changes first.");
+                    UpdateWindowTitle();
+                    return;
+                }
+
                 var preview = new CodeEditorView
                 {
                     Dock = DockStyle.Fill,
@@ -637,7 +653,7 @@ namespace DXS.PCE.Modern.Forms
                     AddOutput("Legacy display name: " + document.FullDisplayName);
                 if (!string.IsNullOrWhiteSpace(document.UniqueId))
                     AddOutput("Legacy POU UID: " + document.UniqueId);
-                AddOutput("This is persisted-XML inspection only: PouBase, VariableManager, parser state and compiler session have not been instantiated. Editing and saving remain disabled.");
+                AddOutput("This is a compressed persisted-XML preview. The source archive does not include the matching Zeta compressor, so editing and saving remain disabled.");
                 UpdateWindowTitle();
             }
             catch (Exception ex)
@@ -700,6 +716,13 @@ namespace DXS.PCE.Modern.Forms
         {
             var document = CurrentDocument();
             if (document is null) return;
+            if (document.IsLegacyPouDocument)
+            {
+                MessageBox.Show(this,
+                    "Save As is disabled for a legacy POU. Its identity and project references must be changed through the engineering project model.",
+                    "Legacy POU", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             using var dialog = new SaveFileDialog
             {
                 Title = "Save IEC source file",
@@ -1255,6 +1278,14 @@ namespace DXS.PCE.Modern.Forms
             ValidateGlobalVariableNames(project, warnings, passed);
             ValidatePceDataFiles(project, errors, warnings, passed);
 
+            var pouValidation = LegacyPouProjectValidator.Validate(project.PouFilePaths);
+            if (pouValidation.CheckedCount > 0)
+                passed.Add(pouValidation.EditableCount + " plain-XML ST/IL POU source(s) validated");
+            if (pouValidation.CompressedReadOnlyCount > 0)
+                warnings.Add(pouValidation.CompressedReadOnlyCount + " compressed POU source(s) decoded as read-only; compressed write-back is not supported");
+            foreach (var issue in pouValidation.Issues)
+                errors.Add("POU source validation failed: " + issue.FilePath + " — " + issue.Message);
+
             var lines = new List<string>
             {
                 "PCE PROJECT VALIDATION",
@@ -1272,8 +1303,9 @@ namespace DXS.PCE.Modern.Forms
             lines.Add("ERRORS (" + errors.Count + ")");
             lines.AddRange(errors.Select(x => "  ✗ " + x));
             lines.Add(string.Empty);
-            lines.Add("Validation includes project metadata, tree identifiers and readable top-level PCE XML files.");
-            lines.Add("This is a structural project check, not an IEC compile or code-generation build.");
+            lines.Add("Validation includes project metadata, tree identifiers, readable top-level PCE XML files and referenced ST/IL POU source documents.");
+            lines.Add("Compressed POU files are reported as read-only when the legacy decompressor is available.");
+            lines.Add("This is a structural/source-document check, not an IEC compile or code-generation build.");
 
             AddOutput("Validation finished for " + project.ProjectName + ": " + errors.Count + " error(s), " + warnings.Count + " warning(s).");
             SetStatus(errors.Count == 0 ? "Project validation passed with " + warnings.Count + " warning(s)" : "Project validation found " + errors.Count + " error(s)");

@@ -28,11 +28,23 @@ jobs:
         shell: pwsh
         run: ./PCE/BuildTools/Test-NoSyncfusionInModern.ps1
 
+      - name: Guard tracked legacy Syncfusion boundary
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-LegacySyncfusionBoundary.ps1
+
       - name: Restore
         run: dotnet restore "PCE/PCE.Modern.sln"
 
       - name: Build
         run: dotnet build "PCE/PCE.Modern.sln" --configuration Release --no-restore
+
+      - name: Run POU persistence regression tests
+        shell: pwsh
+        run: |
+          $testExe = Join-Path $PWD "PCE/PCE.Modern.Tests/bin/Release/net48/DXS.PCE.Modern.Tests.exe"
+          if (-not (Test-Path -LiteralPath $testExe)) { throw "POU persistence test executable was not produced: $testExe" }
+          & $testExe
+          if ($LASTEXITCODE -ne 0) { throw "POU persistence regression tests failed with exit code $LASTEXITCODE" }
 
       - name: Package exact source revision
         if: always()

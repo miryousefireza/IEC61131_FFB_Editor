@@ -23,8 +23,11 @@ namespace DXS.PCE.Modern.Controls
         private readonly ToolStripStatusLabel selectionStatus = new("INS");
         private readonly ToolStripStatusLabel languageStatus = new("Structured Text / Instruction List");
         private readonly ToolStripStatusLabel zoomStatus = new("100%");
+        private readonly ToolStripStatusLabel diagnosticStatus = new(string.Empty);
+        private readonly ToolTip diagnosticToolTip = new();
         private float zoomFactor = 1.0f;
         private readonly HashSet<int> breakpoints = new();
+        private IReadOnlyList<EditorDiagnostic> diagnostics = Array.Empty<EditorDiagnostic>();
         private IReadOnlyList<EditorCompletionItem>? semanticCompletionItems;
         private IEditorCompletionProvider? completionProvider;
         private bool highlighting;
@@ -57,6 +60,8 @@ namespace DXS.PCE.Modern.Controls
             get => editor.Text;
             set
             {
+                diagnostics = Array.Empty<EditorDiagnostic>();
+                UpdateDiagnosticStatus();
                 settingText = true;
                 editor.Text = value ?? string.Empty;
                 previousSourceText = editor.Text;
@@ -69,6 +74,43 @@ namespace DXS.PCE.Modern.Controls
         public event EventHandler? SourceTextChanged;
         public event EventHandler? BreakpointsChanged;
         public IReadOnlyCollection<int> BreakpointLines => breakpoints.OrderBy(line => line).ToArray();
+        public IReadOnlyList<EditorDiagnostic> Diagnostics => diagnostics;
+
+        /// <summary>Replaces the current diagnostic snapshot and refreshes source markers.</summary>
+        public void SetDiagnostics(IEnumerable<EditorDiagnostic> items)
+        {
+            diagnostics = (items ?? Enumerable.Empty<EditorDiagnostic>())
+                .Where(item => item != null && item.Start <= editor.TextLength)
+                .Select(item => new EditorDiagnostic(item.Start,
+                    Math.Min(item.Length, editor.TextLength - item.Start), item.Message, item.Severity, item.Code))
+                .ToArray();
+            UpdateDiagnosticStatus();
+            HighlightDocument();
+        }
+
+        /// <summary>Selects and scrolls to a diagnostic by its current snapshot index.</summary>
+        public bool NavigateToDiagnostic(int diagnosticIndex)
+        {
+            if (diagnosticIndex < 0 || diagnosticIndex >= diagnostics.Count) return false;
+            var diagnostic = diagnostics[diagnosticIndex];
+            var start = Math.Min(diagnostic.Start, editor.TextLength);
+            var length = Math.Min(diagnostic.Length, editor.TextLength - start);
+            editor.Select(start, length);
+            editor.ScrollToCaret();
+            editor.Focus();
+            diagnosticToolTip.Show(diagnostic.Message, editor,
+                editor.GetPositionFromCharIndex(start), 2500);
+            return true;
+        }
+
+        private void UpdateDiagnosticStatus()
+        {
+            var errors = diagnostics.Count(item => item.Severity == EditorDiagnosticSeverity.Error);
+            var warnings = diagnostics.Count(item => item.Severity == EditorDiagnosticSeverity.Warning);
+            var info = diagnostics.Count(item => item.Severity == EditorDiagnosticSeverity.Info);
+            diagnosticStatus.Text = diagnostics.Count == 0 ? string.Empty :
+                string.Format("{0} errors | {1} warnings | {2} info", errors, warnings, info);
+        }
 
         /// <summary>Prevents source edits while retaining native syntax coloring and navigation.</summary>
         public bool IsReadOnly
@@ -165,6 +207,8 @@ namespace DXS.PCE.Modern.Controls
                 gutter.Invalidate();
                 if (!settingText)
                 {
+                    diagnostics = Array.Empty<EditorDiagnostic>();
+                    UpdateDiagnosticStatus();
                     var currentText = editor.Text;
                     RemapBreakpoints(previousSourceText, currentText);
                     previousSourceText = currentText;
@@ -174,6 +218,14 @@ namespace DXS.PCE.Modern.Controls
             };
             editor.KeyDown += EditorKeyDown;
             editor.MouseWheel += EditorMouseWheel;
+            editor.MouseMove += (_, e) =>
+            {
+                var index = editor.GetCharIndexFromPosition(e.Location);
+                var diagnostic = diagnostics.FirstOrDefault(item => item.Length > 0 &&
+                    index >= item.Start && index < item.Start + item.Length);
+                diagnosticToolTip.SetToolTip(editor, diagnostic == null ? string.Empty :
+                    (string.IsNullOrEmpty(diagnostic.Code) ? string.Empty : diagnostic.Code + ": ") + diagnostic.Message);
+            };
 
             status.Dock = DockStyle.Bottom;
             status.BackColor = Theme.Surface;
@@ -183,6 +235,7 @@ namespace DXS.PCE.Modern.Controls
             status.Items.Add(new ToolStripStatusLabel { Spring = true });
             status.Items.Add(selectionStatus);
             status.Items.Add(zoomStatus);
+            status.Items.Add(diagnosticStatus);
             status.Items.Add(languageStatus);
             Controls.Add(editor);
             Controls.Add(gutter);
@@ -637,6 +690,19 @@ namespace DXS.PCE.Modern.Controls
                     using var brush = new SolidBrush(Color.FromArgb(226, 82, 82));
                     e.Graphics.FillEllipse(brush, 5, point.Y + 4, 9, 9);
                 }
+                var lineDiagnostics = diagnostics.Where(item => item.Length > 0 &&
+                    editor.GetLineFromCharIndex(item.Start) == line).ToArray();
+                if (lineDiagnostics.Length > 0)
+                {
+                    var severity = lineDiagnostics.Max(item => (int)item.Severity);
+                    var markerColor = severity == (int)EditorDiagnosticSeverity.Error
+                        ? Color.FromArgb(220, 76, 76)
+                        : severity == (int)EditorDiagnosticSeverity.Warning
+                            ? Color.FromArgb(218, 164, 64)
+                            : Color.FromArgb(82, 145, 210);
+                    using var marker = new SolidBrush(markerColor);
+                    e.Graphics.FillRectangle(marker, 1, point.Y + 3, 3, Math.Max(5, Font.Height - 2));
+                }
                 TextRenderer.DrawText(e.Graphics, (line + 1).ToString(), Font,
                     new Rectangle(15, point.Y, gutter.Width - 21, Font.Height + 3),
                     line == activeLine ? Theme.Text : Theme.Muted,
@@ -658,6 +724,7 @@ namespace DXS.PCE.Modern.Controls
                 editor.SuspendLayout();
                 editor.SelectAll();
                 editor.SelectionColor = Theme.Text;
+                editor.SelectionBackColor = editor.BackColor;
                 foreach (var span in Iec61131LexicalScanner.Scan(editor.Text))
                 {
                     editor.Select(span.Start, span.Length);
@@ -668,6 +735,16 @@ namespace DXS.PCE.Modern.Controls
                         case Iec61131TokenKind.Keyword: editor.SelectionColor = Theme.Accent; break;
                         case Iec61131TokenKind.Number: editor.SelectionColor = Color.FromArgb(181, 210, 145); break;
                     }
+                }
+                foreach (var diagnostic in diagnostics)
+                {
+                    if (diagnostic.Length == 0) continue;
+                    editor.Select(diagnostic.Start, diagnostic.Length);
+                    editor.SelectionBackColor = diagnostic.Severity == EditorDiagnosticSeverity.Error
+                        ? Color.FromArgb(92, 190, 65, 65)
+                        : diagnostic.Severity == EditorDiagnosticSeverity.Warning
+                            ? Color.FromArgb(92, 190, 145, 45)
+                            : Color.FromArgb(72, 65, 125, 190);
                 }
                 editor.Select(Math.Min(selectionStart, editor.TextLength), Math.Min(selectionLength, Math.Max(0, editor.TextLength - selectionStart)));
             }

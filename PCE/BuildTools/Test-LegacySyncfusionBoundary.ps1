@@ -1,0 +1,62 @@
+[CmdletBinding()]
+param(
+    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+)
+
+$ErrorActionPreference = 'Stop'
+$knownConsumers = @(
+    'PCE\FFB\ST_IL\Editor\CodeEditor.cs',
+    'PCE\Main\Migrate\MainFormNew.Designer.cs',
+    'PCE\Main\Migrate\MainFormNew.cs',
+    'PCE\Main\Migrate\MainManager.cs',
+    'PCE\PCE_1.csproj',
+    'PCE\app.config'
+)
+$extensions = @('.cs', '.csproj', '.config')
+$pattern = '(?i)\bSyncfusion(?:\.[A-Za-z_][A-Za-z0-9_]*)*\b'
+$violations = New-Object System.Collections.Generic.List[object]
+$counts = @{}
+
+$files = Get-ChildItem -LiteralPath (Join-Path $RepositoryRoot 'PCE') -Recurse -File |
+    Where-Object { $extensions -contains $_.Extension.ToLowerInvariant() }
+
+foreach ($file in $files) {
+    $relative = $file.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
+    $source = Get-Content -LiteralPath $file.FullName -Raw
+
+    if ($file.Extension -eq '.cs') {
+        # Remove comments before checking. This is a dependency boundary guard,
+        # not a full C# parser; the allowlist records the known active consumers.
+        $source = [regex]::Replace($source, '/\*.*?\*/|//[^\r\n]*', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+    }
+    else {
+        $source = [regex]::Replace($source, '<!--.*?-->', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+    }
+
+    $matches = [regex]::Matches($source, $pattern)
+    if ($matches.Count -eq 0) { continue }
+
+    if ($knownConsumers -notcontains $relative) {
+        $violations.Add([pscustomobject]@{ File = $relative; References = $matches.Count })
+    }
+    else {
+        $counts[$relative] = $matches.Count
+    }
+}
+
+if ($violations.Count -gt 0) {
+    Write-Host 'Unexpected legacy Syncfusion consumers were found:' -ForegroundColor Red
+    $violations | Sort-Object File | Format-Table -AutoSize
+    exit 1
+}
+
+Write-Host 'Known active legacy Syncfusion consumers:' -ForegroundColor Yellow
+foreach ($path in $knownConsumers) {
+    if ($counts.ContainsKey($path)) {
+        Write-Host ("  {0}: {1} source/project references" -f $path, $counts[$path])
+    }
+    else {
+        Write-Host ("  {0}: no active source reference (candidate for allowlist removal)" -f $path)
+    }
+}
+Write-Host 'PASS: no new legacy Syncfusion consumers exist outside the tracked migration boundary.' -ForegroundColor Green

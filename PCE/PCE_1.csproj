@@ -3006,6 +3006,9 @@
     <Compile Include="FFB\ST_IL\Editor\CodeEditor.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="FFB\ST_IL\Editor\LegacyDiagnosticMapper.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Interfaces\ICompilable.cs">
       <SubType>Code</SubType>
     </Compile>

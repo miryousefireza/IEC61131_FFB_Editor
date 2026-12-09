@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>DXS.PCE.Modern.Tests</AssemblyName>
+    <RootNamespace>DXS.PCE.Modern.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PCE.Modern\PCE.Modern.csproj" />
+    <ProjectReference Include="..\PCE.Completion.Contracts\PCE.Completion.Contracts.csproj" />
+  </ItemGroup>
+</Project>

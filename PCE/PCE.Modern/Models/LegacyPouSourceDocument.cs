@@ -5,16 +5,27 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Xml;
 using System.Xml.Linq;
+using System.Text;
+using DXS.PCE.Completion.Contracts;
 
 namespace DXS.PCE.Modern.Models
 {
     /// <summary>
-    /// Read-only extraction of ST/IL text from a plain or Zeta-compressed legacy .pou XML file.
-    /// This deliberately does not instantiate PouBase or claim that the engineering
-    /// model, variables, parser state, or compiler session has been loaded.
+    /// Extracts ST/IL source from a legacy .pou XML file and safely persists edits to
+    /// plain XML documents. It deliberately does not instantiate PouBase or claim that
+    /// the engineering model, variables, parser state, or compiler session has been loaded.
     /// </summary>
-    internal sealed class LegacyPouSourceDocument
+    internal sealed class LegacyPouSourceDocument : IPouSourceDocument
     {
+        private XDocument? xmlDocument;
+        private XElement? bodyElement;
+        private byte[]? originalFileHash;
+        private bool isCompressed;
+        private Encoding sourceEncoding = new UTF8Encoding(false);
+        private bool hadByteOrderMark;
+
+        public bool CanEdit => !isCompressed;
+        public bool IsCompressed => isCompressed;
         public string FilePath { get; private set; } = string.Empty;
         public string PouName { get; private set; } = string.Empty;
         public string PouType { get; private set; } = string.Empty;
@@ -42,25 +53,31 @@ namespace DXS.PCE.Modern.Models
             if (info.Length == 0)
                 throw new InvalidDataException("The legacy POU file is empty.");
             if (info.Length > 16L * 1024 * 1024)
-                throw new InvalidDataException("The POU file is larger than the 16 MB compressed/plain read-only preview limit.");
+                throw new InvalidDataException("The POU file is larger than the 16 MB compressed/plain input limit.");
 
             var settings = new XmlReaderSettings
             {
                 DtdProcessing = DtdProcessing.Prohibit,
                 XmlResolver = null,
-                IgnoreComments = true,
+                // Comments outside the ST/IL node are part of the original project
+                // document and must survive a body-only edit/save round trip.
+                IgnoreComments = false,
                 IgnoreWhitespace = false,
                 CloseInput = true
             };
 
             XDocument document;
             byte[] payload = File.ReadAllBytes(fullPath);
+            var compressed = false;
+            var hasBom = HasByteOrderMark(payload);
+            Encoding encoding = DetectSourceEncoding(payload);
             try
             {
                 document = ParseXml(payload, settings);
             }
             catch (Exception plainXmlException) when (plainXmlException is XmlException || plainXmlException is InvalidOperationException)
             {
+                compressed = true;
                 // The Legacy loader uses this exact ZetaCompressionLibrary helper when
                 // project-file optimization is enabled (and as a fallback otherwise).
                 // Decompress into memory only; never rewrite the user's .pou file.
@@ -162,6 +179,12 @@ namespace DXS.PCE.Modern.Models
             return new LegacyPouSourceDocument
             {
                 FilePath = fullPath,
+                xmlDocument = document,
+                bodyElement = body,
+                originalFileHash = ComputeHash(File.ReadAllBytes(fullPath)),
+                isCompressed = compressed,
+                sourceEncoding = encoding,
+                hadByteOrderMark = hasBom,
                 PouName = name,
                 PouType = type,
                 Language = language,
@@ -176,6 +199,213 @@ namespace DXS.PCE.Modern.Models
                 InterfaceSummary = interfaceSummary,
                 StructureSummary = "Variables: " + variableCount + " · Actions: " + actionCount + " · Transitions: " + transitionCount
             };
+        }
+
+        /// <summary>
+        /// Writes an edited ST/IL body back into the original plain-XML POU document.
+        /// Compressed POUs remain read-only because the source archive does not contain
+        /// the matching Zeta compressor API. The original file is protected against
+        /// external modifications and replaced atomically after serialization succeeds.
+        /// </summary>
+        public void SaveSourceText(string sourceText)
+        {
+            if (!CanEdit)
+                throw new InvalidOperationException("Compressed POU files are read-only until the matching legacy compression library is available.");
+            if (string.IsNullOrWhiteSpace(FilePath) || xmlDocument == null || bodyElement == null)
+                throw new InvalidOperationException("The POU document is not initialized for editing.");
+
+            var expectedFileHash = originalFileHash;
+            var currentBytes = File.ReadAllBytes(FilePath);
+            if (expectedFileHash == null || !HashesEqual(expectedFileHash, ComputeHash(currentBytes)))
+                throw new IOException("The POU file was modified outside this editor. Your edits were preserved; reopen the file before saving.");
+
+            string bodyText;
+            if (string.Equals(Language, "ST", StringComparison.OrdinalIgnoreCase))
+                bodyText = ExtractStructuredTextBody(sourceText);
+            else if (string.Equals(Language, "IL", StringComparison.OrdinalIgnoreCase))
+                bodyText = sourceText ?? string.Empty;
+            else
+                throw new InvalidOperationException("Only ST and IL POU bodies can be saved by this editor.");
+
+            var previousValue = bodyElement.Value;
+            bodyElement.Value = bodyText;
+            var directory = Path.GetDirectoryName(FilePath);
+            if (string.IsNullOrEmpty(directory))
+            {
+                bodyElement.Value = previousValue;
+                throw new IOException("The POU path has no parent directory.");
+            }
+
+            var temporaryPath = Path.Combine(directory, "." + Path.GetFileName(FilePath) + "." + Guid.NewGuid().ToString("N") + ".tmp");
+            try
+            {
+                using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    var settings = new XmlWriterSettings
+                    {
+                        Encoding = sourceEncoding,
+                        Indent = false,
+                        OmitXmlDeclaration = xmlDocument.Declaration == null,
+                        NewLineHandling = NewLineHandling.None,
+                        CloseOutput = false
+                    };
+                    using (var writer = XmlWriter.Create(stream, settings))
+                        xmlDocument.Save(writer);
+                }
+
+                if (!hadByteOrderMark)
+                    RemoveUnexpectedPreamble(temporaryPath, sourceEncoding);
+
+                ValidateSerializedDocument(temporaryPath, bodyText);
+
+                // Recheck immediately before replacement to narrow the race window
+                // between the initial load-time hash check and the atomic file swap.
+                if (!HashesEqual(expectedFileHash, ComputeHash(File.ReadAllBytes(FilePath))))
+                    throw new IOException("The POU file changed while the save was being prepared. The external version was not overwritten.");
+
+                File.Replace(temporaryPath, FilePath, null, ignoreMetadataErrors: true);
+                originalFileHash = ComputeHash(File.ReadAllBytes(FilePath));
+                BodyContent = bodyText;
+                SourceText = sourceText ?? string.Empty;
+            }
+            catch
+            {
+                bodyElement.Value = previousValue;
+                throw;
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+            }
+        }
+
+        private void ValidateSerializedDocument(string temporaryPath, string expectedBodyText)
+        {
+            var originalDocument = xmlDocument;
+            if (originalDocument == null)
+                throw new InvalidOperationException("The original POU XML document is no longer available for validation.");
+
+            var settings = new XmlReaderSettings
+            {
+                DtdProcessing = DtdProcessing.Prohibit,
+                XmlResolver = null,
+                IgnoreComments = false,
+                IgnoreWhitespace = false,
+                CloseInput = true
+            };
+            var serialized = ParseXml(File.ReadAllBytes(temporaryPath), settings);
+            var root = serialized.Root;
+            if (root == null || !string.Equals(root.Name.LocalName, "pou", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("The serialized POU failed its round-trip validation: the pou root element is missing.");
+
+            var serializedName = AttributeValue(root, "name");
+            var serializedType = AttributeValue(root, "pouType");
+            var serializedUid = AttributeValue(root, "uid");
+            if ((!string.IsNullOrEmpty(serializedName) && !string.Equals(serializedName, PouName, StringComparison.Ordinal)) ||
+                !string.Equals(serializedType, PouType, StringComparison.Ordinal) ||
+                !string.Equals(serializedUid, UniqueId, StringComparison.Ordinal))
+                throw new InvalidDataException("The serialized POU failed round-trip validation: its identity metadata changed.");
+
+            var bodyCandidates = root.Elements().Where(element =>
+                string.Equals(element.Name.LocalName, "body", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(element.Name.LocalName, "parentbody", StringComparison.OrdinalIgnoreCase))
+                .SelectMany(container => container.Elements())
+                .Where(element => string.Equals(element.Name.LocalName, Language, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+            if (bodyCandidates.Count != 1 || !string.Equals(bodyCandidates[0].Value ?? string.Empty, expectedBodyText, StringComparison.Ordinal))
+                throw new InvalidDataException("The serialized POU failed round-trip validation: the edited body was not preserved exactly.");
+
+            var originalComments = originalDocument.Nodes().OfType<XComment>()
+                .Concat(originalDocument.DescendantNodes().OfType<XComment>())
+                .Select(comment => comment.Value).OrderBy(value => value, StringComparer.Ordinal).ToArray();
+            var serializedComments = serialized.Nodes().OfType<XComment>()
+                .Concat(serialized.DescendantNodes().OfType<XComment>())
+                .Select(comment => comment.Value).OrderBy(value => value, StringComparer.Ordinal).ToArray();
+            if (!originalComments.SequenceEqual(serializedComments, StringComparer.Ordinal))
+                throw new InvalidDataException("The serialized POU failed round-trip validation: XML comments were not preserved.");
+        }
+
+        private string ExtractStructuredTextBody(string sourceText)
+        {
+            var normalized = (sourceText ?? string.Empty).Replace("\r\n", "\n").Replace('\r', '\n');
+            var firstBreak = normalized.IndexOf('\n');
+            var lastBreak = normalized.LastIndexOf('\n');
+            if (firstBreak < 0 || lastBreak <= firstBreak)
+                throw new InvalidDataException("The ST source must retain its POU declaration and END_ wrapper lines.");
+
+            var expectedHeader = GetStructuredTextHeader(PouType);
+            var expectedDeclaration = expectedHeader + " " + PouName;
+            var firstLine = normalized.Substring(0, firstBreak).Trim();
+            var lastLine = normalized.Substring(lastBreak + 1).Trim();
+            if (!string.Equals(firstLine, expectedDeclaration, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("The ST POU declaration must remain '" + expectedDeclaration + "'. Rename the POU through the project model, not in the source header.");
+            if (!string.Equals(lastLine, "END_" + expectedHeader, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("The ST source must retain its matching END_" + expectedHeader + " wrapper.");
+
+            return normalized.Substring(firstBreak + 1, lastBreak - firstBreak - 1);
+        }
+
+        private static string GetStructuredTextHeader(string pouType)
+        {
+            if (string.IsNullOrWhiteSpace(pouType) || string.Equals(pouType, "FunctionBlock", StringComparison.OrdinalIgnoreCase))
+                return "FUNCTION_BLOCK";
+            if (string.Equals(pouType, "Function", StringComparison.OrdinalIgnoreCase)) return "FUNCTION";
+            if (string.Equals(pouType, "Program", StringComparison.OrdinalIgnoreCase)) return "PROGRAM";
+            return pouType.ToUpperInvariant();
+        }
+
+        private static byte[] ComputeHash(byte[] content)
+        {
+            using (var sha = System.Security.Cryptography.SHA256.Create()) return sha.ComputeHash(content);
+        }
+
+        private static bool HashesEqual(byte[] left, byte[] right)
+        {
+            if (left == null || right == null || left.Length != right.Length) return false;
+            var difference = 0;
+            for (var i = 0; i < left.Length; i++) difference |= left[i] ^ right[i];
+            return difference == 0;
+        }
+
+        private static bool HasByteOrderMark(byte[] bytes)
+        {
+            return bytes.Length >= 2 && ((bytes[0] == 0xEF && bytes[1] == 0xBB && bytes.Length >= 3 && bytes[2] == 0xBF) ||
+                (bytes[0] == 0xFF && bytes[1] == 0xFE) || (bytes[0] == 0xFE && bytes[1] == 0xFF) ||
+                (bytes.Length >= 4 && bytes[0] == 0x00 && bytes[1] == 0x00 && bytes[2] == 0xFE && bytes[3] == 0xFF) ||
+                (bytes.Length >= 4 && bytes[0] == 0xFF && bytes[1] == 0xFE && bytes[2] == 0x00 && bytes[3] == 0x00));
+        }
+
+        private static Encoding DetectSourceEncoding(byte[] bytes)
+        {
+            if (bytes.Length >= 4 && bytes[0] == 0x00 && bytes[1] == 0x00 && bytes[2] == 0xFE && bytes[3] == 0xFF) return new UTF32Encoding(true, true);
+            if (bytes.Length >= 4 && bytes[0] == 0xFF && bytes[1] == 0xFE && bytes[2] == 0x00 && bytes[3] == 0x00) return new UTF32Encoding(false, true);
+            if (bytes.Length >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF) return new UnicodeEncoding(true, true);
+            if (bytes.Length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE) return new UnicodeEncoding(false, true);
+            if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF) return new UTF8Encoding(true);
+            // XML's first four bytes identify UTF-16/UTF-32 even when no BOM is present.
+            if (bytes.Length >= 4 && bytes[0] == 0x00 && bytes[1] == 0x3C && bytes[2] == 0x00 && bytes[3] == 0x3F) return new UnicodeEncoding(true, false);
+            if (bytes.Length >= 4 && bytes[0] == 0x3C && bytes[1] == 0x00 && bytes[2] == 0x3F && bytes[3] == 0x00) return new UnicodeEncoding(false, false);
+            if (bytes.Length >= 4 && bytes[0] == 0x00 && bytes[1] == 0x00 && bytes[2] == 0x00 && bytes[3] == 0x3C) return new UTF32Encoding(true, false);
+            if (bytes.Length >= 4 && bytes[0] == 0x3C && bytes[1] == 0x00 && bytes[2] == 0x00 && bytes[3] == 0x00) return new UTF32Encoding(false, false);
+
+            var prefix = Encoding.ASCII.GetString(bytes, 0, Math.Min(bytes.Length, 256));
+            var match = System.Text.RegularExpressions.Regex.Match(prefix, "<\\?xml[^>]*encoding=[\"'](?<encoding>[^\"']+)[\"']", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (match.Success)
+            {
+                try { return Encoding.GetEncoding(match.Groups["encoding"].Value); }
+                catch (ArgumentException) { throw new InvalidDataException("The POU uses an unsupported XML character encoding."); }
+            }
+            return new UTF8Encoding(false);
+        }
+
+        private static void RemoveUnexpectedPreamble(string path, Encoding encoding)
+        {
+            var preamble = encoding.GetPreamble();
+            if (preamble.Length == 0) return;
+            var bytes = File.ReadAllBytes(path);
+            if (bytes.Length < preamble.Length) return;
+            for (var i = 0; i < preamble.Length; i++) if (bytes[i] != preamble[i]) return;
+            File.WriteAllBytes(path, bytes.Skip(preamble.Length).ToArray());
         }
 
         /// <summary>

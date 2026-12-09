@@ -6,6 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $scanRoots = @(
     (Join-Path $RepositoryRoot 'PCE\PCE.Modern'),
+    (Join-Path $RepositoryRoot 'PCE\PCE.Modern.Tests'),
     (Join-Path $RepositoryRoot 'PCE\PCE.Completion.Contracts'),
     (Join-Path $RepositoryRoot 'PCE\Shared')
 )

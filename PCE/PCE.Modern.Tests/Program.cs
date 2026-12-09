@@ -1,0 +1,475 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Xml.Linq;
+using DXS.PCE.Completion.Contracts;
+using DXS.PCE.Modern.Models;
+
+namespace DXS.PCE.Modern.Tests
+{
+    internal static class Program
+    {
+        private static int Main()
+        {
+            var passed = 0;
+            Run("ST body save preserves POU metadata and XML comments", TestStructuredTextSave, ref passed);
+            Run("IL body save writes raw IL text", TestInstructionListSave, ref passed);
+            Run("Invalid ST wrapper is rejected without changing the file", TestInvalidStructuredTextWrapper, ref passed);
+            Run("External file changes are not overwritten", TestExternalModificationConflict, ref passed);
+            Run("External POU XML changes are not overwritten", TestPouExternalModificationConflict, ref passed);
+            Run("UTF-8 BOM is retained after save", TestUtf8BomPreservation, ref passed);
+            Run("UTF-16 LE and BE BOMs and non-ASCII metadata are retained", TestUtf16BomPreservation, ref passed);
+            Run("UTF-32 LE and BE BOMs survive POU round trips", TestUtf32BomPreservation, ref passed);
+            Run("Ambiguous multiple textual bodies are rejected", TestAmbiguousBodies, ref passed);
+            Run("DTD and external entity declarations are rejected", TestDtdIsRejected, ref passed);
+            Run("Function and Program ST wrappers are preserved", TestOtherStructuredTextTypes, ref passed);
+            Run("Namespace-qualified POU XML is preserved", TestNamespacedPouRoundTrip, ref passed);
+            Run("Declared Windows-1252 encoding is retained", TestDeclaredLegacyEncoding, ref passed);
+            Run("BOM-less UTF-16 XML declarations are detected", TestBomlessUtf16Pou, ref passed);
+            Run("BOM-less UTF-32 XML declarations are detected", TestBomlessUtf32Pou, ref passed);
+            Run("Nested comments and processing instructions survive saves", TestPouCommentsAndProcessingInstructions, ref passed);
+            Run("Empty and oversized POU files are rejected", TestPouInputSizeLimits, ref passed);
+            Run("Graphical-only POU bodies are not treated as text", TestGraphicalPouBodyRejected, ref passed);
+            Run("Editor diagnostics validate and retain source ranges", TestEditorDiagnosticContract, ref passed);
+            Run("Editor text coordinates round-trip CRLF and LF positions", TestEditorTextCoordinates, ref passed);
+            Run("Legacy zero-based coordinates map to native editor offsets", TestLegacyCoordinateConversion, ref passed);
+            Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/22");
+            return passed == 22 ? 0 : 1;
+        }
+
+
+        private static void TestPouProjectValidation()
+        {
+            var directory = Path.Combine(Path.GetTempPath(), "PceModernPouTests", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            var validPath = Path.Combine(directory, "Valid.pou");
+            var invalidPath = Path.Combine(directory, "Invalid.pou");
+            var missingPath = Path.Combine(directory, "Missing.pou");
+            try
+            {
+                File.WriteAllText(validPath, CreatePouXml("ST"), new UTF8Encoding(false));
+                File.WriteAllText(invalidPath, "<pou", new UTF8Encoding(false));
+
+                var result = LegacyPouProjectValidator.Validate(new[]
+                {
+                    validPath, validPath, invalidPath, missingPath, string.Empty
+                });
+
+                Assert(result.CheckedCount == 1, "A duplicate or missing POU path was counted as a successfully validated document.");
+                Assert(result.EditableCount == 1, "The valid plain-XML ST POU was not classified as editable.");
+                Assert(result.CompressedReadOnlyCount == 0, "A plain-XML POU was incorrectly classified as compressed.");
+                Assert(result.Issues.Count == 1 && result.Issues[0].FilePath == invalidPath,
+                    "The invalid POU was not isolated as one validation issue.");
+            }
+            finally
+            {
+                if (Directory.Exists(directory)) Directory.Delete(directory, true);
+            }
+        }
+
+        private static void TestEditorTextCoordinates()
+        {
+            const string text = "one\r\ntwo\nthree";
+            Assert(EditorTextCoordinates.GetOffset(text, 2, 2) == 6, "CRLF line/column conversion is incorrect.");
+            EditorTextCoordinates.GetLineColumn(text, 6, out var line, out var column);
+            Assert(line == 2 && column == 2, "Offset-to-line/column conversion is incorrect.");
+            Assert(EditorTextCoordinates.GetOffset(text, 99, 1) == text.Length, "Out-of-range line did not clamp to end of text.");
+            Expect<ArgumentOutOfRangeException>(() => EditorTextCoordinates.GetOffset(text, 0, 1));
+        }
+
+        private static void TestLegacyCoordinateConversion()
+        {
+            const string text = "first\r\nsecond";
+            Assert(EditorTextCoordinates.GetOffsetFromZeroBasedLineColumn(text, 0, 0) == 0,
+                "The first zero-based legacy coordinate did not map to the first character.");
+            Assert(EditorTextCoordinates.GetOffsetFromZeroBasedLineColumn(text, 1, 0) == 7,
+                "The second zero-based legacy line did not account for the CRLF pair.");
+            Assert(EditorTextCoordinates.GetOffsetFromZeroBasedLineColumn(text, 1, 3) == 10,
+                "The zero-based legacy column did not map to the correct editor offset.");
+            Expect<ArgumentOutOfRangeException>(() => EditorTextCoordinates.GetOffsetFromZeroBasedLineColumn(text, -1, 0));
+            Expect<ArgumentOutOfRangeException>(() => EditorTextCoordinates.GetOffsetFromZeroBasedLineColumn(text, 0, -1));
+        }
+
+        private static void TestEditorDiagnosticContract()
+        {
+            var diagnostic = new EditorDiagnostic(12, 4, "Unexpected token", EditorDiagnosticSeverity.Warning, "ST1001");
+            Assert(diagnostic.Start == 12 && diagnostic.Length == 4, "Diagnostic source range changed.");
+            Assert(diagnostic.Message == "Unexpected token", "Diagnostic message changed.");
+            Assert(diagnostic.Severity == EditorDiagnosticSeverity.Warning && diagnostic.Code == "ST1001",
+                "Diagnostic severity or code changed.");
+            var fromParser = EditorDiagnostic.FromLineColumn("a\r\nbc", 2, 2, 1, "Parser error", EditorDiagnosticSeverity.Error);
+            Assert(fromParser.Start == 4 && fromParser.Length == 1, "Parser line/column diagnostic was not converted to an editor range.");
+            Expect<ArgumentOutOfRangeException>(() => new EditorDiagnostic(-1, 1, "Invalid range"));
+            Expect<ArgumentOutOfRangeException>(() => new EditorDiagnostic(0, -1, "Invalid range"));
+            Expect<ArgumentException>(() => new EditorDiagnostic(0, 0, " "));
+            Expect<ArgumentOutOfRangeException>(() => new EditorDiagnostic(0, 0, "Invalid severity", (EditorDiagnosticSeverity)99));
+        }
+
+        private static void TestStructuredTextSave()
+        {
+            WithPouFile("ST", path =>
+            {
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                Assert(document.CanEdit, "Plain XML POU should be editable.");
+                var edited = document.SourceText.Replace("x := 1;", "x := 2;");
+                document.SaveSourceText(edited);
+
+                var saved = XDocument.Load(path, LoadOptions.PreserveWhitespace);
+                var root = saved.Root ?? throw new Exception("POU root missing after save.");
+                Assert((string?)root.Attribute("uid") == "uid-123", "POU UID changed.");
+                Assert(root.Descendants("variable").Any(x => (string?)x.Attribute("name") == "x"), "Interface variable was lost.");
+                Assert(root.Descendants("action").Any(x => (string?)x.Attribute("name") == "Reset"), "Action was lost.");
+                Assert(root.Descendants("transition").Any(x => (string?)x.Attribute("name") == "Ready"), "Transition was lost.");
+                Assert(saved.DescendantNodes().OfType<XComment>().Any(x => x.Value == "preserve-me"), "XML comment was lost.");
+                Assert(root.Descendants().First(x => x.Name.LocalName == "ST").Value.Contains("x := 2;"), "Edited ST body was not saved.");
+            });
+        }
+
+        private static void TestInstructionListSave()
+        {
+            WithPouFile("IL", path =>
+            {
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                const string edited = "LD x\nST y";
+                document.SaveSourceText(edited);
+                var saved = XDocument.Load(path);
+                Assert(saved.Descendants().First(x => x.Name.LocalName == "IL").Value == edited, "IL source was not saved exactly.");
+            });
+        }
+
+        private static void TestInvalidStructuredTextWrapper()
+        {
+            WithPouFile("ST", path =>
+            {
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                var before = File.ReadAllBytes(path);
+                var invalid = document.SourceText.Replace("END_FUNCTION_BLOCK", "END_PROGRAM");
+                Expect<InvalidDataException>(() => document.SaveSourceText(invalid));
+                Assert(before.SequenceEqual(File.ReadAllBytes(path)), "Invalid source changed the original file.");
+            });
+        }
+
+        private static void TestExternalModificationConflict()
+        {
+            WithPouFile("ST", path =>
+            {
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                var external = XDocument.Load(path);
+                external.Descendants().First(x => x.Name.LocalName == "ST").Value = "external := TRUE;";
+                external.Save(path, SaveOptions.DisableFormatting);
+                var afterExternalEdit = File.ReadAllBytes(path);
+                Expect<IOException>(() => document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 9;")));
+                Assert(afterExternalEdit.SequenceEqual(File.ReadAllBytes(path)), "External version was overwritten.");
+            });
+        }
+
+        private static void TestPouExternalModificationConflict()
+        {
+            WithPouFile("ST", path =>
+            {
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                var external = XDocument.Load(path, LoadOptions.PreserveWhitespace);
+                external.Root!.SetAttributeValue("fullDisplayName", "Externally changed");
+                external.Save(path, SaveOptions.DisableFormatting);
+                var externalBytes = File.ReadAllBytes(path);
+
+                Expect<IOException>(() => document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 7;")));
+                Assert(externalBytes.SequenceEqual(File.ReadAllBytes(path)),
+                    "A stale POU editor overwrote the externally modified XML document.");
+            });
+        }
+
+        private static void TestUtf8BomPreservation()
+        {
+            WithPouFile("ST", path =>
+            {
+                var xml = CreatePouXml("ST");
+                File.WriteAllText(path, xml, new UTF8Encoding(true));
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 4;"));
+                var bytes = File.ReadAllBytes(path);
+                Assert(bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF, "UTF-8 BOM was not preserved.");
+            });
+        }
+
+        private static void TestUtf16BomPreservation()
+        {
+            foreach (var encoding in new[] { new UnicodeEncoding(false, true), new UnicodeEncoding(true, true) })
+            {
+                WithRawPouFile(CreatePouXml("ST"), path =>
+                {
+                    File.WriteAllText(path, CreatePouXml("ST").Replace("Pump", "Pumpe-Ä"), encoding);
+                    IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                    document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 5;"));
+
+                    var bytes = File.ReadAllBytes(path);
+                    var preamble = encoding.GetPreamble();
+                    Assert(bytes.Length >= preamble.Length, "UTF-16 document became shorter than its BOM.");
+                    Assert(preamble.SequenceEqual(bytes.Take(preamble.Length)), "UTF-16 byte-order mark or endianness changed.");
+                    var savedText = encoding.GetString(bytes, preamble.Length, bytes.Length - preamble.Length);
+                    Assert(savedText.Contains("Pumpe-Ä"), "Non-ASCII POU metadata was not preserved.");
+                    Assert(XDocument.Load(path).Descendants().First(x => x.Name.LocalName == "ST").Value.Contains("x := 5;"),
+                        "Edited ST body was not saved in UTF-16.");
+                });
+            }
+        }
+
+        private static void TestUtf32BomPreservation()
+        {
+            foreach (var encoding in new[] { new UTF32Encoding(false, true), new UTF32Encoding(true, true) })
+            {
+                WithRawPouFile(CreatePouXml("IL"), path =>
+                {
+                    File.WriteAllText(path, CreatePouXml("IL"), encoding);
+                    IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                    document.SaveSourceText("LD x\nST y\n(* UTF-32 *)");
+
+                    var bytes = File.ReadAllBytes(path);
+                    var preamble = encoding.GetPreamble();
+                    Assert(bytes.Length >= preamble.Length, "UTF-32 document became shorter than its BOM.");
+                    Assert(preamble.SequenceEqual(bytes.Take(preamble.Length)), "UTF-32 byte-order mark or endianness changed.");
+                    var saved = XDocument.Load(path);
+                    Assert(saved.Descendants().First(x => x.Name.LocalName == "IL").Value == "LD x\nST y\n(* UTF-32 *)",
+                        "Edited IL body was not saved in UTF-32.");
+                });
+            }
+        }
+
+        private static void TestAmbiguousBodies()
+        {
+            WithRawPouFile(
+                "<pou name=\"Pump\" pouType=\"FunctionBlock\"><ParentBody><ST>x := 1;</ST></ParentBody><Body><IL>LD x</IL></Body></pou>",
+                path => Expect<InvalidDataException>(() => LegacyPouSourceDocument.Load(path)));
+        }
+
+        private static void TestOtherStructuredTextTypes()
+        {
+            foreach (var pouType in new[] { "Function", "Program" })
+            {
+                var xml = "<pou name=\"Pump\" pouType=\"" + pouType + "\"><ParentBody><ST>x := 1;</ST></ParentBody></pou>";
+                WithRawPouFile(xml, path =>
+                {
+                    IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                    var expectedHeader = pouType.ToUpperInvariant() + " Pump";
+                    Assert(document.SourceText.StartsWith(expectedHeader, StringComparison.OrdinalIgnoreCase), "Incorrect synthesized " + pouType + " header.");
+                    document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 3;"));
+                    var saved = XDocument.Load(path);
+                    Assert(saved.Descendants().First(x => x.Name.LocalName == "ST").Value == "x := 3;", pouType + " body was not saved.");
+                });
+            }
+        }
+
+        private static void TestNamespacedPouRoundTrip()
+        {
+            const string xml = "<pou xmlns=\"urn:iec:pou\" name=\"Pump\" pouType=\"FunctionBlock\" uid=\"ns-1\"><interface><localVars><variable name=\"x\" /></localVars></interface><ParentBody><ST>x := 1;</ST></ParentBody></pou>";
+            WithRawPouFile(xml, path =>
+            {
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 8;"));
+                var saved = XDocument.Load(path);
+                Assert(saved.Root!.Name.NamespaceName == "urn:iec:pou", "The POU XML namespace was lost.");
+                Assert(saved.Descendants().First(x => x.Name.LocalName == "ST").Value == "x := 8;",
+                    "The namespaced POU body was not updated.");
+                Assert(saved.Descendants().Any(x => x.Name.LocalName == "variable" && (string?)x.Attribute("name") == "x"),
+                    "The namespaced interface variable was lost.");
+            });
+        }
+
+        private static void TestDeclaredLegacyEncoding()
+        {
+            var encoding = Encoding.GetEncoding(1252);
+            const string body = "x := 1;";
+            var xml = "<?xml version=\"1.0\" encoding=\"windows-1252\"?>" +
+                "<pou name=\"Pumpe-Ä\" pouType=\"FunctionBlock\" uid=\"cp-1\"><ParentBody><ST>" +
+                body + "</ST></ParentBody></pou>";
+            WithRawPouFile(xml, path =>
+            {
+                File.WriteAllBytes(path, encoding.GetBytes(xml));
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                document.SaveSourceText(document.SourceText.Replace(body, "x := 6;"));
+                var savedBytes = File.ReadAllBytes(path);
+                var savedText = encoding.GetString(savedBytes);
+                Assert(savedText.Contains("encoding=\"windows-1252\""), "The XML encoding declaration changed.");
+                Assert(savedText.Contains("Pumpe-Ä"), "The Windows-1252 metadata character was not retained.");
+                Assert(XDocument.Load(path).Descendants().First(x => x.Name.LocalName == "ST").Value == "x := 6;",
+                    "The edited body was not saved in the declared legacy encoding.");
+            });
+        }
+
+        private static void TestBomlessUtf16Pou()
+        {
+            foreach (var encoding in new[] { new UnicodeEncoding(false, false), new UnicodeEncoding(true, false) })
+            {
+                var xml = "<?xml version=\"1.0\" encoding=\"utf-16\"?>" + CreatePouXml("ST");
+                WithRawPouFile(xml, path =>
+                {
+                    File.WriteAllBytes(path, encoding.GetBytes(xml));
+                    IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                    document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 10;"));
+                    var bytes = File.ReadAllBytes(path);
+                    Assert(!(bytes.Length >= 2 && ((bytes[0] == 0xFF && bytes[1] == 0xFE) || (bytes[0] == 0xFE && bytes[1] == 0xFF))),
+                        "A BOM-less UTF-16 file unexpectedly gained a BOM.");
+                    Assert(XDocument.Load(path).Descendants().First(x => x.Name.LocalName == "ST").Value.Contains("x := 10;"),
+                        "The BOM-less UTF-16 body was not saved.");
+                });
+            }
+        }
+
+        private static void TestBomlessUtf32Pou()
+        {
+            foreach (var encoding in new[] { new UTF32Encoding(false, false), new UTF32Encoding(true, false) })
+            {
+                var xml = "<?xml version=\"1.0\" encoding=\"utf-32\"?>" + CreatePouXml("IL");
+                WithRawPouFile(xml, path =>
+                {
+                    File.WriteAllBytes(path, encoding.GetBytes(xml));
+                    IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                    document.SaveSourceText("LD x\nST y\n(* BOM-less UTF-32 *)");
+                    var bytes = File.ReadAllBytes(path);
+                    Assert(!(bytes.Length >= 4 && ((bytes[0] == 0xFF && bytes[1] == 0xFE && bytes[2] == 0 && bytes[3] == 0) ||
+                        (bytes[0] == 0 && bytes[1] == 0 && bytes[2] == 0xFE && bytes[3] == 0xFF))),
+                        "A BOM-less UTF-32 file unexpectedly gained a BOM.");
+                    Assert(XDocument.Load(path).Descendants().First(x => x.Name.LocalName == "IL").Value == "LD x\nST y\n(* BOM-less UTF-32 *)",
+                        "The BOM-less UTF-32 body was not saved.");
+                });
+            }
+        }
+
+        private static void TestPouCommentsAndProcessingInstructions()
+        {
+            const string xml = "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
+                "<?pce keep=\"yes\"?><pou name=\"Pump\" pouType=\"FunctionBlock\"><interface><!--interface-note--><localVars /></interface>" +
+                "<ParentBody><!--body-note--><ST>x := 1;</ST></ParentBody><!--tail-note--></pou>";
+            WithRawPouFile(xml, path =>
+            {
+                IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
+                document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 11;"));
+                var saved = XDocument.Load(path, LoadOptions.PreserveWhitespace);
+                var comments = saved.DescendantNodes().OfType<XComment>().Select(x => x.Value).ToArray();
+                Assert(comments.Contains("interface-note") && comments.Contains("body-note") && comments.Contains("tail-note"),
+                    "One or more nested XML comments were lost.");
+                Assert(saved.Nodes().OfType<XProcessingInstruction>().Any(x => x.Target == "pce" && x.Data.Contains("keep")),
+                    "The document processing instruction was lost.");
+            });
+        }
+
+        private static void TestPouInputSizeLimits()
+        {
+            WithRawPouFile(string.Empty, path =>
+            {
+                Expect<InvalidDataException>(() => LegacyPouSourceDocument.Load(path));
+            });
+
+            var directory = Path.Combine(Path.GetTempPath(), "PceModernPouTests", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            var oversizedPath = Path.Combine(directory, "Oversized.pou");
+            try
+            {
+                using (var stream = new FileStream(oversizedPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    stream.SetLength(16L * 1024 * 1024 + 1);
+                Expect<InvalidDataException>(() => LegacyPouSourceDocument.Load(oversizedPath));
+            }
+            finally
+            {
+                if (Directory.Exists(directory)) Directory.Delete(directory, true);
+            }
+        }
+
+        private static void TestGraphicalPouBodyRejected()
+        {
+            const string xml = "<pou name=\"Motor\" pouType=\"FunctionBlock\"><interface /><Body><FBD><network /></FBD></Body></pou>";
+            WithRawPouFile(xml, path =>
+            {
+                Expect<InvalidDataException>(() => LegacyPouSourceDocument.Load(path));
+            });
+        }
+
+        private static void TestDtdIsRejected()
+        {
+            var externalPath = Path.Combine(Path.GetTempPath(), "pce-pou-entity-" + Guid.NewGuid().ToString("N") + ".txt");
+            try
+            {
+                File.WriteAllText(externalPath, "DO-NOT-READ");
+                var entityUri = new Uri(externalPath).AbsoluteUri;
+                var xml = "<!DOCTYPE pou [<!ENTITY external SYSTEM \"" + entityUri + "\">]>" +
+                    "<pou name=\"Pump\" pouType=\"FunctionBlock\"><ParentBody><ST>&external;</ST></ParentBody></pou>";
+                WithRawPouFile(xml, path => Expect<InvalidDataException>(() => LegacyPouSourceDocument.Load(path)));
+            }
+            finally
+            {
+                if (File.Exists(externalPath)) File.Delete(externalPath);
+            }
+        }
+
+        private static void WithRawPouFile(string xml, Action<string> test)
+        {
+            var directory = Path.Combine(Path.GetTempPath(), "PceModernPouTests", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            var path = Path.Combine(directory, "Pump.pou");
+            try
+            {
+                File.WriteAllText(path, xml, new UTF8Encoding(false));
+                test(path);
+            }
+            finally
+            {
+                if (Directory.Exists(directory)) Directory.Delete(directory, true);
+            }
+        }
+
+        private static void WithPouFile(string language, Action<string> test)
+        {
+            var directory = Path.Combine(Path.GetTempPath(), "PceModernPouTests", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            var path = Path.Combine(directory, "Pump.pou");
+            try
+            {
+                File.WriteAllText(path, CreatePouXml(language), new UTF8Encoding(false));
+                test(path);
+            }
+            finally
+            {
+                if (Directory.Exists(directory)) Directory.Delete(directory, true);
+            }
+        }
+
+        private static string CreatePouXml(string language)
+        {
+            var body = language == "ST" ? "x := 1;" : "LD x";
+            return "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
+                "<pou name=\"Pump\" pouType=\"FunctionBlock\" uid=\"uid-123\">" +
+                "<!--preserve-me--><interface><localVars><variable name=\"x\" /></localVars></interface>" +
+                "<ParentBody><" + language + ">" + body + "</" + language + "></ParentBody>" +
+                "<actions><action name=\"Reset\" /></actions>" +
+                "<transitions><transition name=\"Ready\" /></transitions></pou>";
+        }
+
+        private static void Run(string name, Action test, ref int passed)
+        {
+            try
+            {
+                test();
+                passed++;
+                Console.WriteLine("PASS: " + name);
+            }
+            catch (Exception exception)
+            {
+                Console.Error.WriteLine("FAIL: " + name + " — " + exception);
+            }
+        }
+
+        private static void Expect<TException>(Action action) where TException : Exception
+        {
+            try { action(); }
+            catch (TException) { return; }
+            throw new Exception("Expected " + typeof(TException).Name + " was not thrown.");
+        }
+
+        private static void Assert(bool condition, string message)
+        {
+            if (!condition) throw new Exception(message);
+        }
+    }
+}

@@ -33,18 +33,18 @@ The ST/IL editor colourizer uses a forward lexical scanner for nested block comm
 ## Latest integration slice
 
 - Legacy POU source-file resolution: native project-tree nodes are mapped to `.pou` payload paths under the legacy `PCE/Library/Flexible Function Blocks` layout; existence and missing payloads are surfaced.
-- Read-only ST/IL POU body preview: double-clicking a resolved ST/IL unit extracts the direct body text from plain XML `.pou` files. The reader has a 16 MB limit and disables DTD/external XML resolution; compressed/encrypted and graphical/SFC payloads are rejected explicitly.
-- POU source previews are not editable and do not hydrate `PouBase`, `BodyST`/`BodyIL`, `VariableManager`, version/undo state, depository, parser/compiler or debugger. A real legacy session adapter and safe serializer remain pending.
+- ST/IL POU source editing: double-clicking a resolved POU node opens the existing body in the native editor. Plain-XML POU files support guarded body-only save with identity/interface preservation, external-change detection and atomic replacement; compressed POU files remain read-only. The reader enforces input/decompressed size limits and disables DTD/external XML resolution.
+- POU editing does not hydrate `PouBase`, `BodyST`/`BodyIL`, `VariableManager`, version/undo state, depository, parser/compiler or debugger. A full legacy session adapter and compiler integration remain pending.
 
-- Legacy ST/IL POU previews now use the native syntax-aware editor surface (line numbers, syntax coloring, caret/zoom status) while remaining explicitly read-only; they are not yet connected to the legacy engineering object model or serializer.
+- Legacy ST/IL POU documents use the native syntax-aware editor surface (line numbers, syntax coloring, diagnostics markers, caret/zoom status). Only the persisted ST/IL body is editable; POU identity, interface variables, actions and transitions remain unchanged.
 
 - Read-only legacy POU preview reports persisted interface variable counts, action/transition counts, UID and display name; this is not a loaded engineering model.
 
 
 ### Legacy POU preview format support
 
-The read-only ST/IL preview supports ordinary XML `.pou` files and the Zeta-compressed XML format used by the legacy project optimizer. Decompression is in-memory only; payloads over 32 MB are rejected after the legacy helper materializes the expanded byte array. Encrypted payloads and full `PouBase`/compiler session loading remain outside the current native-host scope.
+The native ST/IL editor can edit the existing body in plain-XML `.pou` files. Saving preserves the other persisted POU XML sections, checks for external file changes, and atomically replaces the original file. POU identity and interface metadata are not editable in this slice. Zeta-compressed POU files remain read-only; preview requires the matching legacy decompression DLL to be deployed, and compressed write-back is not implemented. Encrypted payloads and full `PouBase`/compiler session loading remain outside the current native-host scope.
 
-### Read-only POU interface inspection
+### POU interface inspection and project validation
 
-The native preview of plain or Zeta-compressed ST/IL `.pou` files also lists persisted interface variable declarations in the Output pane. This is a read-only XML inspection of section/name/type/serialized initial value; it does not instantiate the legacy POU or variable-management runtime.
+The native view of plain or Zeta-compressed ST/IL `.pou` files lists persisted interface variable declarations in the Output pane. This is a read-only XML inspection of section/name/type/serialized initial value; it does not instantiate the legacy POU or variable-management runtime. The Validate Project command also checks every unique existing POU source referenced by the engineering tree, reports valid plain-XML ST/IL sources, decoded compressed read-only sources, and unreadable/unsupported POU files separately. This remains source-document validation, not IEC parsing, compilation or code generation.
