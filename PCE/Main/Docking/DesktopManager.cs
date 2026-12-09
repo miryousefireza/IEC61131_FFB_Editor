@@ -191,9 +191,9 @@ namespace DXS.PCE.Main.Docking
             page.Dispose();
         }
 
-        private delegate void DoSetMdiPageDelegate(Page editorPage, MainFormNew mainPage);
+        private delegate void DoSetMdiPageDelegate(Page editorPage, Form mainPage);
        
-        private static void ShowEditor(Page editorPage, MainFormNew mainPage)
+        private static void ShowEditor(Page editorPage, Form mainPage)
         {
             try
             {
