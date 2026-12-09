@@ -12,6 +12,7 @@ using DXS.PCE.Debugging;
 using DXS.PCE.FFB.FBD;
 using DXS.PCE.FFB.FBD.Control;
 using DXS.PCE.FFB.SFC;
+using DXS.PCE.FFB.ST_IL;
 using DXS.PCE.Interfaces;
 using DXS.PCE.Main;
 using DXS.PCE.Main.Property;
@@ -30,10 +31,12 @@ namespace DXS.PCE.FFB.ST_IL.Editor
     /// contract. The document model, parser/compiler, undo manager and debugger remain
     /// owned by the legacy PCE application.
     /// </summary>
-    public sealed class NativeTextualEditorAdapter : UserControl, ITextualEditor, IPrintable
+    public sealed class NativeTextualEditorAdapter : UserControl, ITextualEditor, IPrintable, ITextualCompletionContext
     {
         private BodyTextual body;
         private readonly CodeEditorView surface;
+        private readonly AutoComplete autoComplete;
+        private readonly List<ContextChoiceItem> completionBuffer = new List<ContextChoiceItem>();
         private readonly HashSet<int> inactiveLines = new HashSet<int>();
         private readonly List<EditorDiagnostic> appliedDiagnostics = new List<EditorDiagnostic>();
         private readonly HashSet<int> lastBreakpoints = new HashSet<int>();
@@ -52,13 +55,35 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             if (this.variableManager != null) body.VariableManager = this.variableManager;
 
             surface = new CodeEditorView { Dock = DockStyle.Fill };
+            autoComplete = new AutoComplete(this);
             Controls.Add(surface);
             surface.SetDocumentLanguage(body.CompileLanguageType == CompileLanguageTypeEnum.ST ? "ST" : "IL");
-            surface.SetCompletionProvider(new LegacyCompletionProvider(() => this.variableManager));
+            surface.SetCompletionProvider(new LegacyAutoCompleteProvider(autoComplete, () => this.body.PouBase));
             surface.SourceTextChanged += Surface_SourceTextChanged;
             surface.BreakpointsChanged += Surface_BreakpointsChanged;
             PrintManager = new EditorPrintManager(this);
             RefreshEditorText();
+        }
+
+        Body ITextualCompletionContext.Body { get { return body; } }
+        int ITextualCompletionContext.CurrentLine { get { return surface.CurrentLine; } }
+        int ITextualCompletionContext.CurrentColumn { get { return surface.CurrentColumn; } }
+        List<ContextChoiceItem> ITextualCompletionContext.Buffer { get { return completionBuffer; } }
+        BlockDepository ITextualCompletionContext.BlockDepository
+        {
+            get { return variableManager == null ? null : BlockDepository.Instance; }
+        }
+
+        string ITextualCompletionContext.GetCurrentWord()
+        {
+            var lines = (surface.SourceText ?? string.Empty)
+                .Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
+            var lineIndex = Math.Max(0, Math.Min(lines.Length - 1, surface.CurrentLine - 1));
+            var line = lines[lineIndex];
+            var prefixLength = Math.Max(0, Math.Min(line.Length, surface.CurrentColumn - 1));
+            var prefix = line.Substring(0, prefixLength);
+            var tokens = prefix.Split(new[] { ' ', '\t' }, StringSplitOptions.None);
+            return tokens.Length == 0 ? string.Empty : tokens[tokens.Length - 1];
         }
 
         public VariableManager VariableManager
@@ -68,7 +93,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             {
                 variableManager = value;
                 if (value != null) body.VariableManager = value;
-                surface.SetCompletionProvider(new LegacyCompletionProvider(() => this.variableManager));
+                surface.SetCompletionProvider(new LegacyAutoCompleteProvider(autoComplete, () => this.body.PouBase));
             }
         }
 
@@ -404,53 +429,5 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             foreach (var line in current) lastBreakpoints.Add(line);
         }
 
-        private sealed class LegacyCompletionProvider : IEditorCompletionProvider
-        {
-            private readonly Func<VariableManager> getManager;
-            private static readonly string[] Keywords =
-            {
-                "IF", "THEN", "ELSE", "ELSIF", "END_IF", "CASE", "OF", "END_CASE", "FOR", "TO", "BY", "DO",
-                "END_FOR", "WHILE", "END_WHILE", "REPEAT", "UNTIL", "END_REPEAT", "VAR", "VAR_INPUT", "VAR_OUTPUT",
-                "VAR_IN_OUT", "VAR_TEMP", "VAR_GLOBAL", "END_VAR", "FUNCTION", "FUNCTION_BLOCK", "PROGRAM",
-                "END_FUNCTION", "END_FUNCTION_BLOCK", "END_PROGRAM", "AND", "OR", "NOT", "XOR", "MOD", "TRUE", "FALSE",
-                "LD", "ST", "S", "R", "ADD", "SUB", "MUL", "DIV", "GT", "GE", "EQ", "NE", "LE", "LT"
-            };
-
-            public LegacyCompletionProvider(Func<VariableManager> getManager) { this.getManager = getManager; }
-
-            public IEnumerable<EditorCompletionItem> GetCompletions(EditorCompletionRequest request)
-            {
-                var results = new List<EditorCompletionItem>();
-                var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (var keyword in Keywords)
-                    if (names.Add(keyword))
-                        results.Add(new EditorCompletionItem(keyword, keyword, "IEC 61131-3 keyword", "keyword"));
-
-                var manager = getManager();
-                if (manager != null)
-                {
-                    foreach (var variable in manager.GetAllVariables())
-                    {
-                        if (variable == null || string.IsNullOrWhiteSpace(variable.Name) ||
-                            !names.Add(variable.Name)) continue;
-                        results.Add(new EditorCompletionItem(variable.Name, variable.Name,
-                            variable.TypeName, "variable"));
-                    }
-                }
-
-                try
-                {
-                    foreach (PouBase pou in FunctionBlockDepository.Instance.FarinehFunctionBlocks)
-                    {
-                        if (pou == null || string.IsNullOrWhiteSpace(pou.DisplayName) ||
-                            !names.Add(pou.DisplayName)) continue;
-                        results.Add(new EditorCompletionItem(pou.DisplayName, pou.DisplayName,
-                            "Function block", "FB"));
-                    }
-                }
-                catch { }
-                return results;
-            }
-        }
     }
 }
