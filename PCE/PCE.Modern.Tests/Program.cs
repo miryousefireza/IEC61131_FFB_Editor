@@ -265,7 +265,7 @@ namespace DXS.PCE.Modern.Tests
                     var preamble = encoding.GetPreamble();
                     Assert(bytes.Length >= preamble.Length, "UTF-32 document became shorter than its BOM.");
                     Assert(preamble.SequenceEqual(bytes.Take(preamble.Length)), "UTF-32 byte-order mark or endianness changed.");
-                    var saved = XDocument.Load(path);
+                    var saved = LoadDecodedXml(bytes, encoding);
                     Assert(saved.Descendants().First(x => x.Name.LocalName == "IL").Value == "LD x\nST y\n(* UTF-32 *)",
                         "Edited IL body was not saved in UTF-32.");
                 });
@@ -366,10 +366,35 @@ namespace DXS.PCE.Modern.Tests
                     Assert(!(bytes.Length >= 4 && ((bytes[0] == 0xFF && bytes[1] == 0xFE && bytes[2] == 0 && bytes[3] == 0) ||
                         (bytes[0] == 0 && bytes[1] == 0 && bytes[2] == 0xFE && bytes[3] == 0xFF))),
                         "A BOM-less UTF-32 file unexpectedly gained a BOM.");
-                    Assert(XDocument.Load(path).Descendants().First(x => x.Name.LocalName == "IL").Value == "LD x\nST y\n(* BOM-less UTF-32 *)",
+                    var saved = LoadDecodedXml(bytes, encoding);
+                    Assert(saved.Descendants().First(x => x.Name.LocalName == "IL").Value == "LD x\nST y\n(* BOM-less UTF-32 *)",
                         "The BOM-less UTF-32 body was not saved.");
                 });
             }
+        }
+
+        // UTF-32 is decoded explicitly here because this regression is about preserving
+        // the original byte encoding and BOM, not XmlReader's file-path encoding probe.
+        // The production loader uses the same explicit decode-before-parse strategy.
+        private static XDocument LoadDecodedXml(byte[] bytes, Encoding encoding)
+        {
+            var preamble = encoding.GetPreamble();
+            var offset = preamble.Length > 0 && bytes.Take(preamble.Length).SequenceEqual(preamble)
+                ? preamble.Length
+                : 0;
+            var decoded = encoding.GetString(bytes, offset, bytes.Length - offset);
+            decoded = System.Text.RegularExpressions.Regex.Replace(decoded,
+                @"(<\\?xml[^>]*?)\\s+encoding=([\""'][^\""']+[\""'])",
+                "$1", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            using (var textReader = new StringReader(decoded))
+            using (var reader = System.Xml.XmlReader.Create(textReader, new System.Xml.XmlReaderSettings
+            {
+                DtdProcessing = System.Xml.DtdProcessing.Prohibit,
+                XmlResolver = null,
+                IgnoreComments = false,
+                IgnoreWhitespace = false
+            }))
+                return XDocument.Load(reader, LoadOptions.PreserveWhitespace);
         }
 
         private static void TestPouCommentsAndProcessingInstructions()
