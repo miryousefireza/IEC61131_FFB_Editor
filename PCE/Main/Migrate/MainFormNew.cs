@@ -463,6 +463,26 @@ namespace DXS.PCE.Main.Migrate
             this.Refresh();
         }
 
+        void IMdiWindowLayoutHost.PastCursor()
+        {
+            PastCursor();
+        }
+
+        void IMdiWindowLayoutHost.WaitCursor()
+        {
+            WaitCursor();
+        }
+
+        void IMdiWindowLayoutHost.DefaultCursor()
+        {
+            DefaultCursor();
+        }
+
+        Cursor IMdiWindowLayoutHost.GetLastCursor()
+        {
+            return LastCursor;
+        }
+
         bool IMdiWindowLayoutHost.CloseMdiChild(Form child)
         {
             if (child == null)
