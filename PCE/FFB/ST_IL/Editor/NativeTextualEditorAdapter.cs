@@ -425,7 +425,17 @@ namespace DXS.PCE.FFB.ST_IL.Editor
 
         private void Surface_BreakpointsChanged(object sender, EventArgs e)
         {
-            if (loading || body.PouBase == null) return;
+            if (loading) return;
+            if (body.PouBase == null)
+            {
+                // The legacy editor rejects breakpoint changes until the POU is available.
+                // Revert the surface toggle so it cannot become a stale pending breakpoint.
+                loading = true;
+                try { surface.SetBreakpoints(lastBreakpoints); }
+                finally { loading = false; }
+                return;
+            }
+
             var current = new HashSet<int>(surface.BreakpointLines);
             var previous = new HashSet<int>(lastBreakpoints);
             var fb = monitoredInstance as FbdFunctionBlock;
