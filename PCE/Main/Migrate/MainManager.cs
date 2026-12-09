@@ -3749,95 +3749,8 @@ namespace DXS.PCE.Main.Migrate
         /// <param name="isUndo">True means DoBiUndoClick and False means DoBiRedoClicked</param>
         private void UpdateUndoRedoList(ParentBarItem pbi, List<IUndoRedoAction> listOfActions, bool isUndo)
         {
+            // Legacy undo/redo history dropdown remains intentionally disabled.
             return;
-            MainPage.SuspendLayout();
-            if (isUndo)
-            {
-                try
-                {
-                    var temp = new Stack<IUndoRedoAction>();
-                    if (listOfActions.Count == 0)
-                    {
-                        EmptyUndoRedoList(pbi, isUndo);
-                    }
-                    else
-                    {
-                        pbi.Items.Clear();
-                        int i = 0;
-
-                        foreach (IUndoRedoAction action in listOfActions)
-                        {
-                            temp.Push(action);
-                        }
-                        foreach (IUndoRedoAction action in temp)
-                        {
-                            i++;
-                            BarItem newItem = new BarItem();
-                            newItem.PaintStyle = PaintStyle.TextOnly;
-                            newItem.Text = i + " " + action.Description;
-                            newItem.Click += newItemUndo_Click;
-                            newItem.Selected += newItemUndo_MouseEnter;
-                            newItem.Unselected += newItemUndo_MouseLeave;
-
-                            newItem.Tag = i;
-                            //foreach (ButtonItem button in bi.SubItems)
-                            //{
-                            //    int tag = (int) button.Tag + 1;
-                            //    button.Tag = tag;
-                            //}
-
-                            //                            pbi.Items.Add(newItem);
-                        }
-
-                        pbi.Items.Add(undoCounterItem);
-                        undoCounterItem.Text = "DoBiUndoClick 0 Action(s)";
-                    }
-                }
-                catch (Exception ex)
-                {
-                    WriteError(ex);
-                }
-            }
-            else
-            {
-                try
-                {
-                    if (listOfActions.Count == 0)
-                    {
-                        EmptyUndoRedoList(pbi, isUndo);
-                    }
-                    else
-                    {
-                        pbi.Items.Clear();
-                        int i = 0;
-                        foreach (IUndoRedoAction action in listOfActions)
-                        //                        int to = Math.Min(MAXVIEWABLELISTCOUNT - 1, listOfActions.Count - 1);
-                        //                        for (int c = 0; c <= to; c++)
-                        {
-                            i++;
-                            BarItem newItem = new BarItem();
-                            newItem.PaintStyle = PaintStyle.TextOnly;
-                            newItem.Text = i + " " + action.Description;
-
-                            newItem.Click += newItemRedo_Click;
-                            newItem.Selected += newItemRedo_MouseEnter;
-                            newItem.Unselected += newItemRedo_MouseLeave;
-
-                            newItem.Tag = i;
-
-                            pbi.Items.Add(newItem);
-                        }
-
-                        pbi.Items.Add(redoCounterItem);
-                        redoCounterItem.Text = "DoBiRedoClicked 0 Action(s)";
-                    }
-                }
-                catch (Exception ex)
-                {
-                    WriteError(ex);
-                }
-            }
-            MainPage.ResumeLayout();
         }
 
         public void DoBiUndoClick(object sender, EventArgs e)
@@ -3913,49 +3826,11 @@ namespace DXS.PCE.Main.Migrate
         }
 
 
-        private void newItemUndo_Click(object sender, EventArgs e)
-        {
-            Instance.DoUndoItemClicked(sender);
-        }
 
-        private void newItemRedo_Click(object sender, EventArgs e)
-        {
-            Instance.DoNewRedoItemClicked(sender);
-        }
 
-        private void newItemUndo_MouseEnter(object sender, EventArgs e)
-        {
-            BarItem item = (BarItem)sender;
-            int undoActioNumber = (int)item.Tag;
-            for (int i = 0; i < undoActioNumber; i++)
-                pbiUndo.Items[i].Checked = true;
-            undoCounterItem.Text = "DoBiUndoClick " + undoActioNumber + " Action(s)";
-        }
 
-        private void newItemRedo_MouseEnter(object sender, EventArgs e)
-        {
-            BarItem item = (BarItem)sender;
-            int redoActionNumber = (int)item.Tag;
-            for (int i = 0; i < redoActionNumber; i++)
-                pbiRedo.Items[i].Checked = true;
-            redoCounterItem.Text = "DoBiRedoClicked " + redoActionNumber + " Action(s)";
-        }
 
-        private void newItemUndo_MouseLeave(object sender, EventArgs e)
-        {
-            BarItem item = (BarItem)sender;
-            int undoActioNumber = (int)item.Tag;
-            for (int i = 0; i < undoActioNumber; i++)
-                pbiUndo.Items[i].Checked = false;
-        }
 
-        private void newItemRedo_MouseLeave(object sender, EventArgs e)
-        {
-            BarItem item = (BarItem)sender;
-            int redoActionNumber = (int)item.Tag;
-            for (int i = 0; i < redoActionNumber; i++)
-                pbiRedo.Items[i].Checked = false;
-        }
 
         public void DoRedoPopupClicked()
         {
