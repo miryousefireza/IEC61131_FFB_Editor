@@ -199,14 +199,36 @@ namespace DXS.PCE.Main.Migrate
             mainPageDockingManager.LoadDockState(app);
         }
 
-        void IMdiWindowLayoutHost.SetDockingVisualStyle(VisualStyle style)
+        void IMdiWindowLayoutHost.SetDockingVisualStyle(DockingHostVisualStyle style)
         {
-            mainPageDockingManager.VisualStyle = style;
+            switch (style)
+            {
+                case DockingHostVisualStyle.Office2003:
+                    mainPageDockingManager.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.Office2003;
+                    break;
+                case DockingHostVisualStyle.Office2007:
+                    mainPageDockingManager.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+                    break;
+                default:
+                    mainPageDockingManager.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.VS2005;
+                    break;
+            }
         }
 
-        void IMdiWindowLayoutHost.SetDockingOffice2007Theme(Office2007Theme theme)
+        void IMdiWindowLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
         {
-            mainPageDockingManager.Office2007Theme = theme;
+            switch (theme)
+            {
+                case DockingHostOffice2007Theme.Blue:
+                    mainPageDockingManager.Office2007Theme = Office2007Theme.Blue;
+                    break;
+                case DockingHostOffice2007Theme.Black:
+                    mainPageDockingManager.Office2007Theme = Office2007Theme.Black;
+                    break;
+                default:
+                    mainPageDockingManager.Office2007Theme = Office2007Theme.Silver;
+                    break;
+            }
         }
 
         void IMdiWindowLayoutHost.LoadDefaultDockLayout(string stateName)
