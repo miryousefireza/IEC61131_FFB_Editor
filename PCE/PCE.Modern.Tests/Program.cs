@@ -235,7 +235,7 @@ namespace DXS.PCE.Modern.Tests
             {
                 WithRawPouFile(CreatePouXml("ST"), path =>
                 {
-                    File.WriteAllText(path, CreatePouXml("ST").Replace("Pump", "Pumpe-Ä"), encoding);
+                    File.WriteAllText(path, CreatePouXml("ST").Replace("encoding=\\"utf-8\\"", "encoding=\\"utf-16\\"").Replace("Pump", "Pumpe-Ä"), encoding);
                     IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
                     document.SaveSourceText(document.SourceText.Replace("x := 1;", "x := 5;"));
 
@@ -257,7 +257,7 @@ namespace DXS.PCE.Modern.Tests
             {
                 WithRawPouFile(CreatePouXml("IL"), path =>
                 {
-                    File.WriteAllText(path, CreatePouXml("IL"), encoding);
+                    File.WriteAllText(path, CreatePouXml("IL").Replace("encoding=\\"utf-8\\"", "encoding=\\"utf-32\\""), encoding);
                     IPouSourceDocument document = LegacyPouSourceDocument.Load(path);
                     document.SaveSourceText("LD x\nST y\n(* UTF-32 *)");
 
@@ -337,7 +337,7 @@ namespace DXS.PCE.Modern.Tests
         {
             foreach (var encoding in new[] { new UnicodeEncoding(false, false), new UnicodeEncoding(true, false) })
             {
-                var xml = "<?xml version=\"1.0\" encoding=\"utf-16\"?>" + CreatePouXml("ST");
+                var xml = CreatePouXml("ST").Replace("encoding=\"utf-8\"", "encoding=\"utf-16\"");
                 WithRawPouFile(xml, path =>
                 {
                     File.WriteAllBytes(path, encoding.GetBytes(xml));
@@ -356,7 +356,7 @@ namespace DXS.PCE.Modern.Tests
         {
             foreach (var encoding in new[] { new UTF32Encoding(false, false), new UTF32Encoding(true, false) })
             {
-                var xml = "<?xml version=\"1.0\" encoding=\"utf-32\"?>" + CreatePouXml("IL");
+                var xml = CreatePouXml("IL").Replace("encoding=\"utf-8\"", "encoding=\"utf-32\"");
                 WithRawPouFile(xml, path =>
                 {
                     File.WriteAllBytes(path, encoding.GetBytes(xml));

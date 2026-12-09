@@ -23,6 +23,7 @@ namespace DXS.PCE.Modern.Models
         private bool isCompressed;
         private Encoding sourceEncoding = new UTF8Encoding(false);
         private bool hadByteOrderMark;
+        private string? sourceDeclarationEncoding;
 
         public bool CanEdit => !isCompressed;
         public bool IsCompressed => isCompressed;
@@ -97,6 +98,10 @@ namespace DXS.PCE.Modern.Models
                         new AggregateException(plainXmlException, decompressionException));
                 }
             }
+
+            var declarationEncoding = ReadDeclaredEncoding(payload, encoding);
+            if (string.IsNullOrWhiteSpace(declarationEncoding) && document.Declaration != null)
+                declarationEncoding = document.Declaration.Encoding;
 
             var root = document.Root;
             if (root == null || !string.Equals(root.Name.LocalName, "pou", StringComparison.OrdinalIgnoreCase))
@@ -185,6 +190,7 @@ namespace DXS.PCE.Modern.Models
                 isCompressed = compressed,
                 sourceEncoding = encoding,
                 hadByteOrderMark = hasBom,
+                sourceDeclarationEncoding = declarationEncoding,
                 PouName = name,
                 PouType = type,
                 Language = language,
@@ -228,6 +234,8 @@ namespace DXS.PCE.Modern.Models
                 throw new InvalidOperationException("Only ST and IL POU bodies can be saved by this editor.");
 
             var previousValue = bodyElement.Value;
+            if (xmlDocument.Declaration != null && !string.IsNullOrWhiteSpace(sourceDeclarationEncoding))
+                xmlDocument.Declaration.Encoding = sourceDeclarationEncoding;
             bodyElement.Value = bodyText;
             var directory = Path.GetDirectoryName(FilePath);
             if (string.IsNullOrEmpty(directory))
@@ -253,6 +261,7 @@ namespace DXS.PCE.Modern.Models
                         xmlDocument.Save(writer);
                 }
 
+                RestoreDeclaredEncoding(temporaryPath);
                 if (!hadByteOrderMark)
                     RemoveUnexpectedPreamble(temporaryPath, sourceEncoding);
 
@@ -390,7 +399,7 @@ namespace DXS.PCE.Modern.Models
 
             var prefix = Encoding.ASCII.GetString(bytes, 0, Math.Min(bytes.Length, 256));
             var match = System.Text.RegularExpressions.Regex.Match(prefix, "<\\?xml[^>]*encoding=[\"'](?<encoding>[^\"']+)[\"']", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-            if (match.Success)
+                    "<\\?xml[^>]*encoding=[\"'](?<encoding>[^\"']+)[\"']",
             {
                 try { return Encoding.GetEncoding(match.Groups["encoding"].Value); }
                 catch (ArgumentException) { throw new InvalidDataException("The POU uses an unsupported XML character encoding."); }
@@ -443,6 +452,41 @@ namespace DXS.PCE.Modern.Models
 
             return method.Invoke(null, new object[] { filePath }) as byte[]
                 ?? throw new InvalidDataException("The legacy decompressor returned no byte payload.");
+        }
+
+        private static string ReadDeclaredEncoding(byte[] payload, Encoding encoding)
+        {
+            using (var stream = new MemoryStream(payload, writable: false))
+            using (var reader = new StreamReader(stream, encoding, detectEncodingFromByteOrderMarks: true))
+            {
+                var buffer = new char[512];
+                var count = reader.Read(buffer, 0, buffer.Length);
+                var prefix = new string(buffer, 0, count);
+                var match = System.Text.RegularExpressions.Regex.Match(prefix,
+                    "<\\?xml[^>]*encoding=[\"'](?<encoding>[^\"']+)[\"']",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                return match.Success ? match.Groups["encoding"].Value : string.Empty;
+            }
+        }
+
+        private void RestoreDeclaredEncoding(string path)
+        {
+            if (string.IsNullOrWhiteSpace(sourceDeclarationEncoding)) return;
+            string text;
+            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (var reader = new StreamReader(stream, sourceEncoding, detectEncodingFromByteOrderMarks: true))
+                text = reader.ReadToEnd();
+
+            var match = System.Text.RegularExpressions.Regex.Match(text,
+                @"<\?xml[^>]*encoding=([""'])(?<encoding>[^""']+)\1",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (!match.Success) return;
+            var encodingGroup = match.Groups["encoding"];
+            if (string.Equals(encodingGroup.Value, sourceDeclarationEncoding, StringComparison.Ordinal)) return;
+
+            text = text.Substring(0, encodingGroup.Index) + sourceDeclarationEncoding +
+                text.Substring(encodingGroup.Index + encodingGroup.Length);
+            File.WriteAllText(path, text, sourceEncoding);
         }
 
         private static XDocument ParseXml(byte[] payload, XmlReaderSettings settings)
