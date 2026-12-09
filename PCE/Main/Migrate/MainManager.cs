@@ -4411,12 +4411,12 @@ namespace DXS.PCE.Main.Migrate
 
         public void EnableSaveButton()
         {
-            BiSave.Enabled = true;
+            SetSaveEnabled?.Invoke(true);
         }
 
         public void DisableSaveButton()
         {
-            BiSave.Enabled = false;
+            SetSaveEnabled?.Invoke(false);
         }
 
       
