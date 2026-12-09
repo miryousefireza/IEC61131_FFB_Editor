@@ -67,3 +67,7 @@ The native read-only ST/IL POU preview now falls back to the same `ZetaCompressi
 ## Phase 79 — POU interface variable inventory
 
 The read-only POU preview now exposes the persisted variable declarations (section, name, derived type, and any serialized initial-value text) in the native Output pane. This remains XML inspection only: no legacy `VariableManager` lifecycle or compiler state is created. See `PHASE79_POU_INTERFACE_VARIABLE_INSPECTION.md`.
+
+## Phase 82 — Legacy variable type decoding
+
+The read-only POU variable inspector now follows the actual persisted serializer shape `type/dataType/baseType/<actual type>`. It reports derived names, elementary IEC type element names, array dimensions and element types, and summary labels for structure, enum, subrange, and pointer declarations. This corrects the previous direct-child lookup, which missed the serialized wrapper and returned empty type names. The change remains XML-only: it does not instantiate legacy type, POU, variable-manager, or global session objects, and it does not modify project files. Static source checks were performed; a Windows/.NET Framework build and comparison against representative real POU fixtures remain outstanding.
