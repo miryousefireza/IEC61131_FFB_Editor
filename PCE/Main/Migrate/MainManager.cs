@@ -540,19 +540,19 @@ namespace DXS.PCE.Main.Migrate
         public Action<bool> SetNewProjectEnabled { get; set; }
         public BarItem BiDelete { get; set; }
         public BarItem BiFind { get; set; }
-        public BarItem BiWorkSpace { get; set; }
-         public BarItem BiSynchronization { get; set; }
-        public BarItem BiViewPendingChanges { get; set; }
+        public Action<bool> SetWorkSpaceEnabled { get; set; }
+         public Action<bool> SetSynchronizationEnabled { get; set; }
+        public Action<bool> SetViewPendingChangesEnabled { get; set; }
         public BarItem BiGetLatestVersion { get; set; }
         public BarItem BiGetSpecificVersion { get; set; }
         public BarItem BiCheckInProject { get; set; }
         public BarItem BiCheckInDal { get; set; }
-        public BarItem BiRestorationPoint { get; set; }
+        public Action<bool> SetRestorationPointEnabled { get; set; }
         public BarItem BiCreateRestorationPoint { get; set; }
-        public BarItem BiRestoretoCheckPoint { get; set; }
-        public BarItem BiHpiCommunication { get; set; }
-        public BarItem BiHpiCommunicationProvide { get; set; }
-        public BarItem BiHpiCommunicationRecieve { get; set; }
+        public Action<bool> SetRestoreToCheckPointEnabled { get; set; }
+        public Action<bool> SetHpiCommunicationEnabled { get; set; }
+        public Action<bool> SetHpiCommunicationProvideEnabled { get; set; }
+        public Action<bool> SetHpiCommunicationReceiveEnabled { get; set; }
         public BarItem biMonitoringState { get; set; }
         public DebuggingFbdInstanceWindow debuggingFbdInstanceWindow1 { get; set; }
         public ImageList ToolBarImages { get; set; }
@@ -2009,8 +2009,7 @@ namespace DXS.PCE.Main.Migrate
                 if (Instance.SetCloseProjectEnabled != null)
                     Instance.SetCloseProjectEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiWorkSpace != null)
-                    Instance.BiWorkSpace.Enabled = activeStatus;
+                Instance.SetWorkSpaceEnabled?.Invoke(activeStatus);
 
                 if (Instance.SetCheckPageEnabled != null)
                     Instance.SetCheckPageEnabled?.Invoke(activeStatus);
@@ -2022,11 +2021,9 @@ namespace DXS.PCE.Main.Migrate
                 if (Instance.SetRebuildProjectEnabled != null)
                     Instance.SetRebuildProjectEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiRestorationPoint != null)
-                    Instance.BiRestorationPoint.Enabled = activeStatus;
+                Instance.SetRestorationPointEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiRestoretoCheckPoint != null)
-                    Instance.BiRestoretoCheckPoint.Enabled = activeStatus;
+                Instance.SetRestoreToCheckPointEnabled?.Invoke(activeStatus);
 
                 if (Instance.SetSaveEnabled != null)
                     Instance.SetSaveEnabled?.Invoke(activeStatus);
@@ -2039,23 +2036,18 @@ namespace DXS.PCE.Main.Migrate
 
                 
 
-                if (Instance.BiSynchronization != null)
-                    Instance.BiSynchronization.Enabled = activeStatus;
+                Instance.SetSynchronizationEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiHpiCommunication != null)
-                    Instance.BiHpiCommunication.Enabled = activeStatus;
+                Instance.SetHpiCommunicationEnabled?.Invoke(activeStatus);
 
                 if (Instance.SetCloseCurrentPageEnabled != null)
                     Instance.SetCloseCurrentPageEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiViewPendingChanges != null)
-                    Instance.BiViewPendingChanges.Enabled = activeStatus;
+                Instance.SetViewPendingChangesEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiHpiCommunicationProvide != null)
-                    Instance.BiHpiCommunicationProvide.Enabled = activeStatus;
+                Instance.SetHpiCommunicationProvideEnabled?.Invoke(activeStatus);
 
-                if (Instance.BiHpiCommunicationRecieve != null)
-                    Instance.BiHpiCommunicationRecieve.Enabled = activeStatus;
+                Instance.SetHpiCommunicationReceiveEnabled?.Invoke(activeStatus);
 
             }
             catch (Exception e)
