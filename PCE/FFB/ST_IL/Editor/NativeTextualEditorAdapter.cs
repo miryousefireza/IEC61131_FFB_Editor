@@ -45,6 +45,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
         private FBInstance blockInstance;
         private string clickPath = string.Empty;
         private int currentLineNo = -1;
+        private bool currentMarkerVisible;
         private bool loading;
         private bool cleanedUp;
 
@@ -195,6 +196,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
         public void RemoveDebuggingUI()
         {
             currentLineNo = -1;
+            currentMarkerVisible = false;
             inactiveLines.Clear();
             surface.SetDebugState(null, inactiveLines);
         }
@@ -291,7 +293,8 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             if (newCurrentLineNumber == currentLineNo) return;
 
             currentLineNo = newCurrentLineNumber;
-            surface.SetDebugState(newCurrentLineNumber, inactiveLines);
+            currentMarkerVisible = newCurrentLineNumber > 0;
+            surface.SetDebugState(currentMarkerVisible ? (int?)newCurrentLineNumber : null, inactiveLines);
             if (newCurrentLineNumber > 0)
                 surface.NavigateToPosition(newCurrentLineNumber, 1);
         }
@@ -300,13 +303,13 @@ namespace DXS.PCE.FFB.ST_IL.Editor
         {
             if (inactiveStatus) inactiveLines.Add(lineNumber);
             else inactiveLines.Remove(lineNumber);
-            surface.SetDebugState(currentLineNo > 0 ? (int?)currentLineNo : null, inactiveLines);
+            surface.SetDebugState(currentMarkerVisible && currentLineNo > 0 ? (int?)currentLineNo : null, inactiveLines);
         }
 
         public void RemoveCurrentFromUI()
         {
-            // Preserve the legacy CurrentLineNo value; this method only removes
-            // the visible execution marker from the editor surface.
+            // Preserve the legacy CurrentLineNo value while hiding its execution marker.
+            currentMarkerVisible = false;
             surface.SetDebugState(null, inactiveLines);
         }
 
@@ -338,7 +341,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
                     foreach (var error in body.Errors)
                         AddDiagnostic(error);
                 surface.SetDiagnostics(appliedDiagnostics);
-                surface.SetDebugState(currentLineNo > 0 ? (int?)currentLineNo : null, inactiveLines);
+                surface.SetDebugState(currentMarkerVisible && currentLineNo > 0 ? (int?)currentLineNo : null, inactiveLines);
                 surface.SelectionStart = Math.Min(selectionStart, surface.SourceText.Length);
                 surface.SelectionLength = Math.Min(selectionLength,
                     Math.Max(0, surface.SourceText.Length - surface.SelectionStart));
