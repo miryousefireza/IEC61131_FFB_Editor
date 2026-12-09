@@ -211,7 +211,8 @@ namespace DXS.PCE.Modern.Models
             if (method == null)
                 throw new MissingMethodException(helperType.FullName, "DecompressXmlDocumentAndReturnBytes");
 
-            return method.Invoke(null, new object[] { filePath }) as byte[];
+            return method.Invoke(null, new object[] { filePath }) as byte[]
+                ?? throw new InvalidDataException("The legacy decompressor returned no byte payload.");
         }
 
         private static XDocument ParseXml(byte[] payload, XmlReaderSettings settings)
