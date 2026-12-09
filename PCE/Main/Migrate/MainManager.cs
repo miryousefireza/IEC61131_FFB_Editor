@@ -69,7 +69,6 @@ using DXS.PCE.Versioning;
 using FileProvider.FileServerWebService;
 //using MainManagentExternal;
 using Microsoft.Win32;
-using Syncfusion.Windows.Forms.Tools;
 using Syncfusion.Windows.Forms.Tools.XPMenus;
 using ZetaCompressionLibrary;
 using CodeGenerator = DXS.PCE.Builder.CodeGenerator.CodeGenerator;
