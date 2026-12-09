@@ -231,6 +231,12 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
+        void IMdiWindowLayoutHost.SelectMdiChildMenuItem(string childText)
+        {
+            foreach (BarItem item in pbiWindow.Items)
+                item.Checked = item.Text == childText;
+        }
+
         void IMdiWindowLayoutHost.LoadDefaultDockLayout(string stateName)
         {
             if (File.Exists(stateName + ".bin"))
