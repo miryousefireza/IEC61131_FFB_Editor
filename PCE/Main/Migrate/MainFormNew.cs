@@ -15,7 +15,7 @@ using Action = System.Action;
 
 namespace DXS.PCE.Main.Migrate
 {
-    public partial class MainFormNew : Form
+    public partial class MainFormNew : Form, IMdiWindowLayoutHost
     {
         private static MainFormNew mainPageInstance = null;
         private Cursor pastCursor;
@@ -209,6 +209,7 @@ namespace DXS.PCE.Main.Migrate
             MainManager.pbiView = pbiViewMenu;
             MainManager.pbiTools = pbiToolsMenu;
             MainManager.tabbedMDIManager = tabbedMDIManager;
+            MainManager.WindowLayoutHost = this;
             MainManager.Instance.mainFrameBarManager1 = mainFrameBarManager1;
             MainManager.variableBrowser1 = variableBrowser1;
             MainManager.OverviewUI = overviewUI1;
@@ -290,6 +291,46 @@ namespace DXS.PCE.Main.Migrate
 
 #endregion
         
+        bool IMdiWindowLayoutHost.CanCreateHorizontalTabGroup()
+        {
+            return tabbedMDIManager.CanCreateNewHorizontalGroup();
+        }
+
+        void IMdiWindowLayoutHost.CreateHorizontalTabGroup()
+        {
+            tabbedMDIManager.CreateNewHorizontalGroup();
+        }
+
+        bool IMdiWindowLayoutHost.CanCreateVerticalTabGroup()
+        {
+            return tabbedMDIManager.CanCreateNewVerticalGroup();
+        }
+
+        void IMdiWindowLayoutHost.CreateVerticalTabGroup()
+        {
+            tabbedMDIManager.CreateNewVerticalGroup();
+        }
+
+        void IMdiWindowLayoutHost.DetachFromMdiContainer(bool preserveWindowState)
+        {
+            tabbedMDIManager.DetachFromMdiContainer(this, preserveWindowState);
+        }
+
+        void IMdiWindowLayoutHost.AttachToMdiContainer()
+        {
+            tabbedMDIManager.AttachToMdiContainer(this);
+        }
+
+        void IMdiWindowLayoutHost.LayoutMdi(MdiLayout layout)
+        {
+            this.LayoutMdi(layout);
+        }
+
+        Form[] IMdiWindowLayoutHost.GetMdiChildren()
+        {
+            return this.MdiChildren;
+        }
+
         private void tabbedMDIManager_BeforeDropDownPopup(object sender, DropDownPopupEventArgs e)
         {
             MainManager.Instance.DoSwithTheme(sender, e);
