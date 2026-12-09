@@ -104,6 +104,12 @@ namespace DXS.PCE.Main.Migrate
         void AttachToMdiContainer();
         void LayoutMdi(MdiLayout layout);
         Form[] GetMdiChildren();
+        void DisableDocking(Control control);
+        bool IsControlFloating(Control control);
+        bool GetControlVisibility(Control control);
+        void SetControlVisibility(Control control, bool visible);
+        void LockDockPanelsUpdate();
+        void FloatAllDockControls();
     }
 
     public enum RepeatConfirmationType
@@ -3251,7 +3257,7 @@ namespace DXS.PCE.Main.Migrate
 
         public void UpdateDocks()
         {
-            MainPageDockingManager.LockDockPanelsUpdate();
+            WindowLayoutHost?.LockDockPanelsUpdate();
         }
 
         private static void MigrateOldXStreamDALFile(string filePath)
@@ -4389,15 +4395,10 @@ namespace DXS.PCE.Main.Migrate
                     control.Top = Screen.PrimaryScreen.Bounds.Bottom - control.Height;
                 
 
-                if (MainPageDockingManager.GetDockVisibility(control) == controlVisibility)
-                {
-                    if (controlVisibility)
-                        MainPageDockingManager.ActivateControl(control);
-                }
-                else
-                {
-                    MainPageDockingManager.SetDockVisibility(control, controlVisibility);
-                }
+                if (WindowLayoutHost == null)
+                    return;
+
+                WindowLayoutHost.SetControlVisibility(control, controlVisibility);
             }
             catch (Exception e)
             {
@@ -5267,13 +5268,7 @@ public static void DoCommandLineRun(string []args)
 
             try
             {
-                var enumerator = (IEnumerator)MainPageDockingManager.Controls;
-                Control control;
-                while (enumerator.MoveNext())
-                {
-                    control = (Control)enumerator.Current;
-                    MainPageDockingManager.FloatControl(control, new Rectangle(control.Location,control.Size));
-                }
+                WindowLayoutHost?.FloatAllDockControls();
             }
             catch (Exception e)
             {
