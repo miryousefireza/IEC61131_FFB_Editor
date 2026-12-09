@@ -199,6 +199,16 @@ namespace DXS.PCE.Main.Migrate
             mainPageDockingManager.LoadDockState(app);
         }
 
+        void IMdiWindowLayoutHost.SetDockingVisualStyle(VisualStyle style)
+        {
+            mainPageDockingManager.VisualStyle = style;
+        }
+
+        void IMdiWindowLayoutHost.SetDockingOffice2007Theme(Office2007Theme theme)
+        {
+            mainPageDockingManager.Office2007Theme = theme;
+        }
+
         void IMdiWindowLayoutHost.LoadDefaultDockLayout(string stateName)
         {
             if (File.Exists(stateName + ".bin"))
