@@ -280,26 +280,26 @@ namespace DXS.PCE.Main.Migrate
         {
             MainManager.SetExportToExcelEnabled = enabled => biExportToExcel.Enabled = enabled;
             MainManager.SetImportFromExcelEnabled = enabled => biImportFromExcel.Enabled = enabled;
-            MainManager.BiIOPinsView = pbiIOPinsView;
+            MainManager.SetIOPinsViewVisible = visible => pbiIOPinsView.Visible = visible;
             MainManager.OpenFileDialog = openFileDialog;
             MainManager.SaveFileDialog = saveFileDialog;
-            MainManager.Instance.BiSave = biSaveProject;
-            MainManager.Instance.BiSaveAs = biSaveAs;
-            MainManager.Instance.BiPrint = biPrint;
-            MainManager.BiBuildProject = biBuildProject;
+            MainManager.Instance.SetSaveEnabled = enabled => biSaveProject.Enabled = enabled;
+            MainManager.Instance.SetSaveAsEnabled = enabled => biSaveAs.Enabled = enabled;
+            MainManager.Instance.SetPrintEnabled = enabled => biPrint.Enabled = enabled;
+            MainManager.SetBuildProjectEnabled = enabled => biBuildProject.Enabled = enabled;
 
            
 
-            MainManager.Instance.BiReBuildProject = biRebuildProject;
-            MainManager.Instance.BiCheckPage = biCheckPage;
-            MainManager.Instance.BiCopy = biCopy;
+            MainManager.Instance.SetRebuildProjectEnabled = enabled => biRebuildProject.Enabled = enabled;
+            MainManager.Instance.SetCheckPageEnabled = enabled => biCheckPage.Enabled = enabled;
+            MainManager.Instance.SetCopyEnabled = enabled => biCopy.Enabled = enabled;
             MainManager.Instance.BiCut = biCut;
-            MainManager.Instance.BiPaste = biPaste;
+            MainManager.Instance.SetPasteEnabled = enabled => biPaste.Enabled = enabled;
             MainManager.Instance.BiUndo = biUndo;
             MainManager.Instance.BiRedo = biRedo;
-            MainManager.Instance.BiCloseProject = biCloseProject;
-            MainManager.Instance.BiCancelLoadProject = biCancelLoadProject;
-            MainManager.Instance.BiCloseCurrentPage = biCloseCurrentPage;
+            MainManager.Instance.SetCloseProjectEnabled = enabled => biCloseProject.Enabled = enabled;
+            MainManager.Instance.SetCancelLoadProjectVisible = visible => biCancelLoadProject.Visible = visible;
+            MainManager.Instance.SetCloseCurrentPageEnabled = enabled => biCloseCurrentPage.Enabled = enabled;
             MainManager.Instance.BiFindNext = biFindNext;
             MainManager.Instance.BiSelectAll = biSelectAll;
             MainManager.Instance.BiSelect = biSelect;
@@ -316,8 +316,8 @@ namespace DXS.PCE.Main.Migrate
             MainManager.BiViewVariableBrowser = biViewVariableBrowser;
             MainManager.BiViewToolbox = biViewToolbox;
             MainManager.BiViewOutput = biViewOutput;
-            MainManager.Instance.biOpenLocalProject = biOpenLocalProject;
-            MainManager.Instance.biNewProject = biNewProject;
+            MainManager.Instance.SetOpenLocalProjectEnabled = enabled => biOpenLocalProject.Enabled = enabled;
+            MainManager.Instance.SetNewProjectEnabled = enabled => biNewProject.Enabled = enabled;
             MainManager.Instance.biOpen = biOpen;
             MainManager.pbiBuild = pbiBuild;
             MainManager.pbiFile = pbiFile;
