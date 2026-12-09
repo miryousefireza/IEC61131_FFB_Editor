@@ -4447,9 +4447,10 @@ namespace DXS.PCE.Main.Migrate
 
         
 
-        internal void RemoveTabControl(object sender, TabbedMDITabControlEventArgs args)
+        internal void OnMdiTabRemoved()
         {
-            if (tabbedMDIManager.MdiChildren != null && tabbedMDIManager.MdiChildren.Length == 0)
+            Form[] mdiChildren = WindowLayoutHost?.GetMdiChildren();
+            if (mdiChildren != null && mdiChildren.Length == 0)
                 variableBrowser1.Clear();
         }
 
