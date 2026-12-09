@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DXS.PCE.Completion.Contracts;
 using System.Runtime.InteropServices;
 using System.Drawing;
 namespace DXS.PCE.Modern.Forms
@@ -419,7 +420,7 @@ namespace DXS.PCE.Modern.Forms
         }
 
         private EditorDocumentView? CurrentDocument() => workspaceTabs.SelectedTab?.Tag as EditorDocumentView;
-        private CodeEditorView? CurrentEditor() => CurrentDocument()?.Editor;
+        private IEditorSurface? CurrentEditor() => CurrentDocument();
 
         private void OpenFile()
         {
