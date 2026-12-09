@@ -2342,12 +2342,12 @@ namespace DXS.PCE.Main.Migrate
 
 #endregion
 
-        public void mainPageDockingManager_NewDockStateEndLoad(object sender, System.EventArgs e)
+        public void OnDockLayoutLoaded(object sender, System.EventArgs e)
         {
             WindowLayoutHost?.RestoreTabGroupStates();
         }
 
-        public void mainPageDockingManager_DockStateChanged(object sender, EventArgs e)
+        public void OnDockLayoutChanged(object sender, EventArgs e)
         {
             
             try
