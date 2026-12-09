@@ -1,0 +1,22 @@
+name: Legacy PCE .NET Framework 4.8 build
+
+on:
+  push:
+    branches:
+      - feacture/newGBT
+  workflow_dispatch:
+
+jobs:
+  build-legacy:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build legacy PCE solution and project references
+        shell: pwsh
+        run: |
+          msbuild PCE/PCE_1.sln /m /t:Build /p:Configuration=Debug '/p:Platform=Any CPU' /p:BuildProjectReferences=true /p:RestorePackages=false /v:minimal
