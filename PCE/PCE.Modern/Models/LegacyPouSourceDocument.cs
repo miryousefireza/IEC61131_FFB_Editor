@@ -500,7 +500,14 @@ namespace DXS.PCE.Modern.Models
         private static XDocument ParseXml(byte[] payload, XmlReaderSettings settings)
         {
             var encoding = DetectSourceEncoding(payload);
-            using (var textReader = new StringReader(DecodeBytes(payload, encoding)))
+            var decodedText = DecodeBytes(payload, encoding);
+            // The bytes are already decoded to UTF-16 characters. Remove only the
+            // source-byte encoding label before handing the characters to XmlReader;
+            // the original label is retained separately for byte-preserving saves.
+            decodedText = System.Text.RegularExpressions.Regex.Replace(decodedText,
+                @"(<\?xml[^>]*?)\s+encoding=([""'][^""']+[""'])",
+                "$1", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            using (var textReader = new StringReader(decodedText))
             using (var reader = XmlReader.Create(textReader, settings))
                 return XDocument.Load(reader, LoadOptions.PreserveWhitespace);
         }
