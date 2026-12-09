@@ -268,7 +268,8 @@ namespace DXS.PCE.Modern.Models
         private static string AttributeValue(XElement element, string name)
         {
             var attribute = element.Attributes().FirstOrDefault(a => string.Equals(a.Name.LocalName, name, StringComparison.OrdinalIgnoreCase));
-            return string.IsNullOrWhiteSpace(attribute?.Value) ? "Not specified" : attribute.Value.Trim();
+            var value = attribute?.Value;
+            return string.IsNullOrWhiteSpace(value) ? "Not specified" : value.Trim();
         }
 
         public string ToSummaryText()
