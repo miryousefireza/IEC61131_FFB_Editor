@@ -191,9 +191,56 @@ namespace DXS.PCE.Modern.Models
                 string.Equals(element.Name.LocalName, "type", StringComparison.OrdinalIgnoreCase));
             if (typeNode == null)
                 return string.Empty;
-            var derived = typeNode.Elements().FirstOrDefault(element =>
-                string.Equals(element.Name.LocalName, "derived", StringComparison.OrdinalIgnoreCase));
-            return derived == null ? string.Empty : AttributeValue(derived, "name");
+
+            // VariableBase stores a DataType wrapper: type/dataType/baseType/<actual type>.
+            // Derived types are therefore not direct children of <type>. Resolve the
+            // persisted BaseType shape recursively instead of silently dropping every
+            // elementary, array, structure and derived declaration.
+            var dataTypeNode = typeNode.Elements().FirstOrDefault(element =>
+                string.Equals(element.Name.LocalName, "dataType", StringComparison.OrdinalIgnoreCase));
+            var baseTypeNode = dataTypeNode?.Elements().FirstOrDefault(element =>
+                string.Equals(element.Name.LocalName, "baseType", StringComparison.OrdinalIgnoreCase));
+            if (baseTypeNode == null)
+                baseTypeNode = typeNode.Descendants().FirstOrDefault(element =>
+                    string.Equals(element.Name.LocalName, "baseType", StringComparison.OrdinalIgnoreCase));
+            if (baseTypeNode == null)
+                return string.Empty;
+
+            var actualType = baseTypeNode.Elements().FirstOrDefault();
+            return actualType == null ? string.Empty : DescribeBaseType(actualType);
+        }
+
+        private static string DescribeBaseType(XElement typeElement)
+        {
+            var kind = typeElement.Name.LocalName;
+            if (string.Equals(kind, "derived", StringComparison.OrdinalIgnoreCase))
+                return AttributeValue(typeElement, "name");
+
+            if (string.Equals(kind, "array", StringComparison.OrdinalIgnoreCase))
+            {
+                var dimensions = typeElement.Elements().Where(element =>
+                    string.Equals(element.Name.LocalName, "dimension", StringComparison.OrdinalIgnoreCase))
+                    .Select(element => AttributeValue(element, "lower") + ".." + AttributeValue(element, "upper"))
+                    .ToList();
+                var nestedBase = typeElement.Elements().FirstOrDefault(element =>
+                    string.Equals(element.Name.LocalName, "baseType", StringComparison.OrdinalIgnoreCase));
+                var nestedType = nestedBase?.Elements().FirstOrDefault();
+                var elementType = nestedType == null ? "?" : DescribeBaseType(nestedType);
+                return "ARRAY" + (dimensions.Count == 0 ? string.Empty : "[" + string.Join(", ", dimensions) + "]") + " OF " + elementType;
+            }
+
+            if (string.Equals(kind, "struct", StringComparison.OrdinalIgnoreCase))
+                return "STRUCT";
+            if (string.Equals(kind, "enum", StringComparison.OrdinalIgnoreCase))
+                return "ENUM";
+            if (string.Equals(kind, "subrangeSigned", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(kind, "subrangeUnSigned", StringComparison.OrdinalIgnoreCase))
+                return "SUBRANGE";
+            if (string.Equals(kind, "pointer", StringComparison.OrdinalIgnoreCase))
+                return "POINTER";
+
+            // Elementary types are serialized as element names (BOOL, INT, REAL, ...).
+            return kind;
         }
 
         private static string ReadInitialValue(XElement variable)
