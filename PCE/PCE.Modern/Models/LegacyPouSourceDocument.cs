@@ -454,28 +454,36 @@ namespace DXS.PCE.Modern.Models
                 ?? throw new InvalidDataException("The legacy decompressor returned no byte payload.");
         }
 
+        private static string DecodeBytes(byte[] bytes, Encoding encoding)
+        {
+            var offset = 0;
+            var preamble = encoding.GetPreamble();
+            if (preamble.Length > 0 && bytes.Length >= preamble.Length)
+            {
+                var matches = true;
+                for (var i = 0; i < preamble.Length; i++)
+                {
+                    if (bytes[i] != preamble[i]) { matches = false; break; }
+                }
+                if (matches) offset = preamble.Length;
+            }
+            return encoding.GetString(bytes, offset, bytes.Length - offset);
+        }
+
         private static string ReadDeclaredEncoding(byte[] payload, Encoding encoding)
         {
-            using (var stream = new MemoryStream(payload, writable: false))
-            using (var reader = new StreamReader(stream, encoding, detectEncodingFromByteOrderMarks: true))
-            {
-                var buffer = new char[512];
-                var count = reader.Read(buffer, 0, buffer.Length);
-                var prefix = new string(buffer, 0, count);
-                var match = System.Text.RegularExpressions.Regex.Match(prefix,
-                    "<\\?xml[^>]*encoding=[\"'](?<encoding>[^\"']+)[\"']",
-                    System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-                return match.Success ? match.Groups["encoding"].Value : string.Empty;
-            }
+            var decoded = DecodeBytes(payload, encoding);
+            var prefix = decoded.Substring(0, Math.Min(decoded.Length, 512));
+            var match = System.Text.RegularExpressions.Regex.Match(prefix,
+                "<\\?xml[^>]*encoding=[\"'](?<encoding>[^\"']+)[\"']",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            return match.Success ? match.Groups["encoding"].Value : string.Empty;
         }
 
         private void RestoreDeclaredEncoding(string path)
         {
             if (string.IsNullOrWhiteSpace(sourceDeclarationEncoding)) return;
-            string text;
-            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
-            using (var reader = new StreamReader(stream, sourceEncoding, detectEncodingFromByteOrderMarks: true))
-                text = reader.ReadToEnd();
+            var text = DecodeBytes(File.ReadAllBytes(path), sourceEncoding);
 
             var match = System.Text.RegularExpressions.Regex.Match(text,
                 @"<\?xml[^>]*encoding=([""'])(?<encoding>[^""']+)\1",
@@ -492,8 +500,7 @@ namespace DXS.PCE.Modern.Models
         private static XDocument ParseXml(byte[] payload, XmlReaderSettings settings)
         {
             var encoding = DetectSourceEncoding(payload);
-            using (var stream = new MemoryStream(payload, writable: false))
-            using (var textReader = new StreamReader(stream, encoding, detectEncodingFromByteOrderMarks: true))
+            using (var textReader = new StringReader(DecodeBytes(payload, encoding)))
             using (var reader = XmlReader.Create(textReader, settings))
                 return XDocument.Load(reader, LoadOptions.PreserveWhitespace);
         }
