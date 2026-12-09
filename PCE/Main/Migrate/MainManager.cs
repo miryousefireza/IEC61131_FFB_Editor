@@ -324,7 +324,6 @@ namespace DXS.PCE.Main.Migrate
             get { return instance; }
         }
 
-        internal ParentBarItem windowParentBarItem { get; set; }
 
         public static MainManager Instance
         {
