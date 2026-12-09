@@ -33,3 +33,20 @@ jobs:
 
       - name: Build
         run: dotnet build "PCE/PCE.Modern.sln" --configuration Release --no-restore
+
+      - name: Package exact source revision
+        if: always()
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "IEC61131_FFB_Editor-${{ github.sha }}.zip"
+          git archive --format=zip --output="$archive" HEAD
+          Write-Host "Created source snapshot: $archive"
+
+      - name: Upload source snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: IEC61131_FFB_Editor-source-${{ github.sha }}
+          path: ${{ runner.temp }}/IEC61131_FFB_Editor-${{ github.sha }}.zip
+          if-no-files-found: warn
+          retention-days: 30
