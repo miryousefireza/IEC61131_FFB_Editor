@@ -569,11 +569,6 @@ namespace DXS.PCE.Main.Migrate
         public static ParentBarItem pbiDebug { get; set; }
         public static ParentBarItem pbiBuild { get; set; }
         public static ParentBarItem pbiView { get; set; }
-        public static Bar BarBuild { get; set; }
-        public static Bar BarFile { get; set; }
-        public static Bar BarEdit { get; set; }
-        public static Bar BarHelp { get; set; }
-        public static Bar BarMainMenu { get; set; }
 
         #endregion
 
