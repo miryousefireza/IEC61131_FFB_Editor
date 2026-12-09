@@ -125,6 +125,8 @@ namespace DXS.PCE.Main.Migrate
         void WaitCursor();
         void DefaultCursor();
         Cursor GetLastCursor();
+        bool IsMainWindowInvokeRequired();
+        IAsyncResult BeginInvokeOnMainWindow(Delegate method, params object[] args);
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
         void DisableDocking(Control control);
@@ -4083,14 +4085,14 @@ namespace DXS.PCE.Main.Migrate
 
         public static void ShowControl(Control control, bool controlVisibility=true)
         {
-            MainPage.BeginInvoke( new ShowControlDelegateShowControlNoInvoke(ShowControlNoInvoke),new object[] {control,controlVisibility});
+            WindowLayoutHost.BeginInvokeOnMainWindow( new ShowControlDelegateShowControlNoInvoke(ShowControlNoInvoke),new object[] {control,controlVisibility});
         }
         public static void SetControlVisibility(Control control, bool controlVisibility )
         {
             MainManager.WriteInfo("SetControlVisibility");
             try
             {
-                MainPage.BeginInvoke(new ShowControlDelegateShowControlNoInvoke(ShowControlNoInvoke), new object[] { control, controlVisibility });
+                WindowLayoutHost.BeginInvokeOnMainWindow(new ShowControlDelegateShowControlNoInvoke(ShowControlNoInvoke), new object[] { control, controlVisibility });
             }
             catch (Exception e)
             {
@@ -4429,8 +4431,8 @@ public static void DoCommandLineRun(string []args)
 
         private static void DoCommandLineRunByThread(string argParam)
         {
-            if (MainPage.InvokeRequired)
-                MainPage.BeginInvoke(new CommandLineDelegate(DoCommandLineRunNoInvoke), argParam);
+            if (WindowLayoutHost.IsMainWindowInvokeRequired())
+                WindowLayoutHost.BeginInvokeOnMainWindow(new CommandLineDelegate(DoCommandLineRunNoInvoke), argParam);
             else
                 DoCommandLineRunNoInvoke(argParam);
         }
@@ -4443,24 +4445,24 @@ public static void DoCommandLineRun(string []args)
                 if (!string.IsNullOrEmpty(projectPath))
                 {
                     Loading = true;
-                    if (MainPage.InvokeRequired)
-                        MainPage.BeginInvoke(new OpenProjectForCommandLine(OpenProjectForMonitoring), projectPath);
+                    if (WindowLayoutHost.IsMainWindowInvokeRequired())
+                        WindowLayoutHost.BeginInvokeOnMainWindow(new OpenProjectForCommandLine(OpenProjectForMonitoring), projectPath);
                     else
                         OpenProjectForMonitoring(projectPath);
                 }
             }
             else if (string.Equals(args1 , "-CloseProject" ,StringComparison.InvariantCultureIgnoreCase)|| args1 == "")
             {
-                if (MainPage.InvokeRequired)
-                    MainPage.BeginInvoke(new CloseProjectForCommandLine(CloseProject));
+                if (WindowLayoutHost.IsMainWindowInvokeRequired())
+                    WindowLayoutHost.BeginInvokeOnMainWindow(new CloseProjectForCommandLine(CloseProject));
                 else
                     CloseProject();
             }
            
             else if (string.Equals(args1, "-Rebuild",StringComparison.InvariantCultureIgnoreCase)  || args1 == "")
             {
-                if (MainPage.InvokeRequired)
-                    MainPage.BeginInvoke(new RebuildForCommandLine(Instance.RebuildProject));
+                if (WindowLayoutHost.IsMainWindowInvokeRequired())
+                    WindowLayoutHost.BeginInvokeOnMainWindow(new RebuildForCommandLine(Instance.RebuildProject));
                 else
                     MainManager.Instance.RebuildProject();
             }
@@ -4468,24 +4470,24 @@ public static void DoCommandLineRun(string []args)
                         
             else if (string.Equals(args1, "-OpenPage",StringComparison.InvariantCultureIgnoreCase)  || args1 == "")
             {
-                if (MainPage.InvokeRequired)
-                    MainPage.BeginInvoke(new OpenForCommandLine(OpenPageEditor), args2);
+                if (WindowLayoutHost.IsMainWindowInvokeRequired())
+                    WindowLayoutHost.BeginInvokeOnMainWindow(new OpenForCommandLine(OpenPageEditor), args2);
                 else
                     OpenPageEditor(args2);
             }
 
             else if (string.Equals(args1, "-ExpandTreeNode" ,StringComparison.InvariantCultureIgnoreCase) || args1 == "")
             {
-                if (MainPage.InvokeRequired)
-                    MainPage.BeginInvoke(new OpenForCommandLine(ExpandTreeNode), args2);
+                if (WindowLayoutHost.IsMainWindowInvokeRequired())
+                    WindowLayoutHost.BeginInvokeOnMainWindow(new OpenForCommandLine(ExpandTreeNode), args2);
                 else
                     ExpandTreeNode(args2);
             }
 
             else if (string.Equals(args1, "-ClearOutput", StringComparison.InvariantCultureIgnoreCase) || args1 == "")
             {
-                if (MainPage.InvokeRequired)
-                    MainPage.BeginInvoke(new ClearOutputPanel(MainOutputManager.Instance.ClearOutputPanel));
+                if (WindowLayoutHost.IsMainWindowInvokeRequired())
+                    WindowLayoutHost.BeginInvokeOnMainWindow(new ClearOutputPanel(MainOutputManager.Instance.ClearOutputPanel));
                 else
                     MainOutputManager.Instance.ClearOutputPanel();
             }
