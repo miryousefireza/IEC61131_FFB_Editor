@@ -24,6 +24,10 @@ jobs:
       - name: Show toolchain
         run: dotnet --info
 
+      - name: Guard vendor-neutral modernization layer
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-NoSyncfusionInModern.ps1
+
       - name: Restore
         run: dotnet restore "PCE/PCE.Modern.sln"
 
