@@ -13,6 +13,7 @@ using DXS.PCE.FFB.FBD;
 using DXS.PCE.FFB.FBD.Control;
 using DXS.PCE.FFB.SFC;
 using DXS.PCE.FFB.ST_IL;
+using DXS.PCE.FFB.ST_IL.Blocks;
 using DXS.PCE.Interfaces;
 using DXS.PCE.Main;
 using DXS.PCE.Main.Property;
@@ -34,6 +35,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
     public sealed class NativeTextualEditorAdapter : UserControl, ITextualEditor, IPrintable, ITextualCompletionContext
     {
         private BodyTextual body;
+        private FBlock generatedBlock;
         private readonly CodeEditorView surface;
         private readonly AutoComplete autoComplete;
         private readonly List<ContextChoiceItem> completionBuffer = new List<ContextChoiceItem>();
@@ -54,6 +56,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             this.body = body ?? throw new ArgumentNullException(nameof(body));
             this.variableManager = variableManager ?? (body.PouBase != null ? body.PouBase.VariableManager : null);
             if (this.variableManager != null) body.VariableManager = this.variableManager;
+            generatedBlock = CreateGeneratedBlock(body, this.variableManager);
 
             surface = new CodeEditorView { Dock = DockStyle.Fill };
             autoComplete = new AutoComplete(this);
@@ -117,6 +120,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
                 body = textualBody;
                 VariableManager = textualBody.VariableManager ??
                     (textualBody.PouBase != null ? textualBody.PouBase.VariableManager : null);
+                generatedBlock = CreateGeneratedBlock(body, variableManager);
                 RefreshEditorText();
             }
         }
@@ -313,7 +317,32 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             surface.SetDebugState(null, inactiveLines);
         }
 
-        public void updateBody() { SyncBodyFromSurface(); }
+        public void updateBody()
+        {
+            if (!(body is BodyST))
+            {
+                SyncBodyFromSurface();
+                return;
+            }
+
+            if (generatedBlock == null)
+                generatedBlock = CreateGeneratedBlock(body, variableManager);
+            if (generatedBlock == null) return;
+
+            // Match the legacy CodeEditor: regenerate the function header and input
+            // declarations from the current VariableManager, then replace editor text.
+            generatedBlock.updateVars();
+            surface.SourceText = generatedBlock.getBody();
+        }
+
+        private static FBlock CreateGeneratedBlock(BodyTextual textualBody, VariableManager manager)
+        {
+            var stBody = textualBody as BodyST;
+            if (stBody == null) return null;
+            var effectiveManager = manager ?? textualBody.VariableManager;
+            if (effectiveManager == null) return null;
+            return new FBlock(stBody.getPouName(), effectiveManager);
+        }
         public void NavigateToPosition(int lineNumber, int columnNumber)
         {
             surface.NavigateToPosition(lineNumber, columnNumber);
