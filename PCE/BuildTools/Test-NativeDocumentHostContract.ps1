@@ -83,6 +83,7 @@ Assert-Pattern (Get-Content -LiteralPath (Join-Path $PSScriptRoot "..\Main\Docki
 Assert-Pattern $testProject 'NativeDocumentHost\.cs' "The native document host source must be linked into the Windows Forms regression harness."
 foreach ($testName in @(
     'TestNativeDocumentHostEmbedsOriginalForm',
+    'TestNativeDocumentHostTheme',
     'TestNativeDocumentHostCloseCancellation',
     'TestNativeDocumentHostRemovalPaths',
     'TestNativeDocumentHostNestedGroups',
@@ -107,11 +108,11 @@ foreach ($testName in @(
 }
 
 $registeredRunCount = [regex]::Matches($tests, '(?m)^\s*Run\(').Count
-if ($registeredRunCount -ne 86) {
-    throw "The Modern regression runner has $registeredRunCount registered tests; expected 86."
+if ($registeredRunCount -ne 87) {
+    throw "The Modern regression runner has $registeredRunCount registered tests; expected 87."
 }
-Assert-Pattern $tests 'return\s+passed\s*==\s*86\s*\?\s*0\s*:\s*1' "The Modern regression runner must fail unless all 86 registered tests pass."
-Assert-Pattern $tests 'Modern editor and POU tests passed:[\s\S]*?passed\s*\+\s*"/86"' "The Modern regression runner summary must report the same 86-test total."
+Assert-Pattern $tests 'return\s+passed\s*==\s*87\s*\?\s*0\s*:\s*1' "The Modern regression runner must fail unless all 87 registered tests pass."
+Assert-Pattern $tests 'Modern editor and POU tests passed:[\s\S]*?passed\s*\+\s*"/87"' "The Modern regression runner summary must report the same 87-test total."
 
 
 # Keep the first implementation isolated until the lifecycle tests run on Windows.
@@ -129,8 +130,11 @@ Assert-Pattern $desktopManager 'private\s+static\s+void\s+ShowEditor\(Page\s+edi
 Assert-Pattern $desktopManager 'private\s+static\s+void\s+ShowEditor\(Page\s+editorPage,\s*Form\s+mainPage\)[\s\S]*?editorPage\.Show\(\);\s*editorPage\.Activate\(\);' "Newly opened legacy Pages must still be shown and activated while the native host remains isolated."
 Assert-Pattern $desktopManager 'public\s+void\s+PageClosing\(object\s+sender,\s*CancelEventArgs\s+e\)[\s\S]*?CheckIsSaved\(\)[\s\S]*?e\.Cancel\s*=\s*true' "The legacy dependent-change close guard and its cancellation path must remain present during the MDI migration."
 Assert-Pattern $mainForm 'private\s+NativeDocumentHost\s+nativeDocumentHost\s*;' "MainFormNew may declare the inactive native-host bridge before production migration."
-if ($mainForm -match 'new\s+NativeDocumentHost\s*\(' -or $mainForm -match 'nativeDocumentHost\s*=\s*(?!\s*null\b)') {
-    throw "NativeDocumentHost must not be instantiated or assigned to a live instance in MainFormNew before its Windows lifecycle tests pass."
+$nativeHostSetter = Get-SourceSection -Source $mainForm -StartMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -EndMarker "void IMdiWindowLayoutHost.SubscribeMdiChildActivate" -SectionName "MainFormNew controlled native-host injection seam"
+$mainFormWithoutSetter = $mainForm.Replace($nativeHostSetter, "")
+Assert-Pattern $nativeHostSetter 'nativeDocumentHost\s*=\s*host' "The only live-host assignment must remain inside the controlled injection seam."
+if ($mainFormWithoutSetter -match 'new\s+NativeDocumentHost\s*\(' -or $mainFormWithoutSetter -match 'nativeDocumentHost\s*=\s*(?!\s*null\b)') {
+    throw "NativeDocumentHost must not be instantiated or assigned outside the controlled injection seam before its Windows lifecycle tests pass."
 }
 
 # MainFormNew must keep the legacy MDI manager as the fallback while exposing the
