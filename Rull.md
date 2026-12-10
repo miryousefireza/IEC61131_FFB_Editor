@@ -1385,3 +1385,8 @@ Commitهای این بخش:
 
 - سورس بازنشسته‌ی `PCE/FFB/ST_IL/Editor/CodeEditor.cs` پس از حذف از Compile و حذف Referenceهای Edit.Windows پاک شد؛ NativeTextualEditorAdapter مسیر فعال ST/IL است.
 - گارد اکنون نبود فایل و نبود ارجاع باقی‌مانده را بررسی می‌کند. امکان استفاده‌ی reflection توسط افزونه‌های خارجی از این اسکن قابل اثبات نیست.
+
+
+## ثبت Increment 112 — حذف استثنای CodeEditor از گارد Syncfusion
+
+- استثنای سورس تاریخی CodeEditor از گارد مرز Syncfusion حذف شد؛ دیگر هیچ سورس CodeEditor در PCE نگهداری نمی‌شود.
