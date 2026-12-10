@@ -701,3 +701,15 @@ The change preserves the accepted-close path and its existing save/discard decis
 - The direct-close policy remains unchanged: this path still does not introduce normal document save/discard prompts, because it is used for temporary pages and editor-count eviction.
 
 Windows runtime validation is still required, especially for temporary pages and eviction.
+
+
+## Increment 66 — Guard native-shell close preflight and cancellation
+
+A focused audit of the standalone native WinForms shell confirmed that `CloseAllDocumentTabs` first snapshots and prompts for every editable document, and only then removes tabs. A Cancel therefore does not leave the workspace half-closed. Single-tab close and application exit also consult the dirty-document decision before removal/exit.
+
+- Added source-level assertions for the bulk-close preflight-before-removal order.
+- Added checks that single-tab close confirms before removing its tab.
+- Added checks that application exit sets `e.Cancel` when a document rejects closing and saves layout only after preflight succeeds.
+- Wired this into the existing Modern workflow step that already runs `Test-NoSyncfusionInModern.ps1`.
+
+This guards the current standalone native shell. It does not imply that the shell has replaced the legacy Syncfusion MDI host; production host integration and legacy editor/model parity remain outstanding.
