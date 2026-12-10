@@ -10,17 +10,19 @@ namespace DXS.PCE.Main.Docking
 
     public sealed class DocumentGroupSnapshot
     {
-        internal DocumentGroupSnapshot(string id, IList<object> documents, object activeDocument, DocumentGroupSplitOrientation? parentSplitOrientation)
+        internal DocumentGroupSnapshot(string id, IList<object> documents, object activeDocument, DocumentGroupSplitOrientation? parentSplitOrientation, double? parentSplitRatio)
         {
             Id = id;
             Documents = new ReadOnlyCollection<object>(documents);
             ActiveDocument = activeDocument;
             ParentSplitOrientation = parentSplitOrientation;
+            ParentSplitRatio = parentSplitRatio;
         }
         public string Id { get; private set; }
         public IList<object> Documents { get; private set; }
         public object ActiveDocument { get; private set; }
         public DocumentGroupSplitOrientation? ParentSplitOrientation { get; private set; }
+        public double? ParentSplitRatio { get; private set; }
     }
 
     // A pure layout model: it owns document identity and split topology, never Form parenting.
@@ -38,16 +40,18 @@ namespace DXS.PCE.Main.Docking
         {
             internal readonly GroupNode Group;
             internal readonly DocumentGroupSplitOrientation? ParentOrientation;
-            internal GroupInfo(GroupNode group, DocumentGroupSplitOrientation? orientation)
-            { Group = group; ParentOrientation = orientation; }
+            internal readonly double? ParentRatio;
+            internal GroupInfo(GroupNode group, DocumentGroupSplitOrientation? orientation, double? ratio)
+            { Group = group; ParentOrientation = orientation; ParentRatio = ratio; }
         }
         private sealed class SplitNode : Node
         {
             internal readonly DocumentGroupSplitOrientation Orientation;
+            internal readonly double Ratio;
             internal Node First;
             internal Node Second;
-            internal SplitNode(DocumentGroupSplitOrientation orientation, Node first, Node second)
-            { Orientation = orientation; First = first; Second = second; }
+            internal SplitNode(DocumentGroupSplitOrientation orientation, double ratio, Node first, Node second)
+            { Orientation = orientation; Ratio = ratio; First = first; Second = second; }
         }
         private sealed class ReferenceComparer : IEqualityComparer<object>
         {
@@ -80,26 +84,28 @@ namespace DXS.PCE.Main.Docking
         public IList<DocumentGroupSnapshot> GetGroups()
         {
             var result = new List<DocumentGroupSnapshot>();
-            foreach (var item in Flatten(root, null))
+            foreach (var item in Flatten(root, null, null))
             {
                 var group = item.Group;
                 result.Add(new DocumentGroupSnapshot(group.Id, new List<object>(group.Documents),
-                    group.ActiveDocument, item.ParentOrientation));
+                    group.ActiveDocument, item.ParentOrientation, item.ParentRatio));
             }
             return new ReadOnlyCollection<DocumentGroupSnapshot>(result);
         }
 
-        public string CreateSplitGroup(string targetGroupId, DocumentGroupSplitOrientation orientation, bool insertAfter)
+        public string CreateSplitGroup(string targetGroupId, DocumentGroupSplitOrientation orientation, bool insertAfter, double splitRatio = 0.5)
         {
             if (!Enum.IsDefined(typeof(DocumentGroupSplitOrientation), orientation))
                 throw new ArgumentOutOfRangeException("orientation");
+            if (double.IsNaN(splitRatio) || double.IsInfinity(splitRatio) || splitRatio <= 0.0 || splitRatio >= 1.0)
+                throw new ArgumentOutOfRangeException("splitRatio", "The split ratio must be greater than zero and less than one.");
             GroupNode target;
             if (string.IsNullOrEmpty(targetGroupId) || !groups.TryGetValue(targetGroupId, out target))
                 throw new ArgumentException("The target group does not exist.", "targetGroupId");
             var created = new GroupNode(NewId());
             var split = insertAfter
-                ? new SplitNode(orientation, target, created)
-                : new SplitNode(orientation, created, target);
+                ? new SplitNode(orientation, splitRatio, target, created)
+                : new SplitNode(orientation, splitRatio, created, target);
             root = Replace(root, target, split);
             groups.Add(created.Id, created);
             OnMembershipChanged();
@@ -177,7 +183,7 @@ namespace DXS.PCE.Main.Docking
             groups.Remove(group.Id);
             if (wasActiveGroup)
             {
-                activeGroupId = Flatten(root, null).First().Group.Id;
+                activeGroupId = Flatten(root, null, null).First().Group.Id;
                 var groupHandler = ActiveGroupChanged;
                 if (groupHandler != null) groupHandler(this, EventArgs.Empty);
                 if (!ReferenceEquals(previousActiveDocument, ActiveDocument)) RaiseActiveDocumentChanged();
@@ -215,13 +221,13 @@ namespace DXS.PCE.Main.Docking
             if (handler != null) handler(this, EventArgs.Empty);
         }
         private static string NewId() { return Guid.NewGuid().ToString("N"); }
-        private static IEnumerable<GroupInfo> Flatten(Node node, DocumentGroupSplitOrientation? parentOrientation)
+        private static IEnumerable<GroupInfo> Flatten(Node node, DocumentGroupSplitOrientation? parentOrientation, double? parentRatio)
         {
             var group = node as GroupNode;
-            if (group != null) { yield return new GroupInfo(group, parentOrientation); yield break; }
+            if (group != null) { yield return new GroupInfo(group, parentOrientation, parentRatio); yield break; }
             var split = (SplitNode)node;
-            foreach (var item in Flatten(split.First, split.Orientation)) yield return item;
-            foreach (var item in Flatten(split.Second, split.Orientation)) yield return item;
+            foreach (var item in Flatten(split.First, split.Orientation, split.Ratio)) yield return item;
+            foreach (var item in Flatten(split.Second, split.Orientation, split.Ratio)) yield return item;
         }
         private static Node Replace(Node current, GroupNode target, Node replacement)
         {
