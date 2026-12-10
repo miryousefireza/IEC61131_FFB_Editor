@@ -891,3 +891,11 @@ Commitهای این بخش:
 - Test-NativeDocumentHostContract.ps1 اکنون وجود APIهای جدید و آزمون facade را نیز کنترل می‌کند. این گام هنوز میزبان را به MainFormNew متصل نمی‌کند.
 
 **اعتبارسنجی:** بررسی source و ثبت آزمون/Guard انجام شده است؛ اجرای ۷۵ تست، PowerShell Guard و Build ویندوزی هنوز از CI تأیید نشده است. مرحلهٔ ۱ باز می‌ماند.
+
+
+## ممیزی منبعی نوار ابزار بومی
+
+- ۲۳ فرمان عملیاتی نوار ابزار با Designer مقایسه شد؛ متن هر فرمان و نام handler آن با NativeMainMenuCommandCatalog تطبیق دارد و هیچ اختلافی یافت نشد.
+- ImageList و ImageIndex همهٔ آیتم‌ها با Designer مقایسه شد؛ گروه‌بندی مشترک تصویر Open و Local Project نیز بررسی شد و نگاشت‌ها مطابق‌اند.
+- این بررسی فقط مقایسهٔ source است و جای اجرای WinForms یا مشاهدهٔ واقعی UI را نمی‌گیرد.
+- Workflowهای Commit مربوط به اتصال ToolStripPanel و facade میزبان اسناد در زمان این ثبت هنوز queued هستند؛ Build و اجرای ۷۵ تست تأییدشده نیست.
