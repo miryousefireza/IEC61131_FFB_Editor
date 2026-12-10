@@ -97,6 +97,11 @@ The native tool-pane migration is now separated from the document-tab implementa
 - `TabControlAdded`, `TabControlRemoved`, `BeforeDropDownPopup`, and `ContextMenuItem.BeforePopup`
 - `TabStyle`, `CloseOnMiddleButtonClick`, `CloseButtonVisible`, and `DropDownButtonVisible`
 
+### Correct MDI child enumeration
+- The Syncfusion API reference explicitly warns that attaching `TabbedMDIManager` inserts internal MDI child windows into the MDI client and that application code must use `TabbedMDIManager.MdiChildren`, not the parent Form's `MdiChildren`.
+- Updated cursor propagation, MDI child enumeration, exact-child closing, and main-form shutdown to use the manager-owned child collection.
+- This prevents application-wide operations from accidentally touching internal tab-host windows created by Syncfusion. It is an interim compatibility fix; it does not remove the manager.
+
 ### Exact MDI child selection
 - The legacy adapter no longer searches every tab group by comparing tab captions to a child Form's caption.
 - It now validates that the Form is a live child of the current MDI parent and activates that exact Form instance. This avoids selecting the wrong document when two open documents have the same title or differ only by the unsaved marker.
