@@ -1870,6 +1870,7 @@ namespace DXS.PCE.Main.Migrate
 
         private static void LoadPouUsingThread()
         {
+            bool projectModelLoadCompleted = false;
             WritePlanInfo("Start of LoadPouUsingThread()", null, "Memory");
             //var startTime = DateTime.Now;
             DoActiveMenu(false);
@@ -1883,6 +1884,7 @@ namespace DXS.PCE.Main.Migrate
                     return;
                 }
                 CurrentProject.LoadUnloadedPous();
+                projectModelLoadCompleted = true;
 
                 //CurrentProject.CompLoadPous();
                
@@ -1968,7 +1970,7 @@ namespace DXS.PCE.Main.Migrate
                 MainManager.OnStatusChagedInteractive();
                 DoActiveMenu(true);
                 NewThread = false;
-                if (!ShouldCancelLoad && CurrentProject != null && WindowLayoutHost != null)
+                if (projectModelLoadCompleted && !ShouldCancelLoad && CurrentProject != null && WindowLayoutHost != null)
                 {
                     WindowLayoutHost.BeginInvokeOnMainWindow(
                         new Action(DesktopManager.Instance.RestorePendingDocumentPages));
