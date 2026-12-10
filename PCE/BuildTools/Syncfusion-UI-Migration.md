@@ -226,3 +226,9 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - The same existing document Form instances are closed; no document is recreated, and editor/project/compiler logic is untouched.
 - This is a lifecycle robustness change only. It does not replace `TabbedMDIManager` or change tab-group behavior.
 - Build and runtime verification remain pending, including shutdown with multiple open documents and documents spread across tab groups.
+## Increment 11 — Preserve MDI child close cancellation
+
+- `IMdiWindowLayoutHost.CloseMdiChild` now relies on the WinForms `Form.Close()` lifecycle and no longer calls `Dispose()` immediately afterward.
+- This preserves the ability of a document's `FormClosing` handler to cancel closing (for example, when the editor has unsaved changes).
+- The method retains its existing `bool` behavior: `true` means the requested child was found and the close request was issued; `false` means it was not an MDI child.
+- Build and runtime verification remain pending, especially close-cancel behavior for dirty editor documents.
