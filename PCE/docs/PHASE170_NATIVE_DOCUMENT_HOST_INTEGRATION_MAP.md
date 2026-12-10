@@ -185,7 +185,7 @@ The native MDI source guard also had a script defect: it read DesktopManager and
 
 ## File-backed document-group persistence
 
-A versioned XML store now writes the recursive split tree, split orientation/ratio, group IDs, per-group document order, stable BodyContainer keys and each group's active document to `PCEDocumentLayout.native.xml` beside the current project file, using `<ProjectName>.document-layout.native.xml` derived from `CurrentProject.FileName`. Layout files are project-scoped.
+A versioned XML store now writes the recursive split tree, split orientation/ratio, group IDs, per-group document order, stable BodyContainer keys and each group's active document to `<ProjectName>.document-layout.native.xml` beside the current project file, derived from `CurrentProject.FileName`. Layout files are project-scoped.
 
 - XML loading prohibits DTDs and disables external resolution.
 - Saving uses a temporary file followed by atomic replacement.
