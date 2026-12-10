@@ -480,3 +480,16 @@ Native-host acceptance criteria:
 4. Toolbar Undo/Redo must be tested with two documents containing independent undo histories, proving each action affects only the intended editor and refreshes the matching property context.
 
 No production code was changed. The native-tab prototype still does not exercise the global Undo/Redo focus target; this remains a required integration test before migration.
+
+
+## Increment 36 — Prototype a native tab strip while retaining MDI documents
+
+The active-document audit exposed a lower-risk alternative to embedding each editor Form inside a `TabPage`: keep editor Forms as real MDI children and use a native `TabControl` only as the document selector.
+
+- Added a WinForms prototype test with two MDI document forms and two native tab headers.
+- Selecting a tab activates the corresponding existing MDI child via `Form.Activate()`.
+- The test asserts that `MainForm.ActiveMdiChild` tracks the selected document, the MDI child activation event is raised, and neither document is detached or disposed during switching.
+- This approach may preserve the legacy active-document and close lifecycle more naturally than the earlier form-reparenting prototype. It avoids making the native `TabPage` the parent of the editor Form.
+- The Modern harness now contains 30 checks. CI execution is pending; this is a prototype, not yet a production implementation.
+
+Architecture decision still required: evaluate whether a native tab strip can be integrated with the existing MDI client area without disturbing docking/layout, and how to represent horizontal/vertical tab groups. If validated, prefer retaining MDI ownership and activating documents over detaching/reparenting every editor Form.
