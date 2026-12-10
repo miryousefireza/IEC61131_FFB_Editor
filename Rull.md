@@ -820,7 +820,7 @@ Commitهای این بخش:
 ## ثبت مرحلهٔ ۱ — کاتالوگ و Builder مستقل برای هفت نوار ابزار
 
 **تاریخ ثبت:** 2026-12-10
-**Commit:** در انتظار ثبت Git
+**Commit:** 68289cec4602749ee84425674ebf431071bd860d
 
 - ممیزی مجدد Designer تأیید کرد هفت نوار ابزار Syncfusion وجود دارد: Zoom، File، Build، Edit، ViewToolBox، Help و Select؛ ترتیب و شناسهٔ آیتم‌ها از MainFormNew.Designer.cs استخراج شد.
 - کاتالوگ مستقل NativeToolbarCommandCatalog با ترتیب دقیق آیتم‌های هر هفت نوار اضافه شد.
