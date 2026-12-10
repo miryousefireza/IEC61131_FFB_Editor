@@ -994,3 +994,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 ## Increment 108 — تکمیل helper گارد میزبان بومی
 
 - تابع `Get-SourceSection` که گارد برای بررسی seam تزریق کنترل‌شده‌ی میزبان استفاده می‌کند، به خود اسکریپت اضافه شد؛ اجرای مستقل گارد دیگر به helper اسکریپت دیگری وابسته نیست.
+
+
+## Increment 109 — انتقال وضعیت فرمان‌ها به منوی بومی
+
+- callbackهای وضعیت فرمان‌های File/Edit/Build/Tools دیگر propertyهای BarItem قدیمی را تغییر نمی‌دهند؛ مستقیماً وضعیت MenuStrip و ToolStrip بومی را از طریق `SetNativeCommandEnabled/Visible` به‌روز می‌کنند.
+- مقدار اولیه‌ی Export/Import نیز فقط روی فرمان بومی تنظیم می‌شود.
+- گارد Designer به‌جای وابستگی به BarItemهای Syncfusion، مسیر به‌روزرسانی native command را الزام می‌کند.
+- `pbiIOPinsView` و زیرساخت MDI/XPMenus عمداً باقی مانده‌اند؛ بنابراین Referenceهای Syncfusion هنوز قابل حذف نیستند.
