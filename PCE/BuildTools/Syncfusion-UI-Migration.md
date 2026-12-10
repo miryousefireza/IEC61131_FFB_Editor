@@ -453,3 +453,11 @@ Required design before production integration:
 Regression coverage required before replacing the legacy shell: select between two pages and assert that `MainManager.ActiveMdiChild` tracks the exact page; verify Undo/Redo and representative editor commands target that page; verify menu and tool-pane context switch once; close the active page and verify the next page becomes active; close the final page and verify all document-scoped context is cleared.
 
 No production code was changed in this increment. The active-document bridge is still an implementation blocker, not a completed migration feature.
+
+
+## Increment 34 — Prove native tab selection is separate from MDI activation
+
+- Added a WinForms regression check that detaches a live MDI child, hosts that same form in a native `TabPage`, and selects the tab.
+- The test asserts that the native tab is selected while the MDI parent's `ActiveMdiChild` remains null and no `MdiChildActivate` event is raised by the native tab selection.
+- The Modern harness now contains 29 checks. This test is intentionally a boundary test: it confirms why a native host needs an explicit active-document bridge; it does not pretend that the bridge has already been implemented.
+- Production `MainFormNew` and `MainManager` remain unchanged. CI execution is pending.
