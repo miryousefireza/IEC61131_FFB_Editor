@@ -713,3 +713,15 @@ A focused audit of the standalone native WinForms shell confirmed that `CloseAll
 - Wired this into the existing Modern workflow step that already runs `Test-NoSyncfusionInModern.ps1`.
 
 This guards the current standalone native shell. It does not imply that the shell has replaced the legacy Syncfusion MDI host; production host integration and legacy editor/model parity remain outstanding.
+
+
+## Increment 67 — Reconfirm the remaining Syncfusion removal boundary
+
+A review of `Test-LegacySyncfusionBoundary.ps1` and the Modern project confirms that the current state is a controlled boundary, not a completed repository-wide removal:
+
+- The Modern host, Modern tests, completion contracts, and shared layer are guarded against compile-time Syncfusion references.
+- The legacy allowlist still contains active/known consumers in `CodeEditor.cs`, `MainFormNew.Designer.cs`, `MainFormNew.cs`, `MainManager.cs`, and the legacy project/config/license/package metadata.
+- Syncfusion vendor files remain under `PCE_DLL`; these binaries and XML documentation are not yet removed.
+- The standalone native shell still has an explicit “compiler migration pending” state and does not yet replace the legacy engineering object model, FBD/Ladder/SFC editors, or the legacy MDI document host.
+
+The safe next major migration is to replace the remaining legacy UI consumers behind stable contracts, then remove the legacy project references/configuration and finally delete unused vendor binaries. Removing the allowlist or DLLs before those consumers are replaced would break the legacy build.
