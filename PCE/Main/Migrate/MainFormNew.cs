@@ -63,9 +63,10 @@ namespace DXS.PCE.Main.Migrate
             pastCursor = null;
             Cursor = restoreCursor;
 
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in ((IMdiWindowLayoutHost)this).GetMdiChildren())
             {
-                mdiChild.Cursor = restoreCursor;
+                if (mdiChild != null && !mdiChild.IsDisposed)
+                    mdiChild.Cursor = restoreCursor;
             }
         }
 
@@ -75,9 +76,10 @@ namespace DXS.PCE.Main.Migrate
                 pastCursor = Cursor;
 
             Cursor = Cursors.WaitCursor;
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in ((IMdiWindowLayoutHost)this).GetMdiChildren())
             {
-                mdiChild.Cursor = Cursors.WaitCursor;
+                if (mdiChild != null && !mdiChild.IsDisposed)
+                    mdiChild.Cursor = Cursors.WaitCursor;
             }
         }
 
@@ -86,9 +88,10 @@ namespace DXS.PCE.Main.Migrate
             pastCursor = null;
             Cursor = Cursors.Default;
 
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in ((IMdiWindowLayoutHost)this).GetMdiChildren())
             {
-                mdiChild.Cursor = Cursors.Default;
+                if (mdiChild != null && !mdiChild.IsDisposed)
+                    mdiChild.Cursor = Cursors.Default;
             }
         }
 
@@ -311,6 +314,8 @@ namespace DXS.PCE.Main.Migrate
         void IDockPanelLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
         {
             nativeDockPanelHost.SetDockingOffice2007Theme(theme);
+            if (nativeDocumentHost != null)
+                nativeDocumentHost.SetDockingOffice2007Theme(theme);
         }
 
         void IMdiWindowLayoutHost.SelectMdiChildMenuItem(Form activeChild)
