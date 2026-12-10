@@ -63,11 +63,70 @@ namespace DXS.PCE.Modern.Tests
             Run("Invalid document layout restore leaves the existing model untouched", TestDocumentLayoutRestoreIsAtomic, ref passed);
             Run("Document layout capture rejects missing and duplicate persistence keys", TestDocumentLayoutCaptureValidatesKeys, ref passed);
             Run("Document layout restore publishes group, document, and membership events", TestDocumentLayoutRestoreEvents, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/47");
-            return passed == 47 ? 0 : 1;
+            Run("Document layout can restore groups before Pages are opened", TestDocumentLayoutDelayedRestore, ref passed);
+            Run("Delayed document restore honors saved active document when Pages open out of order", TestDocumentLayoutDelayedRestoreActiveDocument, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/49");
+            return passed == 49 ? 0 : 1;
         }
 
 
+
+        private static void TestDocumentLayoutDelayedRestore()
+        {
+            var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var root = source.ActiveGroupId;
+            var first = new object();
+            var secondGroup = source.CreateSplitGroup(root,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true);
+            var second = new object();
+            source.AddDocument(first, root);
+            source.AddDocument(second, secondGroup);
+            var state = source.CaptureState(document => ReferenceEquals(document, first) ? "page-1" : "page-2");
+
+            var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var pending = restored.BeginRestore(state);
+            Assert(restored.GetGroups().Count == 2 &&
+                restored.GetGroups().All(group => group.Documents.Count == 0),
+                "BeginRestore should recreate all groups before any Page is opened.");
+            Assert(pending.RemainingDocumentCount == 2 && !pending.IsComplete,
+                "The pending restore did not retain both unopened document keys.");
+
+            Assert(restored.TryRegisterRestoredDocument(pending, "page-1", first),
+                "The first delayed Page could not be registered.");
+            Assert(pending.RemainingDocumentCount == 1 && !pending.IsComplete,
+                "Registering one Page did not leave exactly one pending document.");
+            Assert(restored.TryRegisterRestoredDocument(pending, "page-2", second),
+                "The second delayed Page could not be registered.");
+            Assert(pending.IsComplete && pending.RemainingDocumentCount == 0,
+                "The pending restore did not complete after all Pages were registered.");
+            Assert(restored.GetGroups().Sum(group => group.Documents.Count) == 2,
+                "Delayed restore did not populate both saved documents.");
+            Assert(!restored.TryRegisterRestoredDocument(pending, "unknown", new object()),
+                "A document absent from the saved layout was unexpectedly registered.");
+        }
+
+        private static void TestDocumentLayoutDelayedRestoreActiveDocument()
+        {
+            var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var group = source.ActiveGroupId;
+            var first = new object();
+            var savedActive = new object();
+            source.AddDocument(first, group);
+            source.AddDocument(savedActive, group);
+            var state = source.CaptureState(document =>
+                ReferenceEquals(document, first) ? "first" : "saved-active");
+
+            var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var pending = restored.BeginRestore(state);
+            Assert(restored.TryRegisterRestoredDocument(pending, "first", first),
+                "The first Page could not be registered.");
+            Assert(ReferenceEquals(restored.ActiveDocument, first),
+                "The first available Page should be a temporary active fallback.");
+            Assert(restored.TryRegisterRestoredDocument(pending, "saved-active", savedActive),
+                "The saved active Page could not be registered.");
+            Assert(ReferenceEquals(restored.ActiveDocument, savedActive),
+                "The saved active Page did not supersede the temporary fallback when it opened later.");
+        }
 
         private static void TestDocumentLayoutInitialGroup()
         {
