@@ -150,3 +150,27 @@ Only after all active consumers are migrated:
 
 ## Safety rule
 Do not switch production startup to `PCE.Modern`, delete `MainFormNew.Designer.cs`, remove Syncfusion references, or alter engineering command implementations until the relevant replacement phase passes its regression checklist.
+
+
+## Increment 09 — Cursor lifecycle and Window command decoupling
+
+Applied directly to branch `feacture/newGBT`.
+
+### Cursor lifecycle
+- `WaitCursor()` now captures the main form's previous cursor once, then applies
+  `Cursors.WaitCursor` to the main form and all MDI child forms.
+- Repeated wait requests do not overwrite the original cursor.
+- `PastCursor()` restores the saved cursor to the main form and MDI children.
+- `DefaultCursor()` resets both the main form and MDI children and clears the
+  pending saved cursor.
+
+### Window command dispatch
+- The Tabbed MDI, Cascade, Tile Horizontal, Tile Vertical, and Close All handlers
+  now pass stable command IDs directly to `MainManager.Instance.DoOnBarClick`.
+- The IDs match the current Designer values, including the legacy spelling
+  `biWindowTileHorizental` and the existing `biCloseAllWindow` identifier.
+- The empty `TabControlAdded` handler and its event subscription were removed.
+
+No menu implementation or MDI tab manager was replaced in this increment. Syncfusion
+remains in active use by `TabbedMDIManager`, XPMenus, and theme integration.
+Build and runtime verification on Windows/.NET Framework 4.8 are still required.
