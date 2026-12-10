@@ -1155,3 +1155,17 @@ Commitهای این بخش:
 - **تأییدنشده:** اجرای PowerShell Guard، تست Runtime و Build ویندوزی هنوز انجام/تأیید نشده‌اند.
 
 **Gate:** این گام فقط قرارداد میزبان بومی را سخت‌گیرانه‌تر کنترل می‌کند. مسیر تولیدی هنوز MDI/TabbedMDIManager است و Syncfusion حذف نشده؛ مرحلهٔ ۱ باز است.
+
+
+## ثبت مرحلهٔ ۱ — آزمون انتشار رویداد ActiveDocumentChanged
+
+- تست `TestNativeDocumentHostPublishesActiveDocumentChanges` به مجموعهٔ Modern اضافه شد.
+- تست بررسی می‌کند افزودن نخستین Page، افزودن Page دوم و انتخاب دوبارهٔ سند قبلی، هر بار دقیقاً یک رویداد `ActiveDocumentChanged` منتشر کنند و مرجع ActiveDocument همان Form واقعی باشد.
+- Guard میزبان این تست را در فهرست اجباری قرار می‌دهد و تعداد Runner، شرط خروج و متن گزارش را با ۸۲ تست تطبیق می‌دهد.
+- Commitها:
+  - `1280e7d6cbc6ecafcf68aa80eb730a4f5bc6bae7` — افزودن تست رویداد سند فعال و ثبت آن در Runner؛ شمارندهٔ Runner به ۸۲ تغییر کرد.
+  - `790fd474625c6ebbf380866aa9e5deda4ef99f38` — اجباری‌کردن تست و همگام‌سازی Guard با ۸۲ تست.
+- **تأییدشده در سطح منبع:** پس از Commit بازخوانی شد: ۸۲ فراخوانی Run، شرط `passed == 82`، گزارش `/82` و حضور تست در Runner و Guard.
+- **تأییدنشده:** اجرای واقعی WinForms test، PowerShell Guard و Build ویندوزی هنوز تأیید نشده‌اند.
+
+**Gate:** این تست فقط قرارداد رویداد میزبان را تقویت می‌کند. تا وقتی Workflow ویندوزی و تست Runtime موفق نشده‌اند، NativeDocumentHost به MainFormNew متصل نمی‌شود و TabbedMDIManager/Syncfusion حذف نمی‌شوند.
