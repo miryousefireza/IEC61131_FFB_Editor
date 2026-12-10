@@ -1054,3 +1054,17 @@ Commitهای این بخش:
 **گام بعدی:** تعریف bridge رویداد فعال‌سازی بین `NativeDocumentHost.ActiveDocumentChanged` و `MainManager.OnMdiChildActivate`؛ این bridge باید رفتار پنل‌ها، منوی Window، variable browser و Undo routing مبتنی بر فوکوس را جداگانه حفظ کند.
 
 **Gate:** مرحلهٔ ۱ باز است؛ تا آزمون Runtime چرخهٔ عمر Page و activation، NativeDocumentHost به MainFormNew متصل نمی‌شود.
+
+
+## ثبت مرحلهٔ ۱ — حفظ مرزبندی Undo مبتنی بر فوکوس در مهاجرت MDI
+
+- بررسی `MainManager.OnMdiChildActivate` و `MainManager.ActiveMdiChild` نشان داد انتخاب سند فعال برای فرمان‌های وابسته به سند از قرارداد `IMdiWindowLayoutHost.GetActiveMdiChild()` عبور می‌کند؛ این abstraction امکان جایگزینی میزبان را فراهم می‌کند.
+- مالکیت Undo/Redo عمداً مبتنی بر فوکوس کنترل‌هاست، نه صرفاً فعال‌شدن تب MDI. بنابراین bridge رویداد میزبان جدید نباید `SetCurFocusedUndoableTo` یا `ClearCurFocusedUndoable` را از مسیر MDI activation فراخوانی کند.
+- Guard در `Test-NativeMdiLifecycleContract.ps1` اکنون استفاده از abstraction میزبان برای ActiveMdiChild و ممنوعیت تغییر Undo ownership در handler فعال‌سازی را کنترل می‌کند.
+- Commit: `274bbd1f3cd886eb7749368dd8b8eab6db0a0fd8`.
+- **تأییدشده:** منبع Guard و مسیر فعلی MainManager بررسی شده‌اند.
+- **تأییدنشده:** اجرای Guard، Build ویندوزی و تست Runtime برای این Commit هنوز تأیید نشده‌اند.
+
+**گام بعدی:** ممیزی تمام call siteهای `ActiveMdiChild` و `GetMdiChildren` برای جداسازی عملیات واقعاً MDI از عملیات عمومی سند؛ فرمان‌های عمومی باید از قرارداد میزبان استفاده کنند و عملیات MDI-specific باید پیش از حذف Syncfusion معادل WinForms داشته باشند.
+
+**Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
