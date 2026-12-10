@@ -171,9 +171,17 @@ namespace DXS.PCE.Main.Docking
             GroupNode group;
             if (string.IsNullOrEmpty(groupId) || !groups.TryGetValue(groupId, out group) ||
                 group.Documents.Count != 0 || groups.Count == 1) return false;
+            var wasActiveGroup = activeGroupId == group.Id;
+            var previousActiveDocument = ActiveDocument;
             root = Remove(root, group);
             groups.Remove(group.Id);
-            if (activeGroupId == group.Id) SetActiveGroup(Flatten(root, null).First().Group.Id);
+            if (wasActiveGroup)
+            {
+                activeGroupId = Flatten(root, null).First().Group.Id;
+                var groupHandler = ActiveGroupChanged;
+                if (groupHandler != null) groupHandler(this, EventArgs.Empty);
+                if (!ReferenceEquals(previousActiveDocument, ActiveDocument)) RaiseActiveDocumentChanged();
+            }
             OnMembershipChanged();
             return true;
         }
