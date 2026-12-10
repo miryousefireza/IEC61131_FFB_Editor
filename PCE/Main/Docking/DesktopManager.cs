@@ -121,7 +121,7 @@ namespace DXS.PCE.Main.Docking
                     string key;
                     return TryGetDocumentLayoutKey(document as Page, out key) ? key : null;
                 });
-                DocumentGroupLayoutStore.Save(MainManager.CurrentProject.PCEPath, state);
+                DocumentGroupLayoutStore.Save(MainManager.CurrentProject.FileName, state);
             }
             catch (InvalidOperationException)
             {
