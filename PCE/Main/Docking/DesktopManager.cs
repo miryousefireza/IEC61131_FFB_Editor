@@ -708,19 +708,30 @@ namespace DXS.PCE.Main.Docking
             try
             {
                 if (Pages.Contains(page))
-                {
                     Pages.Remove(page);
-                }
+            }
+            catch (Exception ee)
+            {
+                MainManager.WriteError(ee);
+            }
 
+            try
+            {
                 if (MainManager.WindowLayoutHost != null)
-                {
                     MainManager.WindowLayoutHost.CloseMdiChild(page);
-                }
+            }
+            catch (Exception ee)
+            {
+                MainManager.WriteError(ee);
+            }
+
+            try
+            {
                 page.Dispose();
             }
             catch (Exception ee)
             {
-                MainManager.WriteInfo(ee.ToString());
+                MainManager.WriteError(ee);
             }
         }
 
