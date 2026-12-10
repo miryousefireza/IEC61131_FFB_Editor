@@ -97,6 +97,11 @@ The native tool-pane migration is now separated from the document-tab implementa
 - `TabControlAdded`, `TabControlRemoved`, `BeforeDropDownPopup`, and `ContextMenuItem.BeforePopup`
 - `TabStyle`, `CloseOnMiddleButtonClick`, `CloseButtonVisible`, and `DropDownButtonVisible`
 
+### Exact MDI child selection
+- The legacy adapter no longer searches every tab group by comparing tab captions to a child Form's caption.
+- It now validates that the Form is a live child of the current MDI parent and activates that exact Form instance. This avoids selecting the wrong document when two open documents have the same title or differ only by the unsaved marker.
+- The active Syncfusion manager still owns the tab/group mapping; this change does not attempt to replace its group layout behavior.
+
 ### Migration constraint
 A single ordinary `TabControl` is not an equivalent replacement: it would lose the existing horizontal/vertical tab groups and saved group restoration. The next implementation must first define a native document-group model and prove that it can host the existing MDI child Forms without changing their lifetime, active-child semantics, or editor state. Until then, `TabbedMDIManager` remains in place.
 
