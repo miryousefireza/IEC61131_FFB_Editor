@@ -141,11 +141,11 @@ namespace DXS.PCE.Main.Migrate
 
         public bool getControlDockState(Control c)
         {
-            return ((IMdiWindowLayoutHost)this).IsControlFloating(c);
+            return ((IDockPanelLayoutHost)this).IsControlFloating(c);
         }
         public bool getControlVisibilityState(Control c)
         {
-            return ((IMdiWindowLayoutHost)this).GetControlVisibility(c);
+            return ((IDockPanelLayoutHost)this).GetControlVisibility(c);
         }
 
         void IDockPanelLayoutHost.DisableDocking(Control control)
