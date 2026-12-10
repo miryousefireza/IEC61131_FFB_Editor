@@ -48,10 +48,86 @@ namespace DXS.PCE.Modern.Tests
             Run("A native tab strip can activate MDI documents without detaching them", TestNativeTabStripActivatesMdiDocuments, ref passed);
             Run("Native MDI tab close preserves cancellation and accepted-close cleanup", TestNativeMdiTabCloseLifecycle, ref passed);
             Run("Native tab strip activates the exact MDI form when captions collide", TestNativeTabStripUsesExactDocumentIdentity, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/32");
-            return passed == 32 ? 0 : 1;
+            Run("Document layout starts with one empty group", TestDocumentLayoutInitialGroup, ref passed);
+            Run("Document layout preserves nested horizontal and vertical split order", TestDocumentLayoutSplitGroups, ref passed);
+            Run("Document layout uses reference identity for documents", TestDocumentLayoutReferenceIdentity, ref passed);
+            Run("Document layout moves and activates documents", TestDocumentLayoutMoveAndActivate, ref passed);
+            Run("Document layout removes empty groups and retains a root", TestDocumentLayoutRemoveEmptyGroups, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/37");
+            return passed == 37 ? 0 : 1;
         }
 
+
+
+        private static void TestDocumentLayoutInitialGroup()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groups = model.GetGroups();
+            Assert(groups.Count == 1 && groups[0].Documents.Count == 0 && model.ActiveGroupId == groups[0].Id,
+                "The initial layout must contain one active empty group.");
+        }
+
+        private static void TestDocumentLayoutSplitGroups()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var first = model.ActiveGroupId;
+            var second = model.CreateSplitGroup(first, DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true);
+            var third = model.CreateSplitGroup(first, DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, false);
+            var groups = model.GetGroups();
+            Assert(groups.Count == 3 && groups[0].Id == third && groups[1].Id == first && groups[2].Id == second,
+                "Nested split insertion did not preserve requested orientation topology and order.");
+        }
+
+        private static void TestDocumentLayoutReferenceIdentity()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var first = new EqualDocument("same");
+            var second = new EqualDocument("same");
+            model.AddDocument(first, model.ActiveGroupId);
+            model.AddDocument(second, model.ActiveGroupId);
+            Assert(model.GetGroups()[0].Documents.Count == 2 && ReferenceEquals(model.ActiveDocument, second),
+                "Distinct document instances with value equality were merged or the active document is wrong.");
+        }
+
+        private static void TestDocumentLayoutMoveAndActivate()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var firstGroup = model.ActiveGroupId;
+            var secondGroup = model.CreateSplitGroup(firstGroup, DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, true);
+            var first = new object();
+            var second = new object();
+            model.AddDocument(first, firstGroup);
+            model.AddDocument(second, secondGroup);
+            Assert(model.MoveDocument(first, secondGroup), "Moving a registered document failed.");
+            Assert(model.GetGroups()[0].Documents.Count == 0 && model.GetGroups()[1].Documents.Count == 2,
+                "Document membership was not moved between groups.");
+            Assert(ReferenceEquals(model.ActiveDocument, first), "The moved document did not become active.");
+            Assert(model.ActivateDocument(second) && ReferenceEquals(model.ActiveDocument, second),
+                "Activating a document did not update the active document.");
+        }
+
+        private static void TestDocumentLayoutRemoveEmptyGroups()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var root = model.ActiveGroupId;
+            var extra = model.CreateSplitGroup(root, DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true);
+            Assert(model.RemoveEmptyGroup(extra), "An empty secondary group could not be removed.");
+            Assert(model.GetGroups().Count == 1 && model.GetGroups()[0].Id == root,
+                "Removing an empty group did not collapse its split node.");
+            Assert(!model.RemoveEmptyGroup(root), "The final root group must remain.");
+        }
+
+        private sealed class EqualDocument
+        {
+            private readonly string value;
+            internal EqualDocument(string value) { this.value = value; }
+            public override bool Equals(object other)
+            {
+                var item = other as EqualDocument;
+                return item != null && item.value == value;
+            }
+            public override int GetHashCode() { return value.GetHashCode(); }
+        }
 
         private static void TestMdiFormTabHosting()
         {
