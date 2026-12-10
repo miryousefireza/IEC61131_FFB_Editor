@@ -4105,12 +4105,29 @@ namespace DXS.PCE.Main.Migrate
             if (WindowLayoutHost == null)
                 return;
 
-            WindowLayoutHost.DetachFromMdiContainer(true);
-            foreach (Form child in WindowLayoutHost.GetMdiChildren())
+            // Capture the documents before detaching the tab manager. The manager's
+            // child collection may change as its MDI container is detached.
+            Form[] mdiChildren = WindowLayoutHost.GetMdiChildren();
+            bool detached = false;
+
+            try
             {
-                child.Close();
+                WindowLayoutHost.DetachFromMdiContainer(true);
+                detached = true;
+
+                foreach (Form child in mdiChildren)
+                {
+                    if (child != null && !child.IsDisposed)
+                        child.Close();
+                }
             }
-            WindowLayoutHost.AttachToMdiContainer();
+            finally
+            {
+                // Always restore the tabbed MDI host, including when a FormClosing
+                // handler throws or a child refuses to close.
+                if (detached)
+                    WindowLayoutHost.AttachToMdiContainer();
+            }
         }
 
         public static void ShowControl(Control control, bool controlVisibility=true)
