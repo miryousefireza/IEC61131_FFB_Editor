@@ -285,19 +285,18 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.SetDockingVisualStyle(DockingHostVisualStyle style)
         {
-            switch (style)
+            nativeDockPanelHost.SetDockingVisualStyle(style);
+            if (nativeDocumentHost != null)
+                nativeDocumentHost.SetDockingVisualStyle(style);
+            else
             {
-                case DockingHostVisualStyle.Office2003:
-                    nativeDockPanelHost.SetDockingVisualStyle(style);
-                    tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
-                    break;
-                case DockingHostVisualStyle.Office2007:
-                    nativeDockPanelHost.SetDockingVisualStyle(style);
-                    break;
-                default:
-                    nativeDockPanelHost.SetDockingVisualStyle(style);
-                    tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
-                    break;
+                switch (style)
+                {
+                    case DockingHostVisualStyle.Office2003:
+                    case DockingHostVisualStyle.Vs2005:
+                        tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
+                        break;
+                }
             }
         }
 
