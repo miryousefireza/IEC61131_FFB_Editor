@@ -102,7 +102,23 @@ namespace DXS.PCE.Main.Migrate
         Silver
     }
 
-    // Shell-neutral MDI and docking operations used by command dispatch.
+    // Shell-neutral tool-window operations. This contract can be replaced independently
+    // from the document/MDI host when the legacy docking UI is migrated.
+    internal interface IDockPanelLayoutHost
+    {
+        void DisableDocking(Control control);
+        bool IsControlFloating(Control control);
+        bool GetControlVisibility(Control control);
+        void SetControlVisibility(Control control, bool visible);
+        void LockDockPanelsUpdate();
+        void FloatAllDockControls();
+        void SaveDockLayout(string stateName);
+        void LoadDockLayout(string stateName);
+        void LoadDefaultDockLayout(string stateName);
+        void SetDockingOffice2007Theme(DockingHostOffice2007Theme theme);
+    }
+
+    // Shell-neutral MDI and document operations used by command dispatch.
     internal interface IMdiWindowLayoutHost
     {
         bool CanCreateHorizontalTabGroup();
@@ -139,19 +155,19 @@ namespace DXS.PCE.Main.Migrate
         void SetMainWindowIcon(Icon icon);
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
-        void DisableDocking(Control control);
-        bool IsControlFloating(Control control);
-        bool GetControlVisibility(Control control);
-        void SetControlVisibility(Control control, bool visible);
-        void LockDockPanelsUpdate();
+
+
+
+
+
         void LockHostedFormForMdiChanges();
-        void FloatAllDockControls();
+
         void RestoreTabGroupStates();
-        void SaveDockLayout(string stateName);
-        void LoadDockLayout(string stateName);
-        void LoadDefaultDockLayout(string stateName);
+
+
+
         void SetDockingVisualStyle(DockingHostVisualStyle style);
-        void SetDockingOffice2007Theme(DockingHostOffice2007Theme theme);
+
         void SelectMdiChildMenuItem(string childText);
     }
 
@@ -366,6 +382,8 @@ namespace DXS.PCE.Main.Migrate
         }
 
         internal static IMdiWindowLayoutHost WindowLayoutHost { get; set; }
+
+        internal static IDockPanelLayoutHost DockPanelHost { get; set; }
        
 
      
@@ -2377,7 +2395,7 @@ namespace DXS.PCE.Main.Migrate
             
             try
             {
-                WindowLayoutHost?.SaveDockLayout("PCEDockingState");
+                DockPanelHost?.SaveDockLayout("PCEDockingState");
             }
             catch (Exception e)
             {
@@ -3207,7 +3225,7 @@ namespace DXS.PCE.Main.Migrate
 
         public void UpdateDocks()
         {
-            WindowLayoutHost?.LockDockPanelsUpdate();
+            DockPanelHost?.LockDockPanelsUpdate();
         }
 
         private static void MigrateOldXStreamDALFile(string filePath)
@@ -4132,7 +4150,7 @@ namespace DXS.PCE.Main.Migrate
                 if (WindowLayoutHost == null)
                     return;
 
-                WindowLayoutHost.SetControlVisibility(control, controlVisibility);
+                DockPanelHost.SetControlVisibility(control, controlVisibility);
             }
             catch (Exception e)
             {
@@ -4653,7 +4671,7 @@ public static void DoCommandLineRun(string []args)
 
                 try
                 {
-                    WindowLayoutHost?.LoadDockLayout("PCEDockingState");
+                    DockPanelHost?.LoadDockLayout("PCEDockingState");
 
                 }
                 catch (Exception e)
@@ -4817,7 +4835,7 @@ public static void DoCommandLineRun(string []args)
 
             try
             {
-                WindowLayoutHost?.FloatAllDockControls();
+                DockPanelHost?.FloatAllDockControls();
             }
             catch (Exception e)
             {
@@ -4826,7 +4844,7 @@ public static void DoCommandLineRun(string []args)
 
             try
             {
-                WindowLayoutHost?.LoadDefaultDockLayout("PCEDockingStateDefault");
+                DockPanelHost?.LoadDefaultDockLayout("PCEDockingStateDefault");
                 Instance.DoInitializeMainForm();
 
             }
