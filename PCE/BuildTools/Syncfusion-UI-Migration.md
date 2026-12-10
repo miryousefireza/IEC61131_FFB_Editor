@@ -932,3 +932,13 @@ The test is registered in the Windows Forms harness but has not been executed in
 - گارد `Test-LegacyCodeEditorReferenceBoundary.ps1` اکنون عدم ثبت CodeEditor قدیمی و نبود Edit.Windows reference/redirect را الزام می‌کند و حضور NativeTextualEditorAdapter را بررسی می‌کند.
 
 **اعتبارسنجی:** فقط تغییرات منبع ثبت شده‌اند؛ Buildهای .NET Framework 4.8 و اجرای PowerShell هنوز تأیید نشده‌اند. DLL فیزیکی هنوز حذف نشده است.
+
+
+## Increment 101 — جداسازی قرارداد تم بومی و آزمون پالت‌ها
+
+- وابستگی `NativeDocumentHost` به namespace فرم اصلی حذف شد؛ میزبان بومی اکنون از enumهای مستقل `NativeDocumentVisualStyle` و `NativeDocumentOffice2007Theme` استفاده می‌کند. این جداسازی باعث می‌شود پروژه‌ی تست میزبان، بدون کامپایل‌کردن MainManager و اجزای Syncfusion، خود میزبان را بسازد.
+- `MainFormNew` سبک و تم قدیمی را به enumهای بومی نگاشت می‌کند.
+- یک تست واقعی به `PCE.Modern.Tests` افزوده شد که پالت Office 2003، Office 2007 Blue/Black و Vs2005 را روی TabControl بومی بررسی می‌کند؛ شمارنده‌ی تست از 86 به 87 افزایش یافت.
+- گارد منبع با امضای مستقل جدید هماهنگ شد.
+
+**اعتبارسنجی:** تست به کد افزوده شده، اما اجرای آن و Build ویندوز هنوز تأیید نشده است.
