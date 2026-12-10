@@ -431,3 +431,25 @@ No production code was changed.
 - The test verifies two `FormClosing` notifications, exactly one `FormClosed` notification, and tab removal only after the accepted retry.
 - This models the real editor workflow where dependency or unsaved-change checks can reject a close request and the user may retry after resolving the condition.
 - The Modern regression harness now contains 28 checks. Execution remains pending on GitHub Actions.
+
+
+## Increment 33 — Define the missing native active-document bridge
+
+A focused source audit of `IMdiWindowLayoutHost`, `MainFormNew`, and `MainManager` confirms the current active-document contract is read-only:
+
+- `IMdiWindowLayoutHost` exposes `GetActiveMdiChild()` and `SelectMdiChildTab(Form)`, but has no operation for publishing a selected native document back to the application shell.
+- The legacy `MainFormNew.GetActiveMdiChild()` implementation returns `this.ActiveMdiChild`, which is populated by the WinForms MDI activation model. A form hosted only inside a native `TabPage` is not automatically represented by that property.
+- `MainManager.ActiveMdiChild` delegates directly to this getter. Consequently, a selected native tab can look active while command routing still resolves to null or a stale MDI child unless the host supplies an explicit bridge.
+- The subscribed `OnMdiChildActivate` handler re-activates the currently reported active child and updates the Window menu selection. A native selection bridge must avoid feeding this activation path recursively.
+- The existing `DoMdiChildActivated(Form)` routine contains document-dependent UI work (property/variable context, I/O pin visibility, editor checks, and mouse handler registration); the native-host integration must audit and preserve the intended call path rather than assuming that changing the selected tab performs this work.
+
+Required design before production integration:
+1. Extend the host boundary with an explicit selected-document notification or active-document setter, while keeping the legacy MDI implementation behavior unchanged.
+2. Make the native host resolve its selected tab to the exact live `Page` instance, never by caption.
+3. Centralize activation so each selection updates active command routing, document menu state, property/variable context, and editor-specific UI exactly once.
+4. Add a reentrancy guard around activation notifications; distinguish user tab selection from programmatic activation and close-driven fallback selection.
+5. Define the no-selection state and clear all document-scoped UI/context when the last tab closes.
+
+Regression coverage required before replacing the legacy shell: select between two pages and assert that `MainManager.ActiveMdiChild` tracks the exact page; verify Undo/Redo and representative editor commands target that page; verify menu and tool-pane context switch once; close the active page and verify the next page becomes active; close the final page and verify all document-scoped context is cleared.
+
+No production code was changed in this increment. The active-document bridge is still an implementation blocker, not a completed migration feature.
