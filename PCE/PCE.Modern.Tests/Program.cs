@@ -47,8 +47,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Native tab selection does not update the MDI active-child property", TestNativeTabSelectionDoesNotUpdateMdiActiveChild, ref passed);
             Run("A native tab strip can activate MDI documents without detaching them", TestNativeTabStripActivatesMdiDocuments, ref passed);
             Run("Native MDI tab close preserves cancellation and accepted-close cleanup", TestNativeMdiTabCloseLifecycle, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/31");
-            return passed == 31 ? 0 : 1;
+            Run("Native tab strip activates the exact MDI form when captions collide", TestNativeTabStripUsesExactDocumentIdentity, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/32");
+            return passed == 32 ? 0 : 1;
         }
 
 
@@ -174,6 +175,55 @@ namespace DXS.PCE.Modern.Tests
                 Assert(ReferenceEquals(tabs.SelectedTab, firstTab) &&
                     ReferenceEquals(mdiParent.ActiveMdiChild, firstDocument),
                     "Closing the active MDI document did not activate the remaining document tab.");
+            }
+        }
+
+        private static void TestNativeTabStripUsesExactDocumentIdentity()
+        {
+            using (var mdiParent = new Form { IsMdiContainer = true })
+            using (var tabs = new TabControl { Dock = DockStyle.Top, Height = 28 })
+            using (var firstDocument = new Form { Text = "Duplicate POU" })
+            using (var secondDocument = new Form { Text = "Duplicate POU" })
+            {
+                mdiParent.Controls.Add(tabs);
+                tabs.BringToFront();
+
+                var firstTab = new TabPage(firstDocument.Text) { Tag = firstDocument };
+                var secondTab = new TabPage(secondDocument.Text) { Tag = secondDocument };
+                tabs.TabPages.Add(firstTab);
+                tabs.TabPages.Add(secondTab);
+
+                mdiParent.Show();
+                firstDocument.MdiParent = mdiParent;
+                secondDocument.MdiParent = mdiParent;
+                firstDocument.Show();
+                secondDocument.Show();
+
+                tabs.SelectedIndexChanged += (_, _) =>
+                {
+                    var selectedDocument = tabs.SelectedTab == null
+                        ? null
+                        : tabs.SelectedTab.Tag as Form;
+                    if (selectedDocument != null && !selectedDocument.IsDisposed &&
+                        ReferenceEquals(selectedDocument.MdiParent, mdiParent))
+                        selectedDocument.Activate();
+                };
+
+                tabs.SelectedTab = firstTab;
+                Assert(ReferenceEquals(mdiParent.ActiveMdiChild, firstDocument),
+                    "The first duplicate-caption tab did not activate its exact document instance.");
+
+                firstDocument.Text = "Duplicate POU *";
+                tabs.SelectedTab = secondTab;
+                Assert(ReferenceEquals(mdiParent.ActiveMdiChild, secondDocument),
+                    "Changing a document caption broke the second tab's document mapping.");
+
+                tabs.SelectedTab = firstTab;
+                Assert(ReferenceEquals(mdiParent.ActiveMdiChild, firstDocument),
+                    "The first tab was resolved by its old caption instead of its exact document instance.");
+                Assert(ReferenceEquals(firstTab.Tag, firstDocument) &&
+                    ReferenceEquals(secondTab.Tag, secondDocument),
+                    "The native tab headers no longer retain their exact document references.");
             }
         }
 
