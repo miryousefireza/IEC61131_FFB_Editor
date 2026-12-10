@@ -45,6 +45,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Native editor navigation clamps to the final source position", TestNativeEditorNavigationClamps, ref passed);
             Run("Native editor diagnostic navigation selects the exact source range", TestNativeEditorDiagnosticNavigation, ref passed);
             Run("Native menu command catalog preserves all legacy click bindings", TestNativeMainMenuCommandCatalog, ref passed);
+            Run("Native MenuStrip preserves legacy hierarchy and shortcuts", TestNativeMainMenuBuilder, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
@@ -86,8 +87,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/70");
-            return passed == 70 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/71");
+            return passed == 71 ? 0 : 1;
         }
 
 
@@ -1434,6 +1435,59 @@ namespace DXS.PCE.Modern.Tests
 
             Assert(DXS.PCE.Main.Migrate.NativeMainMenuCommandCatalog.Find("missing-command") == null,
                 "The native menu catalog returned an unknown command.");
+        }
+
+        private static void TestNativeMainMenuBuilder()
+        {
+            var resolvedHandlers = new System.Collections.Generic.List<string>();
+            System.Collections.Generic.Dictionary<string, System.Windows.Forms.ToolStripMenuItem> commands;
+            var menu = DXS.PCE.Main.Migrate.NativeMainMenuBuilder.Build(
+                handlerName =>
+                {
+                    resolvedHandlers.Add(handlerName);
+                    return delegate { };
+                },
+                out commands);
+
+            try
+            {
+                Assert(menu.Items.Count == 7, "The native MenuStrip does not contain all seven legacy top-level menus.");
+                Assert(commands.Count == 54, "The native menu command map does not contain seven roots and 47 commands.");
+                Assert(resolvedHandlers.Count == 47, "The native menu builder did not bind every legacy click handler.");
+
+                var expectedRoots = new[] { "pbiFile", "pbiEditMenu", "pbiViewMenu", "pbiBuild", "pbiToolsMenu", "pbiWindow", "parentBarItem13" };
+                for (var i = 0; i < expectedRoots.Length; i++)
+                    Assert(menu.Items[i].Name == expectedRoots[i], "The native top-level menu order changed.");
+
+                var file = (System.Windows.Forms.ToolStripMenuItem)menu.Items[0];
+                Assert(file.DropDownItems[0].Name == "biNewProject", "New Project is not first in the File menu.");
+                Assert(file.DropDownItems[1].Name == "biOpen", "Open submenu moved from its legacy position.");
+                var open = (System.Windows.Forms.ToolStripMenuItem)file.DropDownItems[1];
+                Assert(open.DropDownItems.Count == 1 && open.DropDownItems[0].Name == "biOpenLocalProject",
+                    "Local Project is not nested under the legacy Open submenu.");
+
+                var edit = (System.Windows.Forms.ToolStripMenuItem)menu.Items[1];
+                Assert(edit.DropDownItems[edit.DropDownItems.Count - 2].Name == "pbiSelectTools",
+                    "Select Tools submenu is not in its legacy Edit menu position.");
+                var select = (System.Windows.Forms.ToolStripMenuItem)commands["pbiSelectTools"];
+                Assert(select.DropDownItems.Count == 3, "Select Tools does not contain all three legacy selection commands.");
+
+                var view = (System.Windows.Forms.ToolStripMenuItem)menu.Items[2];
+                Assert(view.DropDownItems[0].Name == "pbiWindowMenu", "View pane commands are not nested under the legacy Window submenu.");
+                Assert(commands["biZoomin"].ShortcutKeys == System.Windows.Forms.Keys.None,
+                    "Zoom In unexpectedly acquired a keyboard shortcut.");
+                Assert(commands["biSaveProject"].ShortcutKeys == (System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S),
+                    "Ctrl+S was not preserved for Save.");
+                Assert(commands["biSaveAs"].ShortcutKeys == (System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.S),
+                    "Ctrl+Shift+S was not preserved for Save As.");
+                Assert(!commands["biReplace"].Visible, "The legacy hidden Replace command became visible.");
+                Assert(commands["biFindNext"].ShortcutKeys == System.Windows.Forms.Keys.F3,
+                    "F3 was not preserved for Find Next.");
+            }
+            finally
+            {
+                menu.Dispose();
+            }
         }
 
         private static void TestEditorDiagnosticContract()
