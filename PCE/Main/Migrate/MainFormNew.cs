@@ -125,7 +125,6 @@ namespace DXS.PCE.Main.Migrate
                     new DropDownPopupEventHandler(tabbedMDIManager_BeforeDropDownPopup);
                 this.tabbedMDIManager.DropDownButtonVisible = true;
                 this.tabbedMDIManager.CloseButtonVisible = true;
-                this.tabbedMDIManager.TabControlRemoved += (sender, args) => MainManager.Instance.OnMdiTabRemoved();
               
                 Closing += MainForm_Closing;
                 Closed += MainPage_Closed;
