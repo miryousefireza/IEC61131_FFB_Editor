@@ -291,6 +291,40 @@ if ($code -notmatch '(?s)void\s+IMdiWindowLayoutHost\.SelectMdiChildMenuItem\(st
     throw "The active MDI child must remain synchronized with the Window menu check state."
 }
 
+# Command availability is driven by MainManager callbacks. Preserve every existing
+# state-to-menu binding while the BarItem fields are replaced with native ToolStrip items.
+$managerControlsStart = $code.IndexOf("private void SetMainManagerControls()")
+$managerControlsEnd = $code.IndexOf("private static void MainPage_Closed", $managerControlsStart)
+if ($managerControlsStart -lt 0 -or $managerControlsEnd -le $managerControlsStart) {
+    throw "Could not isolate MainFormNew.SetMainManagerControls for command-state validation."
+}
+$managerControls = $code.Substring($managerControlsStart, $managerControlsEnd - $managerControlsStart)
+$requiredMenuStateBindings = @(
+    'SetExportToExcelEnabled\s*=\s*enabled\s*=>\s*biExportToExcel\.Enabled\s*=\s*enabled',
+    'SetImportFromExcelEnabled\s*=\s*enabled\s*=>\s*biImportFromExcel\.Enabled\s*=\s*enabled',
+    'SetIOPinsViewVisible\s*=\s*visible\s*=>\s*pbiIOPinsView\.Visible\s*=\s*visible',
+    'SetSaveEnabled\s*=\s*enabled\s*=>\s*biSaveProject\.Enabled\s*=\s*enabled',
+    'SetSaveAsEnabled\s*=\s*enabled\s*=>\s*biSaveAs\.Enabled\s*=\s*enabled',
+    'SetPrintEnabled\s*=\s*enabled\s*=>\s*biPrint\.Enabled\s*=\s*enabled',
+    'SetBuildProjectEnabled\s*=\s*enabled\s*=>\s*biBuildProject\.Enabled\s*=\s*enabled',
+    'SetRebuildProjectEnabled\s*=\s*enabled\s*=>\s*biRebuildProject\.Enabled\s*=\s*enabled',
+    'SetCheckPageEnabled\s*=\s*enabled\s*=>\s*biCheckPage\.Enabled\s*=\s*enabled',
+    'SetCopyEnabled\s*=\s*enabled\s*=>\s*biCopy\.Enabled\s*=\s*enabled',
+    'SetPasteEnabled\s*=\s*enabled\s*=>\s*biPaste\.Enabled\s*=\s*enabled',
+    'SetCloseProjectEnabled\s*=\s*enabled\s*=>\s*biCloseProject\.Enabled\s*=\s*enabled',
+    'SetCancelLoadProjectVisible\s*=\s*visible\s*=>\s*biCancelLoadProject\.Visible\s*=\s*visible',
+    'SetCloseCurrentPageEnabled\s*=\s*enabled\s*=>\s*biCloseCurrentPage\.Enabled\s*=\s*enabled',
+    'SetOpenLocalProjectEnabled\s*=\s*enabled\s*=>\s*biOpenLocalProject\.Enabled\s*=\s*enabled',
+    'SetNewProjectEnabled\s*=\s*enabled\s*=>\s*biNewProject\.Enabled\s*=\s*enabled',
+    'MainManager\.WindowLayoutHost\s*=\s*this',
+    'MainManager\.DockPanelHost\s*=\s*this'
+)
+foreach ($pattern in $requiredMenuStateBindings) {
+    if (-not [regex]::IsMatch($managerControls, $pattern)) {
+        throw "SetMainManagerControls is missing a required menu state/host binding: $pattern"
+    }
+}
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
