@@ -67,12 +67,12 @@ namespace DXS.PCE.Main.Migrate
                 switch (definition.Key)
                 {
                     case "biOpenLocalProject":
-                        destination = GetOrAddGroup(groups, roots["pbiFile"], "biOpen", "&Open").DropDownItems;
+                        destination = GetOrAddGroup(groups, commandItems, roots["pbiFile"], "biOpen", "&Open").DropDownItems;
                         break;
                     case "biSelect":
                     case "biSelectArea":
                     case "biSelectPointer":
-                        destination = GetOrAddGroup(groups, roots["pbiEditMenu"], "pbiSelectTools", "Select Tools").DropDownItems;
+                        destination = GetOrAddGroup(groups, commandItems, roots["pbiEditMenu"], "pbiSelectTools", "Select Tools").DropDownItems;
                         break;
                     case "biViewProjectExplorer":
                     case "biViewToolbox":
@@ -83,7 +83,7 @@ namespace DXS.PCE.Main.Migrate
                     case "biViewSearchResults":
                     case "biVewOverview":
                     case "biResetLayout":
-                        destination = GetOrAddGroup(groups, roots["pbiViewMenu"], "pbiWindowMenu", "Window").DropDownItems;
+                        destination = GetOrAddGroup(groups, commandItems, roots["pbiViewMenu"], "pbiWindowMenu", "Window").DropDownItems;
                         break;
                     default:
                         destination = GetRoot(roots, definition.MenuGroup).DropDownItems;
@@ -99,7 +99,7 @@ namespace DXS.PCE.Main.Migrate
         }
 
         private static ToolStripMenuItem GetOrAddGroup(IDictionary<string, ToolStripMenuItem> groups,
-            ToolStripMenuItem parent, string key, string caption)
+            IDictionary<string, ToolStripMenuItem> commandItems, ToolStripMenuItem parent, string key, string caption)
         {
             ToolStripMenuItem group;
             if (groups.TryGetValue(key, out group))
@@ -107,6 +107,7 @@ namespace DXS.PCE.Main.Migrate
 
             group = new ToolStripMenuItem(caption) { Name = key };
             groups.Add(key, group);
+            commandItems.Add(key, group);
             parent.DropDownItems.Add(group);
             return group;
         }
