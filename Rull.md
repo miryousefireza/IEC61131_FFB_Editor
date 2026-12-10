@@ -404,3 +404,16 @@ Commitهای این بخش:
 **اعتبارسنجی:** تغییرات در شاخه بازخوانی و در Git ثبت شده‌اند؛ Build و اجرای ۴۰ تست هنوز تأیید نشده‌اند. Workflowهای Legacy و Modern مربوط به HEAD قبلی `5a0bbe21fe41faa35109e20088f423d7a0676d4c` در آخرین بررسی queued بودند؛ باید Workflowهای Commitهای جدید نیز بررسی شوند.
 
 **Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+
+### ممیزی تکمیلی چرخهٔ حذف سند برای میزبان بومی
+
+- مسیر واقعی `PageClosing` و `PageClosed` دوباره از `DesktopManager.cs` بررسی شد. بستن کاربر ممکن است در `PageClosing` لغو شود؛ پس از بستن پذیرفته‌شده، `PageClosed` به `RemovePage` می‌رسد.
+- `RemovePage` ابتدا handlerهای Page و Undo bookkeeping را جدا می‌کند، صفحه را از `DesktopManager.Pages` حذف می‌کند، سپس `WindowLayoutHost.CloseMdiChild(page)` را فراخوانی می‌کند و در پایان `page.Dispose()` را اجرا می‌کند. بنابراین این فراخوانی در مسیر cleanup پس از بستن هم رخ می‌دهد و نباید در میزبان جدید یک close transaction دوم یا prompt دیگر آغاز کند.
+- `ClosePage` و `CloseAll` مسیرهای داخلی جداگانه‌ای دارند: callbackهای Page را جدا کرده و مستقیماً Dispose می‌کنند؛ میزبان بومی باید با notification حذف یا مشاهدهٔ `Disposed` عضویت تب/گروه را پاک کند، بدون اجرای prompt.
+- بازبینی call siteها نشان داد `CloseMdiChild` فقط از `DesktopManager.RemovePage` فراخوانی می‌شود؛ در نتیجه نام و معنای فعلی آن ترکیبی از درخواست بستن و پاک‌سازی پس از بستن است. قرارداد میزبان جدید باید «درخواست بستن» را از «حذف entry سند بسته/Dispose‌شده» جدا کند و عملیات حذف را idempotent نگه دارد.
+- مستند `PCE/docs/PHASE170_NATIVE_DOCUMENT_HOST_INTEGRATION_MAP.md` با call graph و invariantهای جدید به‌روزرسانی شد.
+
+**اعتبارسنجی:** مسیرها و call siteها از شاخهٔ هدف بازخوانی شدند و مستند به‌روزرسانی شد. هنوز هیچ تغییر اجرایی در `DesktopManager` یا میزبان MDI انجام نشده و Build/runtime این رفتارها تأیید نشده است.
+
+**Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
