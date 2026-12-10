@@ -1,13 +1,13 @@
 [CmdletBinding()]
 param(
-    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\\..")).Path
+    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 )
 
 $ErrorActionPreference = 'Stop'
 $knownLegacyFiles = @(
-    'PCE\\FFB\\ST_IL\\Editor\\CodeEditor.cs',
-    'PCE\\FFB\\ST_IL\\Editor\\CodeEditor.resx',
-    'PCE\\PCE_1.csproj'
+    'PCE\FFB\ST_IL\Editor\CodeEditor.cs',
+    'PCE\FFB\ST_IL\Editor\CodeEditor.resx',
+    'PCE\PCE_1.csproj'
 )
 $extensions = @('.cs', '.csproj', '.resx', '.config', '.xml')
 $pattern = '(?<![A-Za-z0-9_])CodeEditor(?![A-Za-z0-9_])'
@@ -21,11 +21,11 @@ $files = Get-ChildItem -LiteralPath (Join-Path $RepositoryRoot 'PCE') -Recurse -
     }
 
 foreach ($file in $files) {
-    $relative = $file.FullName.Substring($RepositoryRoot.Length).TrimStart('\\', '/') -replace '/', '\\'
+    $relative = $file.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
     $source = Get-Content -LiteralPath $file.FullName -Raw
 
     if ($file.Extension -eq '.cs') {
-        $source = [regex]::Replace($source, '/\\*.*?\\*/|//[^\\r\\n]*', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+        $source = [regex]::Replace($source, '/\*.*?\*/|//[^\r\n]*', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
     }
     else {
         $source = [regex]::Replace($source, '<!--.*?-->', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
@@ -40,7 +40,7 @@ foreach ($file in $files) {
     }
 
     foreach ($match in $matches) {
-        $line = ($source.Substring(0, $match.Index) -split "`n").Count
+        $line = ($source.Substring(0, $match.Index) -split "\r?\n").Count
         $violations.Add([pscustomobject]@{ File = $relative; Line = $line })
     }
 }
