@@ -917,3 +917,16 @@ Commitهای این بخش:
 **Commit بستن تب بومی:** da0d24efc9020437f71fdf95443851668a760e4a
 
 **بررسی منبعی:** NativeDocumentTabControl، owner-draw، close glyph، middle-click route، delegate به RequestDocumentClose و تست جدید در source موجودند؛ توازن آکولادهای فایل نیز بررسی شد. این بررسی، کامپایل یا اجرای Windows Forms را اثبات نمی‌کند. Workflow مدرن برای Commit فعلی queued است.
+
+
+## ثبت مرحلهٔ ۱ — فهرست dropdown اسناد بومی
+
+- NativeDocumentHost اکنون یک ToolStripDropDownButton استاندارد برای فهرست سندهای باز دارد؛ گزینه‌ها با Tag به Form واقعی متصل‌اند، بنابراین دو سند هم‌عنوان با هم اشتباه نمی‌شوند.
+- فهرست بر اساس ترتیب گروه‌ها و سندهای DocumentGroupLayoutModel ساخته می‌شود و با اضافه/حذف سند، تغییر عنوان و تغییر سند فعال به‌روزرسانی می‌شود.
+- DropDownButtonVisible برای نمایش/مخفی‌کردن نوار فهرست در سطح میزبان اضافه شد.
+- آزمون جدید سندهای هم‌عنوان، انتخاب سند از فهرست، تغییر عنوان و toggle کردن visibility را پوشش می‌دهد؛ تعداد تست‌های ثبت‌شده از ۷۶ به ۷۷ افزایش یافت.
+- Guard میزبان سند وجود dropdown و refresh مسیر فهرست را بررسی می‌کند.
+
+**محدودیت‌ها:** ContextMenu تب‌ها، عملیات Move Next/Previous، ایجاد گروه از منوی تب و theme/persistence هنوز باقی‌اند. این کنترل همچنان به MainFormNew متصل نشده است.
+
+**اعتبارسنجی:** بررسی source و ثبت آزمون/Guard انجام شده است؛ Build و اجرای ۷۷ تست در Windows هنوز تأیید نشده است.

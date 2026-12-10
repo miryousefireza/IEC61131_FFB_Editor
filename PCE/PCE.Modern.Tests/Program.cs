@@ -87,13 +87,14 @@ namespace DXS.PCE.Modern.Tests
             Run("Selecting a native document tab updates the active document and raises its event", TestNativeDocumentHostTabSelection, ref passed);
             Run("Native document host exposes add, enumerate, membership, and select operations", TestNativeDocumentHostDocumentFacade, ref passed);
             Run("Native document tabs preserve close button and middle-click close behavior", TestNativeDocumentTabCloseAffordances, ref passed);
+            Run("Native document dropdown lists exact Forms and activates selected documents", TestNativeDocumentHostDropDownDocumentList, ref passed);
             Run("Closing the active native document preserves cancellation and selects the remaining document", TestNativeDocumentHostCloseMaintainsActiveDocument, ref passed);
             Run("Document layout activates an empty group and clears the active document", TestDocumentLayoutActivateEmptyGroup, ref passed);
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/76");
-            return passed == 76 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/77");
+            return passed == 77 ? 0 : 1;
         }
 
 
@@ -312,6 +313,41 @@ namespace DXS.PCE.Modern.Tests
                 cancelClose = false;
                 Assert(nativeTabs.RequestCloseTab(0) && !host.ContainsDocument(document),
                     "An accepted tab close did not remove the hosted document.");
+            }
+        }
+
+
+        private static void TestNativeDocumentHostDropDownDocumentList()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            using (var first = new Form { Text = "Duplicate document title" })
+            using (var second = new Form { Text = "Duplicate document title" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                host.AddDocument(first);
+                host.AddDocument(second);
+                Assert(host.DropDownButtonVisible && host.DocumentListButton.DropDownItems.Count == 2,
+                    "The native document dropdown did not list all hosted Forms.");
+                var firstItem = host.DocumentListButton.DropDownItems[0] as System.Windows.Forms.ToolStripMenuItem;
+                var secondItem = host.DocumentListButton.DropDownItems[1] as System.Windows.Forms.ToolStripMenuItem;
+                Assert(firstItem != null && secondItem != null &&
+                    ReferenceEquals(firstItem.Tag, first) && ReferenceEquals(secondItem.Tag, second),
+                    "The native document dropdown resolved duplicate captions by text instead of Form identity.");
+
+                secondItem.PerformClick();
+                Assert(ReferenceEquals(host.ActiveDocument, second),
+                    "Selecting a dropdown entry did not activate its exact Form.");
+
+                second.Text = "Renamed document";
+                Assert(host.DocumentListButton.DropDownItems[1].Text == "Renamed document",
+                    "The native document dropdown did not track document title changes.");
+
+                host.DropDownButtonVisible = false;
+                Assert(!host.DocumentListButton.Visible && !host.DropDownButtonVisible,
+                    "The native document dropdown visibility setting was not applied.");
+                host.DropDownButtonVisible = true;
+                Assert(host.DocumentListButton.Visible && host.DropDownButtonVisible,
+                    "The native document dropdown could not be restored.");
             }
         }
 

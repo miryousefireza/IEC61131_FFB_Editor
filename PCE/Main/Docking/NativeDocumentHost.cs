@@ -53,6 +53,8 @@ namespace DXS.PCE.Main.Docking
 
         private readonly DocumentGroupLayoutModel model;
         private readonly Panel surface;
+        private readonly ToolStrip documentListStrip;
+        private readonly ToolStripDropDownButton documentListButton;
         private readonly Dictionary<string, TabControl> groupTabs = new Dictionary<string, TabControl>(StringComparer.Ordinal);
         private readonly Dictionary<Form, DocumentEntry> documents = new Dictionary<Form, DocumentEntry>();
         private bool rebuilding;
@@ -60,13 +62,31 @@ namespace DXS.PCE.Main.Docking
         private bool disposing;
         private bool closeButtonVisible = true;
         private bool closeOnMiddleButtonClick = true;
+        private bool dropDownButtonVisible = true;
 
         public NativeDocumentHost(DocumentGroupLayoutModel layoutModel)
         {
             if (layoutModel == null) throw new ArgumentNullException("layoutModel");
             model = layoutModel;
             surface = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
+            documentListButton = new ToolStripDropDownButton("Documents")
+            {
+                Name = "documentListButton",
+                DisplayStyle = ToolStripItemDisplayStyle.Text,
+                ToolTipText = "Open a document",
+                AutoToolTip = true
+            };
+            documentListStrip = new ToolStrip
+            {
+                Name = "nativeDocumentListToolStrip",
+                Dock = DockStyle.Top,
+                GripStyle = ToolStripGripStyle.Hidden,
+                LayoutStyle = ToolStripLayoutStyle.HorizontalStackWithOverflow,
+                ShowItemToolTips = true
+            };
+            documentListStrip.Items.Add(documentListButton);
             Controls.Add(surface);
+            Controls.Add(documentListStrip);
             model.DocumentMembershipChanged += OnDocumentMembershipChanged;
             model.ActiveGroupChanged += OnActiveStateChanged;
             model.ActiveDocumentChanged += OnActiveStateChanged;
@@ -101,6 +121,21 @@ namespace DXS.PCE.Main.Docking
                 foreach (var tabs in groupTabs.Values)
                     ((NativeDocumentTabControl)tabs).CloseOnMiddleButtonClick = value;
             }
+        }
+
+        public bool DropDownButtonVisible
+        {
+            get { return dropDownButtonVisible; }
+            set
+            {
+                dropDownButtonVisible = value;
+                documentListStrip.Visible = value;
+            }
+        }
+
+        public ToolStripDropDownButton DocumentListButton
+        {
+            get { return documentListButton; }
         }
 
         /// <summary>Rebuilds the visual split tree from the model without replacing any document Form.</summary>
@@ -209,6 +244,7 @@ namespace DXS.PCE.Main.Docking
         {
             if (disposing || rebuilding) return;
             UpdateActiveSelection();
+            RefreshDocumentList();
             EventHandler handler = ActiveDocumentChanged;
             if (handler != null) handler(this, EventArgs.Empty);
         }
@@ -268,6 +304,7 @@ namespace DXS.PCE.Main.Docking
                     DetachAndForgetDocument(staleDocument, true);
 
                 UpdateActiveSelection();
+                RefreshDocumentList();
             }
             finally
             {
@@ -419,12 +456,36 @@ namespace DXS.PCE.Main.Docking
             if (wasRegistered) model.RemoveDocument(document);
         }
 
+        private void RefreshDocumentList()
+        {
+            documentListButton.DropDownItems.Clear();
+            foreach (var group in model.GetGroups())
+            {
+                foreach (Form document in group.Documents.OfType<Form>())
+                {
+                    if (document.IsDisposed) continue;
+                    var item = new ToolStripMenuItem(document.Text)
+                    {
+                        Tag = document,
+                        Checked = ReferenceEquals(document, ActiveDocument)
+                    };
+                    item.Click += delegate { SelectDocument(document); };
+                    documentListButton.DropDownItems.Add(item);
+                }
+            }
+
+            documentListButton.Enabled = documentListButton.DropDownItems.Count > 0;
+        }
+
         private void OnDocumentTextChanged(object sender, EventArgs e)
         {
             var document = sender as Form;
             DocumentEntry entry;
             if (document != null && documents.TryGetValue(document, out entry) && entry.Tab != null)
+            {
                 entry.Tab.Text = document.Text;
+                RefreshDocumentList();
+            }
         }
 
         private void DetachAndForgetDocument(Form document, bool restoreOriginalParent)

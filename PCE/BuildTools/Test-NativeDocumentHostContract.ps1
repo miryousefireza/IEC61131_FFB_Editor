@@ -34,6 +34,10 @@ Assert-Pattern $nativeHostSource 'DrawMode\s*=\s*TabDrawMode\.OwnerDrawFixed' "N
 Assert-Pattern $nativeHostSource 'CloseButtonVisible' "Native document tabs must support the legacy close-button setting."
 Assert-Pattern $nativeHostSource 'CloseOnMiddleButtonClick' "Native document tabs must support middle-click close."
 Assert-Pattern $nativeHostSource 'public\s+bool\s+RequestCloseTab\(int\s+tabIndex\)' "Native document tabs must route close requests through the host delegate."
+Assert-Pattern $nativeHostSource 'ToolStripDropDownButton\("Documents"\)' "The native document host must provide a document-list dropdown."
+Assert-Pattern $nativeHostSource 'public\s+bool\s+DropDownButtonVisible' "The native document host must expose the legacy dropdown visibility setting."
+Assert-Pattern $nativeHostSource 'RefreshDocumentList\(\)' "The native document list must refresh as documents and captions change."
+Assert-Pattern $nativeHostSource 'public\s+ToolStripDropDownButton\s+DocumentListButton' "The native document dropdown must expose its exact Form menu items for the regression harness."
 Assert-Pattern $nativeHostSource 'GetCloseButtonBounds\(int\s+tabIndex\)' "Native document tabs must expose the close glyph hit target."
 Assert-Pattern $nativeHostSource 'model\.GetLayoutTree\(\)' "The native host must render the model's recursive split tree."
 Assert-Pattern $nativeHostSource 'new\s+SplitContainer' "Nested document groups must use standard WinForms SplitContainer controls."
@@ -73,6 +77,7 @@ foreach ($testName in @(
     'TestNativeDocumentHostTabSelection',
     'TestNativeDocumentHostDocumentFacade',
     'TestNativeDocumentTabCloseAffordances',
+    'TestNativeDocumentHostDropDownDocumentList',
     'TestNativeDocumentHostCloseMaintainsActiveDocument',
     'TestNativeDocumentHostShutdownSnapshot',
     'TestNativeDocumentHostRestoresMdiParent'
