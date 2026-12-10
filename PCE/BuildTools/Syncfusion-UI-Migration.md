@@ -311,3 +311,13 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - This identifies a safe first scope for a replacement: persist POU editor groups using the existing POU GUID, while treating action/transition identity as an unresolved design issue rather than silently relying on window captions. If those sub-editors must retain group placement across renames, the model needs a deliberate persisted identity or a rename-aware migration mechanism.
 - No runtime code was changed. Do not introduce GUIDs into the model as part of the UI migration without separately reviewing project XML compatibility, copy/drag semantics, and save/load behavior.
 - Build/runtime verification remains pending.
+
+
+## Increment 22 — Compare the existing modern workspace with legacy MDI groups
+
+- The separate `PCE.Modern.Forms.MainForm` already hosts documents in a native WinForms `TabControl` and stores each live editor in its `TabPage.Tag`. It supports selecting and closing tabs, but the inspected workspace has one tab strip and no horizontal/vertical document-group model.
+- Its current `WindowLayoutStore` persists shell bounds, maximized state, Project Explorer visibility/width, Output visibility, and theme. It does not persist document tabs, active document, or split/group membership.
+- The modern host's `LegacyPouSourceDocument.UniqueId` reads the POU file's `uid` attribute. This is a separate identity source from the legacy project's tree-node `FarinehType.Guid`; do not assume they are interchangeable without checking real project files and their save/load mapping.
+- Therefore the existing modern `TabControl` is useful as a native document-hosting precedent, but it is not a behavior-equivalent replacement for the legacy Syncfusion tab groups. Reusing it as-is would lose multi-group layout and document-group persistence.
+- No runtime code was changed. A native replacement still needs an explicit group container model (orientation, ordered members, active member), stable document keys, restoration after documents are created, and reset semantics. The legacy shell and the separate modern shell must not be conflated.
+- Build/runtime verification remains pending.
