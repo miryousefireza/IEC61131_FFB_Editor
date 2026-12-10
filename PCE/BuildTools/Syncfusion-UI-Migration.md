@@ -301,3 +301,13 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - The existing `EditorPageCollection.FindPage(string)` compares a normalized display caption. Captions can contain contextual suffixes and unsaved markers, so they are not a safe persistence key. A replacement should use a stable document identity derived from the underlying project/model (and include project identity), then map that identity to the live `Page` instance.
 - No runtime code was changed. Before implementing persistence, the next audit must establish which stable identifiers exist on the editor's underlying `BodyBase` / POU model and how duplicate views (for example, context-specific editor captions) are distinguished. Group orientation, group membership, active document, and reset-layout behavior must all be represented explicitly.
 - Build/runtime verification remains pending.
+
+
+## Increment 21 — Audit available model identity for editor documents
+
+- `FarinehType` exposes a `Guid` that is populated from the tree XML's `guid` attribute (or generated when a node is added) and written back by `DoAfterSave`. `PouFarinehType` inherits this identity, so a POU editor can be associated with a persisted model GUID rather than its mutable caption.
+- `Body` exposes `BodyName`, `FullBodyName`, and its owning `PouBase`, but the inspected base class has no independent document GUID. For ordinary POU editors, the owning POU's `FarinehType.Guid` is the strongest existing stable key.
+- SFC action and transition bodies are owned by `SFCAction` / `Transition`; their inspected model classes expose mutable names and body references, but no persisted GUID. A composite key of POU GUID + body kind + name is therefore only conditionally stable and can change on rename.
+- This identifies a safe first scope for a replacement: persist POU editor groups using the existing POU GUID, while treating action/transition identity as an unresolved design issue rather than silently relying on window captions. If those sub-editors must retain group placement across renames, the model needs a deliberate persisted identity or a rename-aware migration mechanism.
+- No runtime code was changed. Do not introduce GUIDs into the model as part of the UI migration without separately reviewing project XML compatibility, copy/drag semantics, and save/load behavior.
+- Build/runtime verification remains pending.
