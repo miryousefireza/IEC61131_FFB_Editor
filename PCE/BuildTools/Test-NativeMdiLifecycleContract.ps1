@@ -131,6 +131,11 @@ Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMd
 
 $nativeDocumentTheme = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.SetDockingVisualStyle(DockingHostVisualStyle style)" -EndMarker "void IDockPanelLayoutHost.SetDockingOffice2007Theme" -SectionName "MainFormNew native document theme bridge"
 Assert-Pattern $nativeDocumentTheme 'nativeDocumentHost\.SetDockingVisualStyle\(style\)' "An active native document host must receive the selected docking visual style."
+$nativeEventOwnership = Get-SourceSection -Source $mainForm -StartMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -EndMarker "void IMdiWindowLayoutHost.SubscribeMdiChildActivate" -SectionName "MainFormNew native host event ownership"
+Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.ActiveDocumentChanged\s*-=\s*NativeDocumentHost_ActiveDocumentChanged' "Replacing the native document host must detach the old event subscription."
+Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.ActiveDocumentChanged\s*\+=\s*NativeDocumentHost_ActiveDocumentChanged' "Assigning a native document host must subscribe its active-document event."
+Assert-Pattern $mainForm 'SetNativeDocumentHost\(null\)[\s\S]*?host\.Dispose\(\)' "FormClosed must unsubscribe the native document event before disposing the host."
+
 Assert-Pattern $nativeDocumentTheme 'nativeDockPanelHost\.SetDockingVisualStyle\(style\)' "The native dock panes must continue receiving the selected visual style."
 Assert-Pattern $host 'public void SetDockingVisualStyle\(NativeDocumentVisualStyle style\)' "NativeDocumentHost must implement native document tab styling."
 Assert-Pattern $host 'public void SetDockingOffice2007Theme\(DockingHostOffice2007Theme theme\)' "NativeDocumentHost must support the shared Office 2007 theme palette."
