@@ -112,3 +112,17 @@ A PowerShell source-contract guard now exists at `PCE/BuildTools/Test-NativeMdiL
 The guard is now invoked by both `.github/workflows/legacy-pce-net48-build.yml` and `.github/workflows/modern-net48-build.yml`.
 
 **Validation boundary:** the guard source and both workflow references were fetched back from the target branch and verified. The PowerShell script itself has not yet been executed in this environment; its first execution is delegated to the Windows GitHub Actions runners. A passing source guard does not replace the required runtime tests for cancelled close, MDI groups, focus, and restore.
+
+
+## Additional verified teardown path: internal compatibility-save pages
+
+A second teardown path exists and must not be conflated with a user closing a document:
+
+- `MainManager` uses `DesktopManager.ClosePage` while iterating `ShouldForceSaveForCompatibilityPous`. It opens a page, calls `SaveEditorData()`, and then closes the previously processed page; after the loop it closes the final temporary page.
+- The editor-count limit in `DesktopManager.OpenEditor` also calls `ClosePage` for eligible saved pages.
+- `ClosePage` intentionally detaches the `PageClosing` / `PageClosed` handlers, removes the page from `DesktopManager.Pages`, and calls `page.Dispose()` directly. It does not call `IMdiWindowLayoutHost.CloseMdiChild`.
+- This differs from a user-initiated close, which must continue through `Form.Close()` so that `PageClosing` can cancel it.
+
+**Native-host requirement:** the document host must also release its tab/group bookkeeping when a hosted Page is disposed through this internal path. It must not turn this internal post-save/eviction teardown into a user close prompt, and it must not retain a stale tab for a disposed Page. Runtime coverage is required for compatibility-save iteration and editor-count eviction, in addition to the user close/cancel tests.
+
+**Validation boundary:** this distinction is source-verified in `DesktopManager.ClosePage`, `DesktopManager.OpenEditor`, and the `MainManager` compatibility-save loop. It has not been runtime-tested; no behavior change is made in this increment.
