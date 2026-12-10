@@ -265,3 +265,10 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - Syncfusion documents `TabbedMDIManager.MdiChildren` as returning `Form[]`. Consequently, `.Initialize()` binds to `System.Array.Initialize()`; Microsoft documents that this method does not modify reference-type arrays.
 - The call therefore did not initialize the manager's internal collection or affect the returned forms. Removing the no-op also made the `Syncfusion.Runtime.Serialization` using unnecessary in `MainFormNew`.
 - Build and runtime verification remain pending.
+
+## Increment 17 — Audit MDI tab-group restoration entry points
+
+- Confirmed that `IMdiWindowLayoutHost.RestoreTabGroupStates` is implemented by the legacy shell as a call to `TabbedMDIManager.LoadTabGroupStates()`.
+- `MainManager.OnDockLayoutLoaded` is the only call site found in `MainManager.cs` that invokes this host operation. The companion `OnDockLayoutChanged` currently persists only the tool-pane layout through `DockPanelHost.SaveDockLayout("PCEDockingState")`.
+- No tab-group save call or event subscription for these two handlers is present in the inspected `MainManager.cs` and `MainFormNew.cs` files. The actual persistence producer and event wiring therefore remain unverified and must be traced before replacing or removing tab-group restoration.
+- No runtime or build claim is made. The Syncfusion MDI group-state path remains intentionally intact.
