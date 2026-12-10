@@ -94,8 +94,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/78");
-            return passed == 78 ? 0 : 1;
+            Run("Disposing native document host restores the original embedded parent and Form properties", TestNativeDocumentHostRestoresOriginalParent, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/79");
+            return passed == 79 ? 0 : 1;
         }
 
 
@@ -512,6 +513,33 @@ namespace DXS.PCE.Modern.Tests
                 host.Dispose();
                 Assert(ReferenceEquals(document.MdiParent, mdiParent) && document.TopLevel,
                     "Disposing the native host did not restore the original top-level MDI parent state.");
+            }
+        }
+        private static void TestNativeDocumentHostRestoresOriginalParent()
+        {
+            using (var originalParent = new Panel())
+            using (var document = new Form
+            {
+                Text = "Restore original embedded parent",
+                TopLevel = false,
+                FormBorderStyle = FormBorderStyle.FixedSingle,
+                Dock = DockStyle.Left
+            })
+            {
+                originalParent.Controls.Add(document);
+                var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+                model.AddDocument(document, model.ActiveGroupId);
+                var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model);
+                host.RefreshLayout();
+
+                Assert(!document.TopLevel && !ReferenceEquals(document.Parent, originalParent),
+                    "The embedded Form was not transferred out of its original parent.");
+                host.Dispose();
+
+                Assert(!document.TopLevel && ReferenceEquals(document.Parent, originalParent),
+                    "Disposing the native host did not restore the original embedded parent.");
+                Assert(document.Dock == DockStyle.Left && document.FormBorderStyle == FormBorderStyle.FixedSingle,
+                    "Disposing the native host did not restore the original Form docking and border properties.");
             }
         }
 
