@@ -325,6 +325,29 @@ foreach ($pattern in $requiredMenuStateBindings) {
     }
 }
 
+# The current BodyTextual page factory must continue to create the native ST/IL adapter.
+# CodeEditor.cs remains compiled and contains Syncfusion types, so do not remove its
+# project reference until all construction, serialization and reflection paths are audited.
+$bodyTextualPath = Join-Path $PSScriptRoot "..\FFB\ST_IL\BodyTextual.cs"
+$bodyTextual = Get-Content -LiteralPath $bodyTextualPath -Raw
+$bodyPageStart = $bodyTextual.IndexOf("public override Page GetPage()")
+$bodyPageEnd = $bodyTextual.IndexOf("public override void RenameVariableInstances", $bodyPageStart)
+if ($bodyPageStart -lt 0 -or $bodyPageEnd -le $bodyPageStart) {
+    throw "Could not isolate BodyTextual.GetPage for native ST/IL adapter validation."
+}
+$bodyPageFactory = $bodyTextual.Substring($bodyPageStart, $bodyPageEnd - $bodyPageStart)
+$requiredNativeTextualFactoryPatterns = @(
+    'new\s+NativeTextualEditorAdapter\s*\(\s*this',
+    'Page\.Editor\s*=\s*Editor',
+    'Page\.Editor\.PropertyGrid\s*=\s*MainManager\.PropertyGrid',
+    'EditorBase\s*=\s*Page\.Editor'
+)
+foreach ($pattern in $requiredNativeTextualFactoryPatterns) {
+    if (-not [regex]::IsMatch($bodyPageFactory, $pattern)) {
+        throw "BodyTextual.GetPage is missing required native editor factory behavior: $pattern"
+    }
+}
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
