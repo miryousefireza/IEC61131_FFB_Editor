@@ -46,9 +46,7 @@ namespace DXS.PCE.Main.Migrate
                 commandItems.Add(RootKeys[i], root);
             }
 
-            var openGroup = AddGroup(roots["pbiFile"], "biOpen", "&Open");
-            var selectGroup = AddGroup(roots["pbiEditMenu"], "pbiSelectTools", "Select Tools");
-            var viewGroup = AddGroup(roots["pbiViewMenu"], "pbiWindowMenu", "Window");
+            var groups = new Dictionary<string, ToolStripMenuItem>(StringComparer.Ordinal);
 
             foreach (var definition in NativeMainMenuCommandCatalog.All)
             {
@@ -63,17 +61,18 @@ namespace DXS.PCE.Main.Migrate
                 if (handler == null)
                     throw new InvalidOperationException("No native menu handler was resolved for " + definition.HandlerName + ".");
                 item.Click += handler;
+                ApplyShortcut(item, definition.Key);
 
                 ToolStripItemCollection destination;
                 switch (definition.Key)
                 {
                     case "biOpenLocalProject":
-                        destination = openGroup.DropDownItems;
+                        destination = GetOrAddGroup(groups, roots["pbiFile"], "biOpen", "&Open").DropDownItems;
                         break;
                     case "biSelect":
                     case "biSelectArea":
                     case "biSelectPointer":
-                        destination = selectGroup.DropDownItems;
+                        destination = GetOrAddGroup(groups, roots["pbiEditMenu"], "pbiSelectTools", "Select Tools").DropDownItems;
                         break;
                     case "biViewProjectExplorer":
                     case "biViewToolbox":
@@ -84,7 +83,7 @@ namespace DXS.PCE.Main.Migrate
                     case "biViewSearchResults":
                     case "biVewOverview":
                     case "biResetLayout":
-                        destination = viewGroup.DropDownItems;
+                        destination = GetOrAddGroup(groups, roots["pbiViewMenu"], "pbiWindowMenu", "Window").DropDownItems;
                         break;
                     default:
                         destination = GetRoot(roots, definition.MenuGroup).DropDownItems;
@@ -99,11 +98,39 @@ namespace DXS.PCE.Main.Migrate
             return menu;
         }
 
-        private static ToolStripMenuItem AddGroup(ToolStripMenuItem parent, string key, string caption)
+        private static ToolStripMenuItem GetOrAddGroup(IDictionary<string, ToolStripMenuItem> groups,
+            ToolStripMenuItem parent, string key, string caption)
         {
-            var group = new ToolStripMenuItem(caption) { Name = key };
+            ToolStripMenuItem group;
+            if (groups.TryGetValue(key, out group))
+                return group;
+
+            group = new ToolStripMenuItem(caption) { Name = key };
+            groups.Add(key, group);
             parent.DropDownItems.Add(group);
             return group;
+        }
+
+        private static void ApplyShortcut(ToolStripMenuItem item, string key)
+        {
+            switch (key)
+            {
+                case "biNewProject": item.ShortcutKeys = Keys.Control | Keys.N; break;
+                case "biSaveProject": item.ShortcutKeys = Keys.Control | Keys.S; break;
+                case "biSaveAs": item.ShortcutKeys = Keys.Control | Keys.Shift | Keys.S; break;
+                case "biPrint": item.ShortcutKeys = Keys.Control | Keys.Shift | Keys.P; break;
+                case "biFileExit": item.ShortcutKeys = Keys.Control | Keys.E; break;
+                case "biUndo": item.ShortcutKeys = Keys.Control | Keys.Z; break;
+                case "biRedo": item.ShortcutKeys = Keys.Control | Keys.Y; break;
+                case "biCut": item.ShortcutKeys = Keys.Control | Keys.X; break;
+                case "biCopy": item.ShortcutKeys = Keys.Control | Keys.C; break;
+                case "biPaste": item.ShortcutKeys = Keys.Control | Keys.V; break;
+                case "biDelete": item.ShortcutKeys = Keys.Delete; break;
+                case "biFind": item.ShortcutKeys = Keys.Control | Keys.F; break;
+                case "biFindNext": item.ShortcutKeys = Keys.F3; break;
+                case "biReplace": item.ShortcutKeys = Keys.Control | Keys.H; break;
+                case "biSelectAll": item.ShortcutKeys = Keys.Control | Keys.A; break;
+            }
         }
 
         private static ToolStripMenuItem GetRoot(IDictionary<string, ToolStripMenuItem> roots, string group)
