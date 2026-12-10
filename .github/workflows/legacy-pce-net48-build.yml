@@ -24,6 +24,10 @@ jobs:
         shell: pwsh
         run: ./PCE/BuildTools/Test-NativeMainMenuCommandCatalog.ps1
 
+      - name: Guard native MainFormNew menu integration
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-NativeMainMenuIntegration.ps1
+
       - name: Guard legacy MDI document lifecycle contract
         shell: pwsh
         run: ./PCE/BuildTools/Test-NativeMdiLifecycleContract.ps1
