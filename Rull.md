@@ -1337,3 +1337,10 @@ Commitهای این بخش:
 
 - فایل `PCE/FFB/ST_IL/Editor/CodeEditor.resx` و مستندات `PCE_DLL/syncfusion.edit.windows.xml` حذف شدند؛ هیچ DLL اجرایی در این مرحله حذف نشد.
 - گارد CodeEditor با حذف resource هماهنگ شد. Build و اجرای تست هنوز تأیید نشده‌اند.
+
+
+## ثبت Increment 104 — چرخه عمر رویداد میزبان سند بومی
+
+- `SetNativeDocumentHost` اشتراک `ActiveDocumentChanged` را هنگام جایگزینی میزبان مدیریت می‌کند.
+- در `FormClosed` ابتدا رویداد unsubscribe و سپس میزبان Dispose می‌شود.
+- این فقط زیرساخت رویداد است؛ میزبان هنوز در مسیر تولید instantiate/connect نشده است. گارد منبع به‌روزرسانی شد.
