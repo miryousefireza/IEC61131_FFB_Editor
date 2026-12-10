@@ -16,6 +16,10 @@ jobs:
       - name: Configure MSBuild
         uses: microsoft/setup-msbuild@v2
 
+      - name: Guard legacy MDI document lifecycle contract
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-NativeMdiLifecycleContract.ps1
+
       - name: Build legacy PCE solution and project references
         shell: pwsh
         run: |
