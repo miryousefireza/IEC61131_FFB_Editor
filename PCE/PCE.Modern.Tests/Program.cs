@@ -61,8 +61,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout exposes its complete nested split tree", TestDocumentLayoutTreeSnapshot, ref passed);
             Run("Document layout state round-trips groups, documents, and active selection", TestDocumentLayoutStateRoundTrip, ref passed);
             Run("Invalid document layout restore leaves the existing model untouched", TestDocumentLayoutRestoreIsAtomic, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/45");
-            return passed == 45 ? 0 : 1;
+            Run("Document layout capture rejects missing and duplicate persistence keys", TestDocumentLayoutCaptureValidatesKeys, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/46");
+            return passed == 46 ? 0 : 1;
         }
 
 
@@ -183,6 +184,23 @@ namespace DXS.PCE.Modern.Tests
                 "Restoring the saved state did not preserve the active group and document.");
             Assert(ReferenceEquals(groups[0].ActiveDocument, third),
                 "Restoring the saved state did not preserve the active document of an inactive group.");
+        }
+
+        private static void TestDocumentLayoutCaptureValidatesKeys()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var firstGroup = model.ActiveGroupId;
+            var first = new object();
+            var second = new object();
+            model.AddDocument(first, firstGroup);
+            model.AddDocument(second, firstGroup);
+
+            Expect<InvalidOperationException>(() => model.CaptureState(_ => "same-key"));
+            Expect<InvalidOperationException>(() => model.CaptureState(document =>
+                ReferenceEquals(document, first) ? string.Empty : "second-key"));
+            Assert(model.GetGroups()[0].Documents.Count == 2 &&
+                ReferenceEquals(model.ActiveDocument, second),
+                "Rejecting invalid persistence keys changed the live document layout.");
         }
 
         private static void TestDocumentLayoutRestoreIsAtomic()
