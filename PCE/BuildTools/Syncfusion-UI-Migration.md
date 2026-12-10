@@ -585,3 +585,17 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - This guards the intended transition order: refresh document-dependent panes and editor toolbars for the newly active document, then update the Window menu selection.
 - The guard also fails explicitly if it cannot isolate the activation handler, avoiding a false pass if the method is renamed or its surrounding source structure changes.
 - This is static source validation; the queued .NET Framework workflows remain necessary to validate compilation and runtime behavior.
+
+
+## Increment 56 — Make direct editor-page disposal safe for optional state
+
+A focused call-site audit of `DesktopManager.ClosePage(Page)` found that the method unconditionally dereferenced `page.Editor.UndoManager`. The method is also used for temporary import/save pages and editor-count eviction, so the editor or its UndoManager may be absent.
+
+- Added a null-page early return and captured the optional editor/undoable references before cleanup.
+- Removed the editor-change listener and UndoManager-to-page mapping only when an UndoManager exists.
+- Detached the page's `Closing` and `Closed` handlers so direct disposal does not leave the DesktopManager subscribed.
+- Cleared `BodyBase.Page` only when it still points to the page being disposed, avoiding clearing a newer page association.
+- Preserved removal from the application-owned `Pages` registry and final disposal.
+- Extended the Windows source guard to assert the null/optional-state checks, listener and event detachment, conditional body-page cleanup, registry removal, and disposal.
+
+Validation in this increment is source-level only. The guard has not been executed in this environment, and no .NET Framework build or Windows runtime test is claimed. The GitHub Actions workflows are the required follow-up verification.
