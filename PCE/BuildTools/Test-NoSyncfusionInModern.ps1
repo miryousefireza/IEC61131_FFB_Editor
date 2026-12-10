@@ -70,3 +70,51 @@ if ($violations.Count -gt 0) {
 
 Write-Host 'PASS: PCE.Modern, PCE.Completion.Contracts, and PCE.Shared contain no Syncfusion source/project references.' -ForegroundColor Green
 Write-Host 'Legacy Syncfusion consumers are intentionally tracked separately until their replacements are integrated.'
+
+
+# The standalone native shell must preflight a bulk close before removing tabs.
+# This keeps Cancel from leaving a partially closed workspace.
+$mainFormPath = Join-Path $RepositoryRoot 'PCE\\PCE.Modern\\Forms\\MainForm.cs'
+if (-not (Test-Path -LiteralPath $mainFormPath -PathType Leaf)) {
+    throw "Required native workspace form was not found: $mainFormPath"
+}
+$mainForm = Get-Content -LiteralPath $mainFormPath -Raw
+$closeAllStart = $mainForm.IndexOf("private void CloseAllDocumentTabs()")
+$closeAllEnd = $mainForm.IndexOf("private void CloseCurrentDocument()", $closeAllStart)
+if ($closeAllStart -lt 0 -or $closeAllEnd -le $closeAllStart) {
+    throw "Could not isolate MainForm.CloseAllDocumentTabs."
+}
+$closeAll = $mainForm.Substring($closeAllStart, $closeAllEnd - $closeAllStart)
+$preflightIndex = $closeAll.IndexOf(".ToList()")
+$firstPromptIndex = $closeAll.IndexOf("ConfirmDiscard(document)")
+$firstRemovalIndex = $closeAll.IndexOf("workspaceTabs.TabPages.Remove(page)")
+$secondRemovalIndex = $closeAll.LastIndexOf("workspaceTabs.TabPages.Remove(page)")
+if ($preflightIndex -lt 0 -or $firstPromptIndex -le $preflightIndex -or
+    $firstRemovalIndex -le $firstPromptIndex -or $secondRemovalIndex -le $firstRemovalIndex) {
+    throw "CloseAllDocumentTabs must preflight all dirty documents before removing any tabs."
+}
+
+$closeTabStart = $mainForm.IndexOf("private void CloseTabPage(TabPage? page)")
+$closeTabEnd = $mainForm.IndexOf("private bool ConfirmDiscard", $closeTabStart)
+if ($closeTabStart -lt 0 -or $closeTabEnd -le $closeTabStart) {
+    throw "Could not isolate MainForm.CloseTabPage."
+}
+$closeTab = $mainForm.Substring($closeTabStart, $closeTabEnd - $closeTabStart)
+if ($closeTab.IndexOf("ConfirmDiscard(document)") -lt 0 -or
+    $closeTab.IndexOf("workspaceTabs.TabPages.Remove(page)") -le $closeTab.IndexOf("ConfirmDiscard(document)")) {
+    throw "CloseTabPage must honor the dirty-document close decision before removing the tab."
+}
+
+$closingStart = $mainForm.IndexOf("private void MainFormClosing")
+$closingEnd = $mainForm.IndexOf("private ", $closingStart + 1)
+if ($closingStart -lt 0 -or $closingEnd -le $closingStart) {
+    throw "Could not isolate MainForm.MainFormClosing."
+}
+$closing = $mainForm.Substring($closingStart, $closingEnd - $closingStart)
+if ($closing.IndexOf("e.Cancel = true") -lt 0 -or
+    $closing.IndexOf("e.Cancel = true") -gt $closing.IndexOf("return;") -or
+    $closing.IndexOf("SaveWindowLayout()") -lt 0) {
+    throw "MainFormClosing must cancel exit when a document rejects close and persist layout only after preflight."
+}
+
+Write-Host 'PASS: native workspace close/cancel lifecycle guards.'
