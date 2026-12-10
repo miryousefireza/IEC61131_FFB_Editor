@@ -61,15 +61,19 @@ Assert-Pattern $pageClosing 'MainManager\.SaveProject\(false\)' "PageClosing mus
 Assert-Pattern $pageClosing 'undoable\.Undo\(\)' "PageClosing must preserve targeted dependent tree undo."
 
 # Post-close cleanup belongs to PageClosed and only runs after a successful close.
+# It must not issue a second Form.Close request for the already-closed Page.
 $pageClosed = Get-SourceSection -Source $desktop -StartMarker "private void PageClosed(object sender, EventArgs e)" -EndMarker "public static void TestShowBlock()" -SectionName "DesktopManager.PageClosed"
-Assert-Pattern $pageClosed 'RemovePage\(page,' "PageClosed must delegate document teardown to RemovePage."
+Assert-Pattern $pageClosed 'RemovePage\(page,\s*/\*dialogResult == DialogResult\.Yes\*/false,\s*false\)' "PageClosed must request cleanup without repeating the host close."
 Assert-Pattern $pageClosed 'undoable\.UndoManager\.ClearStack\(\)' "PageClosed must clear the closed document Undo stack."
+if ($pageClosed -match 'CloseMdiChild|\.Close\s*\(') { throw "PageClosed must not issue a second close request after FormClosed." }
 
-# RemovePage asks the host to close the form normally, then disposes it.
-$removePage = Get-SourceSection -Source $desktop -StartMarker "private void RemovePage(Page page, bool save)" -EndMarker "private void SetEditorChangedListener" -SectionName "DesktopManager.RemovePage"
+# Explicit SaveAndClosePage still asks the host to close; post-close cleanup does not.
+Assert-Pattern $desktop 'RemovePage\(page,\s*true,\s*true\)' "SaveAndClosePage must retain the explicit host-close path."
+$removePage = Get-SourceSection -Source $desktop -StartMarker "private void RemovePage(Page page, bool save, bool closeHostedChild)" -EndMarker "private void SetEditorChangedListener" -SectionName "DesktopManager.RemovePage"
 $hostCloseIndex = $removePage.IndexOf("MainManager.WindowLayoutHost.CloseMdiChild(page)", [StringComparison]::Ordinal)
 $pageDisposeIndex = $removePage.IndexOf("page.Dispose()", [StringComparison]::Ordinal)
-if ($hostCloseIndex -lt 0 -or $pageDisposeIndex -le $hostCloseIndex) { throw "RemovePage must request normal host close before disposing the Page." }
+$hostConditionIndex = $removePage.IndexOf("if (closeHostedChild)", [StringComparison]::Ordinal)
+if ($hostConditionIndex -lt 0 -or $hostCloseIndex -le $hostConditionIndex -or $pageDisposeIndex -le $hostCloseIndex) { throw "RemovePage must conditionally request host close before disposal." }
 Assert-Pattern $removePage 'page\.Closing\s*-\s*=\s*PageClosing' "RemovePage must detach the PageClosing handler during teardown."
 Assert-Pattern $removePage 'page\.Closed\s*-\s*=\s*PageClosed' "RemovePage must detach the PageClosed handler during teardown."
 
