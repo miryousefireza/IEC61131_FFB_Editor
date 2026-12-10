@@ -97,8 +97,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
             Run("Disposing native document host restores the original embedded parent and Form properties", TestNativeDocumentHostRestoresOriginalParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/79");
-            return passed == 79 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/81");
+            return passed == 81 ? 0 : 1;
         }
 
 
