@@ -48,6 +48,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Native MenuStrip preserves legacy hierarchy and shortcuts", TestNativeMainMenuBuilder, ref passed);
             Run("Native toolbar catalog preserves all seven legacy bars and item order", TestNativeToolbarCommandCatalog, ref passed);
             Run("Native ToolStrips preserve toolbar commands and handler routing", TestNativeToolbarBuilder, ref passed);
+            Run("Native toolbar panel keeps MenuStrip above all seven native bars", TestNativeToolbarPanelLayout, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
@@ -89,8 +90,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/73");
-            return passed == 73 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/74");
+            return passed == 74 ? 0 : 1;
         }
 
 
@@ -1585,6 +1586,42 @@ namespace DXS.PCE.Modern.Tests
             {
                 foreach (var toolbar in toolbars)
                     toolbar.Dispose();
+            }
+        }
+
+
+        private static void TestNativeToolbarPanelLayout()
+        {
+            System.Collections.Generic.Dictionary<string, System.Windows.Forms.ToolStripItem> commands;
+            var toolbars = DXS.PCE.Main.Migrate.NativeToolbarBuilder.Build(_ => delegate { }, out commands);
+            using (var form = new System.Windows.Forms.Form())
+            using (var panel = new System.Windows.Forms.ToolStripPanel
+            {
+                Dock = System.Windows.Forms.DockStyle.Top,
+                Orientation = System.Windows.Forms.Orientation.Horizontal,
+                AutoSize = true
+            })
+            using (var menu = new System.Windows.Forms.MenuStrip { Dock = System.Windows.Forms.DockStyle.Top })
+            {
+                foreach (var toolbar in toolbars)
+                    panel.Join(toolbar);
+
+                form.Controls.Add(panel);
+                form.Controls.Add(menu);
+                form.MainMenuStrip = menu;
+                menu.BringToFront();
+                form.PerformLayout();
+
+                Assert(panel.Controls.Count > 0 && toolbars.All(toolbar =>
+                    toolbar.Parent != null && (ReferenceEquals(toolbar.Parent, panel) ||
+                    ReferenceEquals(toolbar.Parent.Parent, panel))),
+                    "The native ToolStripPanel did not host every toolbar.");
+                Assert(form.Controls.GetChildIndex(menu) < form.Controls.GetChildIndex(panel),
+                    "The native MenuStrip is not ordered above the native toolbar panel.");
+                Assert(menu.Dock == System.Windows.Forms.DockStyle.Top &&
+                    panel.Dock == System.Windows.Forms.DockStyle.Top &&
+                    ReferenceEquals(form.MainMenuStrip, menu),
+                    "The native menu and toolbar panel lost their top-docked form integration.");
             }
         }
 
