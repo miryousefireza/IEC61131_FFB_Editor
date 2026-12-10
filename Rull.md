@@ -1351,3 +1351,8 @@ Commitهای این بخش:
 - گارد NativeDocumentHost فقط setter کنترل‌شده را برای تزریق میزبان مجاز می‌کند و همچنان instantiate/assignment خارج از آن را رد می‌کند.
 - گارد میزبان با تست تم جدید و شمار 87 هماهنگ شد.
 - CodeEditor.cs از فهرست مصرف‌کنندگان فعال Syncfusion خارج شد و به‌عنوان منبع تاریخیِ کامپایل‌نشده شناخته می‌شود.
+
+
+## ثبت Increment 106 — هماهنگ‌سازی گارد تم بومی
+
+- امضاها و آرگومان‌های `NativeDocumentHost` در گارد MDI با enumهای مستقل `NativeDocumentVisualStyle` و `NativeDocumentOffice2007Theme` هماهنگ شدند.
