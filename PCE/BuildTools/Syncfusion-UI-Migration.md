@@ -1020,3 +1020,9 @@ The test is registered in the Windows Forms harness but has not been executed in
 ## Increment 112 — پاک‌سازی فهرست مصرف‌کنندگان Syncfusion پس از حذف CodeEditor
 
 - مسیر CodeEditor که قبلاً به‌عنوان سورس تاریخیِ کامپایل‌نشده از گارد مصرف‌کنندگان Syncfusion مستثنا می‌شد، از allowlist حذف شد؛ فایل دیگر در شاخه وجود ندارد.
+
+
+## Increment 113 — حذف وابستگی متنی Syncfusion از MainManager
+
+- سه کامنت قدیمی در `MainManager.cs` که نام Syncfusion را ذکر می‌کردند به توضیح‌های vendor-neutral تبدیل شدند؛ کد اجرایی این فایل از قبل هیچ API مربوط به Syncfusion مصرف نمی‌کرد.
+- `MainManager.cs` از allowlist مصرف‌کنندگان فعال در گارد مرز Syncfusion حذف شد.
