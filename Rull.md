@@ -1244,3 +1244,16 @@ Commitهای این بخش:
 - **تأییدنشده:** اجرای تست، PowerShell Guard، buildهای .NET Framework 4.8 و تست runtime ویندوزی انجام نشده‌اند.
 
 **Gate:** این گام فقط قرارداد میزبان بومی را کامل‌تر می‌کند؛ هنوز bridge آن به `IMdiWindowLayoutHost` و `MainFormNew` پیاده‌سازی نشده است. بنابراین `TabbedMDIManager`، XPMenus، Syncfusion EditControl و تمام Reference/DLLها باقی می‌مانند. حذف وابستگی هنوز مجاز نیست.
+
+
+## ثبت Increment 93 — آماده‌سازی پل MDI برای میزبان بومی
+
+- در `MainFormNew` مسیرهای قرارداد فعلی `IMdiWindowLayoutHost` اکنون شاخهٔ مشروط برای `NativeDocumentHost` دارند: ایجاد گروه افقی/عمودی، شمارش اسناد، سند فعال، انتخاب سند و درخواست بستن.
+- مسیر قدیمی `TabbedMDIManager` به‌عنوان fallback حفظ شده است؛ چون فیلد `nativeDocumentHost` هنوز مقداردهی نمی‌شود، رفتار اجرایی فعلی برنامه تغییر نکرده است.
+- مسیر Shutdown نیز در صورت وجود میزبان بومی از `CloseAllDocuments` استفاده می‌کند و در غیر این صورت همان snapshot/detach قدیمی را اجرا می‌کند. Dispose میزبان بومی در FormClosed نیز اضافه شد.
+- فهرست پویا در منوی Window اکنون اسناد را از facade مشترک `GetMdiChildren` می‌گیرد تا در حالت native به‌جای مجموعهٔ MDI قدیمی از میزبان سند استفاده کند.
+- Guard منبع گسترش یافت تا delegation و fallback هر مسیر را الزام کند.
+- **تأییدشده در سطح Git:** تغییرات MainFormNew و Guard ثبت و بازخوانی شدند.
+- **تأییدنشده:** buildهای .NET Framework 4.8، تست‌های Modern، PowerShell Guard و تست چرخهٔ عمر WinForms هنوز اجرا/تأیید نشده‌اند.
+
+**Gate:** این فقط آماده‌سازی adapter است. NativeDocumentHost هنوز ساخته یا در Controls فرم قرار داده نشده؛ اتصال رویداد ActiveDocumentChanged، محل‌گذاری کنترل، attach/detach، Tile/Cascade، Restore sequencing، lock و theme هنوز حل نشده‌اند. CodeEditor همچنان مصرف‌کنندهٔ Syncfusion EditControl است. حذف DLL/Reference همچنان ممنوع است.
