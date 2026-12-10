@@ -64,6 +64,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout capture rejects missing and duplicate persistence keys", TestDocumentLayoutCaptureValidatesKeys, ref passed);
             Run("Document layout restore publishes group, document, and membership events", TestDocumentLayoutRestoreEvents, ref passed);
             Run("Document layout can restore groups before Pages are opened", TestDocumentLayoutDelayedRestore, ref passed);
+            Run("Delayed document restore honors saved active document when Pages open out of order", TestDocumentLayoutDelayedRestoreActiveDocument, ref passed);
             Run("A superseded pending restore cannot register documents into a newer layout", TestDocumentLayoutSupersededPendingRestore, ref passed);
             Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
             Console.WriteLine("Modern editor and POU tests passed: " + passed + "/51");
