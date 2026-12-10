@@ -534,3 +534,9 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - This complements the existing close-retry checks: the document must remain active/alive when FormClosing is canceled, and no stale active-child reference may remain after an accepted final close.
 - The assertion covers the WinForms MDI lifecycle boundary only. It does not claim that MainManager's property grid, variable browser, or global Undo focus target are cleared; those application-level transitions still require integration coverage.
 - The Modern harness remains at 32 named checks. The change is not yet validated by a completed Windows CI run.
+
+## Increment 42 — Ensure activation tests exercise an actual tab change
+
+- Source review found that WinForms selects the first TabPage by default. The native MDI tab-strip tests were assigning that already-selected page after registering SelectedIndexChanged, which could skip the activation callback and make the test fail to exercise its intended path.
+- Updated both MDI tab-strip activation tests to select the second tab first and then select the first tab, forcing a real selection transition before asserting ActiveMdiChild.
+- This is a test-harness correction, not a production behavior change. CI execution is still required to confirm the WinForms event sequence on the target Windows/.NET Framework runtime.
