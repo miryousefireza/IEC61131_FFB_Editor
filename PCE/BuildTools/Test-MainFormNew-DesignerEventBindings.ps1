@@ -104,6 +104,41 @@ foreach ($pattern in $requiredClosePagePatterns) {
     }
 }
 
+# Bulk project/import close must release each page's optional Undo and Body links
+# before CleanUpEditor can clear the editor's Body reference.
+$closeAllStart = $desktopManager.IndexOf("public void CloseAll()")
+$closeAllEnd = $desktopManager.IndexOf("public void ClosePage(Page page)", $closeAllStart)
+if ($closeAllStart -lt 0 -or $closeAllEnd -le $closeAllStart) {
+    throw "Could not isolate DesktopManager.CloseAll for lifecycle validation."
+}
+$closeAll = $desktopManager.Substring($closeAllStart, $closeAllEnd - $closeAllStart)
+$requiredCloseAllPatterns = @(
+    'new\s+List<Page>\s*\(\s*pages\s*\)',
+    'IEditor\s+editor\s*=\s*page\.Editor',
+    'IUndoable\s+undoable\s*=\s*editor',
+    'undoable\s*!=\s*null\s*&&\s*undoable\.UndoManager\s*!=\s*null',
+    'RemoveEditorChangedListener\(editor\)',
+    'undoStacksToPages\.Remove\(undoable\.UndoManager\)',
+    'page\.Closing\s*-=\s*PageClosing',
+    'page\.Closed\s*-=\s*PageClosed',
+    'editor\.BodyBase\.Page\s*==\s*page',
+    'editor\.BodyBase\.Page\s*=\s*null',
+    'editor\.CleanUpEditor\(\)',
+    'page\.SetEditorToNull\(\)',
+    'page\.Dispose\(\)',
+    'pages\.Clear\(\)'
+)
+foreach ($pattern in $requiredCloseAllPatterns) {
+    if (-not [regex]::IsMatch($closeAll, $pattern)) {
+        throw "DesktopManager.CloseAll is missing required cleanup guard: $pattern"
+    }
+}
+$bodyDetachIndex = $closeAll.IndexOf("editor.BodyBase.Page = null")
+$cleanupIndex = $closeAll.IndexOf("editor.CleanUpEditor()")
+if ($bodyDetachIndex -lt 0 -or $cleanupIndex -le $bodyDetachIndex) {
+    throw "CloseAll must clear BodyBase.Page before CleanUpEditor can clear the editor's Body reference."
+}
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
