@@ -128,6 +128,13 @@ $windowMenuSelection = Get-SourceSection -Source $mainForm -StartMarker "void IM
 Assert-Pattern $windowMenuSelection 'ReferenceEquals\(document,\s*activeChild\)' "The native Window menu must check the exact active Form, not compare potentially duplicated captions."
 if ($windowMenuSelection -match 'document\.Text\s*==') { throw "The native Window menu must not infer active document identity from captions." }
 Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMdiChild\)' "Changing the active document must continue updating the native Window menu selection using exact Form identity."
+
+$nativeDocumentTheme = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.SetDockingVisualStyle(DockingHostVisualStyle style)" -EndMarker "void IDockPanelLayoutHost.SetDockingOffice2007Theme" -SectionName "MainFormNew native document theme bridge"
+Assert-Pattern $nativeDocumentTheme 'nativeDocumentHost\.SetDockingVisualStyle\(style\)' "An active native document host must receive the selected docking visual style."
+Assert-Pattern $nativeDocumentTheme 'nativeDockPanelHost\.SetDockingVisualStyle\(style\)' "The native dock panes must continue receiving the selected visual style."
+Assert-Pattern $host 'public void SetDockingVisualStyle\(DockingHostVisualStyle style\)' "NativeDocumentHost must implement native document tab styling."
+Assert-Pattern $host 'public void SetDockingOffice2007Theme\(DockingHostOffice2007Theme theme\)' "NativeDocumentHost must support the shared Office 2007 theme palette."
+Assert-Pattern $host 'ControlPaint\.Dark\(BackColor\)' "Native document tab borders must derive from the active native theme."
 Assert-Pattern $activation 'mdiChildren\.Length\s*==\s*0[\s\S]*?variableBrowser1\.Clear\(\)' "Closing the last document must continue clearing the variable browser."
 if ($activation -match 'SetCurFocusedUndoableTo|ClearCurFocusedUndoable') { throw "MDI activation must not replace the focus-based Undo/Redo ownership contract." }
 Assert-Pattern $manager 'public\s+Form\s+ActiveMdiChild\s*\{\s*get\s*\{\s*return\s+WindowLayoutHost\?\.GetActiveMdiChild\(\);\s*\}\s*\}' "Legacy commands must resolve the active document through the shell-neutral host contract."
