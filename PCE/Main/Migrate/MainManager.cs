@@ -984,6 +984,8 @@ namespace DXS.PCE.Main.Migrate
                         }
                         Loading = loadingValue;
                         OverviewManager.OverviewUI.Clear();
+                        DesktopManager.Instance.SaveDocumentLayoutState();
+                        DesktopManager.Instance.SuspendDocumentLayoutPersistence();
                         CurrentProject.Close();
                         CurrentProject = null;
                     }
@@ -1082,6 +1084,8 @@ namespace DXS.PCE.Main.Migrate
 
         private static void CloseProjectResetIDE()
         {
+            DesktopManager.Instance.SaveDocumentLayoutState();
+            DesktopManager.Instance.SuspendDocumentLayoutPersistence();
             try
             {
                 SearchResultControl.clear();
@@ -1694,6 +1698,20 @@ namespace DXS.PCE.Main.Migrate
                 var projectLoadStartTime = DateTime.Now;
                 MainManager.WriteInfo("Load Current Project ......");
                 CurrentProject.LoadProject(filePath, doc);
+                DesktopManager.Instance.ResumeDocumentLayoutPersistence();
+                try
+                {
+                    DocumentGroupLayoutState savedLayout = DocumentGroupLayoutStore.Load(CurrentProject.PCEPath);
+                    if (savedLayout != null)
+                        DesktopManager.Instance.BeginDocumentLayoutRestore(savedLayout);
+                    else
+                        DesktopManager.Instance.ResetDocumentLayoutForProject();
+                }
+                catch (Exception layoutException)
+                {
+                    WriteError("Could not restore the saved document layout:", layoutException);
+                    DesktopManager.Instance.ResetDocumentLayoutForProject();
+                }
                 WritePlanInfo("CurrentProject.LoadProject(filePath, doc)", null, "Memory");
                 var projectLoadEndTime = DateTime.Now;
                 var prLoadTime = projectLoadEndTime - projectLoadStartTime;
@@ -1951,6 +1969,11 @@ namespace DXS.PCE.Main.Migrate
                 DoActiveMenu(true);
                 NewThread = false;
             }            
+            if (!ShouldCancelLoad && CurrentProject != null && WindowLayoutHost != null)
+            {
+                WindowLayoutHost.BeginInvokeOnMainWindow(
+                    new Action(DesktopManager.Instance.RestorePendingDocumentPages));
+            }
             WritePlanInfo("End of LoadPouUsingThread()", null, "Memory");
         }
 
