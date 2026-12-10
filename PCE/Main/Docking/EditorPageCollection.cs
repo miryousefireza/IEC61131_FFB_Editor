@@ -43,7 +43,7 @@ namespace DXS.PCE.Main.Docking
 
         public new void Remove(Page value)
         {
-            if (value == null)
+            if (value == null || !Items.Contains(value))
                 return;
 
             try
