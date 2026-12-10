@@ -42,7 +42,31 @@ namespace DXS.PCE.Main.Docking
         public EditorPageCollection Pages
         {
             get { return pages; }
-            set { pages = value; }
+            set
+            {
+                if (ReferenceEquals(pages, value))
+                    return;
+
+                // Pages can be replaced by legacy callers. Reconcile model membership
+                // without losing the group of Page instances retained by the new collection.
+                if (pages != null)
+                {
+                    var previousPages = new List<Page>(pages);
+                    foreach (Page previousPage in previousPages)
+                    {
+                        if (value == null || !value.Contains(previousPage))
+                            RemoveDocumentLayoutPage(previousPage);
+                    }
+                }
+
+                pages = value;
+
+                if (pages != null)
+                {
+                    foreach (Page page in pages)
+                        RegisterDocumentLayoutPage(page);
+                }
+            }
         }
 
         internal DocumentGroupLayoutModel DocumentLayout
