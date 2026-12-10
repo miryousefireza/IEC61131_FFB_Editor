@@ -219,3 +219,10 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - No tab creation, activation, close, grouping, or editor lifecycle behavior was attached to this callback; all meaningful MDI behavior remains unchanged.
 - This removes one unnecessary Syncfusion event delegate and makes the remaining MDI integration surface easier to audit.
 - Build and runtime verification are pending.
+## Increment 10 — Stabilize MDI document shutdown enumeration
+
+- `MainFormNew` now snapshots `TabbedMDIManager.MdiChildren` before detaching the manager during application shutdown.
+- Shutdown closes each still-live document from that snapshot. It no longer relies on the manager's internal child collection remaining unchanged across `DetachFromMdiContainer`.
+- The same existing document Form instances are closed; no document is recreated, and editor/project/compiler logic is untouched.
+- This is a lifecycle robustness change only. It does not replace `TabbedMDIManager` or change tab-group behavior.
+- Build and runtime verification remain pending, including shutdown with multiple open documents and documents spread across tab groups.
