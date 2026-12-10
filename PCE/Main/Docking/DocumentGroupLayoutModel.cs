@@ -69,6 +69,7 @@ namespace DXS.PCE.Main.Docking
         }
 
         public event EventHandler ActiveGroupChanged;
+        public event EventHandler ActiveDocumentChanged;
         public event EventHandler DocumentMembershipChanged;
         public string ActiveGroupId { get { return activeGroupId; } }
         public object ActiveDocument
@@ -112,7 +113,7 @@ namespace DXS.PCE.Main.Docking
             if (documentGroups.ContainsKey(document))
                 throw new InvalidOperationException("The document is already registered.");
             group.Documents.Add(document);
-            group.ActiveDocument = document;
+            SetGroupActiveDocument(group, document);
             documentGroups.Add(document, group.Id);
             SetActiveGroup(group.Id);
             OnMembershipChanged();
@@ -132,7 +133,7 @@ namespace DXS.PCE.Main.Docking
             if (ReferenceEquals(source.ActiveDocument, document))
                 source.ActiveDocument = source.Documents.Count == 0 ? null : source.Documents[source.Documents.Count - 1];
             target.Documents.Add(document);
-            target.ActiveDocument = document;
+            SetGroupActiveDocument(target, document);
             documentGroups[document] = target.Id;
             SetActiveGroup(target.Id);
             OnMembershipChanged();
@@ -144,7 +145,7 @@ namespace DXS.PCE.Main.Docking
             if (document == null) return false;
             string groupId;
             if (!documentGroups.TryGetValue(document, out groupId)) return false;
-            groups[groupId].ActiveDocument = document;
+            SetGroupActiveDocument(groups[groupId], document);
             SetActiveGroup(groupId);
             return true;
         }
@@ -158,7 +159,7 @@ namespace DXS.PCE.Main.Docking
             group.Documents.Remove(document);
             documentGroups.Remove(document);
             if (ReferenceEquals(group.ActiveDocument, document))
-                group.ActiveDocument = group.Documents.Count == 0 ? null : group.Documents[group.Documents.Count - 1];
+                SetGroupActiveDocument(group, group.Documents.Count == 0 ? null : group.Documents[group.Documents.Count - 1]);
             OnMembershipChanged();
             return true;
         }
@@ -178,8 +179,24 @@ namespace DXS.PCE.Main.Docking
         private void SetActiveGroup(string id)
         {
             if (activeGroupId == id) return;
+            var previousDocument = ActiveDocument;
             activeGroupId = id;
-            var handler = ActiveGroupChanged;
+            var groupHandler = ActiveGroupChanged;
+            if (groupHandler != null) groupHandler(this, EventArgs.Empty);
+            if (!ReferenceEquals(previousDocument, ActiveDocument))
+                RaiseActiveDocumentChanged();
+        }
+
+        private void SetGroupActiveDocument(GroupNode group, object document)
+        {
+            if (ReferenceEquals(group.ActiveDocument, document)) return;
+            group.ActiveDocument = document;
+            if (activeGroupId == group.Id) RaiseActiveDocumentChanged();
+        }
+
+        private void RaiseActiveDocumentChanged()
+        {
+            var handler = ActiveDocumentChanged;
             if (handler != null) handler(this, EventArgs.Empty);
         }
         private void OnMembershipChanged()
