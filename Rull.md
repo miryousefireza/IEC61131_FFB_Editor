@@ -764,3 +764,16 @@ Commitهای این بخش:
 **اعتبارسنجی:** آخرین Workflow مدرن برای Commit `a30b49bc3c1dbf4f3aca77624bd8354d896b5787` در وضعیت queued بود. اجرای ۶۹ تست و Guardها هنوز تأیید نشده است.
 
 **Gate:** منوها و Toolbar مبتنی بر XPMenus و TabbedMDIManager هنوز در MainFormNew فعال‌اند؛ هیچ DLL/پکیج/مجوز/پیکربندی Syncfusion حذف نشده و مرحلهٔ ۱ باز است.
+
+## ثبت پیشرفت مرحلهٔ ۱ — کاتالوگ مستقل فرمان‌های منوی فرم اصلی
+
+- فایل `PCE/Main/Migrate/NativeMainMenuCommandCatalog.cs` اضافه شد؛ این کاتالوگ ۴۷ فرمان دارای Click در Designer قدیمی را بدون وابستگی به نوع‌های Syncfusion توصیف می‌کند.
+- برای هر فرمان، کلید فیلد Designer، گروه منو، عنوان فعلی، نام handler و وضعیت قابل‌نمایش ثبت شده است. تفاوت‌های قدیمی مانند اتصال `biSaveAs` به `biSaveAll_Click`، متن‌های فعلی Find و عنوان فعلی Build عمداً حفظ شده‌اند.
+- آزمون Modern برای تعداد ۴۷، شمار هر گروه، یکتایی کلیدها و حفظ چند قرارداد قدیمی اضافه شد؛ تعداد تست‌های ثبت‌شده اکنون ۷۰ است.
+- Guard جدید `Test-NativeMainMenuCommandCatalog.ps1` هر ۴۷ جفت کلید/handler کاتالوگ را با Click bindingهای Designer مقایسه می‌کند و در هر دو Workflow ویندوزی ثبت شده است.
+
+**بررسی منبعی:** مقایسهٔ مستقل فایل‌های دریافت‌شده ۴۷ binding و ۴۷ ورودی یکتا در هر دو طرف و بدون اختلاف کلید یا handler را نشان داد.
+
+**تأییدنشده:** اجرای PowerShell Guard، Build ویندوزی و اجرای ۷۰ تست هنوز از CI تأیید نشده است. کاتالوگ فعلاً metadata مهاجرت است و هنوز MenuStrip/ToolStrip قابل‌مشاهده ایجاد نمی‌کند.
+
+**Gate:** XPMenus و TabbedMDIManager در MainFormNew همچنان فعال‌اند. هیچ وابستگی Syncfusion حذف نشده و مرحلهٔ ۱ باز است.
