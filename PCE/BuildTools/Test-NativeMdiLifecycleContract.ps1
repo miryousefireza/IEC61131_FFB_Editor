@@ -112,6 +112,8 @@ Assert-Pattern $activation 'DesktopManager\.Instance\.ActivateDocumentLayoutPage
 Assert-Pattern $activation 'DoMdiChildActivated\(ActiveMdiChild\)' "Changing the active document must continue synchronizing document-dependent panes and editor toolbars."
 Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMdiChild\.Text\)' "Changing the active document must continue updating the native Window menu selection."
 Assert-Pattern $activation 'mdiChildren\.Length\s*==\s*0[\s\S]*?variableBrowser1\.Clear\(\)' "Closing the last document must continue clearing the variable browser."
+if ($activation -match 'SetCurFocusedUndoableTo|ClearCurFocusedUndoable') { throw "MDI activation must not replace the focus-based Undo/Redo ownership contract." }
+Assert-Pattern $manager 'public\s+Form\s+ActiveMdiChild\s*\{\s*get\s*\{\s*return\s+WindowLayoutHost\?\.GetActiveMdiChild\(\);\s*\}\s*\}' "Legacy commands must resolve the active document through the shell-neutral host contract."
 $openEditor = Get-SourceSection -Source $desktop -StartMarker "public void OpenEditor(Page page, string newClickedPath, FBInstance parentFB)" -EndMarker "public void PageClosing(object sender, CancelEventArgs e)" -SectionName "DesktopManager.OpenEditor"
 Assert-Pattern $openEditor 'RegisterDocumentLayoutPage\(page\)' "OpenEditor must register/activate the real Page in the document group model."
 Assert-Pattern $desktop 'private readonly DocumentGroupLayoutModel documentLayout' "DesktopManager must own one document layout model."
