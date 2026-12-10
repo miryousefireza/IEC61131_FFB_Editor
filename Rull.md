@@ -1390,3 +1390,8 @@ Commitهای این بخش:
 ## ثبت Increment 112 — حذف استثنای CodeEditor از گارد Syncfusion
 
 - استثنای سورس تاریخی CodeEditor از گارد مرز Syncfusion حذف شد؛ دیگر هیچ سورس CodeEditor در PCE نگهداری نمی‌شود.
+
+
+## ثبت Increment 113 — پاک‌سازی MainManager از مرجع Syncfusion
+
+- کامنت‌های قدیمی MainManager به اصطلاحات مستقل از vendor تغییر کردند و فایل از allowlist مصرف‌کنندگان Syncfusion خارج شد؛ کد اجرایی آن قبلاً هم Syncfusion API نداشت.
