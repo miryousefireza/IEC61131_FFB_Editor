@@ -54,6 +54,11 @@ Native equivalents are required for:
 - Workspace reset now deletes the native layout file as well as the legacy binary layout file.
 - The Syncfusion docking manager is still constructed by the designer, but its docking is disabled for these nine panes after initialization. This is a transitional step; the designer component, resources, package references, MDI manager, menus, and theme code still depend on Syncfusion.
 
+### Native layout persistence hardening
+- Native layout saves now write to a temporary file in the same directory and atomically replace the previous XML state after the writer closes successfully.
+- The loader checks the layout root and schema version. Malformed XML or an unsupported version falls back to the default native pane layout instead of blocking the editor from opening.
+- This protects against partially written layout files; it does not yet import the old Syncfusion binary layout.
+
 ### Removal of the legacy docking component
 - Removed the Syncfusion `DockingManager` instance from `MainFormNew.Designer.cs`, including its initialization, per-pane docking registrations, custom caption-button setup, and field declaration.
 - Removed the obsolete `DockLayoutStream` and tray-location entries from `MainFormNew.resx`.
