@@ -812,3 +812,15 @@ The test is registered in the Windows Forms harness but has not been executed in
 **Not yet validated:** The 71-test executable, PowerShell integration guard, Legacy build, and Modern build have not completed in Windows CI. No runtime pass is claimed.
 
 **Remaining Syncfusion boundary:** The hidden legacy `bar1` is still instantiated by the Designer; the seven XPMenus toolbar bars, `MainFrameBarManager`, and `TabbedMDIManager` remain. The native menu does not yet replace those toolbars or the MDI tab manager. No Syncfusion assembly, package, redirect, license, installer metadata, or DLL was removed. Phase 1 remains open.
+
+## Increment 90 — Revalidated production Syncfusion boundary
+
+- Re-inspected the current source and confirmed two independent active production consumers remain: \`MainFormNew\` (Syncfusion Tools: \`TabbedMDIManager\` and XPMenus) and \`CodeEditor\` (Syncfusion Edit \`EditControl\`).
+- Confirmed the native MenuStrip/ToolStrip surface coexists with legacy XPMenus objects. Legacy bars are hidden at runtime, but their designer construction, field references, and command-state mirroring remain; hidden is not equivalent to removed.
+- Confirmed the native dock host has already removed the old \`DockingManager\` component from \`MainFormNew.Designer.cs\`; this does not remove the Tools assembly because MDI and XPMenus still use it.
+- Reconfirmed six direct Syncfusion references in \`PCE/PCE_1.csproj\`, four binding redirects in \`PCE/app.config\`, one licensing entry, and SyncFusion installer metadata in \`PCE/PkgsDef.xml\`.
+- No production source, tests, project references, packages, licensing, config, or binaries were changed by the Increment 90 audit itself.
+- Next safe implementation boundary: complete native document-host parity for the active \`TabbedMDIManager\` responsibilities, then remove the manager from the live shell in a separately tested increment. The editor migration remains a separate blocking track.
+- Do not remove vendor references or binaries until both production consumers and any remaining designer/resource/runtime paths are gone and Windows builds/guards pass.
+
+**Gate:** Phase 1 remains open; no DLL/reference cleanup or later migration phase is permitted.
