@@ -96,3 +96,19 @@ A production replacement should be implemented as a dedicated native document ho
 - `Rull.md`
 
 The contract above records observed source behavior and the required replacement invariants. It does not mark Phase 1 complete.
+
+
+## Source regression guard added
+
+A PowerShell source-contract guard now exists at `PCE/BuildTools/Test-NativeMdiLifecycleContract.ps1`. It checks:
+
+- hosting the actual Page form and selecting that exact instance;
+- cancellable `FormClosing` behavior and preservation of dependent-change save/undo handling;
+- separation of `PageClosing` from post-close `PageClosed` cleanup;
+- normal `Form.Close()` use in `CloseMdiChild`, with no direct child `Dispose()` there;
+- teardown order in `RemovePage`;
+- snapshot-before-detach ordering during main-form shutdown.
+
+The guard is now invoked by both `.github/workflows/legacy-pce-net48-build.yml` and `.github/workflows/modern-net48-build.yml`.
+
+**Validation boundary:** the guard source and both workflow references were fetched back from the target branch and verified. The PowerShell script itself has not yet been executed in this environment; its first execution is delegated to the Windows GitHub Actions runners. A passing source guard does not replace the required runtime tests for cancelled close, MDI groups, focus, and restore.
