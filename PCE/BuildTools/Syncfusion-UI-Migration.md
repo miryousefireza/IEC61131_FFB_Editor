@@ -847,3 +847,15 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Source files were committed and re-read. The PowerShell guard, Modern test executable, .NET Framework 4.8 builds and Windows Forms runtime tests have **not** been run here.
 
 **Gate:** This is a preparatory contract increment only. The adapter into `IMdiWindowLayoutHost` / `MainFormNew` is still missing, so `TabbedMDIManager`, XPMenus, Syncfusion EditControl and all vendor references/binaries remain. Do not remove Syncfusion dependencies yet.
+
+
+## Increment 93 — Prepare the MDI adapter for the native document host
+
+- Added conditional `NativeDocumentHost` delegation in `MainFormNew` for horizontal/vertical group eligibility and creation, document enumeration, active-document lookup, document selection and cancellable close requests.
+- Retained the existing `TabbedMDIManager` implementation as the fallback. Since `nativeDocumentHost` is still not instantiated or assigned, current production behavior remains on the legacy path.
+- Main-window shutdown now uses the native host's stable `CloseAllDocuments` snapshot if a host exists, otherwise it preserves the legacy detach-and-close sequence. Added native-host disposal in `FormClosed`.
+- The dynamic Window menu now enumerates documents through the shared `GetMdiChildren` facade.
+- Expanded the PowerShell source guard to require native delegation and legacy fallback for these paths.
+- Changes were committed and re-read. .NET Framework 4.8 builds, Modern tests, PowerShell guards and Windows Forms lifecycle tests remain **unverified**.
+
+**Gate:** This is adapter preparation only. The native host is not created or parented in the form. ActiveDocumentChanged wiring, control placement, MDI attach/detach, Tile/Cascade behavior, restore sequencing, hosted-form locking and theme parity remain unresolved. CodeEditor still consumes Syncfusion EditControl. Do not remove vendor DLLs or references yet.
