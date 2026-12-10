@@ -91,6 +91,12 @@ Assert-Pattern $closePage 'page\.Closing\s*-=\s*PageClosing' "ClosePage must det
 Assert-Pattern $closePage 'page\.Closed\s*-=\s*PageClosed' "ClosePage must detach the post-user-close callback for internal teardown."
 Assert-Pattern $closePage 'pages\.Remove\(page\)' "ClosePage must remove the internal page from the application registry."
 Assert-Pattern $closePage 'page\.Dispose\(\)' "ClosePage must retain direct disposal for internal teardown."
+Assert-Pattern $closePage 'RemoveEditorChangedListener\(editor\)' "ClosePage must detach the editor Undo listener."
+$registryRemoveIndex = $closePage.IndexOf("pages.Remove(page)", [StringComparison]::Ordinal)
+$disposeIndex = $closePage.IndexOf("page.Dispose()", [StringComparison]::Ordinal)
+if ($registryRemoveIndex -lt 0 -or $disposeIndex -le $registryRemoveIndex) {
+    throw "ClosePage must remove the Page from the application registry before disposing it."
+}
 if ($closePage -match 'WindowLayoutHost\?*\.CloseMdiChild|\.Close\(\)') {
     throw "ClosePage is an internal teardown path and must not be changed into a cancellable user close."
 }
@@ -107,6 +113,12 @@ Assert-Pattern $compatibilitySave 'DesktopManager\.Instance\.OpenEditor\(page,\s
 Assert-Pattern $compatibilitySave 'page\.Editor\.SaveEditorData\(\)' "Compatibility save must save the temporary editor data."
 Assert-Pattern $compatibilitySave 'DesktopManager\.Instance\.ClosePage\(mustBeClosePage\)' "Compatibility save must internally close the previous temporary page."
 Assert-Pattern $compatibilitySave 'if\s*\(mustBeClosePage\s*!=\s*null\)' "Compatibility save must close the final temporary page after iteration."
+$saveIndex = $compatibilitySave.IndexOf("page.Editor.SaveEditorData()", [StringComparison]::Ordinal)
+$previousCloseIndex = $compatibilitySave.IndexOf("DesktopManager.Instance.ClosePage(mustBeClosePage)", [StringComparison]::Ordinal)
+$finalCloseIndex = $compatibilitySave.LastIndexOf("DesktopManager.Instance.ClosePage(mustBeClosePage)", [StringComparison]::Ordinal)
+if ($saveIndex -lt 0 -or $previousCloseIndex -le $saveIndex -or $finalCloseIndex -lt $previousCloseIndex) {
+    throw "Compatibility save must save the current Page before closing the previous Page, then close the final Page after iteration."
+}
 
 Write-Host "Native MDI lifecycle source contract checks passed."
 Write-Host "Validated: Page hosting, cancellable user close, internal disposal/eviction, compatibility-save cleanup, post-close cleanup, exact-child activation, and snapshot-based shutdown."
