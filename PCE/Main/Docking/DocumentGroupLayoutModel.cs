@@ -81,6 +81,36 @@ namespace DXS.PCE.Main.Docking
         public IList<DocumentGroupState> Groups { get; private set; }
     }
 
+    public sealed class PendingDocumentGroupLayoutRestore
+    {
+        internal readonly DocumentGroupLayoutModel Owner;
+        internal readonly Dictionary<string, string> GroupByDocumentKey;
+        internal readonly HashSet<string> ActiveDocumentKeys;
+        internal readonly HashSet<string> RegisteredDocumentKeys;
+
+        internal PendingDocumentGroupLayoutRestore(DocumentGroupLayoutModel owner,
+            Dictionary<string, string> groupByDocumentKey, HashSet<string> activeDocumentKeys)
+        {
+            Owner = owner;
+            GroupByDocumentKey = groupByDocumentKey;
+            ActiveDocumentKeys = activeDocumentKeys;
+            RegisteredDocumentKeys = new HashSet<string>(StringComparer.Ordinal);
+        }
+
+        public int RemainingDocumentCount
+        {
+            get { return GroupByDocumentKey.Count - RegisteredDocumentKeys.Count; }
+        }
+
+        public bool IsComplete { get { return RemainingDocumentCount == 0; } }
+
+        public IList<string> GetRemainingDocumentKeys()
+        {
+            return new ReadOnlyCollection<string>(GroupByDocumentKey.Keys
+                .Where(key => !RegisteredDocumentKeys.Contains(key)).OrderBy(key => key, StringComparer.Ordinal).ToList());
+        }
+    }
+
     // A pure layout model: it owns document identity and split topology, never Form parenting.
     public sealed class DocumentGroupLayoutModel
     {
@@ -239,6 +269,96 @@ namespace DXS.PCE.Main.Docking
             if (!ReferenceEquals(oldActiveDocument, ActiveDocument))
                 RaiseActiveDocumentChanged();
             OnMembershipChanged();
+        }
+
+        // Rebuilds the saved group topology immediately, while allowing Page forms to be
+        // registered later as DesktopManager opens them after project load.
+        public PendingDocumentGroupLayoutRestore BeginRestore(DocumentGroupLayoutState state)
+        {
+            if (state == null) throw new ArgumentNullException("state");
+
+            var restoredGroups = new Dictionary<string, GroupNode>(StringComparer.Ordinal);
+            var stateGroups = new Dictionary<string, DocumentGroupState>(StringComparer.Ordinal);
+            var groupByDocumentKey = new Dictionary<string, string>(StringComparer.Ordinal);
+            var activeDocumentKeys = new HashSet<string>(StringComparer.Ordinal);
+
+            foreach (var groupState in state.Groups)
+            {
+                if (groupState == null || string.IsNullOrEmpty(groupState.Id) ||
+                    stateGroups.ContainsKey(groupState.Id) || groupState.Documents == null)
+                    throw new ArgumentException("The saved layout contains an invalid or duplicate group.", "state");
+                stateGroups.Add(groupState.Id, groupState);
+
+                var activeCount = 0;
+                foreach (var documentState in groupState.Documents)
+                {
+                    if (documentState == null || string.IsNullOrEmpty(documentState.Key) ||
+                        groupByDocumentKey.ContainsKey(documentState.Key))
+                        throw new ArgumentException("The saved layout contains an invalid or duplicate document key.", "state");
+                    groupByDocumentKey.Add(documentState.Key, groupState.Id);
+                    if (documentState.IsActive)
+                    {
+                        activeCount++;
+                        activeDocumentKeys.Add(documentState.Key);
+                    }
+                }
+                if ((groupState.Documents.Count == 0 && activeCount != 0) ||
+                    (groupState.Documents.Count != 0 && activeCount != 1))
+                    throw new ArgumentException("Every non-empty group must have exactly one saved active document.", "state");
+            }
+
+            var restoredRoot = BuildRestoredTree(state.Root, restoredGroups, stateGroups);
+            if (restoredGroups.Count == 0 || restoredGroups.Count != stateGroups.Count ||
+                string.IsNullOrEmpty(state.ActiveGroupId) || !restoredGroups.ContainsKey(state.ActiveGroupId))
+                throw new ArgumentException("The saved layout tree and group records do not match.", "state");
+
+            var oldActiveGroup = activeGroupId;
+            var oldActiveDocument = ActiveDocument;
+            root = restoredRoot;
+            groups.Clear();
+            foreach (var pair in restoredGroups) groups.Add(pair.Key, pair.Value);
+            documentGroups.Clear();
+            activeGroupId = state.ActiveGroupId;
+
+            if (oldActiveGroup != activeGroupId)
+            {
+                var groupHandler = ActiveGroupChanged;
+                if (groupHandler != null) groupHandler(this, EventArgs.Empty);
+            }
+            if (!ReferenceEquals(oldActiveDocument, ActiveDocument))
+                RaiseActiveDocumentChanged();
+            OnMembershipChanged();
+
+            return new PendingDocumentGroupLayoutRestore(this, groupByDocumentKey, activeDocumentKeys);
+        }
+
+        // Returns false for a key that is not part of this pending restore or was
+        // already registered. A saved active document takes precedence over the
+        // first available document when Pages are opened in a different order.
+        public bool TryRegisterRestoredDocument(PendingDocumentGroupLayoutRestore pending, string documentKey, object document)
+        {
+            if (pending == null) throw new ArgumentNullException("pending");
+            if (pending.Owner != this) throw new ArgumentException("The pending restore belongs to another layout model.", "pending");
+            if (string.IsNullOrEmpty(documentKey)) throw new ArgumentException("A document key is required.", "documentKey");
+            if (document == null) throw new ArgumentNullException("document");
+
+            string groupId;
+            if (!pending.GroupByDocumentKey.TryGetValue(documentKey, out groupId) ||
+                !pending.RegisteredDocumentKeys.Add(documentKey))
+                return false;
+            if (documentGroups.ContainsKey(document))
+            {
+                pending.RegisteredDocumentKeys.Remove(documentKey);
+                throw new InvalidOperationException("The document is already registered.");
+            }
+
+            var group = groups[groupId];
+            group.Documents.Add(document);
+            documentGroups.Add(document, groupId);
+            if (pending.ActiveDocumentKeys.Contains(documentKey) || group.ActiveDocument == null)
+                SetGroupActiveDocument(group, document);
+            OnMembershipChanged();
+            return true;
         }
 
         private static Node BuildRestoredTree(DocumentGroupLayoutNodeSnapshot snapshot,
