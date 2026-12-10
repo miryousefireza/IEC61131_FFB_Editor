@@ -86,6 +86,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host renders nested split groups and activates exact documents", TestNativeDocumentHostNestedGroups, ref passed);
             Run("Selecting a native document tab updates the active document and raises its event", TestNativeDocumentHostTabSelection, ref passed);
             Run("Native document host exposes add, enumerate, membership, and select operations", TestNativeDocumentHostDocumentFacade, ref passed);
+            Run("Native document host implements the shell-neutral Page hosting contract", TestNativeDocumentHostPageContract, ref passed);
             Run("Native document tabs preserve close button and middle-click close behavior", TestNativeDocumentTabCloseAffordances, ref passed);
             Run("Native document dropdown lists exact Forms and activates selected documents", TestNativeDocumentHostDropDownDocumentList, ref passed);
             Run("Native document tab context menu preserves group operations", TestNativeDocumentHostContextMenuAndGroupOperations, ref passed);
@@ -283,7 +284,28 @@ namespace DXS.PCE.Modern.Tests
         }
 
 
-        private static void TestNativeDocumentTabCloseAffordances()
+                private static void TestNativeDocumentHostPageContract()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            using (var document = new Form { Text = "Native Page contract" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                DXS.PCE.Main.Docking.INativeDocumentPageHost pageHost = host;
+                pageHost.AddDocument(document);
+                Assert(pageHost.ContainsDocument(document) &&
+                    pageHost.GetDocuments().Length == 1 &&
+                    ReferenceEquals(pageHost.ActiveDocument, document),
+                    "The native Page host contract did not expose the exact registered document.");
+                Assert(pageHost.SelectDocument(document),
+                    "The native Page host contract could not activate the registered document.");
+                Assert(pageHost.RequestDocumentClose(document) && document.IsDisposed,
+                    "The native Page host contract did not preserve the accepted Form.Close lifecycle.");
+                Assert(pageHost.GetDocuments().Length == 0,
+                    "The native Page host contract retained a closed document.");
+            }
+        }
+
+private static void TestNativeDocumentTabCloseAffordances()
         {
             var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
             var groupId = model.ActiveGroupId;
