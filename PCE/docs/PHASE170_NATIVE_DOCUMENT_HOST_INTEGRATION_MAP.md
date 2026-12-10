@@ -181,3 +181,14 @@ The native MDI source guard also had a script defect: it read DesktopManager and
 - Pages absent from the saved layout continue to join the current active group; Pages matched by a saved key are inserted into their saved group and order.
 - The pending restore handle is released once every saved document key has been registered.
 - This is an integration seam only. There is still no file serializer/load-save owner invoking BeginDocumentLayoutRestore, and no native split/tab UI consumes the topology yet.
+
+
+## File-backed document-group persistence
+
+A versioned XML store now writes the recursive split tree, split orientation/ratio, group IDs, per-group document order, stable BodyContainer keys and each group's active document to `PCEDocumentLayout.native.xml` beside the executable.
+
+- XML loading prohibits DTDs and disables external resolution.
+- Saving uses a temporary file followed by atomic replacement.
+- The Legacy host loads the state from the existing dock-layout-loaded callback and starts delayed registration before editor Pages are opened.
+- DesktopManager persists model changes, but suppresses writes while delayed registration is incomplete. Shutdown first saves the pre-close snapshot and then suppresses teardown events so closing every Page does not overwrite the saved layout with an empty state.
+- **Still outstanding:** resolve saved keys against the project model and automatically open the corresponding Page instances; connect the group model to a native tab/split UI; validate full runtime behavior. Syncfusion remains the active document host.
