@@ -964,3 +964,20 @@ Commitهای این بخش:
 - **باقی‌مانده:** خود XPMenus و Designer آن، TabbedMDIManager، شش Reference پروژه، Binding Redirectها، مجوز اصلی و metadata نصب Syncfusion همچنان باقی‌اند.
 
 **Gate:** این گام فقط حذف mirror غیرضروری از منوی بومی است؛ مرحلهٔ ۱ کامل نیست و مراحل ۲ تا ۴ همچنان ممنوع‌اند.
+
+## ثبت مرحلهٔ ۱ — حذف Theme assignment به MainFrameBarManager مخفی
+
+**وضعیت:** تنظیم ظاهر نوارهای قدیمی و مخفی از مسیر انتخاب Theme حذف شد؛ مرحلهٔ ۱ باز است.
+
+- `MainFormNew.SetDockingVisualStyle` در هر سه مسیر Theme، ظاهر Docking بومی را از طریق `NativeDockPanelHost.SetDockingVisualStyle` تنظیم می‌کند.
+- سه assignment به `mainFrameBarManager1.Style` حذف شدند؛ این BarManager دیگر میزبان نوارهای قابل مشاهده نیست و تنظیم ظاهر آن اثری بر رابط بومی نداشت.
+- تنظیم `tabbedMDIManager.TabStyle` حفظ شد؛ چون TabbedMDIManager هنوز میزبان فعال اسناد است و حذف آن در این گام مجاز نیست.
+- Guard منبعی افزوده شد تا اعمال Theme به Docking بومی و نبود assignment به BarManager مخفی را کنترل کند.
+- Commitها:
+  - `b638eb9286af47b227042d2fc3abea1f67b1b5df` — حذف سه assignment مربوط به BarManager.
+  - `0ad0e1f6827a008faf0adcd3f3a52b00ea783b63` — افزودن Guard.
+  - `ce855c2a445f7067cd3774c4f3ba4c7bbcca18d1` — اصلاح escape الگوی Regex در Guard.
+- **تأییدشده:** منبع و متن Guard پس از Commit دوباره خوانده شدند؛ assignmentهای BarManager دیگر در MainFormNew وجود ندارند.
+- **تأییدنشده:** اجرای PowerShell Guard، Build ویندوزی و رفتار بصری Theme هنوز از CI یا Runtime تأیید نشده‌اند.
+
+**Gate:** TabbedMDIManager، MainFrameBarManager در Designer، شش Reference مستقیم و سایر آثار Syncfusion باقی‌اند. مرحلهٔ ۱ کامل نیست؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
