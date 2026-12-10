@@ -150,6 +150,7 @@ namespace DXS.PCE.Main.Migrate
         void CloseMainWindow();
         void SetMainWindowState(FormWindowState state);
         void SubscribeMdiChildActivate(EventHandler handler);
+        bool IsNativeDocumentHostActive { get; }
         void ActivateMainWindowNormally();
         void SetMainWindowIcon(Icon icon);
         bool CloseMdiChild(Form child);
@@ -4434,7 +4435,10 @@ namespace DXS.PCE.Main.Migrate
 
             if (ActiveMdiChild != null)
             {
-                ActiveMdiChild.Activate();
+                // A hosted native document is already selected by its TabControl.
+                // Calling Form.Activate() here is only valid for the legacy MDI path.
+                if (WindowLayoutHost == null || !WindowLayoutHost.IsNativeDocumentHostActive)
+                    ActiveMdiChild.Activate();
                 WindowLayoutHost?.SelectMdiChildMenuItem(ActiveMdiChild.Text);
                 return;
             }
