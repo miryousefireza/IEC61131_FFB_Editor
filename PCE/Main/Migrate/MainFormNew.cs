@@ -73,15 +73,6 @@ namespace DXS.PCE.Main.Migrate
 
                 // The designer still creates the legacy docking component for backward
                 // compatibility, but all nine tool panes are transferred to the native host.
-                mainPageDockingManager.SetEnableDocking(pceToolbox1, false);
-                mainPageDockingManager.SetEnableDocking(pcePropertyGrid1, false);
-                mainPageDockingManager.SetEnableDocking(variableBrowser1, false);
-                mainPageDockingManager.SetEnableDocking(errorlistView1, false);
-                mainPageDockingManager.SetEnableDocking(_outputView, false);
-                mainPageDockingManager.SetEnableDocking(projectExplorer1, false);
-                mainPageDockingManager.SetEnableDocking(pnlSearchResult, false);
-                mainPageDockingManager.SetEnableDocking(debuggingFbdInstanceWindow1, false);
-                mainPageDockingManager.SetEnableDocking(overviewUI1, false);
 
                 nativeDockPanelHost = new NativeDockPanelHost(this, new[]
                 {
