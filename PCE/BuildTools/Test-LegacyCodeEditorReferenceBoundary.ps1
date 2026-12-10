@@ -65,7 +65,7 @@ if ($violations.Count -gt 0) {
     exit 1
 }
 
-Write-Host 'Known legacy CodeEditor implementation/resource/project registration:' -ForegroundColor Yellow
+Write-Host 'Retained uncompiled legacy CodeEditor source:' -ForegroundColor Yellow
 foreach ($path in $knownLegacyFiles) {
     if ($knownReferences.ContainsKey($path)) {
         Write-Host ("  {0}: {1} symbol references" -f $path, $knownReferences[$path])
@@ -74,5 +74,5 @@ foreach ($path in $knownLegacyFiles) {
         Write-Host ("  {0}: no symbol references" -f $path)
     }
 }
-Write-Host 'PASS: no in-repository source/config references to the legacy CodeEditor symbol exist outside its implementation, resource, and project registration.' -ForegroundColor Green
+Write-Host 'PASS: no in-repository source/config references to the retired CodeEditor symbol exist outside its retained uncompiled source file.' -ForegroundColor Green
 Write-Host 'NOTE: This source scan does not prove that external plugins or separately deployed assemblies do not load the public type by name.' -ForegroundColor Yellow
