@@ -191,7 +191,7 @@ namespace DXS.PCE.Main.Docking
 
             var restoredRoot = BuildRestoredTree(state.Root, restoredGroups, stateGroups);
             if (restoredGroups.Count == 0 || restoredGroups.Count != stateGroups.Count ||
-                !restoredGroups.ContainsKey(state.ActiveGroupId))
+                string.IsNullOrEmpty(state.ActiveGroupId) || !restoredGroups.ContainsKey(state.ActiveGroupId))
                 throw new ArgumentException("The saved layout tree and group records do not match.", "state");
 
             foreach (var pair in restoredGroups)
