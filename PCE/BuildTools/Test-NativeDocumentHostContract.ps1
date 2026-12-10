@@ -116,14 +116,15 @@ $mainForm = Get-Content -LiteralPath $mainFormPath -Raw
 $mainManager = Get-Content -LiteralPath $mainManagerPath -Raw
 $desktopManager = Get-Content -LiteralPath $desktopManagerPath -Raw
 Assert-Pattern $mainManager 'bool\s+IsClosingDocumentsForMainWindowShutdown\s*\{\s*get;\s*\}' "The MDI host contract must expose the scoped main-window shutdown state."
-Assert-Pattern $mainForm 'bool\s+IMdiWindowLayoutHost\.IsClosingDocumentsForMainWindowShutdown\s*\{\s*get\s*\{\s*return\s+closingDocumentsForMainWindowShutdown;\s*\}\s*\}' "MainFormNew must expose its scoped shutdown state through the MDI host contract."
+Assert-Pattern $mainForm 'bool\s+IMdiWindowLayoutHost\.IsClosingDocumentsForMainWindowShutdown\s*\{\s*get\s*\{\s*return\s+closingDocumentsForMainWindowShutdown\s*\|\|\s*\(nativeDocumentHost\s*!=\s*null\s*&&\s*nativeDocumentHost\.IsShuttingDown\);\s*\}\s*\}' "MainFormNew must expose legacy and prepared native-host shutdown state through the MDI host contract."
 Assert-Pattern $mainForm 'closingDocumentsForMainWindowShutdown\s*=\s*true;\s*try\s*\{\s*DoMainPageClosing\(\);\s*\}\s*finally\s*\{\s*closingDocumentsForMainWindowShutdown\s*=\s*false;' "Main-window shutdown state must be scoped around the child-close snapshot and reset in finally."
 Assert-Pattern $desktopManager 'mdiReason\s*==\s*CloseReason\.MdiFormClosing\s*\|\|[\s\S]*?WindowLayoutHost\.IsClosingDocumentsForMainWindowShutdown' "PageClosing must preserve MDI-parent shutdown behavior when hosted Forms are closed explicitly."
 Assert-Pattern $desktopManager 'private\s+static\s+void\s+ShowEditor\(Page\s+editorPage,\s*Form\s+mainPage\)[\s\S]*?editorPage\.MdiParent\s*=\s*mainPage' "The production Page path must remain on the legacy MDI host until the native host integration contract is implemented."
 Assert-Pattern $desktopManager 'private\s+static\s+void\s+ShowEditor\(Page\s+editorPage,\s*Form\s+mainPage\)[\s\S]*?editorPage\.Show\(\);\s*editorPage\.Activate\(\);' "Newly opened legacy Pages must still be shown and activated while the native host remains isolated."
 Assert-Pattern $desktopManager 'public\s+void\s+PageClosing\(object\s+sender,\s*CancelEventArgs\s+e\)[\s\S]*?CheckIsSaved\(\)[\s\S]*?e\.Cancel\s*=\s*true' "The legacy dependent-change close guard and its cancellation path must remain present during the MDI migration."
-if ($mainForm -match 'NativeDocumentHost') {
-    throw "NativeDocumentHost must not be wired into MainFormNew before its Windows lifecycle tests pass."
+Assert-Pattern $mainForm 'private\s+NativeDocumentHost\s+nativeDocumentHost\s*;' "MainFormNew may declare the inactive native-host bridge before production migration."
+if ($mainForm -match 'new\s+NativeDocumentHost\s*\(' -or $mainForm -match 'nativeDocumentHost\s*=') {
+    throw "NativeDocumentHost must not be instantiated or assigned in MainFormNew before its Windows lifecycle tests pass."
 }
 
 Write-Host "Native document-host source contract passed. Runtime behavior still requires the Windows .NET Framework test harness."
