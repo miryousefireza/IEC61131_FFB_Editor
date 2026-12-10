@@ -204,6 +204,9 @@ if ($collectionRemoveStart -lt 0) {
     throw "Could not isolate EditorPageCollection.Remove for disposal validation."
 }
 $collectionRemove = $editorPageCollection.Substring($collectionRemoveStart)
+if ($collectionRemove -notmatch 'if\\s*\\(\\s*value\\s*==\\s*null\\s*\\|\\|\\s*!Items\\.Contains\\(value\\)\\s*\\)') {
+    throw "EditorPageCollection.Remove must preserve normal collection semantics for pages that are not members."
+}
 $requiredCollectionRemovePatterns = @(
     'if\s*\(\s*value\s*==\s*null\s*\)',
     'value\.OnChange\s*-=\s*OnChangeValue',
