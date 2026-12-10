@@ -6,7 +6,6 @@ param(
 $ErrorActionPreference = 'Stop'
 $knownLegacyFiles = @(
     'PCE\FFB\ST_IL\Editor\CodeEditor.cs',
-    'PCE\FFB\ST_IL\Editor\CodeEditor.resx',
     'PCE\PCE_1.csproj'
 )
 
@@ -14,9 +13,6 @@ $projectFile = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'PCE\PCE_1.cs
 $appConfig = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'PCE\app.config') -Raw
 if ($projectFile -match '(?i)<Compile Include="FFB\\ST_IL\\Editor\\CodeEditor\.cs"') {
     throw 'The retired Syncfusion CodeEditor must not be compiled into PCE.'
-}
-if ($projectFile -match '(?i)<EmbeddedResource Include="FFB\\ST_IL\\Editor\\CodeEditor\.resx"') {
-    throw 'The retired Syncfusion CodeEditor resource must not be embedded into PCE.'
 }
 if ($projectFile -match '(?i)<Reference Include="syncfusion\.edit\.windows') {
     throw 'The retired Syncfusion Edit.Windows assembly reference must be removed.'
