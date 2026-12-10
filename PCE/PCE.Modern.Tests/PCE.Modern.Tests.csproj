@@ -9,6 +9,7 @@
     <RootNamespace>DXS.PCE.Modern.Tests</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
     <ProjectReference Include="..\PCE.Modern\PCE.Modern.csproj" />
     <ProjectReference Include="..\PCE.Completion.Contracts\PCE.Completion.Contracts.csproj" />
   </ItemGroup>
