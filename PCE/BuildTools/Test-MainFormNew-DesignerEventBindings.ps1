@@ -104,6 +104,13 @@ foreach ($pattern in $requiredClosePagePatterns) {
     }
 }
 
+if ($closePage -notmatch '(?s)try\\s*\\{\\s*if\\s*\\(pages\\.Contains\\(page\\)\\)\\s*pages\\.Remove\\(page\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+e\\)\\s*\\{\\s*MainManager\\.WriteError\\(e\\)\\s*;\\s*\\}') {
+    throw "ClosePage must isolate and report registry-removal failures."
+}
+if ($closePage -notmatch '(?s)try\\s*\\{\\s*page\\.Dispose\\(\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+e\\)\\s*\\{\\s*MainManager\\.WriteError\\(e\\)\\s*;\\s*\\}') {
+    throw "ClosePage must attempt Page disposal even when registry removal fails."
+}
+
 # Bulk project/import close must release each page's optional Undo and Body links
 # before CleanUpEditor can clear the editor's Body reference.
 $closeAllStart = $desktopManager.IndexOf("public void CloseAll()")
