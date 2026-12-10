@@ -554,8 +554,10 @@ namespace DXS.PCE.Main.Migrate
             {
                 if (mdiChild == child)
                 {
+                    // Form.Close owns the normal WinForms closing/disposal lifecycle.
+                    // Do not call Dispose explicitly: FormClosing handlers may cancel
+                    // the close (for example, when an editor has unsaved changes).
                     mdiChild.Close();
-                    mdiChild.Dispose();
                     return true;
                 }
             }
