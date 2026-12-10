@@ -392,9 +392,11 @@ namespace DXS.PCE.Main.Migrate
 
                
 
-        public static MainFormNew MainPage
+        // Expose the main shell as a WinForms abstraction. MainManager must not
+        // instantiate or depend on the concrete legacy MainFormNew implementation.
+        public static Form MainPage
         {
-            get { return MainFormNew.Instance; }
+            get { return WindowLayoutHost?.GetMainWindowForm(); }
         }
 
 
