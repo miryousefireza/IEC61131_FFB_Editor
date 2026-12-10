@@ -153,3 +153,15 @@ A lifecycle review traced the accepted user-close path end to end: WinForms invo
 - The source guard now verifies both branches and rejects any direct close request inside PageClosed.
 
 This change does not replace Syncfusion or alter the native host architecture. Internal ClosePage/CloseAll direct-disposal paths remain separate and unchanged. CI must still confirm compilation and guard execution.
+
+
+## Legacy Page lifecycle is now connected to the document-group model
+
+The pure group model is no longer only a standalone utility. `DesktopManager` now owns one `DocumentGroupLayoutModel` instance and exposes it internally for the future native document host.
+
+- `OpenEditor` registers each actual `Page` once, or activates it in its existing group if it was previously registered. The model uses Page object identity, not a caption or a newly constructed proxy.
+- `PageClosed` / `RemovePage`, internal `ClosePage`, and `CloseAll` remove the same Page instance from group membership as their existing cleanup runs.
+- This is lifecycle bookkeeping only: it does not yet create split UI, replace Syncfusion, serialize layout, or change which group is visible. The current UI remains the Syncfusion MDI host until the native host is ready.
+- The lifecycle source guard now checks registration and all three teardown paths.
+
+The Modern shell's `TabControl` is a separate application shell and is not treated as a replacement for the Legacy `MainFormNew` MDI surface. The Legacy host must continue to embed the original `Page` Forms and preserve their cancellation, focus, Undo and editor-pane behavior.
