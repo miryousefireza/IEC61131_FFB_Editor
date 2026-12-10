@@ -1220,3 +1220,15 @@ Commitهای این بخش:
 - **تأییدنشده:** Build .NET Framework 4.8، اجرای ۸۶ تست، Guardهای PowerShell و تست Runtime ویندوزی در این محیط اجرا نشده‌اند.
 
 **Gate:** مرحلهٔ ۱ همچنان باز است. \`NativeDocumentHost\` به مسیر تولید وصل نشده و هیچ Reference، DLL، License یا Binding Redirect مربوط به Syncfusion حذف نشده است.
+
+
+## ثبت Increment 91 — اصلاح مسیر Close و ممیزی Bridge بومی
+
+- در تطبیق نسخهٔ Git با قرارداد ثبت‌شده، مشخص شد MainManager.ApplyBarItemClick("Close") هنوز مستقیماً ActiveMdiChild.Close() را اجرا می‌کند؛ این با ثبت قبلی مسیر Close از طریق میزبان ناسازگار بود.
+- فرمان اصلاح شد: Form فعال یک‌بار دریافت می‌شود و درخواست بستن از WindowLayoutHost.CloseMdiChild(activeDocument) عبور می‌کند. مسیر MainFormNew همچنان Form.Close() قابل لغو را اجرا می‌کند و Dispose مستقیم ندارد.
+- Guard چرخهٔ عمر MDI اکنون این مسیر را الزام و فراخوانی مستقیم Close در dispatcher را رد می‌کند.
+- ممیزی Bridge نشان داد enumeration، active document، close، close-all و select در میزبان بومی معادل‌های اولیه دارند؛ اما MDI attach/detach، Tile/Cascade، قواعد ایجاد گروه، restore sequencing، hosted-form lock، theme و Window-menu sync هنوز حل نشده‌اند.
+- **تأییدشده در سطح منبع:** تغییر MainManager و Guard در Git ثبت و پس از ثبت بازخوانی شدند.
+- **تأییدنشده:** اجرای Guard، Build .NET Framework 4.8، اجرای ۸۶ تست و Windows Forms runtime انجام نشده‌اند.
+
+**Gate:** NativeDocumentHost همچنان به فرم اصلی متصل نمی‌شود؛ هیچ Reference یا DLL مربوط به Syncfusion حذف نشده است.
