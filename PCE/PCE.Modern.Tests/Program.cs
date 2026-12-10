@@ -64,9 +64,10 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout capture rejects missing and duplicate persistence keys", TestDocumentLayoutCaptureValidatesKeys, ref passed);
             Run("Document layout restore publishes group, document, and membership events", TestDocumentLayoutRestoreEvents, ref passed);
             Run("Document layout can restore groups before Pages are opened", TestDocumentLayoutDelayedRestore, ref passed);
+            Run("A superseded pending restore cannot register documents into a newer layout", TestDocumentLayoutSupersededPendingRestore, ref passed);
             Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/50");
-            return passed == 50 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/51");
+            return passed == 51 ? 0 : 1;
         }
 
 
@@ -103,6 +104,26 @@ namespace DXS.PCE.Modern.Tests
                 "Delayed restore did not populate both saved documents.");
             Assert(!restored.TryRegisterRestoredDocument(pending, "unknown", new object()),
                 "A document absent from the saved layout was unexpectedly registered.");
+        }
+
+        private static void TestDocumentLayoutSupersededPendingRestore()
+        {
+            var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var sourceDocument = new object();
+            source.AddDocument(sourceDocument, source.ActiveGroupId);
+            var state = source.CaptureState(_ => "document");
+
+            var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var oldPending = restored.BeginRestore(state);
+            var currentPending = restored.BeginRestore(state);
+            var document = new object();
+
+            Assert(!restored.TryRegisterRestoredDocument(oldPending, "document", document),
+                "A superseded pending restore was allowed to mutate the current layout.");
+            Assert(oldPending.RemainingDocumentCount == 1,
+                "The superseded pending restore unexpectedly consumed its document key.");
+            Assert(restored.TryRegisterRestoredDocument(currentPending, "document", document),
+                "The current pending restore could not register its document.");
         }
 
         private static void TestDocumentLayoutDelayedRestoreDuplicateInstance()
