@@ -40,6 +40,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Debugger markers remap across CRLF, LF, and CR edits", TestDebugMarkerLineMapping, ref passed);
             Run("Native editor remaps live breakpoints when source lines are inserted", TestNativeEditorBreakpointRemapping, ref passed);
             Run("Native editor preserves text Undo and Redo operations", TestNativeEditorUndoRedo, ref passed);
+            Run("Native editor Find Next wraps through matching source text", TestNativeEditorFindNextWrap, ref passed);
+            Run("Native editor Replace All handles repeated case-insensitive matches", TestNativeEditorReplaceAll, ref passed);
+            Run("Native editor navigation clamps to the final source position", TestNativeEditorNavigationClamps, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
@@ -81,8 +84,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/65");
-            return passed == 65 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/68");
+            return passed == 68 ? 0 : 1;
         }
 
 
@@ -1325,6 +1328,44 @@ namespace DXS.PCE.Modern.Tests
 
                 editor.RedoEdit();
                 Assert(editor.SourceText == "aXc", "Native editor Redo did not restore the edited source text.");
+            }
+        }
+
+        private static void TestNativeEditorFindNextWrap()
+        {
+            using (var editor = new CodeEditorView())
+            {
+                editor.SourceText = "alpha beta alpha";
+                editor.SelectionStart = 0;
+                editor.SelectionLength = 0;
+
+                Assert(editor.FindNext("alpha"), "Native Find Next did not locate a match.");
+                Assert(editor.SelectionStart == 11, "Native Find Next did not advance beyond the current caret position.");
+                Assert(editor.FindNext("alpha"), "Native Find Next did not wrap to the beginning.");
+                Assert(editor.SelectionStart == 0, "Native Find Next wrapped to the wrong match.");
+            }
+        }
+
+        private static void TestNativeEditorReplaceAll()
+        {
+            using (var editor = new CodeEditorView())
+            {
+                editor.SourceText = "x := 1;" + Environment.NewLine + "X := 1;" + Environment.NewLine + "x := 1;";
+                var replacements = editor.ReplaceAll("x := 1;", "x := 2;", false);
+                Assert(replacements == 3, "Native Replace All did not count every case-insensitive match.");
+                Assert(editor.SourceText.ToLowerInvariant().Split(new[] { "x := 2;" }, StringSplitOptions.None).Length - 1 == 3,
+                    "Native Replace All did not replace every matching source occurrence.");
+            }
+        }
+
+        private static void TestNativeEditorNavigationClamps()
+        {
+            using (var editor = new CodeEditorView())
+            {
+                editor.SourceText = "first" + Environment.NewLine + "second";
+                editor.NavigateToPosition(99, 99);
+                Assert(editor.CurrentLine == 2, "Native navigation did not clamp an oversized line to the last source line.");
+                Assert(editor.CurrentColumn == 7, "Native navigation did not clamp an oversized column to the end of the final line.");
             }
         }
 
