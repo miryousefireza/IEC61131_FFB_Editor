@@ -31,6 +31,7 @@ namespace DXS.PCE.Main.Docking
         // Keep document membership synchronized with the real legacy Page lifecycle.
         // The native host will consume this model; the current Syncfusion UI remains active until then.
         private readonly DocumentGroupLayoutModel documentLayout = new DocumentGroupLayoutModel();
+        private PendingDocumentGroupLayoutRestore pendingDocumentLayoutRestore;
 
         public static DesktopManager ExistingInsance
         {
@@ -74,13 +75,30 @@ namespace DXS.PCE.Main.Docking
             get { return documentLayout; }
         }
 
+        internal void BeginDocumentLayoutRestore(DocumentGroupLayoutState state)
+        {
+            pendingDocumentLayoutRestore = documentLayout.BeginRestore(state);
+        }
+
         private void RegisterDocumentLayoutPage(Page page)
         {
             if (page == null)
                 return;
 
-            // Activate an existing Page in its current group; otherwise add it to
-            // the active group. Page identity is reference-based in the model.
+            // A persisted layout may be loaded before its Page forms exist. Resolve
+            // the saved stable key as each real Page is opened after project load.
+            string documentKey;
+            if (pendingDocumentLayoutRestore != null &&
+                TryGetDocumentLayoutKey(page, out documentKey) &&
+                documentLayout.TryRegisterRestoredDocument(pendingDocumentLayoutRestore, documentKey, page))
+            {
+                if (pendingDocumentLayoutRestore.IsComplete)
+                    pendingDocumentLayoutRestore = null;
+                return;
+            }
+
+            // Pages not present in the saved layout, or Pages opened without a
+            // pending restore, retain the legacy behavior of joining the active group.
             if (!documentLayout.ActivateDocument(page))
                 documentLayout.AddDocument(page, documentLayout.ActiveGroupId);
         }
