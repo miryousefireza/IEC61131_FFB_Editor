@@ -333,8 +333,6 @@ namespace DXS.PCE.Main.Migrate
                 nativeWindowMenu.DropDownItems.Add(documentItem);
             }
 
-            foreach (BarItem item in pbiWindow.Items)
-                item.Checked = item.Text == childText;
         }
 
         void IDockPanelLayoutHost.LoadDefaultDockLayout(string stateName)
