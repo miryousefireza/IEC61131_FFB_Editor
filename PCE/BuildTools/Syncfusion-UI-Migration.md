@@ -691,3 +691,13 @@ Validation remains source-only pending the Windows PowerShell guard and .NET Fra
 - Extended the Windows source guard to require all three independent exception boundaries.
 
 The change preserves the accepted-close path and its existing save/discard decision. Validation is still pending Windows CI and runtime close/cancel tests.
+
+
+## Increment 65 — Isolate direct-close registry removal from Page disposal
+
+- Wrapped the `Pages.Remove(page)` call in `ClosePage` so a registry-removal failure is logged but does not suppress the final Page disposal attempt.
+- Wrapped final Page disposal independently and logs failures through the existing application logger.
+- Extended the Windows source guard to require both boundaries.
+- The direct-close policy remains unchanged: this path still does not introduce normal document save/discard prompts, because it is used for temporary pages and editor-count eviction.
+
+Windows runtime validation is still required, especially for temporary pages and eviction.
