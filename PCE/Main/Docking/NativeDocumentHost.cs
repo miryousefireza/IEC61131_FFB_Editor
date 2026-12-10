@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using DXS.PCE.Main.Migrate;
 
 namespace DXS.PCE.Main.Docking
 {
@@ -174,6 +175,60 @@ namespace DXS.PCE.Main.Docking
         public void RefreshLayout()
         {
             RebuildLayout();
+        }
+
+        /// <summary>Applies the shell's visual style to native document tabs and list controls.</summary>
+        public void SetDockingVisualStyle(DockingHostVisualStyle style)
+        {
+            switch (style)
+            {
+                case DockingHostVisualStyle.Office2003:
+                    ApplyColors(Color.FromArgb(226, 232, 240), Color.FromArgb(35, 55, 80));
+                    break;
+                case DockingHostVisualStyle.Office2007:
+                    SetDockingOffice2007Theme(DockingHostOffice2007Theme.Silver);
+                    break;
+                default:
+                    ApplyColors(SystemColors.Control, SystemColors.ControlText);
+                    break;
+            }
+        }
+
+        public void SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
+        {
+            Color backColor;
+            Color foreColor;
+            switch (theme)
+            {
+                case DockingHostOffice2007Theme.Blue:
+                    backColor = Color.FromArgb(221, 232, 247);
+                    foreColor = Color.FromArgb(30, 57, 91);
+                    break;
+                case DockingHostOffice2007Theme.Black:
+                    backColor = Color.FromArgb(55, 55, 55);
+                    foreColor = Color.WhiteSmoke;
+                    break;
+                default:
+                    backColor = Color.FromArgb(235, 235, 235);
+                    foreColor = Color.FromArgb(45, 45, 45);
+                    break;
+            }
+            ApplyColors(backColor, foreColor);
+        }
+
+        private void ApplyColors(Color backColor, Color foreColor)
+        {
+            BackColor = backColor;
+            ForeColor = foreColor;
+            surface.BackColor = backColor;
+            documentListStrip.BackColor = backColor;
+            documentListButton.ForeColor = foreColor;
+            foreach (TabControl tabs in groupTabs.Values)
+            {
+                tabs.BackColor = backColor;
+                tabs.ForeColor = foreColor;
+            }
+            Invalidate(true);
         }
 
         public void AddDocument(Form document)
@@ -787,11 +842,11 @@ namespace DXS.PCE.Main.Docking
 
             var bounds = GetTabRect(e.Index);
             var selected = e.Index == SelectedIndex;
-            var background = selected ? SystemColors.Window : SystemColors.Control;
+            var background = selected ? SystemColors.Window : BackColor;
             using (var brush = new SolidBrush(background))
                 e.Graphics.FillRectangle(brush, bounds);
 
-            ControlPaint.DrawBorder(e.Graphics, bounds, SystemColors.ControlDark, ButtonBorderStyle.Solid);
+            ControlPaint.DrawBorder(e.Graphics, bounds, ControlPaint.Dark(BackColor), ButtonBorderStyle.Solid);
 
             var textBounds = Rectangle.Inflate(bounds, -6, -2);
             if (CloseButtonVisible)
