@@ -912,3 +912,8 @@ Commitهای این بخش:
 **محدودیت‌ها:** context menu تب‌ها، فهرست dropdown اسناد، theme و persistence گروه‌ها هنوز به رفتار قدیمی وصل نشده‌اند. این کنترل هنوز در MainFormNew production استفاده نمی‌شود.
 
 **اعتبارسنجی:** منبع و آزمون‌ها ثبت شده‌اند؛ Build و اجرای ۷۶ تست روی Windows هنوز تأیید نشده است. مرحلهٔ ۱ باز می‌ماند.
+
+
+**Commit بستن تب بومی:** da0d24efc9020437f71fdf95443851668a760e4a
+
+**بررسی منبعی:** NativeDocumentTabControl، owner-draw، close glyph، middle-click route، delegate به RequestDocumentClose و تست جدید در source موجودند؛ توازن آکولادهای فایل نیز بررسی شد. این بررسی، کامپایل یا اجرای Windows Forms را اثبات نمی‌کند. Workflow مدرن برای Commit فعلی queued است.
