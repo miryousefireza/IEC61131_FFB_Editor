@@ -1023,3 +1023,20 @@ Commitهای این بخش:
 - **تأییدنشده:** اجرای PowerShell Guard، اجرای تست Windows Forms و Build ویندوزی هنوز از CI تأیید نشده‌اند.
 
 **Gate:** این اصلاح فقط از حذف ناخواستهٔ آزمون بازگردانی Parent جلوگیری می‌کند. NativeDocumentHost هنوز به MainFormNew متصل نیست و TabbedMDIManager همچنان میزبان فعال اسناد است؛ بنابراین مرحلهٔ ۱ کامل نیست و مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+
+## ثبت مرحلهٔ ۱ — Guard برای حفظ چرخهٔ عمر Page تا زمان جایگزینی MDI
+
+**تاریخ ثبت:** 2026-12-10  
+**وضعیت:** سه قرارداد منبعی مسیر Legacy تحت Guard قرار گرفتند؛ مهاجرت MDI هنوز انجام نشده است.
+
+- ممیزی `DesktopManager.ShowEditor` نشان داد مسیر تولید Page هنوز `TopLevel=false` و `MdiParent=mainPage` را تنظیم می‌کند و برای Page جدید `Show/Activate` را اجرا می‌کند. این مسیر همچنان به MDI قدیمی وابسته است.
+- `DesktopManager.PageClosing` منطق مهمی دارد: هنگام بستن Page، تغییرات وابسته را بررسی می‌کند و در صورت رد ذخیره، `e.Cancel=true` می‌گذارد؛ این رفتار برای حفظ منطق قدیمی باید در مهاجرت به میزبان بومی منتقل شود.
+- اسکریپت `Test-NativeDocumentHostContract.ps1` اکنون وجود مسیر فعلی MDI در `ShowEditor`، نمایش/فعال‌سازی Page جدید و مسیر لغو بستن در `PageClosing` را نیز کنترل می‌کند. این Guard مانع اتصال زودهنگام NativeDocumentHost بدون قرارداد جایگزین این رفتارها می‌شود.
+- Commit کد Guard: `272edc54357770f9365f3f3519bc4b69b4d93584`.
+- **تأییدشده:** منبع فعلی DesktopManager و محل درج assertionها بررسی شد؛ تغییر production انجام نشده است.
+- **تأییدنشده:** اجرای PowerShell Guard، تست Windows Forms و Build ویندوزی هنوز از CI تأیید نشده‌اند.
+
+**گام بعدی:** تعریف و آزمون قرارداد Page-hosting برای Add/Activate/Close/Close-cancel و Undo routing؛ سپس مهاجرت کنترل‌شدهٔ `ShowEditor` از MDI به NativeDocumentHost. تا آن زمان TabbedMDIManager و مسیر Legacy حفظ می‌شوند.
+
+**Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
