@@ -340,9 +340,16 @@ foreach ($pattern in $requiredMenuStateBindings) {
     }
 }
 
-# The current BodyTextual page factory must continue to create the native ST/IL adapter.
-# CodeEditor.cs remains compiled and contains Syncfusion types, so do not remove its
-# project reference until all construction, serialization and reflection paths are audited.
+# The current BodyTextual page factory creates the native ST/IL adapter.
+# The retired Syncfusion CodeEditor is intentionally excluded from the PCE build.
+$legacyProjectPath = Join-Path $PSScriptRoot "..\PCE_1.csproj"
+$legacyProject = Get-Content -LiteralPath $legacyProjectPath -Raw
+if ($legacyProject -match '(?i)<Compile Include="FFB\\ST_IL\\Editor\\CodeEditor\.cs"') {
+    throw "The retired Syncfusion CodeEditor must not be compiled into PCE."
+}
+if ($legacyProject -notmatch '(?i)<Compile Include="FFB\\ST_IL\\Editor\\NativeTextualEditorAdapter\.cs"') {
+    throw "The native ST/IL editor adapter must remain compiled into PCE."
+}
 $bodyTextualPath = Join-Path $PSScriptRoot "..\FFB\ST_IL\BodyTextual.cs"
 $bodyTextual = Get-Content -LiteralPath $bodyTextualPath -Raw
 $bodyPageStart = $bodyTextual.IndexOf("public override Page GetPage()")
