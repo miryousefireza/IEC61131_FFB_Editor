@@ -270,6 +270,14 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.RestoreTabGroupStates()
         {
+            if (nativeDocumentHost != null)
+            {
+                // DocumentGroupLayoutModel is the source of truth for native group topology.
+                // Its restore notifications rebuild the native split/tab tree.
+                nativeDocumentHost.RefreshLayout();
+                return;
+            }
+
             tabbedMDIManager.LoadTabGroupStates();
         }
 
