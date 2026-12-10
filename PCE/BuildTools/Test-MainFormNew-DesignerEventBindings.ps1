@@ -53,8 +53,16 @@ foreach ($match in $formEventMatches) {
 
 # MDI activation must refresh document-dependent UI. The selected document
 # and the focus-owned Undo target are separate state channels.
-if (-not [regex]::IsMatch($code, 'DoMdiChildActivated\s*\(\s*ActiveMdiChild\s*\)')) {
-    throw "MainManager.OnMdiChildActivate must forward the active child to DoMdiChildActivated."
+$activationStart = $code.IndexOf("internal void OnMdiChildActivate")
+$activationEnd = $code.IndexOf("internal static void DoBindToServerClicked", $activationStart)
+if ($activationStart -lt 0 -or $activationEnd -le $activationStart) {
+    throw "Could not isolate MainManager.OnMdiChildActivate for lifecycle validation."
+}
+$activationHandler = $code.Substring($activationStart, $activationEnd - $activationStart)
+$refreshIndex = $activationHandler.IndexOf("DoMdiChildActivated(ActiveMdiChild)")
+$menuIndex = $activationHandler.IndexOf("SelectMdiChildMenuItem")
+if ($refreshIndex -lt 0 -or ($menuIndex -ge 0 -and $refreshIndex -gt $menuIndex)) {
+    throw "OnMdiChildActivate must refresh the active document before updating the Window menu."
 }
 
 # Repeated tab activation must not register duplicate mouse handlers.
