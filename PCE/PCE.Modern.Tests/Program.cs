@@ -77,31 +77,42 @@ namespace DXS.PCE.Modern.Tests
             var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
             var root = source.ActiveGroupId;
             var first = new object();
-            var secondGroup = source.CreateSplitGroup(root,
-                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true);
             var second = new object();
             source.AddDocument(first, root);
-            source.AddDocument(second, secondGroup);
-            var state = source.CaptureState(document => ReferenceEquals(document, first) ? "page-1" : "page-2");
+            source.AddDocument(second, root);
+            var sideGroup = source.CreateSplitGroup(root,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true);
+            var third = new object();
+            source.AddDocument(third, sideGroup);
+            var state = source.CaptureState(document =>
+                ReferenceEquals(document, first) ? "page-1" :
+                ReferenceEquals(document, second) ? "page-2" : "page-3");
 
             var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
             var pending = restored.BeginRestore(state);
             Assert(restored.GetGroups().Count == 2 &&
                 restored.GetGroups().All(group => group.Documents.Count == 0),
                 "BeginRestore should recreate all groups before any Page is opened.");
-            Assert(pending.RemainingDocumentCount == 2 && !pending.IsComplete,
-                "The pending restore did not retain both unopened document keys.");
+            Assert(pending.RemainingDocumentCount == 3 && !pending.IsComplete,
+                "The pending restore did not retain all unopened document keys.");
 
-            Assert(restored.TryRegisterRestoredDocument(pending, "page-1", first),
-                "The first delayed Page could not be registered.");
-            Assert(pending.RemainingDocumentCount == 1 && !pending.IsComplete,
-                "Registering one Page did not leave exactly one pending document.");
             Assert(restored.TryRegisterRestoredDocument(pending, "page-2", second),
                 "The second delayed Page could not be registered.");
+            Assert(pending.RemainingDocumentCount == 2 && !pending.IsComplete,
+                "Registering one Page did not leave two pending documents.");
+            Assert(restored.TryRegisterRestoredDocument(pending, "page-3", third),
+                "The third delayed Page could not be registered.");
+            Assert(restored.TryRegisterRestoredDocument(pending, "page-1", first),
+                "The first delayed Page could not be registered.");
             Assert(pending.IsComplete && pending.RemainingDocumentCount == 0,
                 "The pending restore did not complete after all Pages were registered.");
-            Assert(restored.GetGroups().Sum(group => group.Documents.Count) == 2,
-                "Delayed restore did not populate both saved documents.");
+            var restoredRoot = restored.GetGroups().Single(group => group.Id == root);
+            Assert(restoredRoot.Documents.Count == 2 &&
+                ReferenceEquals(restoredRoot.Documents[0], first) &&
+                ReferenceEquals(restoredRoot.Documents[1], second),
+                "Opening Pages out of order changed their saved order within a document group.");
+            Assert(restored.GetGroups().Sum(group => group.Documents.Count) == 3,
+                "Delayed restore did not populate all saved documents.");
             Assert(!restored.TryRegisterRestoredDocument(pending, "unknown", new object()),
                 "A document absent from the saved layout was unexpectedly registered.");
         }
