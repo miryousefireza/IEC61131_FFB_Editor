@@ -123,6 +123,8 @@ namespace DXS.PCE.Main.Migrate
         void SetMainWindowEnabled(bool enabled);
         void SetMainWindowText(string text);
         void RefreshMainWindow();
+        void SuspendMainWindowLayout();
+        void ResumeMainWindowLayout(bool performLayout);
         void PastCursor();
         void WaitCursor();
         void DefaultCursor();
