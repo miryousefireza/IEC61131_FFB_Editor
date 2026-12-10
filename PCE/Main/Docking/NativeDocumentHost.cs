@@ -7,13 +7,30 @@ using System.Windows.Forms;
 namespace DXS.PCE.Main.Docking
 {
     /// <summary>
+    /// Shell-neutral contract for hosting the existing legacy Page Forms in a native
+    /// WinForms document surface. Implementations must preserve cancellable Form.Close.
+    /// </summary>
+    public interface INativeDocumentPageHost
+    {
+        event EventHandler ActiveDocumentChanged;
+        Form ActiveDocument { get; }
+        bool IsShuttingDown { get; }
+        void AddDocument(Form document);
+        Form[] GetDocuments();
+        bool ContainsDocument(Form document);
+        bool SelectDocument(Form document);
+        bool RequestDocumentClose(Form document);
+        bool CloseAllDocuments();
+    }
+
+    /// <summary>
     /// A native WinForms document surface for the existing document Forms.
     /// The host owns only their visual parentage; DocumentGroupLayoutModel remains
     /// the source of truth for group topology, membership and active selection.
     /// This control is intentionally not wired into MainFormNew until its lifecycle
     /// contract has been exercised by the Windows Forms test harness.
     /// </summary>
-    public sealed class NativeDocumentHost : UserControl
+    public sealed class NativeDocumentHost : UserControl, INativeDocumentPageHost
     {
         private sealed class SplitGroupPair
         {
