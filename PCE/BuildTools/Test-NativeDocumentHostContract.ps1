@@ -143,6 +143,10 @@ Assert-Pattern $mainForm 'GetMdiChildren\(\)[\s\S]*?nativeDocumentHost\.GetDocum
 Assert-Pattern $mainForm 'GetActiveMdiChild\(\)[\s\S]*?nativeDocumentHost\.ActiveDocument[\s\S]*?this\.ActiveMdiChild' "Active-document lookup must use the native host when present and preserve the legacy fallback."
 Assert-Pattern $mainForm 'CloseMdiChild\(Form child\)[\s\S]*?nativeDocumentHost\.ContainsDocument\(child\)[\s\S]*?nativeDocumentHost\.RequestDocumentClose\(child\)[\s\S]*?tabbedMDIManager\.MdiChildren' "Close requests must route through the native host when present and retain legacy Form.Close behavior."
 Assert-Pattern $mainForm 'SelectMdiChildTab\(Form child\)[\s\S]*?nativeDocumentHost\.SelectDocument\(child\)[\s\S]*?child\.Activate\(\)' "Document selection must route through the native host when present and retain the legacy fallback."
+Assert-Pattern $mainManager 'bool\s+IsNativeDocumentHostActive\s*\{\s*get;\s*\}' "The MDI host contract must expose whether document activation is native-hosted."
+Assert-Pattern $mainForm 'bool\s+IMdiWindowLayoutHost\.IsNativeDocumentHostActive[\s\S]*?return\s+nativeDocumentHost\s*!=\s*null' "MainFormNew must report native document-host activation from the actual host instance."
+Assert-Pattern $mainForm 'NativeDocumentHost_ActiveDocumentChanged\(object sender, EventArgs e\)[\s\S]*?MainManager\.Instance\.OnMdiChildActivate\(sender, e\)' "Native tab selection must reuse the existing active-document refresh pipeline."
+Assert-Pattern $mainManager 'if\s*\(WindowLayoutHost\s*==\s*null\s*\|\|\s*!WindowLayoutHost\.IsNativeDocumentHostActive\)\s*ActiveMdiChild\.Activate\(\)' "The active-document callback must not call Form.Activate on a Form embedded in the native host."
 Assert-Pattern $mainForm 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?nativeDocumentHost\.CloseAllDocuments\(\)[\s\S]*?tabbedMDIManager\.DetachFromMdiContainer\(this,\s*false\)' "Shutdown must close native-host documents through its stable snapshot and retain the legacy detach path."
 
 Write-Host "Native document-host source contract passed. Runtime behavior still requires the Windows .NET Framework test harness."
