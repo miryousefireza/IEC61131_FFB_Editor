@@ -340,6 +340,10 @@ foreach ($pattern in $requiredMenuStateBindings) {
     }
 }
 
+if ($managerControls -match '(?i)\bbi[A-Z]\w*\.(Enabled|Visible)\s*=') {
+    throw "MainManager command state must not be written to legacy Syncfusion BarItem fields."
+}
+
 # The current BodyTextual page factory creates the native ST/IL adapter.
 # The retired Syncfusion CodeEditor is intentionally excluded from the PCE build.
 $legacyProjectPath = Join-Path $PSScriptRoot "..\PCE_1.csproj"
