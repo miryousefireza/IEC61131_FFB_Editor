@@ -802,3 +802,16 @@ Commitهای این بخش:
 **تأییدنشده:** اجرای ۷۱ تست، اجرای PowerShell Guard و Buildهای Legacy و Modern هنوز از Windows CI تأیید نشده‌اند.
 
 **باقی‌مانده و Gate:** `bar1` هنوز توسط Designer ساخته می‌شود ولی مخفی است؛ هفت نوار ابزار XPMenus، `MainFrameBarManager` و `TabbedMDIManager` هنوز باقی‌اند. هیچ اسمبلی، پکیج، redirect، مجوز یا DLL مربوط به Syncfusion حذف نشده است. مرحلهٔ ۱ باز است و مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+## اصلاح Build محلی — خطاهای definite assignment در آزمون میزبان سند
+
+**تاریخ ثبت:** 2026-12-10
+**Commit:** 250fa1c40ddb1568e8d1f696e82653f999cd250b
+
+- خروجی Rebuild محلی کاربر سه خطای CS0165 را در آزمون‌های `TestNativeDocumentHostNestedGroups` و `TestNativeDocumentHostTabSelection` نشان داد؛ متغیرهای `firstTab`، `secondTab`، `secondTabs` و `tabs` داخل عبارت‌های ترکیبی Assert مقداردهی می‌شدند و کامپایلر C# مقداردهی قطعی آن‌ها را در ادامه اثبات نمی‌کرد.
+- فراخوانی‌های `TryGetDocumentTab` و `TryGetGroupTabControl` به بررسی‌های مستقل با `out var` و خطای صریح `InvalidOperationException` تبدیل شدند؛ شروط و ادعاهای رفتاری تست‌ها حفظ شدند و کد میزبان/منطق برنامه تغییر نکرد.
+- این Commit فقط خطاهای CS0165 گزارش‌شده را هدف می‌گیرد؛ هشدارهای Nullable موجود عمداً دست‌کاری نشده‌اند.
+
+**اعتبارسنجی:** اصلاح منبع در شاخه ثبت و دوباره خوانده شد. Build محلی کاربر باید با Rebuild مجدد تأیید شود. نتیجهٔ GitHub Actions برای این Commit هنوز باید بررسی شود؛ تا آن زمان Build و اجرای ۷۱ تست تأییدشده محسوب نمی‌شوند.
+
+**Gate:** این اصلاح مرحلهٔ ۱ است و هیچ DLL، Package، Redirect، License یا وابستگی Syncfusion حذف نشده است. مرحلهٔ ۱ باز می‌ماند.
