@@ -480,3 +480,16 @@ Commitهای این بخش:
 **اعتبارسنجی:** کد و آزمون‌ها روی شاخه ثبت شده‌اند؛ CI همچنان queued است و اجرای واقعی تست‌ها تأیید نشده است.
 
 **Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+
+### شناسایی کلید پایدار برای Pageهای Legacy
+
+- بازبینی `BodyContainer` و مسیرهای XML نشان داد `BodyContainer.UId` یک GUID تنبل‌ساخت است و `PouBase`، `SFCAction` و `Transition` آن را به ارث می‌برند.
+- مسیرهای Load/Store مربوط به POU، Action و Transition ویژگی `uid` را از XML می‌خوانند و ذخیره می‌کنند. در نتیجه کلید مناسب برای یک سند ویرایشگر، در صورت وجود مالک، `Page.Editor.BodyBase.Parent.UId` است؛ این کلید به caption یا نام قابل تغییر Body وابسته نیست.
+- این یافته محدودیت قبلی دربارهٔ نبود شناسهٔ مستقل برای Action/Transition را اصلاح می‌کند: شناسه در سطح BodyContainer وجود دارد، نه در خود Body.
+- برای Page فاقد Editor/BodyBase/Parent نباید fallback به `Page.Text` انجام شود. همچنین برای POU/Action/Transition تازه‌ای که هنوز UID آن در فایل پروژه ذخیره نشده، restore پس از crash ممکن است نتواند سند را resolve کند؛ سیاست حذف entry حل‌نشده یا هماهنگی ذخیرهٔ پروژه با layout باید قبل از اتصال UI آزموده شود.
+- مستند `PHASE170_NATIVE_DOCUMENT_HOST_INTEGRATION_MAP.md` با این یافته و ملاحظات restore به‌روزرسانی شد.
+
+**اعتبارسنجی:** تعریف UID و مسیرهای XML در منبع بازخوانی شدند؛ adapter واقعی Page-to-key و آزمون round-trip پس از restart هنوز ساخته نشده‌اند.
+
+**Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
