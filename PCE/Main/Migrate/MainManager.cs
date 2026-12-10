@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -4113,14 +4113,25 @@ namespace DXS.PCE.Main.Migrate
 
         public static void ShowControl(Control control, bool controlVisibility=true)
         {
-            WindowLayoutHost.BeginInvokeOnMainWindow( new ShowControlDelegateShowControlNoInvoke(ShowControlNoInvoke),new object[] {control,controlVisibility});
+            if (control == null || WindowLayoutHost == null || DockPanelHost == null)
+                return;
+
+            WindowLayoutHost.BeginInvokeOnMainWindow(
+                new ShowControlDelegateShowControlNoInvoke(ShowControlNoInvoke),
+                new object[] { control, controlVisibility });
         }
+
         public static void SetControlVisibility(Control control, bool controlVisibility )
         {
             MainManager.WriteInfo("SetControlVisibility");
             try
             {
-                WindowLayoutHost.BeginInvokeOnMainWindow(new ShowControlDelegateShowControlNoInvoke(ShowControlNoInvoke), new object[] { control, controlVisibility });
+                if (control == null || WindowLayoutHost == null || DockPanelHost == null)
+                    return;
+
+                WindowLayoutHost.BeginInvokeOnMainWindow(
+                    new ShowControlDelegateShowControlNoInvoke(ShowControlNoInvoke),
+                    new object[] { control, controlVisibility });
             }
             catch (Exception e)
             {
@@ -4132,6 +4143,8 @@ namespace DXS.PCE.Main.Migrate
             MainManager.WriteInfo("ShowControlNoInvoke");
             try
             {
+                if (control == null || DockPanelHost == null)
+                    return;
 
                 if (control.Height < 50)
                     control.Height = 50;
