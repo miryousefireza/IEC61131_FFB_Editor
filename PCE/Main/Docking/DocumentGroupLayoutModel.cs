@@ -10,15 +10,17 @@ namespace DXS.PCE.Main.Docking
 
     public sealed class DocumentGroupSnapshot
     {
-        internal DocumentGroupSnapshot(string id, IList<object> documents, object activeDocument)
+        internal DocumentGroupSnapshot(string id, IList<object> documents, object activeDocument, DocumentGroupSplitOrientation? parentSplitOrientation)
         {
             Id = id;
             Documents = new ReadOnlyCollection<object>(documents);
             ActiveDocument = activeDocument;
+            ParentSplitOrientation = parentSplitOrientation;
         }
         public string Id { get; private set; }
         public IList<object> Documents { get; private set; }
         public object ActiveDocument { get; private set; }
+        public DocumentGroupSplitOrientation? ParentSplitOrientation { get; private set; }
     }
 
     // A pure layout model: it owns document identity and split topology, never Form parenting.
@@ -31,6 +33,13 @@ namespace DXS.PCE.Main.Docking
             internal readonly List<object> Documents = new List<object>();
             internal object ActiveDocument;
             internal GroupNode(string id) { Id = id; }
+        }
+        private sealed class GroupInfo
+        {
+            internal readonly GroupNode Group;
+            internal readonly DocumentGroupSplitOrientation? ParentOrientation;
+            internal GroupInfo(GroupNode group, DocumentGroupSplitOrientation? orientation)
+            { Group = group; ParentOrientation = orientation; }
         }
         private sealed class SplitNode : Node
         {
@@ -70,8 +79,12 @@ namespace DXS.PCE.Main.Docking
         public IList<DocumentGroupSnapshot> GetGroups()
         {
             var result = new List<DocumentGroupSnapshot>();
-            foreach (var group in Flatten(root))
-                result.Add(new DocumentGroupSnapshot(group.Id, new List<object>(group.Documents), group.ActiveDocument));
+            foreach (var item in Flatten(root, null))
+            {
+                var group = item.Group;
+                result.Add(new DocumentGroupSnapshot(group.Id, new List<object>(group.Documents),
+                    group.ActiveDocument, item.ParentOrientation));
+            }
             return new ReadOnlyCollection<DocumentGroupSnapshot>(result);
         }
 
@@ -157,7 +170,7 @@ namespace DXS.PCE.Main.Docking
                 group.Documents.Count != 0 || groups.Count == 1) return false;
             root = Remove(root, group);
             groups.Remove(group.Id);
-            if (activeGroupId == group.Id) SetActiveGroup(Flatten(root).First().Id);
+            if (activeGroupId == group.Id) SetActiveGroup(Flatten(root, null).First().Group.Id);
             OnMembershipChanged();
             return true;
         }
@@ -175,13 +188,13 @@ namespace DXS.PCE.Main.Docking
             if (handler != null) handler(this, EventArgs.Empty);
         }
         private static string NewId() { return Guid.NewGuid().ToString("N"); }
-        private static IEnumerable<GroupNode> Flatten(Node node)
+        private static IEnumerable<GroupInfo> Flatten(Node node, DocumentGroupSplitOrientation? parentOrientation)
         {
             var group = node as GroupNode;
-            if (group != null) { yield return group; yield break; }
+            if (group != null) { yield return new GroupInfo(group, parentOrientation); yield break; }
             var split = (SplitNode)node;
-            foreach (var item in Flatten(split.First)) yield return item;
-            foreach (var item in Flatten(split.Second)) yield return item;
+            foreach (var item in Flatten(split.First, split.Orientation)) yield return item;
+            foreach (var item in Flatten(split.Second, split.Orientation)) yield return item;
         }
         private static Node Replace(Node current, GroupNode target, Node replacement)
         {
