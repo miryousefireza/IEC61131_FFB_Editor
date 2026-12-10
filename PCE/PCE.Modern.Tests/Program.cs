@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -7,6 +8,7 @@ using System.Windows.Forms;
 using DXS.PCE.Completion.Contracts;
 using DXS.PCE.Modern.Models;
 using DXS.PCE.Modern.Controls;
+using DXS.PCE.Language;
 
 namespace DXS.PCE.Modern.Tests
 {
@@ -16,6 +18,7 @@ namespace DXS.PCE.Modern.Tests
         private static int Main()
         {
             var passed = 0;
+            Run("Legacy ST and IL configuration snapshots preserve XML metadata and source differences", TestLegacyLanguageConfigurationSnapshots, ref passed);
             Run("ST body save preserves POU metadata and XML comments", TestStructuredTextSave, ref passed);
             Run("IL body save writes raw IL text", TestInstructionListSave, ref passed);
             Run("Invalid ST wrapper is rejected without changing the file", TestInvalidStructuredTextWrapper, ref passed);
@@ -96,13 +99,89 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout activates an empty group and clears the active document", TestDocumentLayoutActivateEmptyGroup, ref passed);
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
+            Run("Native document host resets shutdown state when a close handler throws", TestNativeDocumentHostShutdownResetsAfterException, ref passed);
+            Run("Disposing and recreating the native document host preserves model membership and restores Forms", TestNativeDocumentHostCanBeRecreated, ref passed);
+            Run("Disposing native document host detaches model events and is idempotent", TestNativeDocumentHostDisposalDetachesModelEvents, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
             Run("Disposing native document host restores the original embedded parent and Form properties", TestNativeDocumentHostRestoresOriginalParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/82");
-            return passed == 82 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/86");
+            return passed == 86 ? 0 : 1;
         }
 
 
+
+
+        private static void TestLegacyLanguageConfigurationSnapshots()
+        {
+            var fixtureDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Fixtures");
+            var mainXml = File.ReadAllText(Path.Combine(fixtureDirectory, "FarinehConfig.xml"));
+            var stXml = File.ReadAllText(Path.Combine(fixtureDirectory, "FarinehConfigST.xml"));
+            var ilXml = File.ReadAllText(Path.Combine(fixtureDirectory, "FarinehConfigIL.xml"));
+            var bindingXml = File.ReadAllText(Path.Combine(fixtureDirectory, "BindingList.xml"));
+
+            var mainLanguages = LegacyLanguageConfiguration.LoadLanguageArray(mainXml);
+            var mainSt = mainLanguages.Single(language => language.Name == "ST");
+            var mainIl = mainLanguages.Single(language => language.Name == "IL");
+            var standaloneSt = LegacyLanguageConfiguration.LoadStandaloneLexems(stXml, "ST");
+            var standaloneIl = LegacyLanguageConfiguration.LoadStandaloneLexems(ilXml, "IL");
+
+            Assert(mainSt.Lexems.Count == 90 && standaloneSt.Lexems.Count == 88,
+                "The two legacy ST sources no longer expose their distinct top-level lexem counts.");
+            Assert(mainIl.Lexems.Count == 151 && standaloneIl.Lexems.Count == 151,
+                "The legacy IL sources do not expose the expected top-level lexem count.");
+            Assert(mainSt.Formats.Count == 15 && mainSt.Splits.Count == 2 &&
+                mainIl.Formats.Count == 11 && mainIl.Splits.Count == 4,
+                "Language format or split metadata was not retained.");
+            Assert(mainSt.Attributes.ContainsKey("CaseInsensitive") &&
+                mainSt.Attributes["CaseInsensitive"] == "True",
+                "Language-level attributes were not retained.");
+
+            var mainComment = mainSt.Lexems.Single(item => item.GetAttribute("BeginBlock") == "(*");
+            var standaloneComment = standaloneSt.Lexems.Single(item => item.GetAttribute("BeginBlock") == "(*");
+            Assert(mainComment.GetAttribute("Type") == "Comment" &&
+                standaloneComment.GetAttribute("Type") == "Custom",
+                "The real ST comment-definition difference was normalized or lost.");
+
+            var nestedString = mainSt.Lexems.Single(item => item.GetAttribute("BeginBlock") == "'");
+            Assert(nestedString.Children.Count == 1 &&
+                nestedString.Children[0].Name == "SubLexems" &&
+                nestedString.Children[0].Children.Count == 1 &&
+                nestedString.Children[0].Children[0].GetAttribute("BeginBlock") == "$",
+                "Nested SubLexems metadata was not retained.");
+
+            var rejectedDtd = false;
+            try
+            {
+                LegacyLanguageConfiguration.LoadLanguageArray(
+                    "<!DOCTYPE x [<!ENTITY e SYSTEM 'file:///not-readable'>]><ArrayOfConfigLanguage>&e;</ArrayOfConfigLanguage>");
+            }
+            catch (System.Xml.XmlException) { rejectedDtd = true; }
+            Assert(rejectedDtd, "The configuration reader accepted a DTD declaration.");
+
+            var bindingRoots = LegacyLanguageConfiguration.LoadBindingList(bindingXml);
+            var directBindings = bindingRoots.Where(item => item.Name == "Binding").ToList();
+            var chordGroups = bindingRoots.Where(item => item.Name == "BindingList").ToList();
+            var allBindings = FlattenBindingNodes(bindingRoots).ToList();
+            Assert(directBindings.Count == 97 && chordGroups.Count == 3 && allBindings.Count == 106,
+                "The keyboard binding snapshot did not preserve direct bindings and nested chord entries.");
+            Assert(allBindings.Select(item => item.GetAttribute("Command")).Distinct().Count() == 81 &&
+                allBindings.Select(item => item.GetAttribute("Key")).Distinct().Count() == 102,
+                "The keyboard binding snapshot changed the legacy command or key inventory.");
+            Assert(chordGroups.Select(item => item.GetAttribute("Key")).OrderBy(key => key)
+                    .SequenceEqual(new[] { "Ctrl+K", "Ctrl+M", "Ctrl+T" }) &&
+                chordGroups.Sum(item => FlattenBindingNodes(item.Children).Count()) == 9,
+                "Nested Ctrl+T, Ctrl+M, or Ctrl+K chord scope was flattened or lost.");
+        }
+
+        private static IEnumerable<LegacyConfigurationNode> FlattenBindingNodes(
+            IEnumerable<LegacyConfigurationNode> nodes)
+        {
+            foreach (var node in nodes)
+            {
+                if (node.Name == "Binding") yield return node;
+                foreach (var nested in FlattenBindingNodes(node.Children)) yield return nested;
+            }
+        }
 
         private static void TestNativeDocumentHostEmbedsOriginalForm()
         {
@@ -557,6 +636,76 @@ private static void TestNativeDocumentTabCloseAffordances()
                     "The shutdown state was not visible during close handlers or was not reset afterward.");
                 Assert(!first.IsDisposed && second.IsDisposed && host.DocumentCount == 1,
                     "Shutdown did not retain only the document whose close was canceled.");
+            }
+        }
+
+
+        private static void TestNativeDocumentHostShutdownResetsAfterException()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            using (var document = new Form { Text = "Throw during shutdown" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                host.AddDocument(document);
+                document.FormClosing += (_, _) => { throw new InvalidOperationException("Synthetic close-handler failure."); };
+                Expect<InvalidOperationException>(() => host.CloseAllDocuments());
+                Assert(!host.IsShuttingDown,
+                    "The host remained in shutdown mode after a FormClosing handler threw.");
+                Assert(!document.IsDisposed && host.ContainsDocument(document) && host.DocumentCount == 1,
+                    "A failed close request unexpectedly disposed or detached the document.");
+            }
+        }
+
+        private static void TestNativeDocumentHostCanBeRecreated()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var document = new Form { Text = "Rehost after disposal" })
+            {
+                model.AddDocument(document, groupId);
+                var firstHost = new DXS.PCE.Main.Docking.NativeDocumentHost(model);
+                Assert(firstHost.ContainsDocument(document) && !document.TopLevel,
+                    "The first host did not attach the model document.");
+                firstHost.Dispose();
+                Assert(document.TopLevel && document.Parent == null,
+                    "Disposing the first host did not restore the original top-level Form state.");
+                Assert(model.GetGroups().SelectMany(group => group.Documents).Any(item => ReferenceEquals(item, document)),
+                    "Disposing the visual host unexpectedly removed the document from the shared layout model.");
+                using (var secondHost = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+                {
+                    Assert(secondHost.ContainsDocument(document) && !document.TopLevel,
+                        "A replacement host did not reattach the document retained by the layout model.");
+                    Assert(ReferenceEquals(secondHost.ActiveDocument, document),
+                        "The replacement host did not preserve the model's active document.");
+                }
+                Assert(document.TopLevel && document.Parent == null,
+                    "Disposing the replacement host did not restore the Form's original parentage.");
+            }
+        }
+
+        private static void TestNativeDocumentHostDisposalDetachesModelEvents()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var original = new Form { Text = "Original document" })
+            using (var addedAfterDispose = new Form { Text = "Added after host disposal" })
+            {
+                model.AddDocument(original, groupId);
+                var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model);
+                Assert(host.ContainsDocument(original),
+                    "The host did not attach the original model document before disposal.");
+                host.Dispose();
+                Assert(host.DocumentCount == 0 && original.TopLevel && original.Parent == null,
+                    "Disposing the host did not detach its visual document state.");
+                model.AddDocument(addedAfterDispose, groupId);
+                Assert(host.DocumentCount == 0 && addedAfterDispose.TopLevel && addedAfterDispose.Parent == null,
+                    "A disposed host continued reacting to model membership events.");
+                Assert(model.GetGroups().SelectMany(group => group.Documents).Any(item => ReferenceEquals(item, original)) &&
+                    model.GetGroups().SelectMany(group => group.Documents).Any(item => ReferenceEquals(item, addedAfterDispose)),
+                    "Disposing the visual host unexpectedly changed shared model membership.");
+                host.Dispose();
+                Assert(host.DocumentCount == 0,
+                    "Repeated disposal changed the already-detached host state.");
             }
         }
 
