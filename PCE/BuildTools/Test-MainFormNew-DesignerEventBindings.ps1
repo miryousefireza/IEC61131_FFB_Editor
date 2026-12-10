@@ -294,6 +294,18 @@ if ($code -match 'foreach\s*\(BarItem\s+item\s+in\s+pbiWindow\.Items\)') {
     throw "The native Window menu must not mirror checked state into hidden Syncfusion BarItems."
 }
 
+# Native docking owns the visible theme. Do not keep styling the hidden Syncfusion bar manager.
+$dockingStyleStart = $code.IndexOf("void IMdiWindowLayoutHost.SetDockingVisualStyle(DockingHostVisualStyle style)")
+$dockingStyleEnd = $code.IndexOf("void IDockPanelLayoutHost.SetDockingOffice2007Theme", $dockingStyleStart)
+if ($dockingStyleStart -lt 0 -or $dockingStyleEnd -le $dockingStyleStart) {
+    throw "Could not isolate MainFormNew.SetDockingVisualStyle for native theme validation."
+}
+$dockingStyle = $code.Substring($dockingStyleStart, $dockingStyleEnd - $dockingStyleStart)
+if ($dockingStyle -notmatch 'nativeDockPanelHost\\.SetDockingVisualStyle\\(style\\)' -or
+    $dockingStyle -match 'mainFrameBarManager1\\.Style\\s*=') {
+    throw "Docking theme must be applied to the native host, not hidden Syncfusion bars."
+}
+
 # Command availability is driven by MainManager callbacks. Preserve every existing
 # state-to-menu binding while the BarItem fields are replaced with native ToolStrip items.
 $managerControlsStart = $code.IndexOf("private void SetMainManagerControls()")
