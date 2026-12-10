@@ -86,3 +86,22 @@ A second semantic mismatch is shutdown: a non-MDI tab host will not naturally pr
 - No PowerShell guard, build, automated test or Windows runtime test was executed as part of this pass.
 - No Syncfusion assembly, package, license entry, binding redirect, Designer control or project name/namespace was changed.
 - Phase 1 remains open; Phases 2–4 remain prohibited by `Rull.md`.
+
+
+## Close-completion and internal-disposal call graph (rechecked)
+
+The `DesktopManager` implementation has three distinct removal paths that a replacement host must not collapse into one user-close operation:
+
+1. **User-initiated close:** `PageClosing` runs from the Form closing event and may cancel the operation. After an accepted close, `PageClosed` performs the save/discard decision and calls `RemovePage`.
+2. **Post-close cleanup:** `RemovePage` detaches the `Page.Closing`/`Page.Closed` handlers, removes Undo bookkeeping and the page from `DesktopManager.Pages`, then calls `WindowLayoutHost.CloseMdiChild(page)` and finally `page.Dispose()`. The host call therefore occurs from a cleanup path as well as being named like a close request. A native implementation must make this operation idempotent and must not start a second cancellable close transaction after the original close has completed.
+3. **Internal disposal/eviction:** `ClosePage` detaches Page callbacks, removes the page from the registry and directly disposes it. `CloseAll` similarly detaches callbacks, cleans editor state and directly disposes a stable snapshot. Neither path invokes `CloseMdiChild`; a native host must observe disposal or receive an explicit removal notification so tabs/groups cannot outlive these Pages.
+
+`CloseMdiChild` currently has only one call site outside its interface declaration: `DesktopManager.RemovePage`. This is important because its current implementation calls `Form.Close()` for children still present in `TabbedMDIManager.MdiChildren`; that behavior is not a general-purpose request API used by Window commands. When the native host is integrated, separate **request close** from **remove already-closed/disposed document entry** rather than inheriting the ambiguous method name/semantics.
+
+### Required host lifecycle invariants added by this recheck
+
+- A canceled `FormClosing` leaves the exact Page instance, group membership and tab intact.
+- An accepted `FormClosed` path removes membership once; post-close cleanup must not raise another `FormClosing` prompt.
+- `ClosePage` and `CloseAll` direct-disposal paths remove membership without synthesizing `FormClosing`/`FormClosed` or invoking save prompts.
+- Repeated remove/dispose notifications are harmless and do not emit duplicate membership or activation events.
+- A native host API should expose distinct operations for `RequestDocumentClose(Page)` and `RemoveDocumentEntry(Page)` (names may vary, semantics must remain distinct).
