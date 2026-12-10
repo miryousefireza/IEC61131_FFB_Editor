@@ -54,6 +54,13 @@ Native equivalents are required for:
 - Workspace reset now deletes the native layout file as well as the legacy binary layout file.
 - The Syncfusion docking manager is still constructed by the designer, but its docking is disabled for these nine panes after initialization. This is a transitional step; the designer component, resources, package references, MDI manager, menus, and theme code still depend on Syncfusion.
 
+### Removal of the legacy docking component
+- Removed the Syncfusion `DockingManager` instance from `MainFormNew.Designer.cs`, including its initialization, per-pane docking registrations, custom caption-button setup, and field declaration.
+- Removed the obsolete `DockLayoutStream` and tray-location entries from `MainFormNew.resx`.
+- Removed the transitional runtime calls that disabled Syncfusion docking after startup. The nine panes now enter the native host directly.
+- This removes the form's direct `DockingManager` component dependency, but does **not** remove Syncfusion from the application: `TabbedMDIManager`, XPMenus, and other Syncfusion consumers remain active.
+- Source-level references to `mainPageDockingManager` are now absent from the three MainFormNew source/resource files. Build and runtime verification are still pending.
+
 ### Native host lifecycle and floating-pane follow-up
 - The main form now disposes the native host after it has actually closed and clears the static host references, avoiding a stale host pointing at a disposed form.
 - Floating panes now expose the same context menu as docked panes, so a floating window can be re-docked without requiring the user to close it.
