@@ -142,3 +142,28 @@ This guard is a source-level regression check. It does not prove WinForms runtim
 - Preserve Window commands, dynamic active-child checks, MDI tab/group behavior, context menus and layout persistence.
 - Remove old XPMenus designer instances, Syncfusion style assignments and menu dependencies only after the native controls are fully wired.
 - Run both CI workflows and Windows UI/runtime scenarios.
+
+
+## Verified handler behavior summary
+
+The following operations were read from the current MainFormNew handler bodies. Keep these distinctions during conversion:
+
+- New Project writes an info log and calls MainManager.DoNewProjectClicked.
+- Open Local Project calls MainManager.OpenProjectDialog.
+- Both Close Current Page and Close Project currently call MainManager.CloseProject. Do not silently reinterpret one as a page-only close.
+- Cancel Load calls MainManager.DoCancelLoadProject.
+- Save calls MainManager.SaveProject(true); Save As calls MainManager.SaveAsDialog.
+- Print calls MainManager.PrintDialog; Exit calls this.Close().
+- Undo/Redo call the dedicated MainManager undo/redo handlers.
+- Cut/Copy/Paste/Delete call their corresponding MainManager command methods.
+- Find opens MainManager.FindDialog; Find Next advances searchResultControl1.showNextItem; Replace currently has an empty handler and the menu item is hidden.
+- Select, Select Area, Pointer and Select All call distinct selection-mode/current-page methods.
+- Project Explorer, Variable Browser, Error List and Output call MainManager.ShowControl with their respective controls; Toolbox and Property Grid use their dedicated MainManager view handlers.
+- Search Results and Overview use dedicated view handlers; Reset Layout calls MainManager.DoResetLayout.
+- Zoom In/Out call MainManager.DoZoomIn/DoZoomOut.
+- Check Page, Build Project and Rebuild Project call CheckCurrentPage(true), BuildProject and RebuildProject.
+- Export/Import call the project-wide Excel methods.
+- Window commands route through stable IDs into MainManager.ApplyBarItemClick.
+- Help Contents, Index and Search call Help.ShowHelp with distinct HelpNavigator values; About creates and shows Aboutdlg.
+
+These are observed current source behaviors, including legacy oddities. They are not endorsements that every label or method name is ideal.
