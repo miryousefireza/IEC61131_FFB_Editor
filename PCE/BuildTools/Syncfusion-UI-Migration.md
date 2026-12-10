@@ -626,3 +626,15 @@ A deeper audit of `DesktopManager.CloseAll()` and its project-close / Excel-impo
 - Extended the Windows source guard to check the snapshot, optional Undo cleanup, event detachment, Body back-reference ordering, cleanup, and disposal.
 
 The change is source-reviewed but not yet validated on Windows. The PowerShell guard, .NET Framework build, and project-close / Excel-import runtime flows must pass CI before treating the cleanup lifecycle as verified.
+
+
+## Increment 59 — Make EditorPageCollection removal resilient to cleanup exceptions
+
+A focused review of the custom `EditorPageCollection.Remove(Page)` override found that its catch block retried `CleanUpEditor()` and `Dispose()` but did not guarantee `SetEditorToNull()` or `base.Remove(value)`. If cleanup failed a second time, the exception could escape and leave a disposed/partially cleaned Page in the live collection.
+
+- Added a null-page guard and captured the editor reference before cleanup.
+- Isolated notification, editor cleanup, and editor disposal into separate best-effort steps; each failure is reported through the existing `MainManager.WriteError` logger without preventing later teardown steps.
+- Always detaches the Page's collection-change handler, clears its editor reference, and calls `base.Remove(value)` after the cleanup attempts.
+- Extended the Modern source guard to verify cleanup/disposal ordering and that collection removal follows both attempts.
+
+This protects the collection registry from a failed editor cleanup but does not prove that every editor's partial cleanup is recoverable. Windows runtime tests should exercise a throwing `CleanUpEditor()` and verify the Page is removed, editor disposal is attempted, and the caller can still dispose the Page.
