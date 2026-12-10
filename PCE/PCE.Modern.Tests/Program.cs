@@ -202,6 +202,21 @@ namespace DXS.PCE.Modern.Tests
                 ReferenceEquals(target.ActiveDocument, existingDocument) &&
                 target.GetGroups()[0].Documents.Count == 1,
                 "A failed restore partially replaced the existing document layout.");
+
+            var invalidDocuments = new System.Collections.Generic.List<DXS.PCE.Main.Docking.DocumentGroupDocumentState>
+            {
+                new DXS.PCE.Main.Docking.DocumentGroupDocumentState("unresolvable", false)
+            };
+            var invalidGroups = new System.Collections.Generic.List<DXS.PCE.Main.Docking.DocumentGroupState>
+            {
+                new DXS.PCE.Main.Docking.DocumentGroupState(state.Groups[0].Id, invalidDocuments)
+            };
+            var invalidActiveState = new DXS.PCE.Main.Docking.DocumentGroupLayoutState(
+                state.Root, state.ActiveGroupId, invalidGroups);
+            Expect<ArgumentException>(() => target.RestoreState(invalidActiveState, _ => new object()));
+            Assert(target.GetGroups().Count == 1 && target.ActiveGroupId == targetGroup &&
+                ReferenceEquals(target.ActiveDocument, existingDocument),
+                "A saved non-empty group without exactly one active document was accepted.");
         }
 
         private static void TestDocumentLayoutTreeSnapshot()
