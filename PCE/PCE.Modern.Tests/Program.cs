@@ -67,19 +67,20 @@ namespace DXS.PCE.Modern.Tests
             Run("Delayed document restore honors saved active document when Pages open out of order", TestDocumentLayoutDelayedRestoreActiveDocument, ref passed);
             Run("A superseded pending restore cannot register documents into a newer layout", TestDocumentLayoutSupersededPendingRestore, ref passed);
             Run("Document group layout XML store round-trips topology and rejects DTDs", TestDocumentGroupLayoutStoreRoundTrip, ref passed);
+            Run("Delayed restore can skip missing documents without removing saved groups", TestDocumentLayoutCompleteRestoreSkippingMissing, ref passed);
             Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/52");
-            return passed == 52 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/53");
+            return passed == 53 ? 0 : 1;
         }
 
 
 
         private static void TestDocumentGroupLayoutStoreRoundTrip()
         {
-            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "PCEDocumentLayout.native.xml");
+            var directory = Path.Combine(Path.GetTempPath(), "PceDocumentLayoutTests", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            var path = Path.Combine(directory, "PCEDocumentLayout.native.xml");
             var temporaryPath = path + ".tmp";
-            if (File.Exists(path)) File.Delete(path);
-            if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
 
             try
             {
@@ -100,8 +101,8 @@ namespace DXS.PCE.Modern.Tests
                     ReferenceEquals(document, first) ? "document-1" :
                     ReferenceEquals(document, second) ? "document-2" : "document-3");
 
-                DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Save(state);
-                var loaded = DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load();
+                DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Save(directory, state);
+                var loaded = DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load(directory);
                 Assert(loaded != null, "The saved document layout was not loaded.");
                 Assert(!loaded.Root.IsGroup &&
                     loaded.Root.Orientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal &&
@@ -143,9 +144,35 @@ namespace DXS.PCE.Modern.Tests
             }
             finally
             {
-                if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
-                if (File.Exists(path)) File.Delete(path);
+                if (Directory.Exists(directory)) Directory.Delete(directory, true);
             }
+        }
+
+        private static void TestDocumentLayoutCompleteRestoreSkippingMissing()
+        {
+            var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = source.ActiveGroupId;
+            var first = new object();
+            var second = new object();
+            source.AddDocument(first, groupId);
+            source.AddDocument(second, groupId);
+            var state = source.CaptureState(document =>
+                ReferenceEquals(document, first) ? "keep-this-page" : "missing-page");
+
+            var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var pending = restored.BeginRestore(state);
+            var restoredFirst = new object();
+            Assert(restored.TryRegisterRestoredDocument(pending, "keep-this-page", restoredFirst),
+                "The available document could not be registered.");
+
+            int skipped = restored.CompleteRestoreSkippingMissing(pending);
+            Assert(skipped == 1 && pending.IsComplete,
+                "The pending restore did not discard exactly the unresolved document.");
+            var group = restored.GetGroups().Single(item => item.Id == groupId);
+            Assert(group.Documents.Count == 1 && ReferenceEquals(group.Documents[0], restoredFirst),
+                "Skipping an unavailable document removed a valid document or its saved group.");
+            Assert(ReferenceEquals(group.ActiveDocument, restoredFirst),
+                "The retained document did not become the group's active document.");
         }
 
         private static void TestDocumentLayoutDelayedRestore()
