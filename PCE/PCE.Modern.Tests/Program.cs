@@ -11,6 +11,7 @@ namespace DXS.PCE.Modern.Tests
 {
     internal static class Program
     {
+        [STAThread]
         private static int Main()
         {
             var passed = 0;
@@ -37,10 +38,77 @@ namespace DXS.PCE.Modern.Tests
             Run("Legacy zero-based coordinates map to native editor offsets", TestLegacyCoordinateConversion, ref passed);
             Run("Debugger markers remap across CRLF, LF, and CR edits", TestDebugMarkerLineMapping, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/23");
-            return passed == 23 ? 0 : 1;
+            Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
+            Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
+            Run("Accepted embedded document close removes its tab", TestEmbeddedFormAcceptedClose, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/26");
+            return passed == 26 ? 0 : 1;
         }
 
+
+        private static void TestMdiFormTabHosting()
+        {
+            using (var mdiParent = new Form { IsMdiContainer = true })
+            using (var tabs = new TabControl { Dock = DockStyle.Fill })
+            using (var document = new Form { Text = "POU: Motor", TopLevel = false })
+            {
+                mdiParent.Controls.Add(tabs);
+                mdiParent.Show();
+                document.MdiParent = mdiParent;
+                document.Show();
+                Assert(ReferenceEquals(document.MdiParent, mdiParent), "The test document did not enter the MDI container.");
+
+                document.MdiParent = null;
+                document.TopLevel = false;
+                var tab = new TabPage(document.Text);
+                tabs.TabPages.Add(tab);
+                tab.Controls.Add(document);
+                document.Dock = DockStyle.Fill;
+                document.Show();
+                tabs.SelectedTab = tab;
+
+                Assert(document.MdiParent == null, "The hosted document still has an MDI parent.");
+                Assert(ReferenceEquals(document.Parent, tab), "The document form was not reparented to the native tab page.");
+                Assert(tabs.SelectedTab == tab && document.Visible, "The hosted document was not visible in its selected tab.");
+            }
+        }
+
+        private static void TestEmbeddedFormCloseCancellation()
+        {
+            using (var tabs = new TabControl())
+            using (var document = new Form { Text = "Cancelable POU", TopLevel = false })
+            {
+                var tab = new TabPage(document.Text);
+                tabs.TabPages.Add(tab);
+                tab.Controls.Add(document);
+                document.Show();
+                document.FormClosing += (_, e) => e.Cancel = true;
+
+                document.Close();
+
+                Assert(!document.IsDisposed, "A canceled document close disposed the editor form.");
+                Assert(tabs.TabPages.Contains(tab), "A canceled document close removed its tab.");
+                Assert(ReferenceEquals(document.Parent, tab), "A canceled close detached the document from its tab.");
+            }
+        }
+
+        private static void TestEmbeddedFormAcceptedClose()
+        {
+            using (var tabs = new TabControl())
+            using (var document = new Form { Text = "Closable POU", TopLevel = false })
+            {
+                var tab = new TabPage(document.Text);
+                tabs.TabPages.Add(tab);
+                tab.Controls.Add(document);
+                document.FormClosed += (_, _) => tabs.TabPages.Remove(tab);
+                document.Show();
+
+                document.Close();
+
+                Assert(document.IsDisposed, "An accepted document close did not dispose the editor form.");
+                Assert(!tabs.TabPages.Contains(tab), "An accepted document close left an empty tab behind.");
+            }
+        }
 
         private static void TestPouProjectValidation()
         {
