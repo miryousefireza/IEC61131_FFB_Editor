@@ -87,6 +87,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Selecting a native document tab updates the active document and raises its event", TestNativeDocumentHostTabSelection, ref passed);
             Run("Native document host exposes add, enumerate, membership, and select operations", TestNativeDocumentHostDocumentFacade, ref passed);
             Run("Native document host implements the shell-neutral Page hosting contract", TestNativeDocumentHostPageContract, ref passed);
+            Run("Native document host follows shared document model membership without manual refresh", TestNativeDocumentHostTracksModelMembershipAutomatically, ref passed);
             Run("Native document tabs preserve close button and middle-click close behavior", TestNativeDocumentTabCloseAffordances, ref passed);
             Run("Native document dropdown lists exact Forms and activates selected documents", TestNativeDocumentHostDropDownDocumentList, ref passed);
             Run("Native document tab context menu preserves group operations", TestNativeDocumentHostContextMenuAndGroupOperations, ref passed);
@@ -284,7 +285,24 @@ namespace DXS.PCE.Modern.Tests
         }
 
 
-                private static void TestNativeDocumentHostPageContract()
+                private static void TestNativeDocumentHostTracksModelMembershipAutomatically()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            using (var document = new Form { Text = "Model-driven native Page" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                model.AddDocument(document, model.ActiveGroupId);
+                Assert(host.ContainsDocument(document) && host.DocumentCount == 1 &&
+                    !document.TopLevel && ReferenceEquals(document.Parent, host.Controls[0].Controls[0]),
+                    "The native host did not react to shared-model membership without an explicit refresh.");
+
+                Assert(model.RemoveDocument(document), "The shared model did not remove the registered Page.");
+                Assert(!host.ContainsDocument(document) && host.DocumentCount == 0 && document.TopLevel,
+                    "The native host did not detach the removed Page and restore its original top-level state.");
+            }
+        }
+
+        private static void TestNativeDocumentHostPageContract()
         {
             var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
             using (var document = new Form { Text = "Native Page contract" })
