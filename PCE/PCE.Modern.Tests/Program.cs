@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Xml.Linq;
+using System.Windows.Forms;
 using DXS.PCE.Completion.Contracts;
 using DXS.PCE.Modern.Models;
 using DXS.PCE.Modern.Controls;
