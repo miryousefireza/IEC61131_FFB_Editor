@@ -675,3 +675,6 @@ Commitهای این بخش:
 - `SaveDocumentLayoutState` تا زمانی که `CurrentProject.FileName` معتبر نباشد فایل نمی‌نویسد.
 - `MainManager.SaveProject` پس از ذخیرهٔ پروژه، layout را نیز ذخیره می‌کند؛ بنابراین UIDهایی که هنگام بازشدن Page به‌صورت lazy ایجاد شده‌اند، ابتدا در فایل POU/پروژه ثبت می‌شوند و سپس کلیدهای layout به آن‌ها ارجاع می‌دهند.
 - اگر برنامه پیش از ذخیرهٔ پروژه بسته شود، resolver در اجرای بعد UID موجود را پیدا نمی‌کند و آن کلید را طبق سیاست missing-document حذف می‌کند؛ UID جدید هنگام scan ساخته نمی‌شود.
+
+
+- مسیر ساخت پروژهٔ جدید (`DoNewProjectClicked`) نیز بعد از تعیین `CurrentProject`، persistence را resume و مدل گروه‌ها را reset می‌کند؛ بنابراین چیدمان پروژهٔ قبلی به پروژهٔ تازه منتقل نمی‌شود.
