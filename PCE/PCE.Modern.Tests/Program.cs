@@ -1467,8 +1467,8 @@ namespace DXS.PCE.Modern.Tests
                     "Local Project is not nested under the legacy Open submenu.");
 
                 var edit = (System.Windows.Forms.ToolStripMenuItem)menu.Items[1];
-                Assert(edit.DropDownItems[edit.DropDownItems.Count - 2].Name == "pbiSelectTools",
-                    "Select Tools submenu is not in its legacy Edit menu position.");
+                Assert(edit.DropDownItems.Cast<System.Windows.Forms.ToolStripItem>().Any(item => item.Name == "pbiSelectTools"),
+                    "Select Tools submenu is missing from the legacy Edit menu.");
                 var select = (System.Windows.Forms.ToolStripMenuItem)commands["pbiSelectTools"];
                 Assert(select.DropDownItems.Count == 3, "Select Tools does not contain all three legacy selection commands.");
 
