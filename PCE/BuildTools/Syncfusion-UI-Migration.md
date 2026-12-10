@@ -212,3 +212,10 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - This keeps the legacy shell as the active host while allowing a future native shell to implement the same host contract. It does not change editor, project, compiler, or MDI behavior.
 - Callers must access `MainPage` after the shell has registered `MainManager.WindowLayoutHost`; before registration the property returns `null`.
 - Build and runtime verification are pending for this increment.
+
+## Increment 09 — Remove the unused MDI tab-control callback
+
+- Removed the empty `TabbedMDIManager.TabControlAdded` event subscription and its no-op handler from `MainFormNew.cs`.
+- No tab creation, activation, close, grouping, or editor lifecycle behavior was attached to this callback; all meaningful MDI behavior remains unchanged.
+- This removes one unnecessary Syncfusion event delegate and makes the remaining MDI integration surface easier to audit.
+- Build and runtime verification are pending.
