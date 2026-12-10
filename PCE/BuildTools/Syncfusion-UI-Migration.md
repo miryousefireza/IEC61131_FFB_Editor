@@ -578,3 +578,10 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - Extended the Windows CI source guard to require the activation refresh call and the remove-before-add pattern for MouseDown, MouseUp and MouseMove.
 - This change intentionally leaves CurFocusedUndoable untouched. Undo routing remains governed by the legacy focused-control Enter/Leave handlers, not by selected document tabs.
 - Source-level checks confirmed the refresh call and all three idempotent event pairs. The Legacy .NET Framework 4.8 workflow is queued; runtime build/test confirmation is pending.
+
+## Increment 47 — Verify MDI refresh ordering, not just the presence of a call
+
+- Tightened the Windows source guard to isolate MainManager.OnMdiChildActivate and verify that DoMdiChildActivated(ActiveMdiChild) occurs before the Window-menu selection update.
+- This guards the intended transition order: refresh document-dependent panes and editor toolbars for the newly active document, then update the Window menu selection.
+- The guard also fails explicitly if it cannot isolate the activation handler, avoiding a false pass if the method is renamed or its surrounding source structure changes.
+- This is static source validation; the queued .NET Framework workflows remain necessary to validate compilation and runtime behavior.
