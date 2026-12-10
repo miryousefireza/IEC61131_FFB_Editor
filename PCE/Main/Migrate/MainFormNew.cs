@@ -15,14 +15,14 @@ using Action = System.Action;
 
 namespace DXS.PCE.Main.Migrate
 {
-    public partial class MainFormNew : Form, IMdiWindowLayoutHost
+    public partial class MainFormNew : Form, IMdiWindowLayoutHost, IDockPanelLayoutHost
     {
         private static MainFormNew mainPageInstance = null;
         private Cursor pastCursor;
 
         public void removeComponent(Control control)
         {
-            MainManager.WindowLayoutHost?.DisableDocking(control);
+            MainManager.DockPanelHost?.DisableDocking(control);
         }
 
         internal void PastCursor()
@@ -300,6 +300,7 @@ namespace DXS.PCE.Main.Migrate
             MainManager.Instance.SetOpenLocalProjectEnabled = enabled => biOpenLocalProject.Enabled = enabled;
             MainManager.Instance.SetNewProjectEnabled = enabled => biNewProject.Enabled = enabled;
             MainManager.WindowLayoutHost = this;
+            MainManager.DockPanelHost = this;
             MainManager.variableBrowser1 = variableBrowser1;
             MainManager.OverviewUI = overviewUI1;
             MainManager.ErrorlistView1 = errorlistView1;
@@ -333,7 +334,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 try
                 {
-                    ((IMdiWindowLayoutHost)this).SaveDockLayout("PCEDockingState");
+                    ((IDockPanelLayoutHost)this).SaveDockLayout("PCEDockingState");
                 }
                 catch (Exception e)
                 {
