@@ -54,8 +54,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout moves and activates documents", TestDocumentLayoutMoveAndActivate, ref passed);
             Run("Document layout removes empty groups and retains a root", TestDocumentLayoutRemoveEmptyGroups, ref passed);
             Run("Document layout raises active document changes", TestDocumentLayoutActiveDocumentEvents, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/38");
-            return passed == 38 ? 0 : 1;
+            Run("Document layout rejects undefined split orientations", TestDocumentLayoutRejectsInvalidOrientation, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/39");
+            return passed == 39 ? 0 : 1;
         }
 
 
@@ -111,6 +112,15 @@ namespace DXS.PCE.Modern.Tests
                 "Activating a document did not update the active document.");
         }
 
+
+
+        private static void TestDocumentLayoutRejectsInvalidOrientation()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            Expect<ArgumentOutOfRangeException>(() => model.CreateSplitGroup(model.ActiveGroupId,
+                (DXS.PCE.Main.Docking.DocumentGroupSplitOrientation)99, true));
+            Assert(model.GetGroups().Count == 1, "An invalid split orientation changed the document layout.");
+        }
 
         private static void TestDocumentLayoutActiveDocumentEvents()
         {
