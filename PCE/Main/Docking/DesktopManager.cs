@@ -249,12 +249,14 @@ namespace DXS.PCE.Main.Docking
             {
                 try
                 {
-                    if (MainManager.MainPage.InvokeRequired)
+                    var windowHost = MainManager.WindowLayoutHost;
+                    if (windowHost.IsMainWindowInvokeRequired())
                     {
-                        MainManager.MainPage.BeginInvoke(new DoSetMdiPageDelegate(ShowEditor), new object[] {editorPage, MainManager.MainPage });
+                        windowHost.BeginInvokeOnMainWindow(new DoSetMdiPageDelegate(ShowEditor),
+                            new object[] { editorPage, windowHost.GetMainWindowForm() });
                     }
                     else
-                        ShowEditor(editorPage, MainManager.MainPage);
+                        ShowEditor(editorPage, windowHost.GetMainWindowForm());
                 }
                 catch (Exception e)
                 {
