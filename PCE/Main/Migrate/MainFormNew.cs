@@ -503,6 +503,11 @@ namespace DXS.PCE.Main.Migrate
             return this.BeginInvoke(method, args);
         }
 
+        object IMdiWindowLayoutHost.InvokeOnMainWindow(Delegate method, params object[] args)
+        {
+            return this.Invoke(method, args);
+        }
+
         void IMdiWindowLayoutHost.CloseMainWindow()
         {
             this.Close();
