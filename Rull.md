@@ -838,7 +838,7 @@ Commitهای این بخش:
 ## ثبت مرحلهٔ ۱ — اتصال هفت ToolStrip بومی به MainFormNew
 
 **تاریخ ثبت:** 2026-12-10
-**Commit:** در انتظار ثبت Git
+**Commit ادغام:** 15a34685577b8861b0daddf79afbe6ac935d704f
 
 - هفت ToolStrip ساخته‌شده توسط NativeToolbarBuilder اکنون در یک ToolStripPanel استاندارد WinForms با Dock در بالای فرم میزبانی می‌شوند؛ MenuStrip بالاتر از آن قرار می‌گیرد.
 - هر هشت Bar قدیمی شامل MainMenu و هفت Toolbar با حذف flag مربوط به Visible مخفی می‌شوند؛ فعلاً از Designer و MainFrameBarManager حذف نشده‌اند تا وابستگی‌های باقیمانده قابل بررسی باشند.
@@ -848,4 +848,4 @@ Commitهای این بخش:
 
 **محدودیت‌ها:** MainFrameBarManager و XPMenus هنوز در Designer ساخته می‌شوند و TabbedMDIManager همچنان میزبان واقعی اسناد است. چیدمان قابل‌ذخیرهٔ قدیمی XPMenus هنوز معادل‌سازی نشده و باید در اجرای واقعی Windows بررسی شود؛ این گام فقط ترتیب و فرمان‌های هفت نوار را به جایگزین بومی منتقل می‌کند.
 
-**اعتبارسنجی:** بررسی منبعی انجام شده است؛ Build، اجرای ۷۳ تست، اجرای دو PowerShell Guard نوار ابزار و آزمون بصری/تعامل واقعی ToolStripPanel در Windows CI هنوز تأیید نشده‌اند. مرحلهٔ ۱ باز می‌ماند و هیچ اسمبلی/Package/Redirect/License/DLL مربوط به Syncfusion حذف نشده است.
+**اعتبارسنجی:** بررسی منبعی انجام شده است؛ Build، اجرای ۷۴ تست (از جمله TestNativeToolbarPanelLayout)، اجرای دو PowerShell Guard نوار ابزار و آزمون بصری/تعامل واقعی ToolStripPanel در Windows CI هنوز تأیید نشده‌اند. آزمون میزبانی ToolStripPanel در Commit 27ccdbbe522f8d5b2476b24a97b20b56c2c0e933 اضافه شد. مرحلهٔ ۱ باز می‌ماند و هیچ اسمبلی/Package/Redirect/License/DLL مربوط به Syncfusion حذف نشده است.
