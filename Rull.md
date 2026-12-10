@@ -1082,3 +1082,18 @@ Commitهای این بخش:
 **گام بعدی:** تعریف نگاشت رفتاری Tile افقی/عمودی به split گروه‌های بومی و تعیین رفتار سازگار برای Cascade و Tabbed MDI؛ این تصمیم باید با حفظ گروه‌بندی ذخیره‌شده و انتخاب سند فعال آزموده شود.
 
 **Gate:** مرحلهٔ ۱ باز است؛ حذف TabbedMDIManager و Referenceهای Syncfusion تا تکمیل و آزمون این قرارداد مجاز نیست.
+
+
+## ثبت مرحلهٔ ۱ — ممیزی مصرف‌کننده‌های MDI و قرارداد bridge بومی
+
+- ممیزی source در `MainManager`، `MainFormNew` و `DesktopManager` تکمیل و به مستند `PCE/docs/PHASE168_LEGACY_MENU_TOOLBAR_MIGRATION_INVENTORY.md` اضافه شد.
+- مسیرهای حیاتی مشخص شدند: `DesktopManager.ShowEditor`، `PageClosing`، `PageClosed`، دسترسی عمومی به ActiveMdiChild، رویداد فعال‌سازی، همگام‌سازی پنل‌ها و منوی Window، Undo مبتنی بر فوکوس، Close All با snapshot پایدار و فرمان‌های Tile/Cascade/Tabbed MDI.
+- نتیجهٔ مهم: اکثر فرمان‌های ویرایشگر از `MainManager.ActiveMdiChild` عبور می‌کنند که از قبل به `IMdiWindowLayoutHost` وابسته است؛ اما `MainFormNew` و `DesktopManager.ShowEditor` هنوز مصرف مستقیم TabbedMDIManager/MDI دارند.
+- قرارداد bridge موردنیاز در مستند ثبت شد؛ هیچ کد production یا رفتار قدیمی در این گام تغییر نکرد.
+- Commit مستند: `e811e630f33a10f335e55b95f9a696d85673c08c`.
+- **تأییدشده:** فایل مستند در شاخه ثبت شد.
+- **تأییدنشده:** اجرای Guardها، Build ویندوزی و تست Runtime هنوز تأیید نشده‌اند.
+
+**گام بعدی:** طراحی bridge بومی با استفاده از همان `DocumentGroupLayoutModel` متعلق به DesktopManager، سپس آزمون مستقل اتصال Page، فعال‌سازی، بستن لغوشونده و همگام‌سازی رویدادها؛ پیش از موفقیت این آزمون‌ها هیچ اتصال production انجام نمی‌شود.
+
+**Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ همچنان ممنوع‌اند.
