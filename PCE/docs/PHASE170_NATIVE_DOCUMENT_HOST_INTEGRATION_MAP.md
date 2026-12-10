@@ -185,15 +185,26 @@ The native MDI source guard also had a script defect: it read DesktopManager and
 
 ## File-backed document-group persistence
 
-A versioned XML store now writes the recursive split tree, split orientation/ratio, group IDs, per-group document order, stable BodyContainer keys and each group's active document to `PCEDocumentLayout.native.xml` beside the executable.
+A versioned XML store now writes the recursive split tree, split orientation/ratio, group IDs, per-group document order, stable BodyContainer keys and each group's active document to `PCEDocumentLayout.native.xml` inside the current project's `PCEPath`. Layout files are project-scoped.
 
 - XML loading prohibits DTDs and disables external resolution.
 - Saving uses a temporary file followed by atomic replacement.
-- The Legacy host loads the state from the existing dock-layout-loaded callback and starts delayed registration before editor Pages are opened.
+- `MainManager.OpenProject` loads the matching project layout after `CurrentProject.LoadProject`, before the asynchronous POU load phase begins.
 - DesktopManager persists model changes, but suppresses writes while delayed registration is incomplete. Shutdown first saves the pre-close snapshot and then suppresses teardown events so closing every Page does not overwrite the saved layout with an empty state.
-- **Still outstanding:** resolve saved keys against the project model and automatically open the corresponding Page instances; connect the group model to a native tab/split UI; validate full runtime behavior. Syncfusion remains the active document host.
+- After `LoadPousNew` and `CurrentProject.LoadUnloadedPous`, the worker schedules restore on the UI thread. `DesktopManager.RestorePendingDocumentPages` resolves only existing BodyContainer UIDs across POU, SFC Action and Transition models, creates the real Page with `Body.GetPage()`, and opens it through `OpenEditor`. It does not generate UIDs while scanning.
+- `CompleteRestoreSkippingMissing` drops unresolved keys only after project loading has finished, while retaining the saved group topology and successfully restored Pages. The saved active Page is selected afterward.
+- **Still outstanding:** connect the group model to a native tab/split UI and validate full runtime behavior. Syncfusion remains the active document host.
 
 
 ## Persistence round-trip test
 
-The Modern test harness now links the same Legacy `DocumentGroupLayoutStore` source and includes an executable round-trip test. It checks recursive split orientation/ratio, group identity/order, per-group document order, delayed Page registration in a different opening order, and saved active-document restoration. The harness expectation is now 52 tests; execution remains pending CI.
+The Modern test harness now links the same Legacy `DocumentGroupLayoutStore` source and includes an executable round-trip test. It checks recursive split orientation/ratio, group identity/order, per-group document order, delayed Page registration in a different opening order, and saved active-document restoration. The harness expectation is now 53 tests, including a missing-document policy check; execution remains pending CI.
+
+
+## Project-scoped restore and automatic Page reopening
+
+The store path is now derived from `CurrentProject.PCEPath`. `MainManager.OpenProject` loads the matching layout after the project identity is established. Once all POU loading, including `CurrentProject.LoadUnloadedPous`, has finished, the worker schedules restoration on the UI thread.
+
+The resolver scans `DefaultDevicePous`, their SFC Actions and Transitions using `BodyContainer.ExistingUId`, which reads the loaded UID without lazily generating a new one. Matching bodies are converted into real Page Forms through `Body.GetPage()` and opened through the existing `DesktopManager.OpenEditor` lifecycle. Missing keys are discarded only after the project load completes; groups and available Pages are retained. The saved active Page is selected afterward.
+
+The Modern test harness now expects 53 registered tests, including the missing-key policy. CI execution remains unconfirmed. The native tab/split UI is still outstanding.
