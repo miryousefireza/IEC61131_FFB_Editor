@@ -277,7 +277,17 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 
 - The persistence path is implicit in Syncfusion's API: `TabbedMDIManager.AttachToMdiContainer(Form)` automatically loads saved tab-group state, and `DetachFromMdiContainer(Form, Boolean)` automatically saves the current state to Isolated Storage. The existing `closeWindows` and shutdown detach paths therefore participate in saving even though the application has no explicit `SaveTabGroupStates` call.
 - `MainFormNew` attaches the manager during construction, before project documents are necessarily opened. Syncfusion documents that a load applies only to child forms already present and is not cached for later-created forms.
-- The later `MainManager.OnDockLayoutLoaded` callback is raised by `NativeDockPanelHost.LoadDockLayout` during startup, after `DoInitializeMainForm`; its explicit `LoadTabGroupStates()` call can therefore reapply the persisted group layout to the then-existing MDI documents. This is a distinct, intentional second load, not the source of persistence.
+- The later `MainManager.OnDockLayoutLoaded` callback is raised by `NativeDockPanelHost.LoadDockLayout` during startup, after `DoInitializeMainForm`. However, `DoInitializeMainForm` only changes tool-pane visibility; it does not create document windows. Therefore this second `LoadTabGroupStates()` call does not, by itself, restore groups for pages opened later.
 - This confirms that removing the explicit restore or moving the initial attach without accounting for document creation order can change restored group placement. Keep both paths until startup and project-open lifecycle are tested.
 - References: Syncfusion API documentation for `AttachToMdiContainer`, `DetachFromMdiContainer`, `LoadTabGroupStates`, and `SaveTabGroupStates`; see https://help.syncfusion.com/cr/windowsforms/Syncfusion.Windows.Forms.Tools.TabbedMDIManager.html and https://help.syncfusion.com/windowsforms/tabbedmdi/serialization-support.
 - Build and runtime verification remain pending.
+
+
+## Increment 19 — Verify document creation order against MDI restore timing
+
+- Traced `MainManager.OpenProject(string)`: it loads the project model and project tree, updates the shell, and starts background POU loading. It does not call `DesktopManager.OpenEditor` or otherwise create an MDI document in the inspected completion path.
+- The separate `OpenPageEditor(string)` command resolves a tree node and then calls `DesktopManager.OpenEditor(page, "", null)`. This is a later, independent document-opening operation.
+- Startup calls `NativeDockPanelHost.LoadDockLayout("PCEDockingState")`, which raises `OnDockLayoutLoaded` and invokes `LoadTabGroupStates()`. Because Syncfusion applies saved group state only to child forms already loaded at the time of the call and does not cache it, the startup restore cannot reliably assign saved groups to pages opened afterwards.
+- The constructor's initial `AttachToMdiContainer(this)` has the same limitation: it occurs before project/page opening. The existing explicit restore is therefore not evidence that page groups are restored after opening a project.
+- No code was changed in this increment; this is a verified lifecycle constraint. A correct replacement needs a deliberate document identity + deferred group restoration strategy, or a confirmed application flow that opens all intended documents before restoring. Do not simply move `LoadTabGroupStates()` to the end of `OpenProject`, because that method does not instantiate the editor pages.
+- Build/runtime verification remains pending.
