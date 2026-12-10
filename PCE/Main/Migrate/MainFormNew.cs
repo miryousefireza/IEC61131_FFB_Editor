@@ -118,6 +118,7 @@ namespace DXS.PCE.Main.Migrate
               
                 Closing += MainForm_Closing;
                 Closed += MainPage_Closed;
+                FormClosed += MainFormNew_FormClosed;
 
 #region [ Inserted from MainPage ]
 
@@ -837,6 +838,20 @@ namespace DXS.PCE.Main.Migrate
         {
             if (!e.Cancel)
                 DoMainPageClosing();
+        }
+
+        private void MainFormNew_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            if (nativeDockPanelHost != null)
+            {
+                nativeDockPanelHost.Dispose();
+                nativeDockPanelHost = null;
+            }
+
+            if (ReferenceEquals(MainManager.DockPanelHost, this))
+                MainManager.DockPanelHost = null;
+            if (ReferenceEquals(MainManager.WindowLayoutHost, this))
+                MainManager.WindowLayoutHost = null;
         }
 
         private void DoMainPageClosing()
