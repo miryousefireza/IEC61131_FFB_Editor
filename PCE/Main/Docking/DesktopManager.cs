@@ -32,6 +32,8 @@ namespace DXS.PCE.Main.Docking
         // The native host will consume this model; the current Syncfusion UI remains active until then.
         private readonly DocumentGroupLayoutModel documentLayout = new DocumentGroupLayoutModel();
         private PendingDocumentGroupLayoutRestore pendingDocumentLayoutRestore;
+        private bool suppressDocumentLayoutPersistence;
+        private bool documentLayoutPersistenceSuspended;
 
         public static DesktopManager ExistingInsance
         {
@@ -77,7 +79,59 @@ namespace DXS.PCE.Main.Docking
 
         internal void BeginDocumentLayoutRestore(DocumentGroupLayoutState state)
         {
-            pendingDocumentLayoutRestore = documentLayout.BeginRestore(state);
+            suppressDocumentLayoutPersistence = true;
+            try
+            {
+                pendingDocumentLayoutRestore = documentLayout.BeginRestore(state);
+                if (pendingDocumentLayoutRestore.IsComplete)
+                    pendingDocumentLayoutRestore = null;
+            }
+            finally
+            {
+                suppressDocumentLayoutPersistence = false;
+            }
+
+            if (pendingDocumentLayoutRestore == null)
+                SaveDocumentLayoutState();
+        }
+
+        internal void SaveDocumentLayoutState()
+        {
+            if (documentLayoutPersistenceSuspended || pendingDocumentLayoutRestore != null)
+                return;
+
+            try
+            {
+                DocumentGroupLayoutState state = documentLayout.CaptureState(document =>
+                {
+                    string key;
+                    return TryGetDocumentLayoutKey(document as Page, out key) ? key : null;
+                });
+                DocumentGroupLayoutStore.Save(state);
+            }
+            catch (InvalidOperationException)
+            {
+                // Do not replace a previously valid layout if a live Page has no
+                // stable identity yet or two Pages expose the same persisted key.
+            }
+            catch (Exception e)
+            {
+                MainManager.WriteError(e);
+            }
+        }
+
+        internal void SuspendDocumentLayoutPersistence()
+        {
+            documentLayoutPersistenceSuspended = true;
+        }
+
+        private void OnDocumentLayoutChanged(object sender, EventArgs e)
+        {
+            if (suppressDocumentLayoutPersistence || documentLayoutPersistenceSuspended ||
+                pendingDocumentLayoutRestore != null)
+                return;
+
+            SaveDocumentLayoutState();
         }
 
         private void RegisterDocumentLayoutPage(Page page)
@@ -93,7 +147,10 @@ namespace DXS.PCE.Main.Docking
                 documentLayout.TryRegisterRestoredDocument(pendingDocumentLayoutRestore, documentKey, page))
             {
                 if (pendingDocumentLayoutRestore.IsComplete)
+                {
                     pendingDocumentLayoutRestore = null;
+                    SaveDocumentLayoutState();
+                }
                 return;
             }
 
@@ -167,6 +224,9 @@ namespace DXS.PCE.Main.Docking
 
         private DesktopManager()
         {
+            documentLayout.ActiveGroupChanged += OnDocumentLayoutChanged;
+            documentLayout.ActiveDocumentChanged += OnDocumentLayoutChanged;
+            documentLayout.DocumentMembershipChanged += OnDocumentLayoutChanged;
             Debugging.DebuggerDesignEngine.Instance.UpdateUI += RemoveDebuggingUI;
         }
 
