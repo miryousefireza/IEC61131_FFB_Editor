@@ -789,3 +789,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 **Not yet validated:** The PowerShell guard and 70-test executable have not run in Windows CI. The catalog is migration metadata only; it does not yet create a visible MenuStrip/ToolStrip or replace the live XPMenus controls.
 
 **Gate:** MainFormNew still uses XPMenus and TabbedMDIManager. No Syncfusion reference, designer component, resource, license, config entry, or DLL was removed. Phase 1 remains open.
+## Increment 74 — Verify menu captions and visibility as well as handler routing
+
+- Strengthened `Test-NativeMainMenuCommandCatalog.ps1` so each of the 47 native catalog entries must also match the legacy Designer's exact `Text` caption and explicit hidden state, in addition to its Click handler.
+- This catches accidental label normalization, lost ampersands/ellipsis, and exposure of commands that are currently hidden. It retains the existing command catalog and does not change any legacy UI behavior.
+- An independent source comparison of all 47 catalog entries against the current Designer found no caption or visibility mismatches.
+
+**Validation status:** The enhanced PowerShell guard is registered in both workflows but has not yet been executed by Windows CI. No PowerShell or WinForms runtime pass is claimed.
+
+**Gate:** This is still a migration contract, not the replacement UI. The visible MainFormNew menu and toolbar are still Syncfusion-backed; Phase 1 remains open.
