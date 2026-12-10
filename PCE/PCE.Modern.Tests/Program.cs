@@ -167,6 +167,13 @@ namespace DXS.PCE.Modern.Tests
                     "Native tab selection detached one or more MDI documents.");
                 Assert(!firstDocument.IsDisposed && !secondDocument.IsDisposed && activationEvents > 0,
                     "Native tab selection did not preserve the MDI document lifecycle.");
+
+                secondDocument.FormClosed += (_, _) => tabs.TabPages.Remove(secondTab);
+                secondDocument.Close();
+                Assert(!tabs.TabPages.Contains(secondTab), "Closing an MDI document did not remove its native tab.");
+                Assert(ReferenceEquals(tabs.SelectedTab, firstTab) &&
+                    ReferenceEquals(mdiParent.ActiveMdiChild, firstDocument),
+                    "Closing the active MDI document did not activate the remaining document tab.");
             }
         }
 
