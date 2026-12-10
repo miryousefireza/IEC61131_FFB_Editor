@@ -27,6 +27,12 @@ namespace DXS.PCE.Interfaces
         }
 
         [Browsable(false)]
+        internal string ExistingUId
+        {
+            get { return uId; }
+        }
+
+        [Browsable(false)]
         public string UId
         {
             get
