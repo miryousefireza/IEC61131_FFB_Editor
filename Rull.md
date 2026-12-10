@@ -946,3 +946,21 @@ Commitهای این بخش:
 **محدودیت‌ها:** رفتار واقعی منو با right-click، drag-and-drop تب‌ها، split ratio UI، persistence و theme هنوز باید روی Windows بررسی شود. این میزبان هنوز به MainFormNew وصل نشده و TabbedMDIManager هنوز وابستگی فعال است.
 
 **اعتبارسنجی:** source و تست‌ها ثبت شده‌اند؛ Build و اجرای ۷۸ تست در Windows هنوز تأیید نشده است.
+
+## ثبت مرحلهٔ ۱ — حذف همگام‌سازی منوی Window با XPMenus مخفی
+
+**تاریخ ثبت:** 2026-12-10  
+**وضعیت:** یک وابستگی غیرضروری از مسیر منوی بومی حذف شد؛ مرحلهٔ ۱ همچنان باز است.
+
+- `MainFormNew.SelectMdiChildMenuItem` از قبل فهرست اسناد منوی Window را با `ToolStripMenuItem`های بومی می‌ساخت و انتخاب سند را به همان Form واقعی متصل می‌کرد.
+- پس از ساخت منوی بومی، کد هنوز وضعیت Checked را در `BarItem`های منوی قدیمی و مخفی XPMenus نیز mirror می‌کرد. این همگام‌سازی دیگر در UI قابل مشاهده استفاده نمی‌شود و حذف شد.
+- منبع انتخاب سند همچنان `TabbedMDIManager.MdiChildren` است؛ بنابراین این تغییر، جایگزینی MDI یا چرخهٔ عمر سندها محسوب نمی‌شود.
+- Guard منبعی به‌روزرسانی شد تا ساخت منوی Window بومی را کنترل کند و بازگشت حلقهٔ وابسته به `BarItem`های مخفی را رد کند.
+- Commitها:
+  - `9039e5941eadd41123878f8cbd0951a3ccc34046` — حذف mirror منوی Window به BarItemهای Syncfusion.
+  - `b7bcb74d2c41c2263d09135bdf1018a6d5b56cc3` — به‌روزرسانی Guard.
+- **تأییدشده:** منبع و Guard پس از Commit از شاخه دوباره خوانده شدند.
+- **تأییدنشده:** اجرای PowerShell Guard، Build ویندوزی و تست Runtime هنوز از CI تأیید نشده‌اند؛ Workflow مدرن در آخرین بررسی queued بود.
+- **باقی‌مانده:** خود XPMenus و Designer آن، TabbedMDIManager، شش Reference پروژه، Binding Redirectها، مجوز اصلی و metadata نصب Syncfusion همچنان باقی‌اند.
+
+**Gate:** این گام فقط حذف mirror غیرضروری از منوی بومی است؛ مرحلهٔ ۱ کامل نیست و مراحل ۲ تا ۴ همچنان ممنوع‌اند.
