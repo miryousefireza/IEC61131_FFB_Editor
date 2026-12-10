@@ -833,3 +833,19 @@ Commitهای این بخش:
 **مرز ادغام:** این گام فقط catalog، builder و آزمون/Guard را اضافه می‌کند. هنوز ToolStripها به فرم اصلی متصل نشده‌اند و هیچ Bar قدیمی مخفی یا حذف نشده است. در گام ادغام، وضعیت Enabled/Visible و lifecycle نوارها باید به delegateهای MainManager متصل شود و پس از بررسی ترتیب docking، نوارهای XPMenus مخفی شوند.
 
 **اعتبارسنجی:** بررسی source و ثبت تست‌ها/Guardها انجام شده است؛ اجرای Windows Forms tests، PowerShell Guard و Build باید در GitHub Actions تأیید شود. این گام هیچ DLL، Package، Redirect، License یا وابستگی Syncfusion را حذف نمی‌کند و مرحلهٔ ۱ باز می‌ماند.
+
+
+## ثبت مرحلهٔ ۱ — اتصال هفت ToolStrip بومی به MainFormNew
+
+**تاریخ ثبت:** 2026-12-10
+**Commit:** در انتظار ثبت Git
+
+- هفت ToolStrip ساخته‌شده توسط NativeToolbarBuilder اکنون در یک ToolStripPanel استاندارد WinForms با Dock در بالای فرم میزبانی می‌شوند؛ MenuStrip بالاتر از آن قرار می‌گیرد.
+- هر هشت Bar قدیمی شامل MainMenu و هفت Toolbar با حذف flag مربوط به Visible مخفی می‌شوند؛ فعلاً از Designer و MainFrameBarManager حذف نشده‌اند تا وابستگی‌های باقیمانده قابل بررسی باشند.
+- دیکشنری nativeToolbarItems به فرم اضافه شد. SetNativeCommandEnabled و SetNativeCommandVisible اکنون وضعیت را هم‌زمان روی آیتم MenuStrip و ToolStrip اعمال می‌کنند؛ بنابراین delegateهای موجود MainManager برای Save، Open، Build، Check، Copy/Paste و سایر وضعیت‌های موجود به نوارهای بومی نیز می‌رسند.
+- handlerها همچنان همان متدهای MainFormNew هستند؛ هیچ منطق تجاری یا مسیر command تغییر نکرده است.
+- Guard جداگانهٔ NativeToolbarIntegration به هر دو Workflow اضافه شد تا نصب ToolStripPanel، ترتیب منو/نوار ابزار، مخفی بودن تمام Barهای قدیمی و mirror شدن وضعیت Enabled/Visible را بررسی کند.
+
+**محدودیت‌ها:** MainFrameBarManager و XPMenus هنوز در Designer ساخته می‌شوند و TabbedMDIManager همچنان میزبان واقعی اسناد است. چیدمان قابل‌ذخیرهٔ قدیمی XPMenus هنوز معادل‌سازی نشده و باید در اجرای واقعی Windows بررسی شود؛ این گام فقط ترتیب و فرمان‌های هفت نوار را به جایگزین بومی منتقل می‌کند.
+
+**اعتبارسنجی:** بررسی منبعی انجام شده است؛ Build، اجرای ۷۳ تست، اجرای دو PowerShell Guard نوار ابزار و آزمون بصری/تعامل واقعی ToolStripPanel در Windows CI هنوز تأیید نشده‌اند. مرحلهٔ ۱ باز می‌ماند و هیچ اسمبلی/Package/Redirect/License/DLL مربوط به Syncfusion حذف نشده است.

@@ -28,6 +28,10 @@ jobs:
         shell: pwsh
         run: ./PCE/BuildTools/Test-NativeToolbarCommandCatalog.ps1
 
+      - name: Guard native toolbar MainFormNew integration
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-NativeToolbarIntegration.ps1
+
       - name: Guard native MainFormNew menu integration
         shell: pwsh
         run: ./PCE/BuildTools/Test-NativeMainMenuIntegration.ps1

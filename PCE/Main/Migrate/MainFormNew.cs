@@ -24,6 +24,8 @@ namespace DXS.PCE.Main.Migrate
         private NativeDockPanelHost nativeDockPanelHost;
         private MenuStrip nativeMainMenuStrip;
         private Dictionary<string, ToolStripMenuItem> nativeMainMenuItems;
+        private Dictionary<string, ToolStripItem> nativeToolbarItems;
+        private ToolStripPanel nativeToolbarPanel;
         private bool closingDocumentsForMainWindowShutdown;
 
         bool IMdiWindowLayoutHost.IsClosingDocumentsForMainWindowShutdown
@@ -112,10 +114,30 @@ namespace DXS.PCE.Main.Migrate
                     imageListView,
                     imageListViewToolbars,
                     imageListHelp);
+                var nativeToolStrips = NativeToolbarBuilder.Build(
+                    ResolveNativeMenuHandler,
+                    out nativeToolbarItems,
+                    imageListFile,
+                    imageListEdit,
+                    imageListBuild,
+                    imageListView,
+                    imageListViewToolbars,
+                    imageListHelp);
+                nativeToolbarPanel = new ToolStripPanel
+                {
+                    Name = "nativeToolbarPanel",
+                    Dock = DockStyle.Top,
+                    Orientation = Orientation.Horizontal,
+                    AutoSize = true
+                };
+                foreach (var toolStrip in nativeToolStrips)
+                    nativeToolbarPanel.Join(toolStrip);
+
                 MainMenuStrip = nativeMainMenuStrip;
+                Controls.Add(nativeToolbarPanel);
                 Controls.Add(nativeMainMenuStrip);
                 nativeMainMenuStrip.BringToFront();
-                bar1.BarStyle = bar1.BarStyle & ~Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.Visible;
+                HideLegacyXpmenuBars();
 
                 // The designer still creates the legacy docking component for backward
                 // compatibility, but all nine tool panes are transferred to the native host.
@@ -340,18 +362,39 @@ namespace DXS.PCE.Main.Migrate
             return (EventHandler)Delegate.CreateDelegate(typeof(EventHandler), this, method);
         }
 
+        private void HideLegacyXpmenuBars()
+        {
+            var hiddenStyle = ~Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.Visible;
+            bar1.BarStyle &= hiddenStyle;
+            barZoom.BarStyle &= hiddenStyle;
+            barFile.BarStyle &= hiddenStyle;
+            barBuild.BarStyle &= hiddenStyle;
+            barEdit.BarStyle &= hiddenStyle;
+            barViewToolboxes.BarStyle &= hiddenStyle;
+            barHelp.BarStyle &= hiddenStyle;
+            tbSelect.BarStyle &= hiddenStyle;
+        }
+
         private void SetNativeCommandEnabled(string key, bool enabled)
         {
-            ToolStripMenuItem item;
-            if (nativeMainMenuItems != null && nativeMainMenuItems.TryGetValue(key, out item))
-                item.Enabled = enabled;
+            ToolStripMenuItem menuItem;
+            if (nativeMainMenuItems != null && nativeMainMenuItems.TryGetValue(key, out menuItem))
+                menuItem.Enabled = enabled;
+
+            ToolStripItem toolbarItem;
+            if (nativeToolbarItems != null && nativeToolbarItems.TryGetValue(key, out toolbarItem))
+                toolbarItem.Enabled = enabled;
         }
 
         private void SetNativeCommandVisible(string key, bool visible)
         {
-            ToolStripMenuItem item;
-            if (nativeMainMenuItems != null && nativeMainMenuItems.TryGetValue(key, out item))
-                item.Visible = visible;
+            ToolStripMenuItem menuItem;
+            if (nativeMainMenuItems != null && nativeMainMenuItems.TryGetValue(key, out menuItem))
+                menuItem.Visible = visible;
+
+            ToolStripItem toolbarItem;
+            if (nativeToolbarItems != null && nativeToolbarItems.TryGetValue(key, out toolbarItem))
+                toolbarItem.Visible = visible;
         }
 
         private void SetMainManagerControls()
