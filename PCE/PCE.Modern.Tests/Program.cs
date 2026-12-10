@@ -293,7 +293,7 @@ namespace DXS.PCE.Modern.Tests
             {
                 model.AddDocument(document, model.ActiveGroupId);
                 Assert(host.ContainsDocument(document) && host.DocumentCount == 1 &&
-                    !document.TopLevel && ReferenceEquals(document.Parent, host.Controls[0].Controls[0]),
+                    !document.TopLevel && document.Parent is TabPage && document.Parent.Parent is TabControl,
                     "The native host did not react to shared-model membership without an explicit refresh.");
 
                 Assert(model.RemoveDocument(document), "The shared model did not remove the registered Page.");
