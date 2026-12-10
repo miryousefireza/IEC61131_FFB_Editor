@@ -671,3 +671,13 @@ A source audit of the current `CloseAll()` implementation found that it called `
 - Extended the Windows source guard to require both exception boundaries and the editor-disposal-before-Page-detachment order.
 
 This is source-level correction only. The Windows source guard, .NET Framework CI, and real project-close/import flows still need successful execution; no test pass is claimed.
+
+
+## Increment 63 — Keep bulk close progressing when Page disposal throws
+
+- Added a separate exception boundary around each Page's final `Dispose()` call in `DesktopManager.CloseAll()`.
+- A failing Page disposal is logged without preventing later pages in the stable snapshot from being processed or the final registries from being cleared.
+- Extended the Windows source guard to require this best-effort Page disposal boundary.
+- No change was made to normal single-document close prompts or cancellation semantics.
+
+Validation remains source-only pending the Windows PowerShell guard and .NET Framework CI; no runtime pass is claimed.
