@@ -119,8 +119,6 @@ namespace DXS.PCE.Main.Migrate
                 this.tabbedMDIManager.AttachToMdiContainer(this);
                 this.tabbedMDIManager.CloseOnMiddleButtonClick = true;
                 this.tabbedMDIManager.TabStyle = typeof(TabRendererOffice2007);
-                this.tabbedMDIManager.TabControlAdded +=
-                    new TabbedMDITabControlEventHandler(tabbedMDIManager_TabControlAdded);
                 this.tabbedMDIManager.ContextMenuItem.BeforePopup +=
                     new CancelEventHandler(tabbedMDIManager_ContextMenuItem_BeforePopup);
                 this.tabbedMDIManager.BeforeDropDownPopup +=
@@ -608,10 +606,6 @@ namespace DXS.PCE.Main.Migrate
                     tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
                     break;
             }
-        }
-
-        private void tabbedMDIManager_TabControlAdded(object sender, TabbedMDITabControlEventArgs args)
-        {
         }
 
         private void biOpenLocalProject_Click(object sender, EventArgs e)
