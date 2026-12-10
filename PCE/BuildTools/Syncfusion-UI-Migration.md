@@ -881,3 +881,15 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Source changes were committed. Builds, Modern tests, PowerShell guards and Windows runtime validation remain **unverified**.
 
 **Gate:** The native close-all bridge is prepared but the native host is still not instantiated or connected. Attach/Detach, Tile/Cascade, Restore, theme parity and Window-menu synchronization remain. Do not remove Syncfusion dependencies yet.
+
+
+## Increment 96 — حفظ انتخاب سند در منوی Window با هویت Form
+
+- قرارداد `IMdiWindowLayoutHost.SelectMdiChildMenuItem` از دریافت متن پنجره به دریافت نمونه‌ی دقیق `Form` تغییر کرد.
+- مسیر `MainManager.OnMdiChildActivate` اکنون همان `ActiveMdiChild` را به میزبان می‌فرستد؛ انتخاب آیتم منو با `ReferenceEquals` انجام می‌شود، نه مقایسه‌ی Caption.
+- این تغییر از تداخل اسناد هم‌نام جلوگیری می‌کند و هویت واقعی سند را در منوی Window حفظ می‌کند؛ رفتار فعال‌سازی و مسیر MDI قدیمی تغییر نکرده است.
+- گارد `Test-NativeMdiLifecycleContract.ps1` اکنون امضای قرارداد و مقایسه‌ی هویتی را الزام می‌کند و مقایسه‌ی متنی را رد می‌کند.
+
+**وضعیت اعتبارسنجی:** تغییرات منبع و گارد ثبت شده‌اند؛ اجرای PowerShell، تست‌های WinForms و هر دو Build ویندوز هنوز تأیید نشده‌اند.
+
+**مرز مهاجرت:** این اصلاح یک گام تکمیلی در پل منوی Window است. میزبان NativeDocumentHost هنوز در محیط تولید ساخته/متصل نشده و هیچ مرجع، DLL، لایسنس یا تنظیم Syncfusion حذف نشده است. مرحله‌ی اول همچنان باز است.
