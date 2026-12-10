@@ -3039,6 +3039,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Main\Docking\DocumentGroupLayoutModel.cs" />
+    <Compile Include="Main\Docking\DocumentGroupLayoutStore.cs" />
     <Compile Include="Main\Docking\DesktopManager.cs">
       <SubType>Code</SubType>
     </Compile>
