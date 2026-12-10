@@ -527,3 +527,10 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - MainManager's toolbar Undo/Redo handlers invoke the global focused target directly; they do not derive the target from the selected tab at command time. The active-document bridge and the focus/undo bridge are consequently separate responsibilities.
 - This audit confirms the consumer side and the Page/editor ownership side. It does not yet identify every control-level producer of SetCurFocusedUndoableTo/ClearCurFocusedUndoable; that producer path must be traced before changing focus behavior.
 - No production code was changed. Do not automatically set CurFocusedUndoable to the selected Page during tab activation: focus may belong to a tool pane, project tree, property grid, or an inner editor control, and the legacy global focus semantics must be preserved.
+
+## Increment 41 — Assert the no-active-document state after the final MDI close
+
+- Strengthened the MDI-backed native tab-strip close test to assert that closing the final document clears the MDI parent's ActiveMdiChild reference.
+- This complements the existing close-retry checks: the document must remain active/alive when FormClosing is canceled, and no stale active-child reference may remain after an accepted final close.
+- The assertion covers the WinForms MDI lifecycle boundary only. It does not claim that MainManager's property grid, variable browser, or global Undo focus target are cleared; those application-level transitions still require integration coverage.
+- The Modern harness remains at 32 named checks. The change is not yet validated by a completed Windows CI run.
