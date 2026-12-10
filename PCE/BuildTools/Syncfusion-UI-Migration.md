@@ -549,3 +549,13 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - MainManager.OnMdiChildActivate separately updates active-document-dependent UI and menu state. This confirms two distinct state channels: active document selection and keyboard focus/Undo ownership.
 - A native tab host must preserve both channels: selecting a document must activate its Page and run the existing MDI transition, while focus entering/leaving the editor controls must continue to own CurFocusedUndoable. Do not assign CurFocusedUndoable from the selected tab as a shortcut.
 - No production code was changed. The source audit covered FBD, Ladder, SFC and the MainManager dispatch path; textual-editor focus handling and the full set of other IUndoable producers remain to be audited.
+
+## Increment 44 — Include project tree, property grid and variable browser in the Undo focus map
+
+- XmlTreeView implements IUndoable and uses Enter/Leave to set and clear MainManager's current Undo target.
+- PCEPropertyGrid has a different rule: entering restores MainManager.PreFocusedUndoable as the current target, and leaving clears it. This preserves the editor target while editing properties rather than making the property grid itself the Undo owner.
+- VariableTree also implements IUndoable, but on Enter it routes Undo to the editor associated with its VariableManager.Pou; on Leave it clears the global current target.
+- These behaviors show that the legacy Undo target is determined by the focused control plus its domain-specific owner mapping, not by the active document alone. The native host must not overwrite this state during tab selection.
+- CodeEditor exposes the body's UndoManager but the reviewed CodeEditor constructor contains no corresponding Enter/Leave registration to MainManager. This textual-editor path remains an explicit audit item rather than assuming it behaves like FBD/Ladder/SFC.
+- The reviewed MainManager.OnMdiChildActivate handler activates the current form and updates the document menu, while DoMdiChildActivated contains the property-grid, variable-browser and editor-toolbar refresh logic. The call site for DoMdiChildActivated was not established in the inspected host path; locate and verify that wiring before using it as the native tab activation callback.
+- No production code was changed. This increment records the focus ownership rules and the remaining textual-editor/activation-call-site gaps.
