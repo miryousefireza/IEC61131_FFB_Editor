@@ -129,7 +129,7 @@ Assert-Pattern $desktopManager 'private\s+static\s+void\s+ShowEditor\(Page\s+edi
 Assert-Pattern $desktopManager 'private\s+static\s+void\s+ShowEditor\(Page\s+editorPage,\s*Form\s+mainPage\)[\s\S]*?editorPage\.Show\(\);\s*editorPage\.Activate\(\);' "Newly opened legacy Pages must still be shown and activated while the native host remains isolated."
 Assert-Pattern $desktopManager 'public\s+void\s+PageClosing\(object\s+sender,\s*CancelEventArgs\s+e\)[\s\S]*?CheckIsSaved\(\)[\s\S]*?e\.Cancel\s*=\s*true' "The legacy dependent-change close guard and its cancellation path must remain present during the MDI migration."
 Assert-Pattern $mainForm 'private\s+NativeDocumentHost\s+nativeDocumentHost\s*;' "MainFormNew may declare the inactive native-host bridge before production migration."
-if ($mainForm -match 'new\s+NativeDocumentHost\s*\(' -or $mainForm -match 'nativeDocumentHost\s*=\s*(?!null\b)') {
+if ($mainForm -match 'new\s+NativeDocumentHost\s*\(' -or $mainForm -match 'nativeDocumentHost\s*=\s*(?!\s*null\b)') {
     throw "NativeDocumentHost must not be instantiated or assigned to a live instance in MainFormNew before its Windows lifecycle tests pass."
 }
 
