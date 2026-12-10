@@ -1452,7 +1452,7 @@ namespace DXS.PCE.Modern.Tests
             try
             {
                 Assert(menu.Items.Count == 7, "The native MenuStrip does not contain all seven legacy top-level menus.");
-                Assert(commands.Count == 54, "The native menu command map does not contain seven roots and 47 commands.");
+                Assert(commands.Count == 57, "The native menu command map does not contain seven roots, three submenus, and 47 commands.");
                 Assert(resolvedHandlers.Count == 47, "The native menu builder did not bind every legacy click handler.");
 
                 var expectedRoots = new[] { "pbiFile", "pbiEditMenu", "pbiViewMenu", "pbiBuild", "pbiToolsMenu", "pbiWindow", "parentBarItem13" };
