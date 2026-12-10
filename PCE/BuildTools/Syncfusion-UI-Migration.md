@@ -511,3 +511,11 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - The test verifies that the remaining tab becomes selected and its corresponding MDI child becomes `ActiveMdiChild`.
 - This exercises the close-driven active-document fallback that a native tab strip must preserve, not just ordinary user-driven tab switching.
 - The Modern harness remains at 31 named checks; this adds assertions to the existing native MDI tab-strip test. CI execution is pending.
+
+## Increment 39 — Resolve native MDI tab headers by exact document identity
+
+- Added a regression check with two live MDI child forms that deliberately share the same caption.
+- The prototype stores the exact document Form reference in each TabPage.Tag and activates that reference when the selected tab changes.
+- The test changes one document's caption (including an unsaved marker), switches between both tabs, and asserts that ActiveMdiChild always matches the exact Form instance.
+- This rules out caption-based lookup as a safe tab-to-document mapping strategy. A production adapter should retain an explicit object/reference mapping or a stable document key, and must not search by Form.Text.
+- The Modern harness now contains 32 checks. This is source-level test coverage only; execution still depends on the Windows CI jobs, and no production shell code was changed.
