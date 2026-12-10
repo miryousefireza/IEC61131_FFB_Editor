@@ -19,6 +19,7 @@ namespace DXS.PCE.Main.Migrate
     {
         private static MainFormNew mainPageInstance = null;
         private Cursor pastCursor;
+        private NativeDockPanelHost nativeDockPanelHost;
 
         public void removeComponent(Control control)
         {
@@ -69,6 +70,31 @@ namespace DXS.PCE.Main.Migrate
                 mainPageInstance = this;
                 ShowStepMessage("MainPage InitializeComponent Enter");
                 InitializeComponent();
+
+                // The designer still creates the legacy docking component for backward
+                // compatibility, but all nine tool panes are transferred to the native host.
+                mainPageDockingManager.SetEnableDocking(pceToolbox1, false);
+                mainPageDockingManager.SetEnableDocking(pcePropertyGrid1, false);
+                mainPageDockingManager.SetEnableDocking(variableBrowser1, false);
+                mainPageDockingManager.SetEnableDocking(errorlistView1, false);
+                mainPageDockingManager.SetEnableDocking(_outputView, false);
+                mainPageDockingManager.SetEnableDocking(projectExplorer1, false);
+                mainPageDockingManager.SetEnableDocking(pnlSearchResult, false);
+                mainPageDockingManager.SetEnableDocking(debuggingFbdInstanceWindow1, false);
+                mainPageDockingManager.SetEnableDocking(overviewUI1, false);
+
+                nativeDockPanelHost = new NativeDockPanelHost(this, new[]
+                {
+                    new NativeDockPaneDefinition(projectExplorer1, "Project Explorer", false, true),
+                    new NativeDockPaneDefinition(pceToolbox1, "Toolbox", false, true),
+                    new NativeDockPaneDefinition(pcePropertyGrid1, "Property Grid", false, true),
+                    new NativeDockPaneDefinition(variableBrowser1, "Variable Browser", false, true),
+                    new NativeDockPaneDefinition(overviewUI1, "Overview", false, true),
+                    new NativeDockPaneDefinition(debuggingFbdInstanceWindow1, "Debugging FBD Instance", false, false),
+                    new NativeDockPaneDefinition(_outputView, "Output", true, true),
+                    new NativeDockPaneDefinition(errorlistView1, "Errors", true, true),
+                    new NativeDockPaneDefinition(pnlSearchResult, "Search", true, false)
+                });
 
                 SetMainManagerControls();
                 pcePropertyGrid1.PropertyValueChanged += MainManager.propertyGrid_PropertyValueChanged;
@@ -134,8 +160,6 @@ namespace DXS.PCE.Main.Migrate
             {
                 MessageBox.Show("Main Page Constructor", e.Message+": "+e.InnerException);
             }
-            mainPageDockingManager.DockStateChanged += (sender, args) => MainManager.Instance.OnDockLayoutChanged(sender, EventArgs.Empty);
-            mainPageDockingManager.NewDockStateEndLoad += MainManager.Instance.OnDockLayoutLoaded;
         }
 
 
@@ -150,35 +174,27 @@ namespace DXS.PCE.Main.Migrate
 
         void IDockPanelLayoutHost.DisableDocking(Control control)
         {
-            mainPageDockingManager.SetEnableDocking(control, false);
+            nativeDockPanelHost.DisableDocking(control);
         }
 
         bool IDockPanelLayoutHost.IsControlFloating(Control control)
         {
-            return mainPageDockingManager.IsFloating(control);
+            return nativeDockPanelHost.IsControlFloating(control);
         }
 
         bool IDockPanelLayoutHost.GetControlVisibility(Control control)
         {
-            return mainPageDockingManager.GetDockVisibility(control);
+            return nativeDockPanelHost.GetControlVisibility(control);
         }
 
         void IDockPanelLayoutHost.SetControlVisibility(Control control, bool visible)
         {
-            if (mainPageDockingManager.GetDockVisibility(control) == visible)
-            {
-                if (visible)
-                    mainPageDockingManager.ActivateControl(control);
-            }
-            else
-            {
-                mainPageDockingManager.SetDockVisibility(control, visible);
-            }
+            nativeDockPanelHost.SetControlVisibility(control, visible);
         }
 
         void IDockPanelLayoutHost.LockDockPanelsUpdate()
         {
-            mainPageDockingManager.LockDockPanelsUpdate();
+            nativeDockPanelHost.LockDockPanelsUpdate();
         }
 
         void IMdiWindowLayoutHost.LockHostedFormForMdiChanges()
@@ -193,15 +209,12 @@ namespace DXS.PCE.Main.Migrate
 
         void IDockPanelLayoutHost.SaveDockLayout(string stateName)
         {
-            AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, stateName);
-            mainPageDockingManager.SaveDockState(app);
-            app.PersistNow();
+            nativeDockPanelHost.SaveDockLayout(stateName);
         }
 
         void IDockPanelLayoutHost.LoadDockLayout(string stateName)
         {
-            AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, stateName);
-            mainPageDockingManager.LoadDockState(app);
+            nativeDockPanelHost.LoadDockLayout(stateName);
         }
 
         void IMdiWindowLayoutHost.SetDockingVisualStyle(DockingHostVisualStyle style)
@@ -209,16 +222,16 @@ namespace DXS.PCE.Main.Migrate
             switch (style)
             {
                 case DockingHostVisualStyle.Office2003:
-                    mainPageDockingManager.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.Office2003;
+                    nativeDockPanelHost.SetDockingVisualStyle(style);
                     mainFrameBarManager1.Style = Syncfusion.Windows.Forms.VisualStyle.Office2003;
                     tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
                     break;
                 case DockingHostVisualStyle.Office2007:
-                    mainPageDockingManager.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.Office2007;
+                    nativeDockPanelHost.SetDockingVisualStyle(style);
                     mainFrameBarManager1.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
                     break;
                 default:
-                    mainPageDockingManager.VisualStyle = Syncfusion.Windows.Forms.VisualStyle.VS2005;
+                    nativeDockPanelHost.SetDockingVisualStyle(style);
                     mainFrameBarManager1.Style = Syncfusion.Windows.Forms.VisualStyle.VS2005;
                     tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
                     break;
@@ -227,18 +240,7 @@ namespace DXS.PCE.Main.Migrate
 
         void IDockPanelLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
         {
-            switch (theme)
-            {
-                case DockingHostOffice2007Theme.Blue:
-                    mainPageDockingManager.Office2007Theme = Office2007Theme.Blue;
-                    break;
-                case DockingHostOffice2007Theme.Black:
-                    mainPageDockingManager.Office2007Theme = Office2007Theme.Black;
-                    break;
-                default:
-                    mainPageDockingManager.Office2007Theme = Office2007Theme.Silver;
-                    break;
-            }
+            nativeDockPanelHost.SetDockingOffice2007Theme(theme);
         }
 
         void IMdiWindowLayoutHost.SelectMdiChildMenuItem(string childText)
@@ -249,25 +251,12 @@ namespace DXS.PCE.Main.Migrate
 
         void IDockPanelLayoutHost.LoadDefaultDockLayout(string stateName)
         {
-            if (File.Exists(stateName + ".bin"))
-            {
-                AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, stateName);
-                mainPageDockingManager.LoadDockState(app);
-            }
-            else
-            {
-                mainPageDockingManager.LoadDesignerDockState();
-            }
+            nativeDockPanelHost.LoadDefaultDockLayout(stateName);
         }
 
         void IDockPanelLayoutHost.FloatAllDockControls()
         {
-            var enumerator = (IEnumerator)mainPageDockingManager.Controls;
-            while (enumerator.MoveNext())
-            {
-                var control = (Control)enumerator.Current;
-                mainPageDockingManager.FloatControl(control, new Rectangle(control.Location, control.Size));
-            }
+            nativeDockPanelHost.FloatAllDockControls();
         }
 
 
@@ -334,7 +323,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 try
                 {
-                    ((IDockPanelLayoutHost)this).SaveDockLayout("PCEDockingState");
+                    nativeDockPanelHost.SaveDockLayout("PCEDockingState");
                 }
                 catch (Exception e)
                 {
