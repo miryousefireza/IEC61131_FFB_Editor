@@ -353,3 +353,21 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - This is a required lifecycle transition, not an optional cosmetic property assignment. Any production adapter would need to perform it in a controlled UI-thread operation and restore/recreate top-level/MDI state only if the design still supports returning to MDI.
 - Reference: Microsoft .NET Framework WinForms Form.cs implementation (MdiParentInternal setter): https://dotnetframework.org/default.aspx/4%400/4%400/untmp/DEVDIV_TFS/Dev10/Releases/RTMRel/ndp/fx/src/WinForms/Managed/System/WinForms/Form%40cs/1305376/Form%40cs
 - The test remains unexecuted while the Windows Actions jobs are queued. This source inspection validates the required property order only; it does not prove that the legacy editor forms can safely operate as embedded controls.
+
+## Increment 26 — Preserve the legacy editor close lifecycle in a native tab host
+
+Audit of `PCE/Main/Docking/DesktopManager.cs` establishes the minimum close contract for any future native document-tab host:
+
+- `PageClosing` handles dependent edits and unsaved/dependent Undo state. It may set `CancelEventArgs.Cancel = true`; a native tab close must leave both the live `Page` and its tab intact when canceled.
+- `PageClosed` performs post-close work: optional project-save prompt, `RemovePage`, and Undo-stack cleanup. The host must not independently dispose or remove the page before this event path completes.
+- `PageClosing` explicitly bypasses normal per-document prompts for `CloseReason.MdiFormClosing`. Application shutdown must preserve the distinction between closing an individual tab and closing the main window.
+- The current Legacy page is a `Form` (`EditorPage.cs`), and `DesktopManager.ShowEditor` assigns `TopLevel = false` before assigning its MDI parent. Moving to a TabPage changes the parent/activation model, so existing event subscriptions must remain on the same form instance.
+
+Acceptance criteria before production migration:
+1. A canceled close leaves the page registered in `DesktopManager.Pages`, keeps its tab, and preserves its Undo manager/listeners.
+2. An accepted close raises the existing close events exactly once and removes the page and its Undo mapping exactly once.
+3. Main-window shutdown does not accidentally invoke individual-tab prompts or leave embedded forms undisposed.
+4. Switching tabs activates the intended editor without stealing or losing keyboard focus from its inner editor control.
+5. The native host never removes a tab merely because a close was requested; removal follows successful FormClosed/legacy cleanup.
+
+No production behavior was changed in this increment. The Windows CI jobs for the tab-hosting prototype are still queued, so the narrow prototype has not yet been validated by execution.
