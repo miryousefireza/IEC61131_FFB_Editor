@@ -154,6 +154,7 @@ namespace DXS.PCE.Main.Migrate
         void ActivateMainWindowNormally();
         void SetMainWindowIcon(Icon icon);
         bool CloseMdiChild(Form child);
+        bool CloseAllMdiChildren();
         void SelectMdiChildTab(Form child);
         bool IsClosingDocumentsForMainWindowShutdown { get; }
 
@@ -4144,6 +4145,15 @@ namespace DXS.PCE.Main.Migrate
         {
             if (WindowLayoutHost == null)
                 return;
+
+            // Native-hosted Forms are embedded controls, not MDI children. Use the
+            // host's stable close snapshot so its shutdown flag preserves PageClosing
+            // semantics and no legacy MDI detach/reattach is attempted.
+            if (WindowLayoutHost.IsNativeDocumentHostActive)
+            {
+                WindowLayoutHost.CloseAllMdiChildren();
+                return;
+            }
 
             // Capture the documents before detaching the tab manager. The manager's
             // child collection may change as its MDI container is detached.
