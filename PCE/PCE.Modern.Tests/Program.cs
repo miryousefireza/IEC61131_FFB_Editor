@@ -1302,6 +1302,11 @@ namespace DXS.PCE.Modern.Tests
                 Assert(replacements == 1, "The native editor did not insert the new source line.");
                 Assert(editor.BreakpointLines.SequenceEqual(new[] { 4 }),
                     "A live breakpoint did not move with its unchanged source line after insertion.");
+
+                var deletions = editor.ReplaceAll("body" + Environment.NewLine, string.Empty);
+                Assert(deletions == 1, "The native editor did not remove the selected source line.");
+                Assert(editor.BreakpointLines.SequenceEqual(new[] { 3 }),
+                    "A live breakpoint did not move with its unchanged source line after deletion.");
             }
         }
 
