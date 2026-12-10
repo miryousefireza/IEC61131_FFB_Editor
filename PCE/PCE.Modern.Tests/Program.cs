@@ -111,6 +111,9 @@ namespace DXS.PCE.Modern.Tests
                 Assert(loaded.Root.First.GroupId == firstGroupId &&
                     loaded.Root.Second.GroupId == secondGroupId,
                     "The persisted nested group order was not preserved.");
+                Assert(DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load(
+                    Path.Combine(directory, "OtherProject.prj")) == null,
+                    "A different project file incorrectly reused this project's layout.");
 
                 var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
                 var pending = restored.BeginRestore(loaded);
