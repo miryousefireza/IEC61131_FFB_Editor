@@ -828,11 +828,6 @@ namespace DXS.PCE.Main.Migrate
             MainManager.Instance.DoZoomOut();
         }
 
-        private void MainFormNew_MdiChildActivate(object sender, EventArgs e)
-        {
-            MainManager.DoMdiChildActivated(ActiveMdiChild);
-        }
-
         private void MainFormNew_FormClosing(object sender, FormClosingEventArgs e)
         {
             if (!e.Cancel)
@@ -858,8 +853,6 @@ namespace DXS.PCE.Main.Migrate
             MainManager.DoSaveEventLogger();
             try
             {
-                MdiChildActivate -= MainFormNew_MdiChildActivate;
-
                 // Capture the application documents before detaching the tab manager.
                 // Detach can change the manager's internal child collection, so shutdown
                 // must close a stable snapshot of the original document Forms.
