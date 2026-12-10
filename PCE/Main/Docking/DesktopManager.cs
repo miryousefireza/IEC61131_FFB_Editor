@@ -642,29 +642,38 @@ namespace DXS.PCE.Main.Docking
 
         private void RemovePage(Page page, bool save)
         {
-            IUndoable undoable = page.Editor;
+            if (page == null)
+                return;
+
             IEditor editor = page.Editor;
-           
-            if (editor != null && !undoable.UndoManager.IsSaved())
+            IUndoable undoable = editor;
+            var undoManager = undoable == null ? null : undoable.UndoManager;
+
+            if (editor != null && undoManager != null && !undoManager.IsSaved())
             {
                 if (save)
                 {
                     IVersion version = editor.SaveEditorData();
-                    editor.UndoManager.MarkAsSaved(version);
+                    undoManager.MarkAsSaved(version);
                 }
                 else
                 {
                     editor.DiscardChanges();
                 }
             }
+
             page.Closing -= PageClosing;
             page.Closed -= PageClosed;
-            undoStacksToPages.Remove((page.Editor).UndoManager);
-            RemoveEditorChangedListener(page.Editor);
-            if (page.Editor.BodyBase != null)
+
+            if (undoManager != null)
             {
-                page.Editor.BodyBase.Page = null;
+                undoStacksToPages.Remove(undoManager);
+                RemoveEditorChangedListener(editor);
             }
+
+            if (editor != null && editor.BodyBase != null && editor.BodyBase.Page == page)
+                editor.BodyBase.Page = null;
+
             //if (page.Tag is Schedule)
             //{
             //    ((Schedule) page.Tag).ScheduleEditorPage = null;
@@ -676,11 +685,8 @@ namespace DXS.PCE.Main.Docking
                 if (Pages.Contains(page))
                 {
                     Pages.Remove(page);
-//                    MainManager.MainPage.ClearWatches(); TODO: Remvoes By MA (KAROO++)
                 }
 
-                //page.Editor.CleanUpEditor();
-                //page.Editor.Dispose();
                 if (MainManager.WindowLayoutHost != null)
                 {
                     MainManager.WindowLayoutHost.CloseMdiChild(page);
