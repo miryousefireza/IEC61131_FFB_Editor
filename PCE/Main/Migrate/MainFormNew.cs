@@ -776,6 +776,22 @@ namespace DXS.PCE.Main.Migrate
             MainManager.Instance.OnMdiChildActivate(sender, e);
         }
 
+        // Keep the native host's event subscription paired with its ownership by this form.
+        // The production host remains disconnected until the Windows lifecycle gate is passed.
+        internal void SetNativeDocumentHost(NativeDocumentHost host)
+        {
+            if (ReferenceEquals(nativeDocumentHost, host))
+                return;
+
+            if (nativeDocumentHost != null)
+                nativeDocumentHost.ActiveDocumentChanged -= NativeDocumentHost_ActiveDocumentChanged;
+
+            nativeDocumentHost = host;
+
+            if (nativeDocumentHost != null)
+                nativeDocumentHost.ActiveDocumentChanged += NativeDocumentHost_ActiveDocumentChanged;
+        }
+
         void IMdiWindowLayoutHost.SubscribeMdiChildActivate(EventHandler handler)
         {
             this.MdiChildActivate += handler;
@@ -1134,8 +1150,9 @@ namespace DXS.PCE.Main.Migrate
         {
             if (nativeDocumentHost != null)
             {
-                nativeDocumentHost.Dispose();
-                nativeDocumentHost = null;
+                NativeDocumentHost host = nativeDocumentHost;
+                SetNativeDocumentHost(null);
+                host.Dispose();
             }
 
             if (nativeDockPanelHost != null)
