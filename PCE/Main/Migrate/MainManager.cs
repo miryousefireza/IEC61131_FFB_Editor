@@ -917,6 +917,10 @@ namespace DXS.PCE.Main.Migrate
                 {
                     SaveAsDialog();
                 }
+
+                // Persist the layout after the project has written any lazily-created
+                // BodyContainer UIDs that the layout keys refer to.
+                DesktopManager.Instance.SaveDocumentLayoutState();
               
             }
             catch (Exception e)
