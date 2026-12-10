@@ -44,6 +44,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Native editor Replace All handles repeated case-insensitive matches", TestNativeEditorReplaceAll, ref passed);
             Run("Native editor navigation clamps to the final source position", TestNativeEditorNavigationClamps, ref passed);
             Run("Native editor diagnostic navigation selects the exact source range", TestNativeEditorDiagnosticNavigation, ref passed);
+            Run("Native menu command catalog preserves all legacy click bindings", TestNativeMainMenuCommandCatalog, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
@@ -85,8 +86,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/69");
-            return passed == 69 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/70");
+            return passed == 70 ? 0 : 1;
         }
 
 
@@ -1386,6 +1387,53 @@ namespace DXS.PCE.Modern.Tests
                     "The native editor did not select the diagnostic's exact source range.");
                 Assert(!editor.NavigateToDiagnostic(1), "The native editor accepted an out-of-range diagnostic index.");
             }
+        }
+
+        private static void TestNativeMainMenuCommandCatalog()
+        {
+            var commands = DXS.PCE.Main.Migrate.NativeMainMenuCommandCatalog.All;
+            Assert(commands.Count == 47, "The native menu catalog does not contain all 47 legacy click-bound commands.");
+
+            var expectedGroups = new[]
+            {
+                new { Name = "File", Count = 9 },
+                new { Name = "Edit", Count = 13 },
+                new { Name = "View", Count = 11 },
+                new { Name = "Build", Count = 3 },
+                new { Name = "Tools", Count = 2 },
+                new { Name = "Window", Count = 5 },
+                new { Name = "Help", Count = 4 }
+            };
+
+            foreach (var group in expectedGroups)
+            {
+                var actual = commands.Count(command => command.MenuGroup == group.Name);
+                Assert(actual == group.Count, "The native menu catalog has an incorrect command count for " + group.Name + ".");
+            }
+
+            for (var i = 0; i < commands.Count; i++)
+            {
+                Assert(!string.IsNullOrWhiteSpace(commands[i].Key), "A native menu command has no key.");
+                Assert(!string.IsNullOrWhiteSpace(commands[i].Text), "A native menu command has no caption.");
+                Assert(!string.IsNullOrWhiteSpace(commands[i].HandlerName), "A native menu command has no legacy handler mapping.");
+
+                for (var j = i + 1; j < commands.Count; j++)
+                    Assert(commands[i].Key != commands[j].Key, "The native menu catalog contains a duplicate command key.");
+            }
+
+            var saveAs = DXS.PCE.Main.Migrate.NativeMainMenuCommandCatalog.Find("biSaveAs");
+            Assert(saveAs != null && saveAs.HandlerName == "biSaveAll_Click",
+                "The legacy Save As handler mapping was normalized or lost.");
+
+            var closeAll = DXS.PCE.Main.Migrate.NativeMainMenuCommandCatalog.Find("biCloseAllWindows");
+            Assert(closeAll != null, "The legacy Close All Windows command is missing.");
+
+            var replace = DXS.PCE.Main.Migrate.NativeMainMenuCommandCatalog.Find("biReplace");
+            Assert(replace != null && !replace.Visible,
+                "The legacy hidden Replace command visibility was not preserved.");
+
+            Assert(DXS.PCE.Main.Migrate.NativeMainMenuCommandCatalog.Find("missing-command") == null,
+                "The native menu catalog returned an unknown command.");
         }
 
         private static void TestEditorDiagnosticContract()
