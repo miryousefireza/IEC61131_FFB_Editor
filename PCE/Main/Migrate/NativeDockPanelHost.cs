@@ -311,31 +311,45 @@ namespace DXS.PCE.Main.Migrate
         public void SaveDockLayout(string stateName)
         {
             if (String.IsNullOrEmpty(stateName)) return;
-            string path = stateName + ".native.xml";
-            string directory = Path.GetDirectoryName(Path.GetFullPath(path));
+            string path = Path.GetFullPath(stateName + ".native.xml");
+            string directory = Path.GetDirectoryName(path);
             if (!Directory.Exists(directory)) Directory.CreateDirectory(directory);
+            string temporaryPath = path + ".tmp";
 
-            XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
-            using (XmlWriter writer = XmlWriter.Create(path, settings))
+            try
             {
-                writer.WriteStartDocument();
-                writer.WriteStartElement("DockLayout");
-                writer.WriteAttributeString("version", "1");
-                foreach (Pane pane in _panes)
+                XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
+                using (XmlWriter writer = XmlWriter.Create(temporaryPath, settings))
                 {
-                    writer.WriteStartElement("Pane");
-                    writer.WriteAttributeString("name", pane.Control.Name ?? String.Empty);
-                    writer.WriteAttributeString("visible", pane.Visible.ToString());
-                    writer.WriteAttributeString("floating", (pane.FloatingForm != null).ToString());
-                    Rectangle bounds = pane.FloatingForm != null ? pane.FloatingForm.Bounds : pane.FloatingBounds;
-                    writer.WriteAttributeString("x", bounds.X.ToString());
-                    writer.WriteAttributeString("y", bounds.Y.ToString());
-                    writer.WriteAttributeString("width", bounds.Width.ToString());
-                    writer.WriteAttributeString("height", bounds.Height.ToString());
+                    writer.WriteStartDocument();
+                    writer.WriteStartElement("DockLayout");
+                    writer.WriteAttributeString("version", "1");
+                    foreach (Pane pane in _panes)
+                    {
+                        writer.WriteStartElement("Pane");
+                        writer.WriteAttributeString("name", pane.Control.Name ?? String.Empty);
+                        writer.WriteAttributeString("visible", pane.Visible.ToString());
+                        writer.WriteAttributeString("floating", (pane.FloatingForm != null).ToString());
+                        Rectangle bounds = pane.FloatingForm != null ? pane.FloatingForm.Bounds : pane.FloatingBounds;
+                        writer.WriteAttributeString("x", bounds.X.ToString());
+                        writer.WriteAttributeString("y", bounds.Y.ToString());
+                        writer.WriteAttributeString("width", bounds.Width.ToString());
+                        writer.WriteAttributeString("height", bounds.Height.ToString());
+                        writer.WriteEndElement();
+                    }
                     writer.WriteEndElement();
+                    writer.WriteEndDocument();
                 }
-                writer.WriteEndElement();
-                writer.WriteEndDocument();
+
+                if (File.Exists(path))
+                    File.Replace(temporaryPath, path, null);
+                else
+                    File.Move(temporaryPath, path);
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath))
+                    File.Delete(temporaryPath);
             }
         }
 
@@ -349,11 +363,27 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
+            XmlDocument document = new XmlDocument();
+            try
+            {
+                document.Load(path);
+            }
+            catch (XmlException)
+            {
+                LoadDefaultDockLayout(stateName);
+                return;
+            }
+
+            XmlElement root = document.DocumentElement;
+            if (root == null || root.Name != "DockLayout" || root.GetAttribute("version") != "1")
+            {
+                LoadDefaultDockLayout(stateName);
+                return;
+            }
+
             _suppressNotifications = true;
             try
             {
-                XmlDocument document = new XmlDocument();
-                document.Load(path);
                 XmlNodeList nodes = document.SelectNodes("/DockLayout/Pane");
                 foreach (XmlNode node in nodes)
                 {
