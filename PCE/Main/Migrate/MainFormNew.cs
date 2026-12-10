@@ -320,7 +320,7 @@ namespace DXS.PCE.Main.Migrate
                 }
             }
 
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in ((IMdiWindowLayoutHost)this).GetMdiChildren())
             {
                 var document = mdiChild;
                 var documentItem = new ToolStripMenuItem(document.Text)
@@ -561,21 +561,49 @@ namespace DXS.PCE.Main.Migrate
         
         bool IMdiWindowLayoutHost.CanCreateHorizontalTabGroup()
         {
+            if (nativeDocumentHost != null)
+            {
+                Form activeDocument = nativeDocumentHost.ActiveDocument;
+                return activeDocument != null && nativeDocumentHost.CanCreateHorizontalGroup(activeDocument);
+            }
+
             return tabbedMDIManager.CanCreateNewHorizontalGroup();
         }
 
         void IMdiWindowLayoutHost.CreateHorizontalTabGroup()
         {
+            if (nativeDocumentHost != null)
+            {
+                Form activeDocument = nativeDocumentHost.ActiveDocument;
+                if (activeDocument != null)
+                    nativeDocumentHost.CreateNewHorizontalGroup(activeDocument);
+                return;
+            }
+
             tabbedMDIManager.CreateNewHorizontalGroup();
         }
 
         bool IMdiWindowLayoutHost.CanCreateVerticalTabGroup()
         {
+            if (nativeDocumentHost != null)
+            {
+                Form activeDocument = nativeDocumentHost.ActiveDocument;
+                return activeDocument != null && nativeDocumentHost.CanCreateVerticalGroup(activeDocument);
+            }
+
             return tabbedMDIManager.CanCreateNewVerticalGroup();
         }
 
         void IMdiWindowLayoutHost.CreateVerticalTabGroup()
         {
+            if (nativeDocumentHost != null)
+            {
+                Form activeDocument = nativeDocumentHost.ActiveDocument;
+                if (activeDocument != null)
+                    nativeDocumentHost.CreateNewVerticalGroup(activeDocument);
+                return;
+            }
+
             tabbedMDIManager.CreateNewVerticalGroup();
         }
 
@@ -596,7 +624,9 @@ namespace DXS.PCE.Main.Migrate
 
         Form[] IMdiWindowLayoutHost.GetMdiChildren()
         {
-            return tabbedMDIManager.MdiChildren;
+            return nativeDocumentHost != null
+                ? nativeDocumentHost.GetDocuments()
+                : tabbedMDIManager.MdiChildren;
         }
 
         Form IMdiWindowLayoutHost.GetMainWindowForm()
@@ -606,7 +636,9 @@ namespace DXS.PCE.Main.Migrate
 
         Form IMdiWindowLayoutHost.GetActiveMdiChild()
         {
-            return this.ActiveMdiChild;
+            return nativeDocumentHost != null
+                ? nativeDocumentHost.ActiveDocument
+                : this.ActiveMdiChild;
         }
 
         Cursor IMdiWindowLayoutHost.GetCursor()
@@ -725,6 +757,17 @@ namespace DXS.PCE.Main.Migrate
             if (child == null)
                 return false;
 
+            if (nativeDocumentHost != null)
+            {
+                if (!nativeDocumentHost.ContainsDocument(child))
+                    return false;
+
+                // Preserve the host contract's "request accepted" result even when
+                // FormClosing cancels the close and the document remains hosted.
+                nativeDocumentHost.RequestDocumentClose(child);
+                return true;
+            }
+
             foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
             {
                 if (mdiChild == child)
@@ -742,7 +785,17 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.SelectMdiChildTab(Form child)
         {
-            if (child == null || child.IsDisposed || child.MdiParent != this)
+            if (child == null || child.IsDisposed)
+                return;
+
+            if (nativeDocumentHost != null)
+            {
+                if (nativeDocumentHost.ContainsDocument(child))
+                    nativeDocumentHost.SelectDocument(child);
+                return;
+            }
+
+            if (child.MdiParent != this)
                 return;
 
             // Activate the actual MDI child instead of resolving its tab by caption.
@@ -1025,6 +1078,12 @@ namespace DXS.PCE.Main.Migrate
 
         private void MainFormNew_FormClosed(object sender, FormClosedEventArgs e)
         {
+            if (nativeDocumentHost != null)
+            {
+                nativeDocumentHost.Dispose();
+                nativeDocumentHost = null;
+            }
+
             if (nativeDockPanelHost != null)
             {
                 nativeDockPanelHost.Dispose();
@@ -1046,12 +1105,19 @@ namespace DXS.PCE.Main.Migrate
                 // Capture the application documents before detaching the tab manager.
                 // Detach can change the manager's internal child collection, so shutdown
                 // must close a stable snapshot of the original document Forms.
-                Form[] mdiChildren = tabbedMDIManager.MdiChildren;
-                tabbedMDIManager.DetachFromMdiContainer(this, false);
-                foreach (Form child in mdiChildren)
+                if (nativeDocumentHost != null)
                 {
-                    if (child != null && !child.IsDisposed)
-                        child.Close();
+                    nativeDocumentHost.CloseAllDocuments();
+                }
+                else
+                {
+                    Form[] mdiChildren = tabbedMDIManager.MdiChildren;
+                    tabbedMDIManager.DetachFromMdiContainer(this, false);
+                    foreach (Form child in mdiChildren)
+                    {
+                        if (child != null && !child.IsDisposed)
+                            child.Close();
+                    }
                 }
             }
             catch (Exception e)
