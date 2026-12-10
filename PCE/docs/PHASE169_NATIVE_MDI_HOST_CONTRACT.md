@@ -126,3 +126,14 @@ A second teardown path exists and must not be conflated with a user closing a do
 **Native-host requirement:** the document host must also release its tab/group bookkeeping when a hosted Page is disposed through this internal path. It must not turn this internal post-save/eviction teardown into a user close prompt, and it must not retain a stale tab for a disposed Page. Runtime coverage is required for compatibility-save iteration and editor-count eviction, in addition to the user close/cancel tests.
 
 **Validation boundary:** this distinction is source-verified in `DesktopManager.ClosePage`, `DesktopManager.OpenEditor`, and the `MainManager` compatibility-save loop. It has not been runtime-tested; no behavior change is made in this increment.
+
+
+## Source guard extension: internal disposal and page eviction
+
+The lifecycle guard now also reads `MainManager.cs` and verifies the second, non-interactive teardown path:
+
+- `DesktopManager.ClosePage` detaches `PageClosing` and `PageClosed`, removes the Page from the application registry, and directly disposes it. The guard explicitly rejects routing this path through `Form.Close()` / `CloseMdiChild`, because that would incorrectly turn internal cleanup into a cancellable user close.
+- `DesktopManager.OpenEditor` retains its editor-count limit and only selects saved pages for eviction before calling `ClosePage`.
+- `MainManager.LoadPouUsingThread` retains the compatibility-save sequence: open temporary Page, save editor data, close the previous temporary Page, and close the final Page after iteration.
+
+This extends the source-level contract only. It does not prove that Syncfusion or a future native host removes all tab/group bookkeeping after direct Page disposal. That behavior still requires Windows runtime tests. The guard itself has been updated and fetched back from the branch; execution remains pending on CI.
