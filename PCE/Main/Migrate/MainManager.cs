@@ -4830,6 +4830,7 @@ public static void DoCommandLineRun(string []args)
         internal static void DoResetLayout()
         {
             DXS.PCE.DataTypes.Utils.DeleteFile("PCEDockingState.bin");
+            DXS.PCE.DataTypes.Utils.DeleteFile("PCEDockingState.native.xml");
             string localFolder = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             DXS.PCE.DataTypes.Utils.DeleteContentOfFolder(Path.Combine(localFolder,"IsolatedStorage"));
 
