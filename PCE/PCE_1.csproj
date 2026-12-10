@@ -3059,6 +3059,7 @@
     <Compile Include="Main\Migrate\MainFormNew.Designer.cs">
       <DependentUpon>MainFormNew.cs</DependentUpon>
     </Compile>
+    <Compile Include="Main\Migrate\NativeDockPanelHost.cs" />
     <Compile Include="Main\Migrate\MainManager.cs" />
     <Compile Include="Main\Output\OutputManager.cs" />
     <Compile Include="Main\Property\PropertyManager.cs" />
