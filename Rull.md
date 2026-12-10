@@ -1344,3 +1344,10 @@ Commitهای این بخش:
 - `SetNativeDocumentHost` اشتراک `ActiveDocumentChanged` را هنگام جایگزینی میزبان مدیریت می‌کند.
 - در `FormClosed` ابتدا رویداد unsubscribe و سپس میزبان Dispose می‌شود.
 - این فقط زیرساخت رویداد است؛ میزبان هنوز در مسیر تولید instantiate/connect نشده است. گارد منبع به‌روزرسانی شد.
+
+
+## ثبت Increment 105 — به‌روزرسانی گاردهای مرز Syncfusion
+
+- گارد NativeDocumentHost فقط setter کنترل‌شده را برای تزریق میزبان مجاز می‌کند و همچنان instantiate/assignment خارج از آن را رد می‌کند.
+- گارد میزبان با تست تم جدید و شمار 87 هماهنگ شد.
+- CodeEditor.cs از فهرست مصرف‌کنندگان فعال Syncfusion خارج شد و به‌عنوان منبع تاریخیِ کامپایل‌نشده شناخته می‌شود.
