@@ -55,6 +55,8 @@ namespace DXS.PCE.Modern.Tests
             using (var tabs = new TabControl { Dock = DockStyle.Fill })
             using (var document = new Form { Text = "POU: Motor" })
             {
+                var editorControl = new TextBox { Text = "legacy editor state", Dock = DockStyle.Fill };
+                document.Controls.Add(editorControl);
                 tabHost.Controls.Add(tabs);
                 mdiParent.Show();
                 tabHost.Show();
@@ -74,6 +76,9 @@ namespace DXS.PCE.Modern.Tests
                 Assert(document.MdiParent == null, "The hosted document still has an MDI parent.");
                 Assert(ReferenceEquals(document.Parent, tab), "The document form was not reparented to the native tab page.");
                 Assert(tabs.SelectedTab == tab && document.Visible, "The hosted document was not visible in its selected tab.");
+                Assert(ReferenceEquals(document.Controls[0], editorControl), "Detaching the MDI form replaced its editor control.");
+                Assert(ReferenceEquals(editorControl.Parent, document) && editorControl.Text == "legacy editor state",
+                    "Detaching the MDI form did not preserve the editor control hierarchy and state.");
             }
         }
 
