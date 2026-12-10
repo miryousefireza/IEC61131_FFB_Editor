@@ -36,7 +36,7 @@ namespace DXS.PCE.Main.Migrate
             if (Cursor == Cursors.WaitCursor)
                 return;
            
-            foreach (Form mdiChild in MdiChildren)
+            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
             {
                 mdiChild.Cursor = Cursor;
             }
@@ -45,7 +45,7 @@ namespace DXS.PCE.Main.Migrate
         {
             if (Cursor == Cursors.Default)
                 return;
-            foreach (Form mdiChild in MdiChildren)
+            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
             {
                 mdiChild.Cursor = Cursors.Default;
             }
@@ -396,7 +396,7 @@ namespace DXS.PCE.Main.Migrate
 
         Form[] IMdiWindowLayoutHost.GetMdiChildren()
         {
-            return this.MdiChildren;
+            return tabbedMDIManager.MdiChildren;
         }
 
         Form IMdiWindowLayoutHost.GetMainWindowForm()
@@ -406,7 +406,7 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.InitializeMdiChildrenArray()
         {
-            this.MdiChildren.Initialize();
+            tabbedMDIManager.MdiChildren.Initialize();
         }
 
         Form IMdiWindowLayoutHost.GetActiveMdiChild()
@@ -530,7 +530,7 @@ namespace DXS.PCE.Main.Migrate
             if (child == null)
                 return false;
 
-            foreach (Form mdiChild in this.MdiChildren)
+            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
             {
                 if (mdiChild == child)
                 {
@@ -842,7 +842,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 MdiChildActivate -= MainFormNew_MdiChildActivate;
                 tabbedMDIManager.DetachFromMdiContainer(this, false);
-                foreach (Form f in MdiChildren)
+                foreach (Form f in tabbedMDIManager.MdiChildren)
                     f.Close();
             }
             catch (Exception e)
