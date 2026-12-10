@@ -66,7 +66,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout can restore groups before Pages are opened", TestDocumentLayoutDelayedRestore, ref passed);
             Run("Delayed document restore honors saved active document when Pages open out of order", TestDocumentLayoutDelayedRestoreActiveDocument, ref passed);
             Run("A superseded pending restore cannot register documents into a newer layout", TestDocumentLayoutSupersededPendingRestore, ref passed);
-            Run("Document group layout XML store round-trips split tree and delayed document order", TestDocumentGroupLayoutStoreRoundTrip, ref passed);
+            Run("Document group layout XML store round-trips topology and rejects DTDs", TestDocumentGroupLayoutStoreRoundTrip, ref passed);
             Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
             Console.WriteLine("Modern editor and POU tests passed: " + passed + "/52");
             return passed == 52 ? 0 : 1;
@@ -135,6 +135,11 @@ namespace DXS.PCE.Modern.Tests
                 Assert(secondGroup.Documents.Count == 1 &&
                     ReferenceEquals(secondGroup.Documents[0], restoredThird),
                     "The second group's document membership was not restored.");
+
+                File.WriteAllText(path,
+                    "<!DOCTYPE DocumentLayout [<!ENTITY x SYSTEM \"file:///layout-secret.txt\">]>" +
+                    "<DocumentLayout version=\"1\" activeGroupId=\"group\"><Tree><Group id=\"group\" /></Tree><Groups /></DocumentLayout>");
+                Expect<System.Xml.XmlException>(() => DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load());
             }
             finally
             {
