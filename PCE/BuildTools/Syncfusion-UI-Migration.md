@@ -725,3 +725,12 @@ A review of `Test-LegacySyncfusionBoundary.ps1` and the Modern project confirms 
 - The standalone native shell still has an explicit “compiler migration pending” state and does not yet replace the legacy engineering object model, FBD/Ladder/SFC editors, or the legacy MDI document host.
 
 The safe next major migration is to replace the remaining legacy UI consumers behind stable contracts, then remove the legacy project references/configuration and finally delete unused vendor binaries. Removing the allowlist or DLLs before those consumers are replaced would break the legacy build.
+
+
+## Increment 68 — Preserve normal collection semantics for absent pages
+
+- Added an early return in `EditorPageCollection.Remove` when the supplied Page is null or is not currently in `Items`.
+- This prevents a Remove call for an unrelated/already-removed Page from disposing its editor as a side effect; it restores the expected no-op behavior of a collection removal for a missing item.
+- Extended the source guard to require the membership check before notification or cleanup.
+
+Windows regression coverage should still exercise removal of an absent Page and confirm its editor remains alive.
