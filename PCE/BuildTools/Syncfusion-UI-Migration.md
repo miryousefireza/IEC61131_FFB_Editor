@@ -519,3 +519,11 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - The test changes one document's caption (including an unsaved marker), switches between both tabs, and asserts that ActiveMdiChild always matches the exact Form instance.
 - This rules out caption-based lookup as a safe tab-to-document mapping strategy. A production adapter should retain an explicit object/reference mapping or a stable document key, and must not search by Form.Text.
 - The Modern harness now contains 32 checks. This is source-level test coverage only; execution still depends on the Windows CI jobs, and no production shell code was changed.
+
+## Increment 40 — Trace the ownership boundary for editor Undo targets
+
+- The legacy Page remains a Form and owns its editor as a child Control; its Dispose path disposes that editor control. A native document-tab adapter must therefore preserve the same Page and editor instances if it intends to retain their undo history.
+- The IUndoable contract exposes an UndoManager plus Undo/Redo operations, while MainManager stores a separate global CurFocusedUndoable/PreFocusedUndoable pair for toolbar commands.
+- MainManager's toolbar Undo/Redo handlers invoke the global focused target directly; they do not derive the target from the selected tab at command time. The active-document bridge and the focus/undo bridge are consequently separate responsibilities.
+- This audit confirms the consumer side and the Page/editor ownership side. It does not yet identify every control-level producer of SetCurFocusedUndoableTo/ClearCurFocusedUndoable; that producer path must be traced before changing focus behavior.
+- No production code was changed. Do not automatically set CurFocusedUndoable to the selected Page during tab activation: focus may belong to a tool pane, project tree, property grid, or an inner editor control, and the legacy global focus semantics must be preserved.
