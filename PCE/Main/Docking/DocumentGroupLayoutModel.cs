@@ -149,6 +149,7 @@ namespace DXS.PCE.Main.Docking
             return new ReadOnlyCollection<DocumentGroupSnapshot>(result);
         }
 
+        // The caller supplies stable document keys and owns serialization of this immutable snapshot.
         public DocumentGroupLayoutState CaptureState(Func<object, string> getDocumentKey)
         {
             if (getDocumentKey == null) throw new ArgumentNullException("getDocumentKey");
@@ -281,6 +282,7 @@ namespace DXS.PCE.Main.Docking
                 CreateSnapshot(split.First), CreateSnapshot(split.Second));
         }
 
+        // splitRatio is the fraction assigned to the first child of the new split node.
         public string CreateSplitGroup(string targetGroupId, DocumentGroupSplitOrientation orientation, bool insertAfter, double splitRatio = 0.5)
         {
             if (!Enum.IsDefined(typeof(DocumentGroupSplitOrientation), orientation))
