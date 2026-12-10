@@ -371,3 +371,10 @@ Acceptance criteria before production migration:
 5. The native host never removes a tab merely because a close was requested; removal follows successful FormClosed/legacy cleanup.
 
 No production behavior was changed in this increment. The Windows CI jobs for the tab-hosting prototype are still queued, so the narrow prototype has not yet been validated by execution.
+
+## Increment 27 — Preserve editor controls across native tab switches
+
+- Added a WinForms regression test with two embedded document forms, each owning its own editor control.
+- The test hosts both forms in separate native `TabPage` instances, switches selection in both directions, and verifies that the original child controls, parent relationships, and text state survive.
+- This is intentionally a structural/lifecycle test. It does not yet prove focus routing, keyboard accelerators, graphical editor mouse capture, or legacy Undo integration.
+- The Modern test count is now 27. The Windows CI run for the prior commit remains queued; this new test has not yet been executed by CI.
