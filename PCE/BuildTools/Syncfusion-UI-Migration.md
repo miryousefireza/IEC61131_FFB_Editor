@@ -912,3 +912,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - No saved-state format or restore identity logic changed.
 
 **Validation:** source checks only; Windows build/runtime tests and PowerShell execution remain unverified. No Syncfusion references or binaries were removed.
+
+
+## Increment 99 — همگام‌سازی تم Office و Cursor اسناد
+
+- تغییر تم Office 2007 اکنون علاوه بر NativeDockPanelHost به NativeDocumentHost فعال نیز منتقل می‌شود.
+- مسیرهای WaitCursor، DefaultCursor و بازیابی Cursor به جای خواندن مستقیم `TabbedMDIManager.MdiChildren` از قرارداد `IMdiWindowLayoutHost.GetMdiChildren` استفاده می‌کنند؛ در نتیجه اسناد میزبانی‌شده‌ی بومی نیز هنگام عملیات طولانی وضعیت Cursor را دریافت می‌کنند.
+- گارد منبع برای مسیر تم Office 2007 و پیمایش اسناد از طریق میزبان فعال گسترش یافت.
+
+**اعتبارسنجی:** بررسی منبع؛ Build ویندوز و اجرای PowerShell هنوز تأیید نشده‌اند. وابستگی‌های Syncfusion حذف نشده‌اند.
