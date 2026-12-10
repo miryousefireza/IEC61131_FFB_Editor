@@ -44,7 +44,7 @@ namespace DXS.PCE.Main.Migrate
             pastCursor = null;
             Cursor = restoreCursor;
 
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in this.MdiChildren)
             {
                 mdiChild.Cursor = restoreCursor;
             }
@@ -56,7 +56,7 @@ namespace DXS.PCE.Main.Migrate
                 pastCursor = Cursor;
 
             Cursor = Cursors.WaitCursor;
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in this.MdiChildren)
             {
                 mdiChild.Cursor = Cursors.WaitCursor;
             }
@@ -67,7 +67,7 @@ namespace DXS.PCE.Main.Migrate
             pastCursor = null;
             Cursor = Cursors.Default;
 
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in this.MdiChildren)
             {
                 mdiChild.Cursor = Cursors.Default;
             }
@@ -415,7 +415,7 @@ namespace DXS.PCE.Main.Migrate
 
         Form[] IMdiWindowLayoutHost.GetMdiChildren()
         {
-            return tabbedMDIManager.MdiChildren;
+            return this.MdiChildren;
         }
 
         Form IMdiWindowLayoutHost.GetMainWindowForm()
@@ -549,7 +549,7 @@ namespace DXS.PCE.Main.Migrate
             if (child == null)
                 return false;
 
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in this.MdiChildren)
             {
                 if (mdiChild == child)
                 {
@@ -855,7 +855,7 @@ namespace DXS.PCE.Main.Migrate
                 // Capture the application documents before detaching the tab manager.
                 // Detach can change the manager's internal child collection, so shutdown
                 // must close a stable snapshot of the original document Forms.
-                Form[] mdiChildren = tabbedMDIManager.MdiChildren;
+                Form[] mdiChildren = this.MdiChildren;
                 tabbedMDIManager.DetachFromMdiContainer(this, false);
                 foreach (Form child in mdiChildren)
                 {
