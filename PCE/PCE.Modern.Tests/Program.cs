@@ -184,16 +184,17 @@ namespace DXS.PCE.Modern.Tests
                 model.AddDocument(third, thirdGroup);
                 host.RefreshLayout();
 
-                System.Windows.Forms.TabPage firstTab;
-                System.Windows.Forms.TabPage secondTab;
-                System.Windows.Forms.TabControl secondTabs;
                 Assert(host.GroupCount == 3 && host.DocumentCount == 3,
                     "The nested split tree did not produce three document groups.");
-                Assert(host.TryGetDocumentTab(first, out firstTab) && host.TryGetDocumentTab(second, out secondTab) &&
-                    !ReferenceEquals(firstTab, secondTab),
+                if (!host.TryGetDocumentTab(first, out var firstTab))
+                    throw new InvalidOperationException("The first document was not assigned a native tab.");
+                if (!host.TryGetDocumentTab(second, out var secondTab))
+                    throw new InvalidOperationException("The second document was not assigned a native tab.");
+                Assert(!ReferenceEquals(firstTab, secondTab),
                     "Duplicate captions caused two Forms to share a tab identity.");
-                Assert(host.TryGetGroupTabControl(secondGroup, out secondTabs) &&
-                    ReferenceEquals(secondTabs.SelectedTab.Tag, second),
+                if (!host.TryGetGroupTabControl(secondGroup, out var secondTabs))
+                    throw new InvalidOperationException("The second document group has no native tab control.");
+                Assert(ReferenceEquals(secondTabs.SelectedTab.Tag, second),
                     "The second group's selected tab did not reference its exact Form.");
 
                 second.Text = "Renamed document";
@@ -215,13 +216,12 @@ namespace DXS.PCE.Modern.Tests
                 model.AddDocument(second, groupId);
                 host.RefreshLayout();
 
-                System.Windows.Forms.TabPage firstTab;
-                System.Windows.Forms.TabPage secondTab;
-                System.Windows.Forms.TabControl tabs;
-                Assert(host.TryGetDocumentTab(first, out firstTab) &&
-                    host.TryGetDocumentTab(second, out secondTab) &&
-                    host.TryGetGroupTabControl(groupId, out tabs),
-                    "The documents were not attached to the expected native tab group.");
+                if (!host.TryGetDocumentTab(first, out var firstTab))
+                    throw new InvalidOperationException("The first document was not attached to the native tab group.");
+                if (!host.TryGetDocumentTab(second, out var secondTab))
+                    throw new InvalidOperationException("The second document was not attached to the native tab group.");
+                if (!host.TryGetGroupTabControl(groupId, out var tabs))
+                    throw new InvalidOperationException("The expected native tab group was not created.");
 
                 int activeDocumentChanged = 0;
                 host.ActiveDocumentChanged += (_, __) => activeDocumentChanged++;
