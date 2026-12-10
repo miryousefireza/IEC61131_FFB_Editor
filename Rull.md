@@ -1310,3 +1310,11 @@ Commitهای این بخش:
 - تغییرات تم Office 2007 به NativeDocumentHost نیز منتقل می‌شود.
 - WaitCursor، DefaultCursor و بازیابی Cursor اسناد را از `IMdiWindowLayoutHost.GetMdiChildren` می‌گیرند تا در حالت میزبانی بومی هم روی همه‌ی اسناد اعمال شوند.
 - گارد منبع به‌روزرسانی شد؛ Build و اجرای تست‌ها هنوز تأیید نشده‌اند. هیچ DLL یا Reference حذف نشده است.
+
+
+## ثبت Increment 100 — حذف Syncfusion Edit.Windows از PCE
+
+- چون BodyST و BodyIL از `NativeTextualEditorAdapter` استفاده می‌کنند و گارد مرز ارجاع، استفاده‌ی مستقیم درون‌مخزنی از کلاس قدیمی `CodeEditor` را خارج از فایل پیاده‌سازی نشان نمی‌دهد، ثبت Compile و Resource آن از پروژه حذف شد.
+- Reference اسمبلی `syncfusion.edit.windows` و Binding Redirect آن حذف شد. فایل‌های سورس/Resource قدیمی و DLL فیزیکی برای این مرحله نگه داشته شدند.
+- Syncfusion.Core/Shared/Tools باقی ماندند؛ مهاجرت MDI/XPMenus هنوز کامل نیست.
+- گارد برای جلوگیری از بازگشت Reference و Compile entry به‌روزرسانی شد. Build و اجرای PowerShell هنوز تأیید نشده‌اند.
