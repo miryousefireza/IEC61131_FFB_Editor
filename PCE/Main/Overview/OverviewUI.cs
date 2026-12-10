@@ -24,7 +24,7 @@ namespace DXS.PCE.Main.Overview
         }
         private void button1_Click(object sender, EventArgs e)
         {
-            var curpage = (Page)MainManager.MainPage.ActiveMdiChild;
+            var curpage = (Page)MainManager.WindowLayoutHost.GetActiveMdiChild();
             OverviewManager.GoOverview.Observed = (curpage.Editor as GoFbdEditorBase);
             //this.goOverview1.Observed = (curpage.Editor as GoFbdEditorBase);
         }
