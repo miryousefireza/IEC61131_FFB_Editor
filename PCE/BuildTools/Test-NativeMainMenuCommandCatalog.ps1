@@ -49,7 +49,7 @@ foreach ($match in $catalogMatches) {
         $violations.Add("Native catalog command '$key' is missing its group, caption, or handler.")
     }
 
-    $designerTextPattern = 'this\\.' + [regex]::Escape($key) + '\\.Text\\s*=\\s*"(?<text>[^"]*)"'
+    $designerTextPattern = 'this\.' + [regex]::Escape($key) + '\.Text\s*=\s*"(?<text>[^"]*)"'
     $designerTextMatch = [regex]::Match($designer, $designerTextPattern)
     if (-not $designerTextMatch.Success) {
         $violations.Add("Legacy Designer command '$key' has no explicit Text caption.")
@@ -58,7 +58,7 @@ foreach ($match in $catalogMatches) {
         $violations.Add("Command '$key' caption differs between the native catalog and legacy Designer.")
     }
 
-    $designerHiddenPattern = 'this\\.' + [regex]::Escape($key) + '\\.Visible\\s*=\\s*false'
+    $designerHiddenPattern = 'this\.' + [regex]::Escape($key) + '\.Visible\s*=\s*false'
     $designerIsHidden = [regex]::IsMatch($designer, $designerHiddenPattern)
     $catalogIsVisible = $match.Groups['visible'].Value -eq 'true'
     if ($designerIsHidden -eq $catalogIsVisible) {
