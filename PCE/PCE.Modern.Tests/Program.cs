@@ -43,6 +43,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Native editor Find Next wraps through matching source text", TestNativeEditorFindNextWrap, ref passed);
             Run("Native editor Replace All handles repeated case-insensitive matches", TestNativeEditorReplaceAll, ref passed);
             Run("Native editor navigation clamps to the final source position", TestNativeEditorNavigationClamps, ref passed);
+            Run("Native editor diagnostic navigation selects the exact source range", TestNativeEditorDiagnosticNavigation, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
@@ -84,8 +85,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/68");
-            return passed == 68 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/69");
+            return passed == 69 ? 0 : 1;
         }
 
 
@@ -1366,6 +1367,24 @@ namespace DXS.PCE.Modern.Tests
                 editor.NavigateToPosition(99, 99);
                 Assert(editor.CurrentLine == 2, "Native navigation did not clamp an oversized line to the last source line.");
                 Assert(editor.CurrentColumn == 7, "Native navigation did not clamp an oversized column to the end of the final line.");
+            }
+        }
+
+        private static void TestNativeEditorDiagnosticNavigation()
+        {
+            using (var editor = new CodeEditorView())
+            {
+                editor.SourceText = "abc" + Environment.NewLine + "def";
+                editor.SetDiagnostics(new[]
+                {
+                    new EditorDiagnostic(5, 3, "Unexpected token", EditorDiagnosticSeverity.Error, "ST1001")
+                });
+
+                Assert(editor.Diagnostics.Count == 1, "The native editor did not retain the diagnostic snapshot.");
+                Assert(editor.NavigateToDiagnostic(0), "The native editor did not navigate to a valid diagnostic.");
+                Assert(editor.SelectionStart == 5 && editor.SelectionLength == 3,
+                    "The native editor did not select the diagnostic's exact source range.");
+                Assert(!editor.NavigateToDiagnostic(1), "The native editor accepted an out-of-range diagnostic index.");
             }
         }
 
