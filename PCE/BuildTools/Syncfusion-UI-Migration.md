@@ -418,3 +418,9 @@ Acceptance criteria added:
 4. No tab or page is removed before the corresponding close operation has been accepted.
 
 No production code was changed.
+
+## Increment 31 — Verify child-control preservation during actual MDI detachment
+
+- Extended the MDI-to-TabPage prototype test to place a real editor-like `TextBox` inside the document before it becomes an MDI child.
+- After detaching the same form from the MDI parent and hosting it in a native tab, the test verifies the exact child-control instance, its parent relationship, and its text state.
+- This closes a gap in the earlier tests: the child-control/tab-switch test covered already-embedded forms, while this test now covers the full MDI detach and reparent transition.
