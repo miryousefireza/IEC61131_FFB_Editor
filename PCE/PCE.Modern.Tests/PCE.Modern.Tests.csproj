@@ -12,6 +12,7 @@
     <Compile Include="..\\Main\\Docking\\DocumentGroupLayoutModel.cs" Link="Legacy\\DocumentGroupLayoutModel.cs" />
     <Compile Include="..\\Main\\Docking\\NativeDocumentHost.cs" Link="Legacy\\NativeDocumentHost.cs" />
     <Compile Include="..\\Main\\Docking\\DocumentGroupLayoutStore.cs" Link="Legacy\\DocumentGroupLayoutStore.cs" />
+    <Compile Include="..\\Main\\Migrate\\NativeMainMenuCommandCatalog.cs" Link="Legacy\\NativeMainMenuCommandCatalog.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Xml" />
