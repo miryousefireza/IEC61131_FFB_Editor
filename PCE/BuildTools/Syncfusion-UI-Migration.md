@@ -767,3 +767,13 @@ The test is registered in the Windows Forms harness but has not been executed in
 **Validation status:** Source and workflow wiring are committed; PowerShell execution and both Windows workflows remain unverified until Actions completes.
 
 **Gate:** No Syncfusion source, project reference, resource, license or DLL was removed in this increment. Stage 1 remains open.
+## Increment 72 — Expand native ST/IL editor interaction coverage
+
+- Expanded the native WinForms editor regression harness from 65 to 69 registered tests.
+- Added checks for Find Next wrap-around, case-insensitive Replace All across repeated occurrences, navigation clamping to the final line/column, and selecting the exact compiler-diagnostic source range.
+- Together with the preceding breakpoint insertion/deletion and Undo/Redo tests, this exercises several native editor interactions through the actual `CodeEditorView` control rather than only testing helper algorithms.
+- The exact legacy `CodeEditor` symbol boundary guard is now included in both Windows workflows. It permits only the old implementation/resource/project registration and reports other in-repository references; external plugin loading remains outside the scan's proof boundary.
+
+**Validation status:** The latest Modern workflow for commit `a30b49bc3c1dbf4f3aca77624bd8354d896b5787` was queued. The 69 tests and PowerShell guards have not yet been executed by Windows CI. No runtime pass is claimed.
+
+**Remaining Phase 1 work:** Replace the production XPMenus/menu-toolbar surface and Syncfusion TabbedMDIManager in the live `MainFormNew` host, complete runtime verification, then remove Syncfusion references/resources only after all consumers are gone.
