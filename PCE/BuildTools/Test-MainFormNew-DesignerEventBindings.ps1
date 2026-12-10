@@ -75,6 +75,35 @@ foreach ($eventName in @("MouseDown", "MouseUp", "MouseMove")) {
     }
 }
 
+# Direct ClosePage callers include temporary import/save pages and editor-count eviction.
+# Cleanup must tolerate missing optional editor/undo state and detach all page-owned links.
+$desktopManagerPath = Join-Path $PSScriptRoot "..\Main\Docking\DesktopManager.cs"
+$desktopManager = Get-Content -LiteralPath $desktopManagerPath -Raw
+$closePageStart = $desktopManager.IndexOf("public void ClosePage(Page page)")
+$closePageEnd = $desktopManager.IndexOf("private delegate void DoSetMdiPageDelegate", $closePageStart)
+if ($closePageStart -lt 0 -or $closePageEnd -le $closePageStart) {
+    throw "Could not isolate DesktopManager.ClosePage for lifecycle validation."
+}
+$closePage = $desktopManager.Substring($closePageStart, $closePageEnd - $closePageStart)
+$requiredClosePagePatterns = @(
+    'if\s*\(page\s*==\s*null\)',
+    'IEditor\s+editor\s*=\s*page\.Editor',
+    'IUndoable\s+undoable\s*=\s*editor',
+    'undoable\s*!=\s*null\s*&&\s*undoable\.UndoManager\s*!=\s*null',
+    'RemoveEditorChangedListener\(editor\)',
+    'undoStacksToPages\.Remove\(undoable\.UndoManager\)',
+    'page\.Closing\s*-=\s*PageClosing',
+    'page\.Closed\s*-=\s*PageClosed',
+    'editor\.BodyBase\.Page\s*==\s*page',
+    'pages\.Remove\(page\)',
+    'page\.Dispose\(\)'
+)
+foreach ($pattern in $requiredClosePagePatterns) {
+    if (-not [regex]::IsMatch($closePage, $pattern)) {
+        throw "DesktopManager.ClosePage is missing required cleanup guard: $pattern"
+    }
+}
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
