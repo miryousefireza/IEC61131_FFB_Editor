@@ -14,14 +14,19 @@ namespace DXS.PCE.Main.Docking
         private const string RootName = "DocumentLayout";
         private const string CurrentVersion = "1";
 
-        private static string GetPath()
+        private static string GetPath(string projectDirectory)
         {
-            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, FileName);
+            if (String.IsNullOrWhiteSpace(projectDirectory))
+                throw new ArgumentException("A project directory is required.", "projectDirectory");
+            return Path.Combine(Path.GetFullPath(projectDirectory), FileName);
         }
 
-        internal static DocumentGroupLayoutState Load()
+        internal static DocumentGroupLayoutState Load(string projectDirectory)
         {
-            string path = GetPath();
+            if (String.IsNullOrWhiteSpace(projectDirectory))
+                return null;
+
+            string path = GetPath(projectDirectory);
             if (!File.Exists(path))
                 return null;
 
@@ -74,12 +79,12 @@ namespace DXS.PCE.Main.Docking
             return new DocumentGroupLayoutState(ReadNode(treeNodes[0]), activeGroupId, groups);
         }
 
-        internal static void Save(DocumentGroupLayoutState state)
+        internal static void Save(string projectDirectory, DocumentGroupLayoutState state)
         {
             if (state == null)
                 throw new ArgumentNullException("state");
 
-            string path = GetPath();
+            string path = GetPath(projectDirectory);
             string directory = Path.GetDirectoryName(path);
             if (!Directory.Exists(directory))
                 Directory.CreateDirectory(directory);
