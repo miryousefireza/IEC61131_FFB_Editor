@@ -86,15 +86,20 @@ namespace DXS.PCE.Main.Docking
         internal readonly DocumentGroupLayoutModel Owner;
         internal readonly object Generation;
         internal readonly Dictionary<string, string> GroupByDocumentKey;
+        internal readonly Dictionary<string, int> DocumentIndexByKey;
+        internal readonly List<string> OrderedDocumentKeys;
         internal readonly HashSet<string> ActiveDocumentKeys;
         internal readonly HashSet<string> RegisteredDocumentKeys;
 
         internal PendingDocumentGroupLayoutRestore(DocumentGroupLayoutModel owner, object generation,
-            Dictionary<string, string> groupByDocumentKey, HashSet<string> activeDocumentKeys)
+            Dictionary<string, string> groupByDocumentKey, Dictionary<string, int> documentIndexByKey,
+            List<string> orderedDocumentKeys, HashSet<string> activeDocumentKeys)
         {
             Owner = owner;
             Generation = generation;
             GroupByDocumentKey = groupByDocumentKey;
+            DocumentIndexByKey = documentIndexByKey;
+            OrderedDocumentKeys = orderedDocumentKeys;
             ActiveDocumentKeys = activeDocumentKeys;
             RegisteredDocumentKeys = new HashSet<string>(StringComparer.Ordinal);
         }
@@ -108,8 +113,8 @@ namespace DXS.PCE.Main.Docking
 
         public IList<string> GetRemainingDocumentKeys()
         {
-            return new ReadOnlyCollection<string>(GroupByDocumentKey.Keys
-                .Where(key => !RegisteredDocumentKeys.Contains(key)).OrderBy(key => key, StringComparer.Ordinal).ToList());
+            return new ReadOnlyCollection<string>(OrderedDocumentKeys
+                .Where(key => !RegisteredDocumentKeys.Contains(key)).ToList());
         }
     }
 
@@ -284,6 +289,8 @@ namespace DXS.PCE.Main.Docking
             var restoredGroups = new Dictionary<string, GroupNode>(StringComparer.Ordinal);
             var stateGroups = new Dictionary<string, DocumentGroupState>(StringComparer.Ordinal);
             var groupByDocumentKey = new Dictionary<string, string>(StringComparer.Ordinal);
+            var documentIndexByKey = new Dictionary<string, int>(StringComparer.Ordinal);
+            var orderedDocumentKeys = new List<string>();
             var activeDocumentKeys = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var groupState in state.Groups)
@@ -294,12 +301,15 @@ namespace DXS.PCE.Main.Docking
                 stateGroups.Add(groupState.Id, groupState);
 
                 var activeCount = 0;
+                var documentIndex = 0;
                 foreach (var documentState in groupState.Documents)
                 {
                     if (documentState == null || string.IsNullOrEmpty(documentState.Key) ||
                         groupByDocumentKey.ContainsKey(documentState.Key))
                         throw new ArgumentException("The saved layout contains an invalid or duplicate document key.", "state");
                     groupByDocumentKey.Add(documentState.Key, groupState.Id);
+                    documentIndexByKey.Add(documentState.Key, documentIndex++);
+                    orderedDocumentKeys.Add(documentState.Key);
                     if (documentState.IsActive)
                     {
                         activeCount++;
@@ -334,7 +344,8 @@ namespace DXS.PCE.Main.Docking
                 RaiseActiveDocumentChanged();
             OnMembershipChanged();
 
-            return new PendingDocumentGroupLayoutRestore(this, restoreGeneration, groupByDocumentKey, activeDocumentKeys);
+            return new PendingDocumentGroupLayoutRestore(this, restoreGeneration, groupByDocumentKey,
+                documentIndexByKey, orderedDocumentKeys, activeDocumentKeys);
         }
 
         // Returns false for a key that is not part of this pending restore or was
@@ -357,8 +368,12 @@ namespace DXS.PCE.Main.Docking
             if (documentGroups.ContainsKey(document))
                 throw new InvalidOperationException("The document is already registered.");
 
+            var savedIndex = pending.DocumentIndexByKey[documentKey];
+            var insertionIndex = pending.RegisteredDocumentKeys.Count(key =>
+                pending.GroupByDocumentKey[key] == groupId &&
+                pending.DocumentIndexByKey[key] < savedIndex);
             pending.RegisteredDocumentKeys.Add(documentKey);
-            group.Documents.Add(document);
+            group.Documents.Insert(insertionIndex, document);
             documentGroups.Add(document, groupId);
             if (pending.ActiveDocumentKeys.Contains(documentKey) || group.ActiveDocument == null)
                 SetGroupActiveDocument(group, document);
