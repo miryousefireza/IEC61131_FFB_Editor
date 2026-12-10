@@ -44,8 +44,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Accepted embedded document close removes its tab", TestEmbeddedFormAcceptedClose, ref passed);
             Run("Embedded document child controls survive tab hosting and switching", TestEmbeddedFormChildControlsAndTabSwitching, ref passed);
             Run("A canceled embedded close can be retried and accepted", TestEmbeddedFormCloseRetry, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/28");
-            return passed == 28 ? 0 : 1;
+            Run("Native tab selection does not update the MDI active-child property", TestNativeTabSelectionDoesNotUpdateMdiActiveChild, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/29");
+            return passed == 29 ? 0 : 1;
         }
 
 
@@ -80,6 +81,39 @@ namespace DXS.PCE.Modern.Tests
                 Assert(ReferenceEquals(document.Controls[0], editorControl), "Detaching the MDI form replaced its editor control.");
                 Assert(ReferenceEquals(editorControl.Parent, document) && editorControl.Text == "legacy editor state",
                     "Detaching the MDI form did not preserve the editor control hierarchy and state.");
+            }
+        }
+
+        private static void TestNativeTabSelectionDoesNotUpdateMdiActiveChild()
+        {
+            using (var mdiParent = new Form { IsMdiContainer = true })
+            using (var tabHost = new Form())
+            using (var tabs = new TabControl { Dock = DockStyle.Fill })
+            using (var document = new Form { Text = "Selected POU" })
+            {
+                tabHost.Controls.Add(tabs);
+                mdiParent.Show();
+                tabHost.Show();
+                document.MdiParent = mdiParent;
+                document.Show();
+
+                document.MdiParent = null;
+                document.TopLevel = false;
+                var tab = new TabPage(document.Text);
+                tabs.TabPages.Add(tab);
+                tab.Controls.Add(document);
+                document.Dock = DockStyle.Fill;
+                document.Show();
+
+                var mdiActivationEvents = 0;
+                mdiParent.MdiChildActivate += (_, _) => mdiActivationEvents++;
+                tabs.SelectedTab = tab;
+
+                Assert(ReferenceEquals(tabs.SelectedTab, tab), "The native tab was not selected.");
+                Assert(mdiParent.ActiveMdiChild == null,
+                    "A form hosted in a native TabPage unexpectedly appeared as the MDI active child.");
+                Assert(mdiActivationEvents == 0,
+                    "Selecting a native document tab unexpectedly raised the MDI child activation event.");
             }
         }
 
