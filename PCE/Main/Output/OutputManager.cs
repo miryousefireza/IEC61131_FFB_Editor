@@ -10,7 +10,6 @@ namespace DXS.PCE.Main.Output
 {
     public class MainOutputManager
     {
-        protected MainFormNew MainPage { get; set; }
         protected ImageList ToolBarImages { get; set; }
         private static bool writeToOutPutPaused;
         private static bool scrollLock;
@@ -21,13 +20,12 @@ namespace DXS.PCE.Main.Output
             get
             {
                 if (instance == null)
-                    instance = new MainOutputManager(MainFormNew.Instance, MainManager.Output,MainManager.Instance.ToolBarImages);
+                    instance = new MainOutputManager(MainManager.Output, MainManager.Instance.ToolBarImages);
                 return instance;
             }
         }
-        public MainOutputManager(MainFormNew mainPage, RichTextBox mainOutput, ImageList ToolBarImages)
+        public MainOutputManager(RichTextBox mainOutput, ImageList ToolBarImages)
         {
-            MainPage = mainPage;
             output = mainOutput;
             scrollLock = false;
             this.ToolBarImages = ToolBarImages;
