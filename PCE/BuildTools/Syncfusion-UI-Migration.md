@@ -1002,3 +1002,9 @@ The test is registered in the Windows Forms harness but has not been executed in
 - مقدار اولیه‌ی Export/Import نیز فقط روی فرمان بومی تنظیم می‌شود.
 - گارد Designer به‌جای وابستگی به BarItemهای Syncfusion، مسیر به‌روزرسانی native command را الزام می‌کند.
 - `pbiIOPinsView` و زیرساخت MDI/XPMenus عمداً باقی مانده‌اند؛ بنابراین Referenceهای Syncfusion هنوز قابل حذف نیستند.
+
+
+## Increment 110 — حذف خواندن وضعیت اولیه از BarItemهای قدیمی
+
+- مقدار اولیه‌ی Export/Import اکنون مستقیماً از `MainManager.CurrentProject` به کنترل‌های native می‌رود؛ خواندن مقدار از BarItemهای مخفی Syncfusion حذف شد.
+- گارد منبع نوشتن propertyهای Enabled/Visible روی BarItemهای legacy را ممنوع می‌کند.
