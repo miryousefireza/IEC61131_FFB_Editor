@@ -1,0 +1,75 @@
+[CmdletBinding()]
+param(
+    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+)
+
+$ErrorActionPreference = 'Stop'
+$mainPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\MainFormNew.cs'
+$catalogPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\NativeMainMenuCommandCatalog.cs'
+$builderPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\NativeMainMenuBuilder.cs'
+
+foreach ($path in @($mainPath, $catalogPath, $builderPath)) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+        throw "Required native menu integration source was not found: $path"
+    }
+}
+
+$main = Get-Content -LiteralPath $mainPath -Raw
+$catalog = Get-Content -LiteralPath $catalogPath -Raw
+$builder = Get-Content -LiteralPath $builderPath -Raw
+$violations = New-Object System.Collections.Generic.List[string]
+
+$requiredMainPatterns = @(
+    'NativeMainMenuBuilder\.Build\(',
+    'MainMenuStrip\s*=\s*nativeMainMenuStrip\s*;',
+    'Controls\.Add\(nativeMainMenuStrip\)\s*;',
+    'bar1\.BarStyle\s*=\s*bar1\.BarStyle\s*&\s*~Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.BarStyle\.Visible',
+    'ResolveNativeMenuHandler\(string handlerName\)',
+    'nativeMainMenuItems\["pbiWindow"\]'
+)
+
+foreach ($pattern in $requiredMainPatterns) {
+    if (-not [regex]::IsMatch($main, $pattern)) {
+        $violations.Add("MainFormNew is missing required native menu integration contract: $pattern")
+    }
+}
+
+if (-not [regex]::IsMatch($builder, 'new\s+MenuStrip')) {
+    $violations.Add('The native menu builder does not create a standard WinForms MenuStrip.')
+}
+if (-not [regex]::IsMatch($builder, 'new\s+ToolStripMenuItem')) {
+    $violations.Add('The native menu builder does not create standard WinForms ToolStripMenuItem controls.')
+}
+if (-not [regex]::IsMatch($main, 'SetNativeCommandEnabled\("biSaveProject",\s*enabled\)')) {
+    $violations.Add('The Save enabled-state callback is not routed to the native menu.')
+}
+if (-not [regex]::IsMatch($main, 'SetNativeCommandVisible\("biCancelLoadProject",\s*visible\)')) {
+    $violations.Add('The Cancel Load visibility callback is not routed to the native menu.')
+}
+if (-not [regex]::IsMatch($main, 'documentItem\.Click\s*\+=\s*\(sender,\s*args\)\s*=>')) {
+    $violations.Add('The native Window menu does not provide document activation handlers.')
+}
+if (-not [regex]::IsMatch($main, 'nativeWindowMenu\.DropDownItems\.Add\(documentItem\)')) {
+    $violations.Add('The native Window menu does not rebuild its dynamic MDI document list.')
+}
+
+$handlerPattern = 'new\s+NativeMainMenuCommandDefinition\("[^"]+",\s*"[^"]+",\s*"[^"]*",\s*"(?<handler>[^"]+)"'
+$handlers = [regex]::Matches($catalog, $handlerPattern)
+if ($handlers.Count -ne 47) {
+    $violations.Add("Expected 47 catalogued click handlers, found $($handlers.Count).")
+}
+foreach ($match in $handlers) {
+    $handler = [regex]::Escape($match.Groups['handler'].Value)
+    if (-not [regex]::IsMatch($main, 'private\s+void\s+' + $handler + '\s*\(')) {
+        $violations.Add("MainFormNew does not define catalogued handler '$($match.Groups['handler'].Value)'.")
+    }
+}
+
+if ($violations.Count -gt 0) {
+    Write-Host 'Native MainFormNew menu integration validation failed:' -ForegroundColor Red
+    $violations | ForEach-Object { Write-Host ("  - " + $_) -ForegroundColor Red }
+    exit 1
+}
+
+Write-Host 'PASS: MainFormNew hosts the native MenuStrip, routes all 47 legacy handlers, preserves key state callbacks, and rebuilds the MDI Window list.' -ForegroundColor Green
+Write-Host 'NOTE: XPMenus toolbar bars and TabbedMDIManager remain in use; this guard does not claim complete Syncfusion removal.' -ForegroundColor Yellow
