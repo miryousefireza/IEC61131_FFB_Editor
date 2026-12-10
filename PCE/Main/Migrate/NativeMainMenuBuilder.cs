@@ -23,7 +23,7 @@ namespace DXS.PCE.Main.Migrate
         };
 
         public static MenuStrip Build(Func<string, EventHandler> resolveHandler,
-            out Dictionary<string, ToolStripMenuItem> commandItems)
+            out Dictionary<string, ToolStripMenuItem> commandItems, params ImageList[] imageLists)
         {
             if (resolveHandler == null)
                 throw new ArgumentNullException("resolveHandler");
@@ -62,6 +62,7 @@ namespace DXS.PCE.Main.Migrate
                     throw new InvalidOperationException("No native menu handler was resolved for " + definition.HandlerName + ".");
                 item.Click += handler;
                 ApplyShortcut(item, definition.Key);
+                ApplyImage(item, definition.Key, imageLists);
 
                 ToolStripItemCollection destination;
                 switch (definition.Key)
@@ -110,6 +111,50 @@ namespace DXS.PCE.Main.Migrate
             commandItems.Add(key, group);
             parent.DropDownItems.Add(group);
             return group;
+        }
+
+        private static void ApplyImage(ToolStripMenuItem item, string key, ImageList[] imageLists)
+        {
+            int listIndex = -1;
+            int imageIndex = -1;
+
+            switch (key)
+            {
+                case "biNewProject": listIndex = 0; imageIndex = 0; break;
+                case "biOpenLocalProject": listIndex = 0; imageIndex = 1; break;
+                case "biCloseProject": listIndex = 0; imageIndex = 5; break;
+                case "biCancelLoadProject": listIndex = 0; imageIndex = 6; break;
+                case "biSaveProject": listIndex = 0; imageIndex = 3; break;
+                case "biSaveAs": listIndex = 0; imageIndex = 4; break;
+                case "biPrint": listIndex = 0; imageIndex = 4; break;
+                case "biUndo": listIndex = 1; imageIndex = 5; break;
+                case "biRedo": listIndex = 1; imageIndex = 3; break;
+                case "biCut": listIndex = 1; imageIndex = 1; break;
+                case "biCopy": listIndex = 1; imageIndex = 0; break;
+                case "biPaste": listIndex = 1; imageIndex = 2; break;
+                case "biDelete": listIndex = 1; imageIndex = 6; break;
+                case "biFind": listIndex = 1; imageIndex = 4; break;
+                case "biSelectArea": listIndex = 1; imageIndex = 9; break;
+                case "biSelectPointer": listIndex = 1; imageIndex = 8; break;
+                case "biViewProjectExplorer": listIndex = 4; imageIndex = 5; break;
+                case "biViewToolbox": listIndex = 4; imageIndex = 8; break;
+                case "biViewPropertyGrid": listIndex = 4; imageIndex = 6; break;
+                case "biViewErrorlist": listIndex = 4; imageIndex = 3; break;
+                case "biViewOutput": listIndex = 4; imageIndex = 4; break;
+                case "biZoomin": listIndex = 3; imageIndex = 1; break;
+                case "biZoomout": listIndex = 3; imageIndex = 0; break;
+                case "biCheckPage": listIndex = 2; imageIndex = 1; break;
+                case "biBuildProject": listIndex = 2; imageIndex = 0; break;
+                case "biRebuildProject": listIndex = 2; imageIndex = 3; break;
+                case "biHelp": listIndex = 5; imageIndex = 0; break;
+            }
+
+            if (listIndex >= 0 && imageLists != null && listIndex < imageLists.Length &&
+                imageLists[listIndex] != null && imageIndex >= 0 && imageIndex < imageLists[listIndex].Images.Count)
+            {
+                item.Image = imageLists[listIndex].Images[imageIndex];
+                item.ImageScaling = ToolStripItemImageScaling.SizeToFit;
+            }
         }
 
         private static void ApplyShortcut(ToolStripMenuItem item, string key)
