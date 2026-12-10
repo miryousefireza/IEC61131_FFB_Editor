@@ -461,3 +461,22 @@ No production code was changed in this increment. The active-document bridge is 
 - The test asserts that the native tab is selected while the MDI parent's `ActiveMdiChild` remains null and no `MdiChildActivate` event is raised by the native tab selection.
 - The Modern harness now contains 29 checks. This test is intentionally a boundary test: it confirms why a native host needs an explicit active-document bridge; it does not pretend that the bridge has already been implemented.
 - Production `MainFormNew` and `MainManager` remain unchanged. CI execution is pending.
+
+
+## Increment 35 — Audit the global Undo/Redo focus target
+
+Inspection of the legacy command handlers in `MainManager.cs` establishes a second activation dependency beyond `ActiveMdiChild`:
+
+- `CurFocusedUndoable` and `PreFocusedUndoable` are global focus targets, not properties derived from the selected document tab.
+- `SetCurFocusedUndoableTo(IUndoable)` replaces the current target.
+- `ClearCurFocusedUndoable()` moves the current target into `PreFocusedUndoable` and clears the current target.
+- The toolbar Undo and Redo handlers call `Undo()` / `Redo()` on `curFocusedUndoable`; they do not resolve the target from `ActiveMdiChild` at click time.
+- Property-grid refresh is coupled to the toolbar Undo/Redo handlers, so changing only the active page can leave both the command target and its refresh context stale.
+
+Native-host acceptance criteria:
+1. A tab activation must establish the correct focused undoable for the selected editor (or intentionally clear it when focus moves to a non-undoable surface).
+2. Moving focus between editor tabs and tool panes must preserve the legacy current/previous focus semantics.
+3. Closing the active document must not leave a disposed editor as `CurFocusedUndoable`; the next valid document or null must become current.
+4. Toolbar Undo/Redo must be tested with two documents containing independent undo histories, proving each action affects only the intended editor and refreshes the matching property context.
+
+No production code was changed. The native-tab prototype still does not exercise the global Undo/Redo focus target; this remains a required integration test before migration.
