@@ -4081,9 +4081,12 @@ namespace DXS.PCE.Main.Migrate
             switch (barItemID)
             {
                 case "Close":
-                    if (ActiveMdiChild != null)
-                        ActiveMdiChild.Close();
+                {
+                    Form activeDocument = ActiveMdiChild;
+                    if (activeDocument != null && WindowLayoutHost != null)
+                        WindowLayoutHost.CloseMdiChild(activeDocument);
                     break;
+                }
                 case "NewHorizontalTabGroup":
                     if (WindowLayoutHost != null && WindowLayoutHost.CanCreateHorizontalTabGroup())
                         WindowLayoutHost.CreateHorizontalTabGroup();
