@@ -167,8 +167,8 @@ namespace DXS.PCE.Main.Migrate
 
                 SetMainManagerControls();
                 pcePropertyGrid1.PropertyValueChanged += MainManager.propertyGrid_PropertyValueChanged;
-                biExportToExcel.Enabled = MainManager.CurrentProject != null;
-                biImportFromExcel.Enabled = MainManager.CurrentProject != null;
+                SetNativeCommandEnabled("biExportToExcel", MainManager.CurrentProject != null);
+                SetNativeCommandEnabled("biImportFromExcel", MainManager.CurrentProject != null);
                 SetNativeCommandEnabled("biExportToExcel", biExportToExcel.Enabled);
                 SetNativeCommandEnabled("biImportFromExcel", biImportFromExcel.Enabled);
                 
@@ -429,12 +429,10 @@ namespace DXS.PCE.Main.Migrate
         {
             MainManager.SetExportToExcelEnabled = enabled =>
             {
-                biExportToExcel.Enabled = enabled;
                 SetNativeCommandEnabled("biExportToExcel", enabled);
             };
             MainManager.SetImportFromExcelEnabled = enabled =>
             {
-                biImportFromExcel.Enabled = enabled;
                 SetNativeCommandEnabled("biImportFromExcel", enabled);
             };
             MainManager.SetIOPinsViewVisible = visible => pbiIOPinsView.Visible = visible;
@@ -442,67 +440,54 @@ namespace DXS.PCE.Main.Migrate
             MainManager.SaveFileDialog = saveFileDialog;
             MainManager.Instance.SetSaveEnabled = enabled =>
             {
-                biSaveProject.Enabled = enabled;
                 SetNativeCommandEnabled("biSaveProject", enabled);
             };
             MainManager.Instance.SetSaveAsEnabled = enabled =>
             {
-                biSaveAs.Enabled = enabled;
                 SetNativeCommandEnabled("biSaveAs", enabled);
             };
             MainManager.Instance.SetPrintEnabled = enabled =>
             {
-                biPrint.Enabled = enabled;
                 SetNativeCommandEnabled("biPrint", enabled);
             };
             MainManager.SetBuildProjectEnabled = enabled =>
             {
-                biBuildProject.Enabled = enabled;
                 SetNativeCommandEnabled("biBuildProject", enabled);
             };
             MainManager.Instance.SetRebuildProjectEnabled = enabled =>
             {
-                biRebuildProject.Enabled = enabled;
                 SetNativeCommandEnabled("biRebuildProject", enabled);
             };
             MainManager.Instance.SetCheckPageEnabled = enabled =>
             {
-                biCheckPage.Enabled = enabled;
                 SetNativeCommandEnabled("biCheckPage", enabled);
             };
             MainManager.Instance.SetCopyEnabled = enabled =>
             {
-                biCopy.Enabled = enabled;
                 SetNativeCommandEnabled("biCopy", enabled);
             };
             MainManager.Instance.SetPasteEnabled = enabled =>
             {
-                biPaste.Enabled = enabled;
                 SetNativeCommandEnabled("biPaste", enabled);
             };
             MainManager.Instance.SetCloseProjectEnabled = enabled =>
             {
-                biCloseProject.Enabled = enabled;
                 SetNativeCommandEnabled("biCloseProject", enabled);
             };
             MainManager.Instance.SetCancelLoadProjectVisible = visible =>
             {
-                biCancelLoadProject.Visible = visible;
                 SetNativeCommandVisible("biCancelLoadProject", visible);
             };
             MainManager.Instance.SetCloseCurrentPageEnabled = enabled =>
             {
-                biCloseCurrentPage.Enabled = enabled;
                 SetNativeCommandEnabled("biCloseCurrentPage", enabled);
             };
             MainManager.Instance.SetOpenLocalProjectEnabled = enabled =>
             {
-                biOpenLocalProject.Enabled = enabled;
                 SetNativeCommandEnabled("biOpenLocalProject", enabled);
             };
             MainManager.Instance.SetNewProjectEnabled = enabled =>
             {
-                biNewProject.Enabled = enabled;
                 SetNativeCommandEnabled("biNewProject", enabled);
             };
             MainManager.WindowLayoutHost = this;
