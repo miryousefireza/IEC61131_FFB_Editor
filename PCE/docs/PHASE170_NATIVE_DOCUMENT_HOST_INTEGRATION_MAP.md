@@ -133,14 +133,14 @@ The pure document-group model now has a model-level delayed restore path:
 
 The Modern test harness now registers 51 checks, including delayed registration, out-of-order document opening, saved active-document precedence, duplicate-instance rejection and stale-handle invalidation. The tests are registered but have not yet been confirmed by a completed CI run.
 
-**Still not implemented:** document-group file serialization, DesktopManager.OpenEditor hookup for the adapter/pending restore, Page disposal notifications into group bookkeeping, native Form hosting and the Windows runtime lifecycle harness. The Page-to-UID adapter now exists but is not wired into those paths. The Syncfusion TabbedMDIManager remains in MainFormNew; Phase 1 remains open.
+**At the time of this entry, still not implemented:** document-group file serialization and DesktopManager.OpenEditor hookup. Later entries below record the XML store and delayed Page registration integration. Still outstanding are automatic resolution/opening of saved Page instances, native Form hosting and the Windows runtime lifecycle harness. The Syncfusion TabbedMDIManager remains in MainFormNew; Phase 1 remains open.
 
 
 ## Stable Page identity adapter
 
 DesktopManager.TryGetDocumentLayoutKey(Page, out key) now defines the Legacy Page-to-layout-key boundary. It reads Page.Editor.BodyBase.Parent.UId, prefixes it with body-container:, and refuses Pages without an Editor, Body, or owning BodyContainer. It deliberately does not fall back to Page.Text, BodyName, or a POU-only GUID because captions/names can change and SFC Action/Transition bodies need their own owning container identity.
 
-The Legacy MDI lifecycle source guard now checks this identity contract. The helper is an adapter only: it is not yet called by OpenEditor, layout persistence, or a native tab host. The BodyContainer UID getter lazily creates a GUID if one is absent; the project-save/layout-save ordering must therefore ensure a newly-created body's UID is persisted before relying on crash-recovery layout restoration.
+The Legacy MDI lifecycle source guard now checks this identity contract. The helper is now called by RegisterDocumentLayoutPage during delayed restore and by CaptureState during file-backed persistence. It is still not connected to a native tab host, and saved keys are not yet used to automatically reopen Pages. The BodyContainer UID getter lazily creates a GUID if one is absent; the project-save/layout-save ordering must therefore ensure a newly-created body's UID is persisted before relying on crash-recovery layout restoration.
 
 
 ## Post-close cleanup no longer repeats the host close request
