@@ -102,6 +102,7 @@ namespace DXS.PCE.Modern.Tests
                     ReferenceEquals(document, second) ? "document-2" : "document-3");
 
                 DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Save(projectFilePath, state);
+                DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Save(projectFilePath, state);
                 var loaded = DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load(projectFilePath);
                 Assert(loaded != null, "The saved document layout was not loaded.");
                 Assert(!loaded.Root.IsGroup &&
