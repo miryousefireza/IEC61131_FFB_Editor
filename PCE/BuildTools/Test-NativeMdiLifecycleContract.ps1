@@ -151,6 +151,11 @@ Assert-Pattern $loadWorker 'BeginInvokeOnMainWindow\(' "Saved Page Forms must be
 Assert-Pattern $loadWorker 'RestorePendingDocumentPages' "The project load worker must invoke automatic saved Page restoration."
 $saveProject = Get-SourceSection -Source $manager -StartMarker "public static void SaveProject(bool changeCursor,bool SaveDIS=true)" -EndMarker "public static void WaitCursor()" -SectionName "MainManager project and layout save ordering"
 Assert-Pattern $saveProject 'SaveDocumentLayoutState\(\)' "Project save must persist the layout after project XML has stored lazy BodyContainer UIDs."
+$projectSerializationIndex = $saveProject.IndexOf("Save(fileName,SaveDIS)")
+$layoutPersistenceIndex = $saveProject.IndexOf("SaveDocumentLayoutState")
+if ($projectSerializationIndex -lt 0 -or $layoutPersistenceIndex -le $projectSerializationIndex) {
+    throw "Document layout must be saved after project serialization so BodyContainer UIDs are durable."
+}
 $closeProject = Get-SourceSection -Source $manager -StartMarker "private static void CloseProjectResetIDE()" -EndMarker "private readonly PCEEventLogger" -SectionName "MainManager project close layout persistence"
 Assert-Pattern $closeProject 'SaveDocumentLayoutState\(\)' "The current project's document layout must be saved before project teardown."
 Assert-Pattern $closeProject 'SuspendDocumentLayoutPersistence\(\)' "Project teardown must not overwrite the saved layout while Pages are disposed."
