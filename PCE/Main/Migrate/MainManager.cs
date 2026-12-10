@@ -1968,11 +1968,11 @@ namespace DXS.PCE.Main.Migrate
                 MainManager.OnStatusChagedInteractive();
                 DoActiveMenu(true);
                 NewThread = false;
-            }            
-            if (!ShouldCancelLoad && CurrentProject != null && WindowLayoutHost != null)
-            {
-                WindowLayoutHost.BeginInvokeOnMainWindow(
-                    new Action(DesktopManager.Instance.RestorePendingDocumentPages));
+                if (!ShouldCancelLoad && CurrentProject != null && WindowLayoutHost != null)
+                {
+                    WindowLayoutHost.BeginInvokeOnMainWindow(
+                        new Action(DesktopManager.Instance.RestorePendingDocumentPages));
+                }
             }
             WritePlanInfo("End of LoadPouUsingThread()", null, "Memory");
         }
