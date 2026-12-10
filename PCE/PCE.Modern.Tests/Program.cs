@@ -50,11 +50,13 @@ namespace DXS.PCE.Modern.Tests
         private static void TestMdiFormTabHosting()
         {
             using (var mdiParent = new Form { IsMdiContainer = true })
+            using (var tabHost = new Form())
             using (var tabs = new TabControl { Dock = DockStyle.Fill })
-            using (var document = new Form { Text = "POU: Motor", TopLevel = false })
+            using (var document = new Form { Text = "POU: Motor" })
             {
-                mdiParent.Controls.Add(tabs);
+                tabHost.Controls.Add(tabs);
                 mdiParent.Show();
+                tabHost.Show();
                 document.MdiParent = mdiParent;
                 document.Show();
                 Assert(ReferenceEquals(document.MdiParent, mdiParent), "The test document did not enter the MDI container.");
