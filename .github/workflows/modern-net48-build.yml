@@ -40,6 +40,10 @@ jobs:
         shell: pwsh
         run: ./PCE/BuildTools/Test-MainFormNew-DesignerEventBindings.ps1
 
+      - name: Guard native menu command catalog
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-NativeMainMenuCommandCatalog.ps1
+
       - name: Guard legacy MDI document lifecycle contract
         shell: pwsh
         run: ./PCE/BuildTools/Test-NativeMdiLifecycleContract.ps1
