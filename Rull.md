@@ -1184,3 +1184,14 @@ Commitهای این بخش:
 - **باقی‌مانده:** هنگام اتصال واقعی NativeDocumentHost باید فراخوانی shutdown میزبان با مسیر shutdown فرم اصلی هماهنگ شود و سناریوی بستن لغوشونده/پذیرفته‌شده در Windows runtime آزموده شود. این تغییر به‌تنهایی میزبان تولیدی را جابه‌جا نمی‌کند.
 
 **Gate:** `TabbedMDIManager` همچنان میزبان فعال اسناد است؛ NativeDocumentHost هنوز متصل نیست و هیچ Reference یا DLL مربوط به Syncfusion حذف نشده است. مرحلهٔ ۱ باز می‌ماند و مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+## ثبت مرحلهٔ ۱ — بازشماری آثار Syncfusion در درخت مخزن
+
+- درخت Git به‌صورت بازگشتی در Commit مبنا بازبینی شد. ۴۵ مسیر دارای نام `Syncfusion` یا `syncfusion` یافت شد.
+- از این ۴۵ مسیر، یک فایل باینری DLL با نام `PCE_DLL/syncfusion.tools.windows.dll` و ۲۶ فایل XML مستندات اسمبلی دیده می‌شود؛ بقیه اسکریپت‌ها و مستندات ممیزی/مهاجرت هستند. این شمارش بر اساس نام مسیر است و جایگزین بررسی وابستگی‌های باینری یا بارگذاری پویا نیست.
+- در `PCE/PCE_1.csproj` شش Reference مستقیم Syncfusion همچنان وجود دارد: Core، Edit.Windows، Shared.Base، Shared.Windows، Tools.Base و Tools.Windows.
+- آثار پیکربندی نیز همچنان باقی‌اند: چهار Binding Redirect در `PCE/app.config`، ورودی مجوز در `PCE/licenses.licx` و ثبت نصب Syncfusion در `PCE/PkgsDef.xml`.
+- `PCE/FFB/ST_IL/Editor/CodeEditor.cs` همچنان از `Syncfusion.Windows.Forms.Edit` ارث‌بری می‌کند و در فایل پروژه به‌عنوان Compile item ثبت است. بنابراین حتی با وجود مسیر جدید `NativeTextualEditorAdapter`، مرز قدیمی CodeEditor هنوز حذف‌شدنی تلقی نمی‌شود؛ ممیزی کامل تمام سازنده‌ها/Reflection و آزمون ویرایشگر پیش‌نیاز تصمیم حذف آن است.
+- `MainFormNew.Designer.cs` هنوز تعداد زیادی XPMenus و `TabbedMDIManager` می‌سازد؛ جایگزین‌های native موجود هنوز به معنی حذف وابستگی تولیدی نیستند.
+
+**نتیجه:** هیچ DLL، Reference، Binding Redirect، License یا metadata در این گام حذف نشد. ابتدا باید مصرف‌کننده‌های واقعی و رفتارهای آن‌ها جایگزین و آزموده شوند؛ حذف فایل‌ها فقط پس از اثبات عدم استفاده مجاز است.
