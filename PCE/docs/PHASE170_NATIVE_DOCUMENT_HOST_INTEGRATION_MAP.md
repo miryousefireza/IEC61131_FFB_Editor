@@ -118,7 +118,7 @@ A source recheck found a viable persisted key for editor Pages: `Page.Editor.Bod
 - A newly created object whose UID has not yet been written to its project file remains a restore edge case. The resolver now reads only an existing UID and does not generate IDs while scanning. If the UID was not saved before a crash/reload, that document key is treated as missing; after project loading, missing keys are discarded while valid documents and the saved groups are retained. The Modern test harness covers this policy.
 - `CaptureState` / `RestoreState` now accept caller-provided stable keys, so this identity can be supplied without coupling the pure group model to Legacy editor classes.
 
-This finding identified the key before the Legacy adapter was added. The adapter implementation and its source guard are documented in the Stable Page identity adapter section below; The stable identity adapter and delayed Page registration were later wired into the project-open lifecycle; the native tab/split UI hookup remains outstanding.
+This finding led to the stable Page identity adapter. The adapter and source guard are documented below; it is now wired into delayed Page registration and project-scoped restore. The native tab/split UI hookup remains outstanding.
 
 
 ## Delayed restore model implementation update
