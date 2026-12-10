@@ -130,7 +130,6 @@ namespace DXS.PCE.Main.Migrate
         void LayoutMdi(MdiLayout layout);
         Form[] GetMdiChildren();
         Form GetMainWindowForm();
-        void InitializeMdiChildrenArray();
         Form GetActiveMdiChild();
         Cursor GetCursor();
         void SetCursor(Cursor cursor);
@@ -1712,9 +1711,6 @@ namespace DXS.PCE.Main.Migrate
 
                 try
                 {
-                    WritePlanInfo("Before MainPage.MdiChildren.Initialize();", null, "Memory");                  
-                    WindowLayoutHost.InitializeMdiChildrenArray();
-                    WritePlanInfo("After MainPage.MdiChildren.Initialize();", null, "Memory");
 
                     WritePlanInfo("Before Dal Config", null, "Memory");
                     string TreeFileName = Path.Combine(CurrentProject.PCEPath, CurrentProject.Name + ".Tree");
