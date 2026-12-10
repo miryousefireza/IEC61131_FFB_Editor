@@ -172,3 +172,12 @@ The Modern shell's `TabControl` is a separate application shell and is not treat
 The first lifecycle bridge registered and removed Page instances, but a further check showed that selecting an already-open MDI tab did not update the model's active document. `MainManager.OnMdiChildActivate` now calls `DesktopManager.ActivateDocumentLayoutPage` with the exact active `Page` instance. This updates group-model activation without changing focus-based Undo routing.
 
 The native MDI source guard also had a script defect: it read DesktopManager and MainFormNew but later consumed `$manager` without loading MainManager.cs. The script now reads the declared MainManagerPath and checks the active-page bridge. This fixes the guard's own input contract; CI still needs to execute it.
+
+
+## Delayed restore is now exposed to the Legacy Page opening lifecycle
+
+- `DesktopManager.BeginDocumentLayoutRestore(state)` lets the future persistence/host layer apply the saved split/group topology before editor Pages are opened.
+- `RegisterDocumentLayoutPage` now attempts to match each arriving Page using `TryGetDocumentLayoutKey` and `TryRegisterRestoredDocument` before using the active-group fallback.
+- Pages absent from the saved layout continue to join the current active group; Pages matched by a saved key are inserted into their saved group and order.
+- The pending restore handle is released once every saved document key has been registered.
+- This is an integration seam only. There is still no file serializer/load-save owner invoking BeginDocumentLayoutRestore, and no native split/tab UI consumes the topology yet.
