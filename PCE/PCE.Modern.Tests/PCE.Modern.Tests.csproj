@@ -10,8 +10,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\\Main\\Docking\\DocumentGroupLayoutModel.cs" Link="Legacy\\DocumentGroupLayoutModel.cs" />
+    <Compile Include="..\\Main\\Docking\\DocumentGroupLayoutStore.cs" Link="Legacy\\DocumentGroupLayoutStore.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="System.Xml" />
     <Reference Include="System.Windows.Forms" />
     <ProjectReference Include="..\PCE.Modern\PCE.Modern.csproj" />
     <ProjectReference Include="..\PCE.Completion.Contracts\PCE.Completion.Contracts.csproj" />
