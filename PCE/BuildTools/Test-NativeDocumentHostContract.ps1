@@ -147,6 +147,10 @@ Assert-Pattern $mainManager 'bool\s+IsNativeDocumentHostActive\s*\{\s*get;\s*\}'
 Assert-Pattern $mainForm 'bool\s+IMdiWindowLayoutHost\.IsNativeDocumentHostActive[\s\S]*?return\s+nativeDocumentHost\s*!=\s*null' "MainFormNew must report native document-host activation from the actual host instance."
 Assert-Pattern $mainForm 'NativeDocumentHost_ActiveDocumentChanged\(object sender, EventArgs e\)[\s\S]*?MainManager\.Instance\.OnMdiChildActivate\(sender, e\)' "Native tab selection must reuse the existing active-document refresh pipeline."
 Assert-Pattern $mainManager 'if\s*\(WindowLayoutHost\s*==\s*null\s*\|\|\s*!WindowLayoutHost\.IsNativeDocumentHostActive\)\s*ActiveMdiChild\.Activate\(\)' "The active-document callback must not call Form.Activate on a Form embedded in the native host."
+Assert-Pattern $mainManager 'private\s+void\s+closeWindows\(\)[\s\S]*?if\s*\(WindowLayoutHost\.IsNativeDocumentHostActive\)[\s\S]*?WindowLayoutHost\.CloseAllMdiChildren\(\)[\s\S]*?return;[\s\S]*?DetachFromMdiContainer\(true\)' "Close All must use the native host's coordinated snapshot when native-hosted and retain legacy detach/reattach otherwise."
+Assert-Pattern $mainManager 'bool\s+CloseAllMdiChildren\(\);' "The MDI host contract must expose coordinated close-all."
+Assert-Pattern $mainForm 'bool\s+IMdiWindowLayoutHost\.CloseAllMdiChildren\(\)[\s\S]*?nativeDocumentHost\.CloseAllDocuments\(\)[\s\S]*?tabbedMDIManager\.MdiChildren' "MainFormNew must route close-all to the native host when present and preserve the legacy fallback.";
+
 Assert-Pattern $mainForm 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?nativeDocumentHost\.CloseAllDocuments\(\)[\s\S]*?tabbedMDIManager\.DetachFromMdiContainer\(this,\s*false\)' "Shutdown must close native-host documents through its stable snapshot and retain the legacy detach path."
 
 Write-Host "Native document-host source contract passed. Runtime behavior still requires the Windows .NET Framework test harness."
