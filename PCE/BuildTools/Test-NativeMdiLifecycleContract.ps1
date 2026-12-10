@@ -92,6 +92,14 @@ if ($closeMdiChild -match '\.Dispose\s*\(') { throw "CloseMdiChild must not bypa
 Assert-Pattern $mainForm 'child\.MdiParent\s*!=\s*this' "SelectMdiChildTab must reject forms not hosted by this MDI parent."
 Assert-Pattern $mainForm 'child\.Activate\(\)' "SelectMdiChildTab must activate the exact child form."
 
+# Window menu layout commands are part of the migration contract. A native host
+# must map these commands to a defined tab-group layout instead of silently dropping them.
+$windowCommands = Get-SourceSection -Source $manager -StartMarker "private void ApplyBarItemClick(string barItemID)" -EndMarker "private void closeWindows()" -SectionName "MainManager window layout commands"
+Assert-Pattern $windowCommands 'case "biWindowTileVertical"[\\s\\S]*?WindowLayoutHost\\.LayoutMdi\\(MdiLayout\\.TileVertical\\)' "Tile Vertical must remain routed through the shell-neutral window host."
+Assert-Pattern $windowCommands 'case "biWindowTileHorizental"[\\s\\S]*?WindowLayoutHost\\.LayoutMdi\\(MdiLayout\\.TileHorizontal\\)' "Tile Horizontal must remain routed through the shell-neutral window host."
+Assert-Pattern $windowCommands 'case "biWindowCascade"[\\s\\S]*?WindowLayoutHost\\.LayoutMdi\\(MdiLayout\\.Cascade\\)' "Cascade must remain routed through the shell-neutral window host."
+Assert-Pattern $windowCommands 'case "biTabbedMDI"[\\s\\S]*?WindowLayoutHost\\?\\.AttachToMdiContainer\\(\\)' "The tabbed-document command must remain represented in the host contract until its native behavior is defined."
+
 # Shutdown snapshots the child list before detach, then closes the stable snapshot.
 $shutdown = Get-SourceSection -Source $mainForm -StartMarker "private void DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
 $snapshotIndex = $shutdown.IndexOf("Form[] mdiChildren = tabbedMDIManager.MdiChildren", [StringComparison]::Ordinal)
