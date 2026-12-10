@@ -129,6 +129,7 @@ namespace DXS.PCE.Main.Migrate
         Cursor GetLastCursor();
         bool IsMainWindowInvokeRequired();
         IAsyncResult BeginInvokeOnMainWindow(Delegate method, params object[] args);
+        object InvokeOnMainWindow(Delegate method, params object[] args);
         void CloseMainWindow();
         void SetMainWindowState(FormWindowState state);
         void SubscribeMdiChildActivate(EventHandler handler);
