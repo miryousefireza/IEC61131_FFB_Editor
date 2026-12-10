@@ -252,10 +252,16 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - The tabbed MDI host is reattached in a `finally` block after a successful detach, so an exception from a child close handler cannot leave the main window detached.
 - Normal `Form.Close()` cancellation remains respected; this change does not force-dispose documents or suppress close exceptions.
 - Build and runtime verification remain pending.
-## Increment 15 — Use the native WinForms MDI child collection
+## Increment 15 — Preserve Syncfusion MDI child enumeration semantics
 
-- Replaced six document-enumeration reads of `TabbedMDIManager.MdiChildren` in `MainFormNew` with the standard `Form.MdiChildren` collection.
-- This covers cursor propagation, the `IMdiWindowLayoutHost.GetMdiChildren` adapter, child lookup for close requests, and the shutdown snapshot.
-- The explicit `TabbedMDIManager.MdiChildren.Initialize()` call remains untouched because it is a separate initialization operation whose extension semantics have not yet been established.
-- MDI tab grouping, tab selection, and group-state restoration still use Syncfusion and are not claimed to be migrated by this increment.
-- Build and runtime verification remain pending; validate collection parity while documents are open in multiple groups and during manager detach/reattach.
+- The attempted replacement of `TabbedMDIManager.MdiChildren` with `Form.MdiChildren` was reverted after checking the vendor API documentation.
+- Syncfusion documents that its collection excludes internal MDI windows introduced by the tab manager; the native WinForms collection is therefore not a behaviorally equivalent substitute.
+- Cursor propagation, the `IMdiWindowLayoutHost.GetMdiChildren` adapter, close-request lookup, and the shutdown snapshot continue to use `TabbedMDIManager.MdiChildren`.
+- MDI tab grouping, selection, and group-state restoration remain Syncfusion-dependent.
+
+## Increment 16 — Remove ineffective MDI array initialization
+
+- Removed `InitializeMdiChildrenArray` from `IMdiWindowLayoutHost`, its implementation, and its sole call during project loading.
+- Syncfusion documents `TabbedMDIManager.MdiChildren` as returning `Form[]`. Consequently, `.Initialize()` binds to `System.Array.Initialize()`; Microsoft documents that this method does not modify reference-type arrays.
+- The call therefore did not initialize the manager's internal collection or affect the returned forms. Removing the no-op also made the `Syncfusion.Runtime.Serialization` using unnecessary in `MainFormNew`.
+- Build and runtime verification remain pending.
