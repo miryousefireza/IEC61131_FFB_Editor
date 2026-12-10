@@ -208,3 +208,8 @@ The store path is now derived from `CurrentProject.FileName`, producing a separa
 The resolver scans `DefaultDevicePous`, their SFC Actions and Transitions using `BodyContainer.ExistingUId`, which reads the loaded UID without lazily generating a new one. Matching bodies are converted into real Page Forms through `Body.GetPage()` and opened through the existing `DesktopManager.OpenEditor` lifecycle. Missing keys are discarded only after the project load completes; groups and available Pages are retained. The saved active Page is selected afterward.
 
 The Modern test harness now expects 53 registered tests, including the missing-key policy. CI execution remains unconfirmed. The native tab/split UI is still outstanding.
+
+
+## Project-save ordering for lazy UIDs
+
+`DesktopManager.SaveDocumentLayoutState` does not write until `CurrentProject.FileName` is available. `MainManager.SaveProject` writes the project first and then persists the layout, ensuring lazily-created BodyContainer UIDs are serialized before the layout refers to them. If a crash occurs before the project save, the next restore skips the unresolved key without generating a new UID during the scan.
