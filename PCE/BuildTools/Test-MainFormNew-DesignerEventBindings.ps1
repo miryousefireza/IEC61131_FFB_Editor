@@ -301,8 +301,8 @@ if ($dockingStyleStart -lt 0 -or $dockingStyleEnd -le $dockingStyleStart) {
     throw "Could not isolate MainFormNew.SetDockingVisualStyle for native theme validation."
 }
 $dockingStyle = $code.Substring($dockingStyleStart, $dockingStyleEnd - $dockingStyleStart)
-if ($dockingStyle -notmatch 'nativeDockPanelHost\\.SetDockingVisualStyle\\(style\\)' -or
-    $dockingStyle -match 'mainFrameBarManager1\\.Style\\s*=') {
+if ($dockingStyle -notmatch 'nativeDockPanelHost\.SetDockingVisualStyle\(style\)' -or
+    $dockingStyle -match 'mainFrameBarManager1\.Style\s*=') {
     throw "Docking theme must be applied to the native host, not hidden Syncfusion bars."
 }
 
