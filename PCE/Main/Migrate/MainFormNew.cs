@@ -6,6 +6,7 @@ using System.IO;
 using System.Windows.Forms;
 using DXS.PCE.DataTypes;
 using DXS.PCE.Main.Output;
+using DXS.PCE.Main.Docking;
 using DXS.PCE.Main.Splash;
 using Syncfusion.Windows.Forms.Tools;
 using System.Runtime.InteropServices;
@@ -215,6 +216,16 @@ namespace DXS.PCE.Main.Migrate
         void IMdiWindowLayoutHost.RestoreTabGroupStates()
         {
             tabbedMDIManager.LoadTabGroupStates();
+            try
+            {
+                DocumentGroupLayoutState state = DocumentGroupLayoutStore.Load();
+                if (state != null)
+                    DesktopManager.Instance.BeginDocumentLayoutRestore(state);
+            }
+            catch (Exception e)
+            {
+                MainManager.WriteError(e);
+            }
         }
 
         void IDockPanelLayoutHost.SaveDockLayout(string stateName)
@@ -333,6 +344,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 try
                 {
+                    DesktopManager.Instance.SaveDocumentLayoutState();
                     nativeDockPanelHost.SaveDockLayout("PCEDockingState");
                 }
                 catch (Exception e)
@@ -844,6 +856,7 @@ namespace DXS.PCE.Main.Migrate
         private void DoMainPageClosing()
         {
             MainManager.DoSaveEventLogger();
+            DesktopManager.Instance.SuspendDocumentLayoutPersistence();
             try
             {
                 // Capture the application documents before detaching the tab manager.
