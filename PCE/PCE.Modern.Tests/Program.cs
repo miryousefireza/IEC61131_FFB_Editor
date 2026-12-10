@@ -59,8 +59,10 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout retains split ratios for nested groups", TestDocumentLayoutSplitRatios, ref passed);
             Run("Document layout rejects invalid split ratios", TestDocumentLayoutRejectsInvalidRatios, ref passed);
             Run("Document layout exposes its complete nested split tree", TestDocumentLayoutTreeSnapshot, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/43");
-            return passed == 43 ? 0 : 1;
+            Run("Document layout state round-trips groups, documents, and active selection", TestDocumentLayoutStateRoundTrip, ref passed);
+            Run("Invalid document layout restore leaves the existing model untouched", TestDocumentLayoutRestoreIsAtomic, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/45");
+            return passed == 45 ? 0 : 1;
         }
 
 
@@ -144,6 +146,62 @@ namespace DXS.PCE.Modern.Tests
                 "Selecting a document in the same group did not raise ActiveDocumentChanged.");
             Assert(model.RemoveDocument(first) && activeChanges == 4,
                 "Removing the active document did not raise ActiveDocumentChanged.");
+        }
+
+        private static void TestDocumentLayoutStateRoundTrip()
+        {
+            var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var root = source.ActiveGroupId;
+            var first = new object();
+            var second = new object();
+            source.AddDocument(first, root);
+            source.AddDocument(second, root);
+            var side = source.CreateSplitGroup(root,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, true, 0.40);
+            var third = new object();
+            source.AddDocument(third, side);
+            source.ActivateDocument(second);
+
+            var state = source.CaptureState(document =>
+                ReferenceEquals(document, first) ? "first" :
+                ReferenceEquals(document, second) ? "second" : "third");
+
+            var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            restored.RestoreState(state, key =>
+                key == "first" ? first : key == "second" ? second : key == "third" ? third : null);
+
+            var groups = restored.GetGroups();
+            Assert(groups.Count == 2 && groups[0].Id == side && groups[1].Id == root,
+                "Restoring the saved state did not preserve the nested group order and identities.");
+            Assert(groups[0].ParentSplitOrientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical &&
+                groups[0].ParentSplitRatio == 0.40,
+                "Restoring the saved state did not preserve the split orientation and ratio.");
+            Assert(groups[1].Documents.Count == 2 && ReferenceEquals(groups[1].Documents[0], first) &&
+                ReferenceEquals(groups[1].Documents[1], second),
+                "Restoring the saved state did not preserve document order and identity.");
+            Assert(ReferenceEquals(restored.ActiveDocument, second) && restored.ActiveGroupId == root,
+                "Restoring the saved state did not preserve the active group and document.");
+            Assert(ReferenceEquals(groups[0].ActiveDocument, third),
+                "Restoring the saved state did not preserve the active document of an inactive group.");
+        }
+
+        private static void TestDocumentLayoutRestoreIsAtomic()
+        {
+            var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var sourceDocument = new object();
+            source.AddDocument(sourceDocument, source.ActiveGroupId);
+            var state = source.CaptureState(_ => "unresolvable");
+
+            var target = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var targetGroup = target.ActiveGroupId;
+            var existingDocument = new object();
+            target.AddDocument(existingDocument, targetGroup);
+            Expect<ArgumentException>(() => target.RestoreState(state, _ => null));
+
+            Assert(target.GetGroups().Count == 1 && target.ActiveGroupId == targetGroup &&
+                ReferenceEquals(target.ActiveDocument, existingDocument) &&
+                target.GetGroups()[0].Documents.Count == 1,
+                "A failed restore partially replaced the existing document layout.");
         }
 
         private static void TestDocumentLayoutTreeSnapshot()
