@@ -121,3 +121,22 @@
 4. سپس به سراغ جایگزینی و آزمون کامل MenuStrip/ToolStrip و چرخه عمر MDI/گروه‌بندی سندها می‌رویم.
 
 **یادآوری Gate:** این تغییر فقط یک نقص در مسیر Undo ویرایشگر ST/IL را اصلاح می‌کند. تا وقتی تمام مصرف‌کننده‌های Syncfusion، رفتارهای MDI/گروه‌بندی، Build و سناریوهای runtime تأیید نشده‌اند، مرحله ۱ کامل نیست و هیچ کاری از مراحل ۲ تا ۴ انجام نمی‌شود.
+
+
+## ممیزی تفصیلی منوهای فرم Legacy — ورودی کار بعدی مرحله ۱
+
+**وضعیت: ممیزی منبع انجام شد؛ جایگزینی هنوز انجام نشده است.**
+
+بررسی مجدد MainFormNew.Designer.cs و MainFormNew.cs نشان داد:
+
+- Designer دارای ۷۲ فیلد از انواع Syncfusion XPMenus است.
+- پنج نوع XPMenus در Designer استفاده شده‌اند: MainFrameBarManager، Bar، ParentBarItem، BarItem و BarStyle.
+- Designer شامل ۴۷ اتصال Click به handlerهای موجود فرم است؛ این handlerها باید در جایگزین استاندارد حفظ شوند، نه اینکه صرفاً کنترل‌ها حذف شوند.
+- Designer شامل نوارهای File، Build، Edit، View، Help و ابزارهای Zoom/Selection است؛ علاوه بر منوها، نوارهای ابزار نیز باید در ساختار جایگزین لحاظ شوند.
+- MainFormNew.cs هنوز از namespace مربوط به Syncfusion Tools، سبک‌های Office2003/Office2007/VS2005 و TabbedMDIManager استفاده می‌کند.
+- منوها به تنهایی کل مرز Syncfusion نیستند: Tabbed MDI، گروه‌بندی سندها، منوی Window پویا، Docking و ذخیره‌سازی layout همچنان به بررسی و جایگزینی مستقل نیاز دارند.
+- یک مستند قدیمی‌تر، PHASE167_REMOVE_UNUSED_SYNCFUSION_MENU_BINDINGS.md، فقط حذف ارجاعات بلااستفاده MainManager به BarItem را ثبت می‌کند؛ آن تغییر به معنی جایگزینی واقعی منوها نیست.
+
+### معیار پیاده‌سازی گام بعد
+
+قبل از تغییر Designer، باید هر ۴۷ handler و تمام کنترل‌هایی که در MainFormNew.cs یا MainManager به‌صورت مستقیم استفاده می‌شوند به یک نقشه تبدیل شوند. جایگزین باید از MenuStrip، ToolStrip، ToolStripMenuItem و کنترل‌های استاندارد WinForms استفاده کند و رفتار Enable/Disable، Checked، ترتیب منوها، Window list پویا، keyboard shortcuts و نوارهای ابزار را حفظ کند. هیچ handler یا قابلیت موجود صرفاً برای ساده‌سازی حذف نمی‌شود.
