@@ -27,16 +27,6 @@ namespace DXS.PCE.Main.Migrate
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainFormNew));
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbpceToolbox1 = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbpcePropertyGrid1 = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbvariableBrowser1 = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccberrorlistView1 = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccb_outputView = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbprojectExplorer1 = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbpnlSearchResult = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccbdebuggingFbdInstanceWindow1 = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection ccboverviewUI1 = new Syncfusion.Windows.Forms.Tools.CaptionButtonsCollection();
-            this.mainPageDockingManager = new Syncfusion.Windows.Forms.Tools.DockingManager(this.components);
             this.imageListViewToolbars = new System.Windows.Forms.ImageList(this.components);
             this.pceToolbox1 = new DXS.PCE.Main.Toolbox.PCEToolbox();
             this.pcePropertyGrid1 = new DXS.PCE.Main.Property.PCEPropertyGrid();
@@ -131,57 +121,10 @@ namespace DXS.PCE.Main.Migrate
             this.pibIOPinsViewChannelTag = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
             this.barItem41 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
             this.tabbedMDIManager = new Syncfusion.Windows.Forms.Tools.TabbedMDIManager(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.mainPageDockingManager)).BeginInit();
             this.pnlSearchResult.SuspendLayout();
             this.searchResultControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.mainFrameBarManager1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // mainPageDockingManager
-            // 
-            this.mainPageDockingManager.ActiveCaptionFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.World);
-            this.mainPageDockingManager.AutoHideInterval = 350;
-            this.mainPageDockingManager.AutoHideTabFont = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.World);
-            this.mainPageDockingManager.DockLayoutStream = ((System.IO.MemoryStream)(resources.GetObject("mainPageDockingManager.DockLayoutStream")));
-            this.mainPageDockingManager.DockTabFont = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.World);
-            this.mainPageDockingManager.HostControl = this;
-            this.mainPageDockingManager.ImageList = this.imageListViewToolbars;
-            this.mainPageDockingManager.InActiveCaptionFont = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.World);
-            this.mainPageDockingManager.Office2007Theme = Syncfusion.Windows.Forms.Office2007Theme.Silver;
-            this.mainPageDockingManager.PersistState = true;
-            this.mainPageDockingManager.ThemesEnabled = true;
-            this.mainPageDockingManager.CaptionButtons.Add(new Syncfusion.Windows.Forms.Tools.CaptionButton(Syncfusion.Windows.Forms.Tools.CaptionButtonType.Close, "CloseButton"));
-            this.mainPageDockingManager.CaptionButtons.Add(new Syncfusion.Windows.Forms.Tools.CaptionButton(Syncfusion.Windows.Forms.Tools.CaptionButtonType.Pin, "PinButton"));
-            this.mainPageDockingManager.CaptionButtons.Add(new Syncfusion.Windows.Forms.Tools.CaptionButton(Syncfusion.Windows.Forms.Tools.CaptionButtonType.Menu, "MenuButton"));
-            this.mainPageDockingManager.CaptionButtons.Add(new Syncfusion.Windows.Forms.Tools.CaptionButton(Syncfusion.Windows.Forms.Tools.CaptionButtonType.Maximize, "MaximizeButton"));
-            this.mainPageDockingManager.CaptionButtons.Add(new Syncfusion.Windows.Forms.Tools.CaptionButton(Syncfusion.Windows.Forms.Tools.CaptionButtonType.Restore, "RestoreButton"));
-            this.mainPageDockingManager.SetDockLabel(this.pceToolbox1, "Toolbox");
-            ccbpceToolbox1.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this.pceToolbox1, ccbpceToolbox1);
-            this.mainPageDockingManager.SetDockLabel(this.pcePropertyGrid1, "Property Grid");
-            ccbpcePropertyGrid1.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this.pcePropertyGrid1, ccbpcePropertyGrid1);
-            this.mainPageDockingManager.SetDockLabel(this.variableBrowser1, "Variable Browser");
-            ccbvariableBrowser1.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this.variableBrowser1, ccbvariableBrowser1);
-            this.mainPageDockingManager.SetDockLabel(this.errorlistView1, "Errors");
-            ccberrorlistView1.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this.errorlistView1, ccberrorlistView1);
-            this.mainPageDockingManager.SetDockLabel(this._outputView, "Output");
-            ccb_outputView.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this._outputView, ccb_outputView);
-            this.mainPageDockingManager.SetDockLabel(this.projectExplorer1, "Project Explorer");
-            ccbprojectExplorer1.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this.projectExplorer1, ccbprojectExplorer1);
-            this.mainPageDockingManager.SetDockLabel(this.pnlSearchResult, "Search");
-            ccbpnlSearchResult.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this.pnlSearchResult, ccbpnlSearchResult);
-            this.mainPageDockingManager.SetDockLabel(this.debuggingFbdInstanceWindow1, "DebuggingFbdInstanceWindow");
-            ccbdebuggingFbdInstanceWindow1.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this.debuggingFbdInstanceWindow1, ccbdebuggingFbdInstanceWindow1);
-            this.mainPageDockingManager.SetDockLabel(this.overviewUI1, "Overview");
-            ccboverviewUI1.MergeWith(this.mainPageDockingManager.CaptionButtons, false);
-            this.mainPageDockingManager.SetCustomCaptionButtons(this.overviewUI1, ccboverviewUI1);
             // 
             // imageListViewToolbars
             // 
@@ -200,7 +143,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             // pceToolbox1
             // 
-            this.mainPageDockingManager.SetEnableDocking(this.pceToolbox1, true);
             this.pceToolbox1.Location = new System.Drawing.Point(1, 19);
             this.pceToolbox1.Name = "pceToolbox1";
             this.pceToolbox1.Size = new System.Drawing.Size(223, 119);
@@ -208,7 +150,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             // pcePropertyGrid1
             // 
-            this.mainPageDockingManager.SetEnableDocking(this.pcePropertyGrid1, true);
             this.pcePropertyGrid1.Location = new System.Drawing.Point(1, 19);
             this.pcePropertyGrid1.Name = "pcePropertyGrid1";
             this.pcePropertyGrid1.ReadOnly = false;
@@ -217,7 +158,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             // variableBrowser1
             // 
-            this.mainPageDockingManager.SetEnableDocking(this.variableBrowser1, true);
             this.variableBrowser1.Location = new System.Drawing.Point(1, 19);
             this.variableBrowser1.Name = "variableBrowser1";
             this.variableBrowser1.Size = new System.Drawing.Size(144, 89);
@@ -226,7 +166,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             // errorlistView1
             // 
-            this.mainPageDockingManager.SetEnableDocking(this.errorlistView1, true);
             this.errorlistView1.ErrorManager = null;
             this.errorlistView1.Location = new System.Drawing.Point(1, 19);
             this.errorlistView1.Name = "errorlistView1";
@@ -238,7 +177,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             // _outputView
             // 
-            this.mainPageDockingManager.SetEnableDocking(this._outputView, true);
             this._outputView.Location = new System.Drawing.Point(1, 19);
             this._outputView.Name = "_outputView";
             this._outputView.Size = new System.Drawing.Size(794, 75);
@@ -246,7 +184,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             // projectExplorer1
             // 
-            this.mainPageDockingManager.SetEnableDocking(this.projectExplorer1, true);
             this.projectExplorer1.Location = new System.Drawing.Point(1, 19);
             this.projectExplorer1.Name = "projectExplorer1";
             this.projectExplorer1.Size = new System.Drawing.Size(223, 52);
@@ -254,7 +191,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             // debuggingFbdInstanceWindow1
             // 
-            this.mainPageDockingManager.SetEnableDocking(this.debuggingFbdInstanceWindow1, true);
             this.debuggingFbdInstanceWindow1.Location = new System.Drawing.Point(1, 200);
             this.debuggingFbdInstanceWindow1.Name = "debuggingFbdInstanceWindow1";
             this.debuggingFbdInstanceWindow1.Size = new System.Drawing.Size(1018, 195);
@@ -266,7 +202,6 @@ namespace DXS.PCE.Main.Migrate
             // pnlSearchResult
             // 
             this.pnlSearchResult.Controls.Add(this.searchResultControl1);
-            this.mainPageDockingManager.SetEnableDocking(this.pnlSearchResult, true);
             this.pnlSearchResult.Location = new System.Drawing.Point(1, 19);
             this.pnlSearchResult.Name = "pnlSearchResult";
             this.pnlSearchResult.Size = new System.Drawing.Size(1018, 195);
@@ -309,7 +244,6 @@ namespace DXS.PCE.Main.Migrate
             // overviewUI1
             // 
             this.overviewUI1.AutoSize = true;
-            this.mainPageDockingManager.SetEnableDocking(this.overviewUI1, true);
             this.overviewUI1.Location = new System.Drawing.Point(1, 19);
             this.overviewUI1.Name = "overviewUI1";
             this.overviewUI1.Size = new System.Drawing.Size(1018, 195);
@@ -1294,7 +1228,6 @@ namespace DXS.PCE.Main.Migrate
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainFormNew_FormClosing);
             this.Load += new System.EventHandler(this.newMainForm_Load);
             this.MdiChildActivate += new System.EventHandler(this.MainFormNew_MdiChildActivate);
-            ((System.ComponentModel.ISupportInitialize)(this.mainPageDockingManager)).EndInit();
             this.pnlSearchResult.ResumeLayout(false);
             this.searchResultControl1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.mainFrameBarManager1)).EndInit();
@@ -1379,7 +1312,6 @@ namespace DXS.PCE.Main.Migrate
         private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiIOPinsView;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biIOPinsViewPinName;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem pibIOPinsViewChannelTag;
-        private Syncfusion.Windows.Forms.Tools.DockingManager mainPageDockingManager;
         private PCEToolbox pceToolbox1;
         private PCEPropertyGrid pcePropertyGrid1;
         private DXS.PCE.VariableBrowser.VariableBrowser variableBrowser1;
