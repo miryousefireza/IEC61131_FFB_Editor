@@ -306,7 +306,7 @@ namespace DXS.PCE.Main.Migrate
             nativeDockPanelHost.SetDockingOffice2007Theme(theme);
         }
 
-        void IMdiWindowLayoutHost.SelectMdiChildMenuItem(string childText)
+        void IMdiWindowLayoutHost.SelectMdiChildMenuItem(Form activeChild)
         {
             var nativeWindowMenu = nativeMainMenuItems["pbiWindow"];
 
@@ -326,7 +326,7 @@ namespace DXS.PCE.Main.Migrate
                 var documentItem = new ToolStripMenuItem(document.Text)
                 {
                     Tag = document,
-                    Checked = document.Text == childText
+                    Checked = ReferenceEquals(document, activeChild)
                 };
                 documentItem.Click += (sender, args) =>
                 {
