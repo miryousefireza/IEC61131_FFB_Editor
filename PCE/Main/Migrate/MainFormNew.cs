@@ -216,16 +216,6 @@ namespace DXS.PCE.Main.Migrate
         void IMdiWindowLayoutHost.RestoreTabGroupStates()
         {
             tabbedMDIManager.LoadTabGroupStates();
-            try
-            {
-                DocumentGroupLayoutState state = DocumentGroupLayoutStore.Load();
-                if (state != null)
-                    DesktopManager.Instance.BeginDocumentLayoutRestore(state);
-            }
-            catch (Exception e)
-            {
-                MainManager.WriteError(e);
-            }
         }
 
         void IDockPanelLayoutHost.SaveDockLayout(string stateName)
