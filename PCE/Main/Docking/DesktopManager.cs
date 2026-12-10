@@ -8,6 +8,7 @@ using DXS.PCE.Main.Error;
 using DXS.PCE.Main.Preferences;
 using DevComponents.DotNetBar;
 using DXS.PCE.DataTypes;
+using DXS.PCE.DataTypes.Depository;
 using DXS.PCE.DataTypes.ErrorElements;
 using DXS.PCE.FFB.FBD;
 using DXS.PCE.FFB.FBD.Control;
@@ -79,6 +80,7 @@ namespace DXS.PCE.Main.Docking
 
         internal void BeginDocumentLayoutRestore(DocumentGroupLayoutState state)
         {
+            documentLayoutPersistenceSuspended = false;
             suppressDocumentLayoutPersistence = true;
             try
             {
@@ -95,9 +97,21 @@ namespace DXS.PCE.Main.Docking
                 SaveDocumentLayoutState();
         }
 
+        internal void ResetDocumentLayoutForProject()
+        {
+            var emptyLayout = new DocumentGroupLayoutModel().CaptureState(document => null);
+            BeginDocumentLayoutRestore(emptyLayout);
+        }
+
+        internal void ResumeDocumentLayoutPersistence()
+        {
+            documentLayoutPersistenceSuspended = false;
+        }
+
         internal void SaveDocumentLayoutState()
         {
-            if (documentLayoutPersistenceSuspended || pendingDocumentLayoutRestore != null)
+            if (documentLayoutPersistenceSuspended || pendingDocumentLayoutRestore != null ||
+                MainManager.CurrentProject == null)
                 return;
 
             try
@@ -107,7 +121,7 @@ namespace DXS.PCE.Main.Docking
                     string key;
                     return TryGetDocumentLayoutKey(document as Page, out key) ? key : null;
                 });
-                DocumentGroupLayoutStore.Save(state);
+                DocumentGroupLayoutStore.Save(MainManager.CurrentProject.PCEPath, state);
             }
             catch (InvalidOperationException)
             {
@@ -123,6 +137,75 @@ namespace DXS.PCE.Main.Docking
         internal void SuspendDocumentLayoutPersistence()
         {
             documentLayoutPersistenceSuspended = true;
+        }
+
+        internal void RestorePendingDocumentPages()
+        {
+            PendingDocumentGroupLayoutRestore pending = pendingDocumentLayoutRestore;
+            if (pending == null || MainManager.CurrentProject == null)
+                return;
+
+            var containersByKey = new Dictionary<string, BodyContainer>(StringComparer.Ordinal);
+            var ambiguousKeys = new HashSet<string>(StringComparer.Ordinal);
+            Action<BodyContainer> registerContainer = container =>
+            {
+                if (container == null || String.IsNullOrWhiteSpace(container.ExistingUId))
+                    return;
+
+                string key = "body-container:" + container.ExistingUId;
+                if (containersByKey.ContainsKey(key))
+                    ambiguousKeys.Add(key);
+                else
+                    containersByKey.Add(key, container);
+            };
+
+            foreach (PouBase pou in BlockDepository.Instance.DefaultDevicePous)
+            {
+                registerContainer(pou);
+                if (pou.Actions != null)
+                    foreach (SFCAction action in pou.Actions)
+                        registerContainer(action);
+                if (pou.Transitions != null)
+                    foreach (Transition transition in pou.Transitions)
+                        registerContainer(transition);
+            }
+
+            foreach (string key in pending.GetRemainingDocumentKeys())
+            {
+                if (ambiguousKeys.Contains(key))
+                    continue;
+
+                BodyContainer container;
+                if (!containersByKey.TryGetValue(key, out container) || container.Body == null)
+                    continue;
+
+                try
+                {
+                    Page page = container.Body.GetPage();
+                    if (page != null)
+                        OpenEditor(page, String.Empty, null);
+                }
+                catch (Exception e)
+                {
+                    MainManager.WriteError(e);
+                }
+
+                if (pendingDocumentLayoutRestore == null)
+                    break;
+            }
+
+            if (pendingDocumentLayoutRestore != null)
+            {
+                int skipped = documentLayout.CompleteRestoreSkippingMissing(pendingDocumentLayoutRestore);
+                pendingDocumentLayoutRestore = null;
+                if (skipped > 0)
+                    MainManager.WriteInfo("Skipped " + skipped + " saved document(s) that no longer exist in the loaded project.");
+                SaveDocumentLayoutState();
+            }
+
+            Page activePage = documentLayout.ActiveDocument as Page;
+            if (activePage != null)
+                MainManager.WindowLayoutHost?.SelectMdiChildTab(activePage);
         }
 
         private void OnDocumentLayoutChanged(object sender, EventArgs e)
