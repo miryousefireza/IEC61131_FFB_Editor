@@ -232,3 +232,9 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - This preserves the ability of a document's `FormClosing` handler to cancel closing (for example, when the editor has unsaved changes).
 - The method retains its existing `bool` behavior: `true` means the requested child was found and the close request was issued; `false` means it was not an MDI child.
 - Build and runtime verification remain pending, especially close-cancel behavior for dirty editor documents.
+## Increment 12 — Remove obsolete MDI activation callback
+
+- Removed the unused `MainFormNew_MdiChildActivate` method and its matching shutdown unsubscription.
+- The active document-activation path remains registered through `IMdiWindowLayoutHost.SubscribeMdiChildActivate`, which MainManager uses to subscribe its own `OnMdiChildActivate` handler.
+- This removes a dead, never-subscribed callback without changing the active MDI activation notification path.
+- Build and runtime verification remain pending.
