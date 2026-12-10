@@ -1269,3 +1269,15 @@ Commitهای این بخش:
 - **تأییدنشده:** build، اجرای تست Modern، PowerShell Guard و تست runtime ویندوزی انجام نشده‌اند.
 
 **Gate:** این گام فقط callback را آماده می‌کند. هنوز `NativeDocumentHost.ActiveDocumentChanged` به handler وصل نشده، میزبان ساخته/در فرم قرار داده نشده و lifecycle bridge کامل نیست. بنابراین Syncfusion MDI/XPMenus و وابستگی‌های آن باقی می‌مانند.
+
+
+## ثبت Increment 95 — هماهنگی Close All برای میزبان بومی
+
+- قرارداد `IMdiWindowLayoutHost` اکنون `CloseAllMdiChildren` را دارد.
+- `MainFormNew` در صورت فعال بودن میزبان بومی، `NativeDocumentHost.CloseAllDocuments` را صدا می‌زند؛ در مسیر قدیمی snapshot از `TabbedMDIManager.MdiChildren` گرفته می‌شود و Formها با `Close()` بسته می‌شوند.
+- `MainManager.closeWindows` در حالت native دیگر MDI manager را Detach/Attach نمی‌کند. این مهم است چون سندهای native دیگر MDI child نیستند و shutdown flag میزبان باید هنگام اجرای `PageClosing` قابل مشاهده باشد.
+- Guard منبع، شاخهٔ native، fallback قدیمی و API جدید را الزام می‌کند.
+- **تأییدشده در سطح Git:** تغییرات قرارداد، MainFormNew، MainManager و Guard ثبت شدند.
+- **تأییدنشده:** build و تست‌های Windows/PowerShell هنوز اجرا نشده‌اند.
+
+**Gate:** عملیات Close All برای میزبان بومی آمادهٔ اتصال است، اما خود میزبان همچنان instantiate/connect نشده است. Attach/Detach، Tile/Cascade، Restore، theme و Window menu sync همچنان نیازمند parity و آزمون هستند. حذف Syncfusion هنوز مجاز نیست.
