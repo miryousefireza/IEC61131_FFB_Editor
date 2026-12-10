@@ -1097,3 +1097,21 @@ Commitهای این بخش:
 **گام بعدی:** طراحی bridge بومی با استفاده از همان `DocumentGroupLayoutModel` متعلق به DesktopManager، سپس آزمون مستقل اتصال Page، فعال‌سازی، بستن لغوشونده و همگام‌سازی رویدادها؛ پیش از موفقیت این آزمون‌ها هیچ اتصال production انجام نمی‌شود.
 
 **Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ همچنان ممنوع‌اند.
+
+
+## ثبت مرحلهٔ ۱ — تعریف قرارداد مستقل میزبانی Page در WinForms
+
+- رابط عمومی `INativeDocumentPageHost` در کنار `NativeDocumentHost` تعریف شد. قرارداد شامل رویداد ActiveDocumentChanged، سند فعال، وضعیت shutdown، افزودن/فهرست/عضویت/انتخاب سند و درخواست بستن لغوشونده و بستن همهٔ اسناد است.
+- `NativeDocumentHost` اکنون این قرارداد را پیاده‌سازی می‌کند؛ پیاده‌سازی از همان Form واقعی استفاده می‌کند و درخواست بستن را از مسیر `Form.Close()` عبور می‌دهد.
+- تست جدید `TestNativeDocumentHostPageContract` به Runner افزوده شد تا افزودن، enumeration، انتخاب، بستن پذیرفته‌شده و پاک‌شدن membership را از طریق interface بررسی کند.
+- Guard `Test-NativeDocumentHostContract.ps1` اکنون وجود interface، پیاده‌سازی آن و ثبت آزمون را کنترل می‌کند.
+- Commitها:
+  - `da25cb8300e88dff7a5bfe8521428b45c60eb5bb` — تعریف قرارداد و پیاده‌سازی آن.
+  - `cc8e0d2b67ca1bbf87602061138393869913a6b4` — آزمون قرارداد Page host.
+  - `67ac4418e19e36755451b090925ebc0f1a9a9ef7` — Guard قرارداد و آزمون.
+- **تأییدشده:** فایل‌های interface، class، تست و Guard در شاخه ثبت شدند.
+- **تأییدنشده:** کامپایل، اجرای تست WinForms و اجرای PowerShell Guard در این محیط انجام نشده‌اند.
+
+**محدودیت:** این interface هنوز به `DesktopManager` یا `MainFormNew` متصل نشده است. bridge رویدادها، فرمان‌های Window، shutdown واقعی و انتقال Undo/Redo باید جداگانه طراحی و آزموده شوند؛ این گام به‌تنهایی جایگزینی MDI محسوب نمی‌شود.
+
+**Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
