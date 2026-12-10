@@ -160,6 +160,8 @@ namespace DXS.PCE.Modern.Tests
                 var activationEvents = 0;
                 mdiParent.MdiChildActivate += (_, _) => activationEvents++;
 
+                // Force a real selection change: the first tab is selected by default.
+                tabs.SelectedTab = secondTab;
                 tabs.SelectedTab = firstTab;
                 Assert(ReferenceEquals(mdiParent.ActiveMdiChild, firstDocument),
                     "Selecting the first native tab did not activate its MDI document.");
@@ -211,6 +213,8 @@ namespace DXS.PCE.Modern.Tests
                         selectedDocument.Activate();
                 };
 
+                // The first tab is selected by default; move away before testing it.
+                tabs.SelectedTab = secondTab;
                 tabs.SelectedTab = firstTab;
                 Assert(ReferenceEquals(mdiParent.ActiveMdiChild, firstDocument),
                     "The first duplicate-caption tab did not activate its exact document instance.");
