@@ -681,3 +681,13 @@ This is source-level correction only. The Windows source guard, .NET Framework C
 - No change was made to normal single-document close prompts or cancellation semantics.
 
 Validation remains source-only pending the Windows PowerShell guard and .NET Framework CI; no runtime pass is claimed.
+
+
+## Increment 64 — Isolate the normal-close teardown stages
+
+- Split `RemovePage` teardown into independent best-effort steps for collection removal, MDI-host close, and final Page disposal.
+- A failure in collection removal or the MDI host no longer skips the later disposal attempt.
+- Each failure is reported through `MainManager.WriteError`.
+- Extended the Windows source guard to require all three independent exception boundaries.
+
+The change preserves the accepted-close path and its existing save/discard decision. Validation is still pending Windows CI and runtime close/cancel tests.
