@@ -28,6 +28,9 @@ namespace DXS.PCE.Main.Docking
         private EditorPageCollection pages = new EditorPageCollection();
         private static DesktopManager instance;
         private readonly Hashtable undoStacksToPages = new Hashtable();
+        // Keep document membership synchronized with the real legacy Page lifecycle.
+        // The native host will consume this model; the current Syncfusion UI remains active until then.
+        private readonly DocumentGroupLayoutModel documentLayout = new DocumentGroupLayoutModel();
 
         public static DesktopManager ExistingInsance
         {
@@ -40,6 +43,28 @@ namespace DXS.PCE.Main.Docking
         {
             get { return pages; }
             set { pages = value; }
+        }
+
+        internal DocumentGroupLayoutModel DocumentLayout
+        {
+            get { return documentLayout; }
+        }
+
+        private void RegisterDocumentLayoutPage(Page page)
+        {
+            if (page == null)
+                return;
+
+            // Activate an existing Page in its current group; otherwise add it to
+            // the active group. Page identity is reference-based in the model.
+            if (!documentLayout.ActivateDocument(page))
+                documentLayout.AddDocument(page, documentLayout.ActiveGroupId);
+        }
+
+        private void RemoveDocumentLayoutPage(Page page)
+        {
+            if (page != null)
+                documentLayout.RemoveDocument(page);
         }
 
         public bool EditEnabled
@@ -190,6 +215,8 @@ namespace DXS.PCE.Main.Docking
                 if (editor != null && editor.BodyBase != null && editor.BodyBase.Page == page)
                     editor.BodyBase.Page = null;
 
+                RemoveDocumentLayoutPage(page);
+
                 if (editor != null)
                 {
                     try
@@ -251,6 +278,8 @@ namespace DXS.PCE.Main.Docking
 
             if (editor != null && editor.BodyBase != null && editor.BodyBase.Page == page)
                 editor.BodyBase.Page = null;
+
+            RemoveDocumentLayoutPage(page);
 
             try
             {
@@ -464,6 +493,8 @@ namespace DXS.PCE.Main.Docking
                 }
             }
 
+            RegisterDocumentLayoutPage(page);
+
             if (Pages.Count > MaxEditorCounts)
             {
                 var savePages = new List<Page>();
@@ -608,7 +639,10 @@ namespace DXS.PCE.Main.Docking
                     undoable.UndoManager.ClearStack();
             }
             else
+            {
+                RemoveDocumentLayoutPage(page);
                 pages.Remove(page);
+            }
            
         }
 
@@ -729,6 +763,8 @@ namespace DXS.PCE.Main.Docking
 
             if (editor != null && editor.BodyBase != null && editor.BodyBase.Page == page)
                 editor.BodyBase.Page = null;
+
+            RemoveDocumentLayoutPage(page);
 
             //if (page.Tag is Schedule)
             //{
