@@ -9,6 +9,24 @@ $knownLegacyFiles = @(
     'PCE\FFB\ST_IL\Editor\CodeEditor.resx',
     'PCE\PCE_1.csproj'
 )
+
+$projectFile = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'PCE\PCE_1.csproj') -Raw
+$appConfig = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'PCE\app.config') -Raw
+if ($projectFile -match '(?i)<Compile Include="FFB\\ST_IL\\Editor\\CodeEditor\.cs"') {
+    throw 'The retired Syncfusion CodeEditor must not be compiled into PCE.'
+}
+if ($projectFile -match '(?i)<EmbeddedResource Include="FFB\\ST_IL\\Editor\\CodeEditor\.resx"') {
+    throw 'The retired Syncfusion CodeEditor resource must not be embedded into PCE.'
+}
+if ($projectFile -match '(?i)<Reference Include="syncfusion\.edit\.windows') {
+    throw 'The retired Syncfusion Edit.Windows assembly reference must be removed.'
+}
+if ($appConfig -match '(?i)Syncfusion\.Edit\.Windows') {
+    throw 'The retired Syncfusion Edit.Windows binding redirect must be removed.'
+}
+if ($projectFile -notmatch '(?i)<Compile Include="FFB\\ST_IL\\Editor\\NativeTextualEditorAdapter\.cs"') {
+    throw 'The native textual editor adapter must remain part of the PCE build.'
+}
 $extensions = @('.cs', '.csproj', '.resx', '.config', '.xml')
 $pattern = '(?<![A-Za-z0-9_])CodeEditor(?![A-Za-z0-9_])'
 $violations = New-Object System.Collections.Generic.List[object]
