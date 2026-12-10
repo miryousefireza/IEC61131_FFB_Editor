@@ -798,3 +798,17 @@ The test is registered in the Windows Forms harness but has not been executed in
 **Validation status:** The enhanced PowerShell guard is registered in both workflows but has not yet been executed by Windows CI. No PowerShell or WinForms runtime pass is claimed.
 
 **Gate:** This is still a migration contract, not the replacement UI. The visible MainFormNew menu and toolbar are still Syncfusion-backed; Phase 1 remains open.
+## Increment 75 — Host the native MenuStrip in the live Legacy MainFormNew
+
+- Added `NativeMainMenuBuilder`, which creates standard WinForms `MenuStrip`, `ToolStripMenuItem`, and `ToolStripSeparator` controls from the verified 47-command catalog. It preserves the seven top-level menu order, the Open / Select Tools / View-Window submenus, the current captions, hidden Replace state, legacy keyboard shortcuts, and available ImageList icons.
+- The builder resolves the existing private `MainFormNew` event handlers by their catalogued method names. A source comparison confirmed that all 47 handler methods exist in `MainFormNew.cs`.
+- `MainFormNew` now installs the native MenuStrip as `MainMenuStrip` and hides only the legacy XPMenus `bar1`; the other legacy XPMenus toolbar bars and `TabbedMDIManager` are intentionally still active.
+- Existing MainManager enable/visibility callbacks for Save, Save As, Print, Build, Rebuild, Check Page, Copy, Paste, Close Project, Cancel Load, Close Current Page, Open Local Project, New Project, Export and Import are mirrored to the corresponding native menu items. The Window menu rebuilds its document list from the live MDI children and activates the selected Form.
+- The native builder is compiled by `PCE_1.csproj` and linked into `PCE.Modern.Tests`. A new regression test covers root ordering, submenu nesting, handler resolution count, shortcut keys, and hidden Replace. Registered Modern tests now total 71.
+- Added `Test-NativeMainMenuIntegration.ps1` to both Windows workflows. It guards production wiring, all 47 handler names, native menu installation, key state callbacks, and the dynamic MDI document list.
+
+**Source-level validation:** All 47 catalogued handlers were found in `MainFormNew.cs`; the native builder, project includes, test registration, and both workflow guard steps were re-read from the branch. No missing handler was found.
+
+**Not yet validated:** The 71-test executable, PowerShell integration guard, Legacy build, and Modern build have not completed in Windows CI. No runtime pass is claimed.
+
+**Remaining Syncfusion boundary:** The hidden legacy `bar1` is still instantiated by the Designer; the seven XPMenus toolbar bars, `MainFrameBarManager`, and `TabbedMDIManager` remain. The native menu does not yet replace those toolbars or the MDI tab manager. No Syncfusion assembly, package, redirect, license, installer metadata, or DLL was removed. Phase 1 remains open.
