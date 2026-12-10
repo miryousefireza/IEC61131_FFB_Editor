@@ -659,3 +659,15 @@ A fresh source read of the current branch showed that `DesktopManager.RemovePage
 - Extended the Windows source guard to check the optional-state and back-reference cleanup path.
 
 This is a source-reviewed lifecycle correction. PowerShell guard execution, .NET Framework CI, and Windows close/cancel runtime tests are still required; no build or runtime pass is claimed.
+
+
+## Increment 62 — Ensure bulk close disposes editors even after cleanup failures
+
+A source audit of the current `CloseAll()` implementation found that it called `CleanUpEditor()` and then nulled the Page's editor reference. Unlike `EditorPageCollection.Remove`, it did not explicitly call `editor.Dispose()`; after `SetEditorToNull()`, the Page's own Dispose override could no longer dispose that editor. Also, an exception from one editor's cleanup could abort the entire bulk close loop.
+
+- Wrapped editor cleanup and editor disposal in separate best-effort exception boundaries, logging each failure and continuing the bulk close.
+- Explicitly disposes the captured editor before clearing the Page's editor reference.
+- Preserved the stable Page snapshot, optional Undo cleanup, lifecycle event detachment, Body back-reference detachment, and final collection clearing.
+- Extended the Windows source guard to require both exception boundaries and the editor-disposal-before-Page-detachment order.
+
+This is source-level correction only. The Windows source guard, .NET Framework CI, and real project-close/import flows still need successful execution; no test pass is claimed.
