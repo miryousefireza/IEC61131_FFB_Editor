@@ -61,6 +61,8 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             surface = new CodeEditorView { Dock = DockStyle.Fill };
             autoComplete = new AutoComplete(this);
             Controls.Add(surface);
+            Enter += FocusEntered;
+            Leave += FocusLeft;
             surface.SetDocumentLanguage(body.CompileLanguageType == CompileLanguageTypeEnum.ST ? "ST" : "IL");
             surface.SetCompletionProvider(new LegacyAutoCompleteProvider(autoComplete, () => this.body.PouBase));
             surface.SourceTextChanged += Surface_SourceTextChanged;
@@ -267,6 +269,18 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             cleanedUp = true;
             surface.SourceTextChanged -= Surface_SourceTextChanged;
             surface.BreakpointsChanged -= Surface_BreakpointsChanged;
+            Enter -= FocusEntered;
+            Leave -= FocusLeft;
+        }
+
+        private void FocusEntered(object sender, EventArgs args)
+        {
+            MainManager.Instance.SetCurFocusedUndoableTo(this);
+        }
+
+        private void FocusLeft(object sender, EventArgs args)
+        {
+            MainManager.Instance.ClearCurFocusedUndoable();
         }
 
         public void PushAction(IUndoRedoAction action)
