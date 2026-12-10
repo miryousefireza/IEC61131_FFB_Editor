@@ -81,7 +81,6 @@ namespace DXS.PCE.Modern.Tests
             Directory.CreateDirectory(directory);
             var projectFilePath = Path.Combine(directory, "TestProject.prj");
             var path = Path.Combine(directory, "TestProject.document-layout.native.xml");
-            var temporaryPath = path + ".tmp";
 
             try
             {
@@ -141,7 +140,7 @@ namespace DXS.PCE.Modern.Tests
                 File.WriteAllText(path,
                     "<!DOCTYPE DocumentLayout [<!ENTITY x SYSTEM \"file:///layout-secret.txt\">]>" +
                     "<DocumentLayout version=\"1\" activeGroupId=\"group\"><Tree><Group id=\"group\" /></Tree><Groups /></DocumentLayout>");
-                Expect<System.Xml.XmlException>(() => DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load(directory));
+                Expect<System.Xml.XmlException>(() => DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load(projectFilePath));
             }
             finally
             {
