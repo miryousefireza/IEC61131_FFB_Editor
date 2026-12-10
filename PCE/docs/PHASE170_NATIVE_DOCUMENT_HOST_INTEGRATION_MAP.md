@@ -105,3 +105,17 @@ The `DesktopManager` implementation has three distinct removal paths that a repl
 - `ClosePage` and `CloseAll` direct-disposal paths remove membership without synthesizing `FormClosing`/`FormClosed` or invoking save prompts.
 - Repeated remove/dispose notifications are harmless and do not emit duplicate membership or activation events.
 - A native host API should expose distinct operations for `RequestDocumentClose(Page)` and `RemoveDocumentEntry(Page)` (names may vary, semantics must remain distinct).
+
+
+## Stable legacy document identity for delayed layout restore
+
+A source recheck found a viable persisted key for editor Pages: `Page.Editor.BodyBase.Parent.UId` (with null checks at each level).
+
+- `Body` exposes its owning `BodyContainer` through `Parent`; for a POU body this is the `PouBase`, while SFC Action and Transition bodies are owned by their respective `SFCAction` / `Transition` containers.
+- `BodyContainer.UId` lazily creates a GUID when first accessed. The base type is inherited by `PouBase`, `SFCAction` and `Transition`.
+- The POU, Action and Transition XML load/store paths read and write their `uid` attribute. This gives the host a better key than a caption, mutable body name or the POU file path, and it survives rename operations when the object retains its UID.
+- The key provider must reject a missing `Editor`, `BodyBase` or `Parent`; it must not silently fall back to `Page.Text`.
+- A newly created object whose UID has not yet been written to its project file is a restore edge case: if the project is not saved before layout state, the UID may not exist after a crash/reload. The host should skip unresolved document entries safely while retaining valid groups, or coordinate project save before persisting layout. This policy must be tested before integration.
+- `CaptureState` / `RestoreState` now accept caller-provided stable keys, so this identity can be supplied without coupling the pure group model to Legacy editor classes.
+
+This finding identifies a viable integration key but does not implement the Page-to-key adapter or delayed restore.
