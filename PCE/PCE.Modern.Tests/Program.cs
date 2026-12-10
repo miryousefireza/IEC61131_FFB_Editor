@@ -39,6 +39,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Legacy zero-based coordinates map to native editor offsets", TestLegacyCoordinateConversion, ref passed);
             Run("Debugger markers remap across CRLF, LF, and CR edits", TestDebugMarkerLineMapping, ref passed);
             Run("Native editor remaps live breakpoints when source lines are inserted", TestNativeEditorBreakpointRemapping, ref passed);
+            Run("Native editor preserves text Undo and Redo operations", TestNativeEditorUndoRedo, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
@@ -80,8 +81,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/64");
-            return passed == 64 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/65");
+            return passed == 65 ? 0 : 1;
         }
 
 
@@ -1301,6 +1302,24 @@ namespace DXS.PCE.Modern.Tests
                 Assert(replacements == 1, "The native editor did not insert the new source line.");
                 Assert(editor.BreakpointLines.SequenceEqual(new[] { 4 }),
                     "A live breakpoint did not move with its unchanged source line after insertion.");
+            }
+        }
+
+        private static void TestNativeEditorUndoRedo()
+        {
+            using (var editor = new CodeEditorView())
+            {
+                editor.SourceText = "abc";
+                editor.SelectionStart = 1;
+                editor.SelectionLength = 1;
+                editor.ReplaceSelection("X");
+                Assert(editor.SourceText == "aXc", "The native editor did not replace the selected source text.");
+
+                editor.UndoEdit();
+                Assert(editor.SourceText == "abc", "Native editor Undo did not restore the previous source text.");
+
+                editor.RedoEdit();
+                Assert(editor.SourceText == "aXc", "Native editor Redo did not restore the edited source text.");
             }
         }
 
