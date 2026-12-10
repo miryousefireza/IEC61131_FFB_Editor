@@ -43,8 +43,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
             Run("Accepted embedded document close removes its tab", TestEmbeddedFormAcceptedClose, ref passed);
             Run("Embedded document child controls survive tab hosting and switching", TestEmbeddedFormChildControlsAndTabSwitching, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/27");
-            return passed == 27 ? 0 : 1;
+            Run("A canceled embedded close can be retried and accepted", TestEmbeddedFormCloseRetry, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/28");
+            return passed == 28 ? 0 : 1;
         }
 
 
@@ -137,6 +138,41 @@ namespace DXS.PCE.Modern.Tests
                 Assert(closeEventOrder == 2, "An accepted close did not complete both close events in order.");
                 Assert(document.IsDisposed, "An accepted document close did not dispose the editor form.");
                 Assert(!tabs.TabPages.Contains(tab), "An accepted document close left an empty tab behind.");
+            }
+        }
+
+        private static void TestEmbeddedFormCloseRetry()
+        {
+            using (var tabs = new TabControl())
+            using (var document = new Form { Text = "Retryable POU", TopLevel = false })
+            {
+                var tab = new TabPage(document.Text);
+                var closingEvents = 0;
+                var closedEvents = 0;
+                tabs.TabPages.Add(tab);
+                tab.Controls.Add(document);
+                document.FormClosing += (_, e) =>
+                {
+                    closingEvents++;
+                    if (closingEvents == 1)
+                        e.Cancel = true;
+                };
+                document.FormClosed += (_, _) =>
+                {
+                    closedEvents++;
+                    tabs.TabPages.Remove(tab);
+                };
+                document.Show();
+
+                document.Close();
+                Assert(!document.IsDisposed && tabs.TabPages.Contains(tab),
+                    "The first, canceled close attempt did not retain the document tab.");
+
+                document.Close();
+                Assert(document.IsDisposed, "The second, accepted close attempt did not dispose the document.");
+                Assert(closingEvents == 2 && closedEvents == 1,
+                    "Retrying a canceled close produced an unexpected close-event count.");
+                Assert(!tabs.TabPages.Contains(tab), "The accepted retry left the document tab behind.");
             }
         }
 
