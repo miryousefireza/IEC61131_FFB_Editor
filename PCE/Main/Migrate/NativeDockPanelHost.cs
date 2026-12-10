@@ -161,7 +161,8 @@ namespace DXS.PCE.Main.Migrate
 
         private Pane GetSelectedPane()
         {
-            TabPage page = _sideTabs.SelectedTab ?? _bottomTabs.SelectedTab;
+            TabControl source = _paneMenu.SourceControl as TabControl;
+            TabPage page = source == null ? null : source.SelectedTab;
             if (page == null) return null;
             foreach (Pane pane in _panes)
                 if (pane.Page == page) return pane;
