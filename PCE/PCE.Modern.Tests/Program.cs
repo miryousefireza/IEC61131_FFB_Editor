@@ -38,6 +38,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Editor text coordinates round-trip CRLF and LF positions", TestEditorTextCoordinates, ref passed);
             Run("Legacy zero-based coordinates map to native editor offsets", TestLegacyCoordinateConversion, ref passed);
             Run("Debugger markers remap across CRLF, LF, and CR edits", TestDebugMarkerLineMapping, ref passed);
+            Run("Native editor remaps live breakpoints when source lines are inserted", TestNativeEditorBreakpointRemapping, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
@@ -79,8 +80,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/63");
-            return passed == 63 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/64");
+            return passed == 64 ? 0 : 1;
         }
 
 
@@ -1287,6 +1288,20 @@ namespace DXS.PCE.Modern.Tests
                 "An invalid zero-based line was accepted as a one-based marker.");
             Assert(DebugMarkerLineMapper.SplitLines("a\r\nb\nc\rd").SequenceEqual(new[] { "a", "b", "c", "d" }),
                 "Mixed line endings were not split into source lines correctly.");
+        }
+
+        private static void TestNativeEditorBreakpointRemapping()
+        {
+            using (var editor = new CodeEditorView())
+            {
+                editor.SourceText = "head\r\nbody\r\ntail";
+                editor.SetBreakpoints(new[] { 3 });
+
+                var replacements = editor.ReplaceAll("head", "new\r\nhead");
+                Assert(replacements == 1, "The native editor did not insert the new source line.");
+                Assert(editor.BreakpointLines.SequenceEqual(new[] { 4 }),
+                    "A live breakpoint did not move with its unchanged source line after insertion.");
+            }
         }
 
         private static void TestEditorDiagnosticContract()
