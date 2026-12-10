@@ -212,7 +212,14 @@ namespace DXS.PCE.Main.Docking
                 }
 
                 page.SetEditorToNull();
-                page.Dispose();
+                try
+                {
+                    page.Dispose();
+                }
+                catch (Exception e)
+                {
+                    MainManager.WriteError(e);
+                }
             }
             pages.Clear();
             undoStacksToPages.Clear();
