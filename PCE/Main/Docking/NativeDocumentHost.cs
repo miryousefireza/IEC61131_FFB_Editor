@@ -855,7 +855,7 @@ namespace DXS.PCE.Main.Docking
 
             var bounds = GetTabRect(e.Index);
             var selected = e.Index == SelectedIndex;
-            var background = selected ? SystemColors.Window : BackColor;
+            var background = selected ? ControlPaint.Light(BackColor) : BackColor;
             using (var brush = new SolidBrush(background))
                 e.Graphics.FillRectangle(brush, bounds);
 
@@ -869,7 +869,7 @@ namespace DXS.PCE.Main.Docking
                 ForeColor, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.Left);
 
             if (CloseButtonVisible)
-                DrawCloseGlyph(e.Graphics, GetCloseButtonBounds(e.Index));
+                DrawCloseGlyph(e.Graphics, GetCloseButtonBounds(e.Index), ForeColor);
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
@@ -901,10 +901,10 @@ namespace DXS.PCE.Main.Docking
             return -1;
         }
 
-        private static void DrawCloseGlyph(Graphics graphics, Rectangle bounds)
+        private static void DrawCloseGlyph(Graphics graphics, Rectangle bounds, Color color)
         {
             if (bounds.IsEmpty) return;
-            using (var pen = new Pen(SystemColors.ControlText, 1.4f))
+            using (var pen = new Pen(color, 1.4f))
             {
                 graphics.DrawLine(pen, bounds.Left + 3, bounds.Top + 3,
                     bounds.Right - 3, bounds.Bottom - 3);
