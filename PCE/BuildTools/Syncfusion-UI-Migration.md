@@ -970,3 +970,10 @@ The test is registered in the Windows Forms harness but has not been executed in
 - گارد منبع برای subscribe/unsubscribe و ترتیب پاک‌سازی به‌روزرسانی شد.
 
 **اعتبارسنجی:** بررسی منبع؛ اجرای PowerShell و تست WinForms هنوز تأیید نشده‌اند.
+
+
+## Increment 105 — هماهنگ‌سازی گاردهای مهاجرت با ویرایشگر بازنشسته
+
+- گارد مرز NativeDocumentHost اکنون setter کنترل‌شده‌ی `SetNativeDocumentHost` را مجاز می‌داند، اما ساخت میزبان یا انتساب مستقیم خارج از این seam را همچنان ممنوع می‌کند؛ بنابراین شرط عدم اتصال تولیدی حفظ شده است.
+- گارد میزبان بومی با تست جدید تم‌ها و شمار 87 تست هماهنگ شد.
+- `Test-LegacySyncfusionBoundary` دیگر `CodeEditor.cs` را مصرف‌کننده‌ی فعال نمی‌شمارد؛ آن فایل فقط به‌عنوان منبع تاریخیِ کامپایل‌نشده نگه داشته می‌شود.
