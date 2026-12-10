@@ -613,3 +613,16 @@ A focused audit compared the legacy Syncfusion-backed `CodeEditor` with the curr
 No production focus behavior was changed: the active textual-editor lifecycle and desired legacy semantics need a Windows focus/Undo regression test before adding handlers. Required test: focus the text surface, verify toolbar Undo/Redo acts on its Body's manager; move focus to the property grid and back; switch documents; close the active document; and ensure no disposed textual editor remains the global target.
 
 This increment is an audit finding, not a claim that the textual editor is necessarily active in every legacy configuration. `BodyST` contains commented construction of the old `CodeEditor`, while the native adapter is the concrete vendor-neutral implementation. GitHub connectivity was restored after Increment 56: Increment 56's three repository files were committed to `feacture/newGBT`; Windows CI is still queued and no build/runtime pass is claimed.
+
+
+## Increment 58 — Release editor-to-page links before bulk CloseAll cleanup
+
+A deeper audit of `DesktopManager.CloseAll()` and its project-close / Excel-import call sites found that it called `CleanUpEditor()` before clearing `BodyBase.Page`. The graphical editor's cleanup clears its own `Body` reference, so the caller could no longer reliably detach the model's back-reference to the disposed Page. The bulk path also relied only on the final Undo dictionary clear and did not explicitly detach per-editor change listeners or Page lifecycle handlers.
+
+- Changed `CloseAll()` to iterate a stable snapshot of `Pages`, avoiding collection-enumerator invalidation if cleanup changes the live registry in a future editor implementation.
+- Captured the editor and optional `IUndoable` before cleanup; when an UndoManager exists, detached the `UndoStackChangedEvent` listener and removed its map entry.
+- Detached `Page.Closing` / `Page.Closed` handlers and cleared `BodyBase.Page` only when it still referenced the Page being closed, before invoking `CleanUpEditor()`.
+- Preserved the bulk-close policy: no per-document save/discard prompts were introduced; editor cleanup, `SetEditorToNull()`, Page disposal, and final collection/dictionary clearing remain in the close-all path.
+- Extended the Windows source guard to check the snapshot, optional Undo cleanup, event detachment, Body back-reference ordering, cleanup, and disposal.
+
+The change is source-reviewed but not yet validated on Windows. The PowerShell guard, .NET Framework build, and project-close / Excel-import runtime flows must pass CI before treating the cleanup lifecycle as verified.
