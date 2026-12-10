@@ -192,3 +192,8 @@ A versioned XML store now writes the recursive split tree, split orientation/rat
 - The Legacy host loads the state from the existing dock-layout-loaded callback and starts delayed registration before editor Pages are opened.
 - DesktopManager persists model changes, but suppresses writes while delayed registration is incomplete. Shutdown first saves the pre-close snapshot and then suppresses teardown events so closing every Page does not overwrite the saved layout with an empty state.
 - **Still outstanding:** resolve saved keys against the project model and automatically open the corresponding Page instances; connect the group model to a native tab/split UI; validate full runtime behavior. Syncfusion remains the active document host.
+
+
+## Persistence round-trip test
+
+The Modern test harness now links the same Legacy `DocumentGroupLayoutStore` source and includes an executable round-trip test. It checks recursive split orientation/ratio, group identity/order, per-group document order, delayed Page registration in a different opening order, and saved active-document restoration. The harness expectation is now 52 tests; execution remains pending CI.
