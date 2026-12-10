@@ -542,3 +542,17 @@ Commitهای این بخش:
 **اعتبارسنجی:** اصلاح منبع و آزمون ثبت می‌شود؛ Build و اجرای تست باید از CI تأیید شود.
 
 **Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+
+### ایجاد مرز Page-to-UID در کد Legacy
+
+- متد DesktopManager.TryGetDocumentLayoutKey(Page, out key) اضافه شد. این متد فقط در صورت وجود Editor، BodyBase و Parent، کلید body-container: به‌همراه Parent.UId تولید می‌کند.
+- این کلید برای POU، SFC Action و Transition از شناسهٔ BodyContainer مالک استفاده می‌کند و به caption یا نام قابل تغییر وابسته نیست.
+- برای Page فاقد مالک، متد false برمی‌گرداند؛ هیچ fallback به Page.Text، BodyName یا شناسهٔ POU انجام نمی‌شود.
+- Guard چرخهٔ عمر MDI اکنون قرارداد این adapter را نیز بررسی می‌کند.
+
+**محدودیت:** این adapter هنوز از OpenEditor فراخوانی نمی‌شود و به فایل persistence یا مدل گروه‌ها متصل نشده است. چون getter مربوط به UId در نبود مقدار GUID می‌سازد، هماهنگی ذخیرهٔ پروژه با ذخیرهٔ layout پیش از اتکای crash-recovery الزامی است.
+
+**اعتبارسنجی:** source guard در CI اضافه شده است؛ هنوز اجرای موفق CI یا Build گزارش نشده است.
+
+**Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
