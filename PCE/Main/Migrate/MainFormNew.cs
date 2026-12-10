@@ -3,6 +3,8 @@ using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
 using System.IO;
+using System.Collections.Generic;
+using System.Reflection;
 using System.Windows.Forms;
 using DXS.PCE.DataTypes;
 using DXS.PCE.Main.Output;
@@ -20,6 +22,8 @@ namespace DXS.PCE.Main.Migrate
         private static MainFormNew mainPageInstance = null;
         private Cursor pastCursor;
         private NativeDockPanelHost nativeDockPanelHost;
+        private MenuStrip nativeMainMenuStrip;
+        private Dictionary<string, ToolStripMenuItem> nativeMainMenuItems;
         private bool closingDocumentsForMainWindowShutdown;
 
         bool IMdiWindowLayoutHost.IsClosingDocumentsForMainWindowShutdown
@@ -99,6 +103,20 @@ namespace DXS.PCE.Main.Migrate
                 ShowStepMessage("MainPage InitializeComponent Enter");
                 InitializeComponent();
 
+                nativeMainMenuStrip = NativeMainMenuBuilder.Build(
+                    ResolveNativeMenuHandler,
+                    out nativeMainMenuItems,
+                    imageListFile,
+                    imageListEdit,
+                    imageListBuild,
+                    imageListView,
+                    imageListViewToolbars,
+                    imageListHelp);
+                MainMenuStrip = nativeMainMenuStrip;
+                Controls.Add(nativeMainMenuStrip);
+                nativeMainMenuStrip.BringToFront();
+                bar1.BarStyle = bar1.BarStyle & ~Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.Visible;
+
                 // The designer still creates the legacy docking component for backward
                 // compatibility, but all nine tool panes are transferred to the native host.
 
@@ -119,6 +137,8 @@ namespace DXS.PCE.Main.Migrate
                 pcePropertyGrid1.PropertyValueChanged += MainManager.propertyGrid_PropertyValueChanged;
                 biExportToExcel.Enabled = MainManager.CurrentProject != null;
                 biImportFromExcel.Enabled = MainManager.CurrentProject != null;
+                SetNativeCommandEnabled("biExportToExcel", biExportToExcel.Enabled);
+                SetNativeCommandEnabled("biImportFromExcel", biImportFromExcel.Enabled);
                 
                 MainManager.ShowStepMessage("MainPage InitializeComponent Leave");
 
@@ -262,6 +282,13 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.SelectMdiChildMenuItem(string childText)
         {
+            foreach (ToolStripItem item in nativeMainMenuItems["pbiWindow"].DropDownItems)
+            {
+                var menuItem = item as ToolStripMenuItem;
+                if (menuItem != null)
+                    menuItem.Checked = menuItem.Text == childText;
+            }
+
             foreach (BarItem item in pbiWindow.Items)
                 item.Checked = item.Text == childText;
         }
@@ -282,29 +309,109 @@ namespace DXS.PCE.Main.Migrate
            
         }
 
+        private EventHandler ResolveNativeMenuHandler(string handlerName)
+        {
+            var method = GetType().GetMethod(handlerName, BindingFlags.Instance | BindingFlags.NonPublic);
+            if (method == null)
+                throw new InvalidOperationException("Native menu handler was not found: " + handlerName);
+
+            return (EventHandler)Delegate.CreateDelegate(typeof(EventHandler), this, method);
+        }
+
+        private void SetNativeCommandEnabled(string key, bool enabled)
+        {
+            ToolStripMenuItem item;
+            if (nativeMainMenuItems != null && nativeMainMenuItems.TryGetValue(key, out item))
+                item.Enabled = enabled;
+        }
+
+        private void SetNativeCommandVisible(string key, bool visible)
+        {
+            ToolStripMenuItem item;
+            if (nativeMainMenuItems != null && nativeMainMenuItems.TryGetValue(key, out item))
+                item.Visible = visible;
+        }
+
         private void SetMainManagerControls()
         {
-            MainManager.SetExportToExcelEnabled = enabled => biExportToExcel.Enabled = enabled;
-            MainManager.SetImportFromExcelEnabled = enabled => biImportFromExcel.Enabled = enabled;
+            MainManager.SetExportToExcelEnabled = enabled =>
+            {
+                biExportToExcel.Enabled = enabled;
+                SetNativeCommandEnabled("biExportToExcel", enabled);
+            };
+            MainManager.SetImportFromExcelEnabled = enabled =>
+            {
+                biImportFromExcel.Enabled = enabled;
+                SetNativeCommandEnabled("biImportFromExcel", enabled);
+            };
             MainManager.SetIOPinsViewVisible = visible => pbiIOPinsView.Visible = visible;
             MainManager.OpenFileDialog = openFileDialog;
             MainManager.SaveFileDialog = saveFileDialog;
-            MainManager.Instance.SetSaveEnabled = enabled => biSaveProject.Enabled = enabled;
-            MainManager.Instance.SetSaveAsEnabled = enabled => biSaveAs.Enabled = enabled;
-            MainManager.Instance.SetPrintEnabled = enabled => biPrint.Enabled = enabled;
-            MainManager.SetBuildProjectEnabled = enabled => biBuildProject.Enabled = enabled;
-
-           
-
-            MainManager.Instance.SetRebuildProjectEnabled = enabled => biRebuildProject.Enabled = enabled;
-            MainManager.Instance.SetCheckPageEnabled = enabled => biCheckPage.Enabled = enabled;
-            MainManager.Instance.SetCopyEnabled = enabled => biCopy.Enabled = enabled;
-            MainManager.Instance.SetPasteEnabled = enabled => biPaste.Enabled = enabled;
-            MainManager.Instance.SetCloseProjectEnabled = enabled => biCloseProject.Enabled = enabled;
-            MainManager.Instance.SetCancelLoadProjectVisible = visible => biCancelLoadProject.Visible = visible;
-            MainManager.Instance.SetCloseCurrentPageEnabled = enabled => biCloseCurrentPage.Enabled = enabled;
-            MainManager.Instance.SetOpenLocalProjectEnabled = enabled => biOpenLocalProject.Enabled = enabled;
-            MainManager.Instance.SetNewProjectEnabled = enabled => biNewProject.Enabled = enabled;
+            MainManager.Instance.SetSaveEnabled = enabled =>
+            {
+                biSaveProject.Enabled = enabled;
+                SetNativeCommandEnabled("biSaveProject", enabled);
+            };
+            MainManager.Instance.SetSaveAsEnabled = enabled =>
+            {
+                biSaveAs.Enabled = enabled;
+                SetNativeCommandEnabled("biSaveAs", enabled);
+            };
+            MainManager.Instance.SetPrintEnabled = enabled =>
+            {
+                biPrint.Enabled = enabled;
+                SetNativeCommandEnabled("biPrint", enabled);
+            };
+            MainManager.SetBuildProjectEnabled = enabled =>
+            {
+                biBuildProject.Enabled = enabled;
+                SetNativeCommandEnabled("biBuildProject", enabled);
+            };
+            MainManager.Instance.SetRebuildProjectEnabled = enabled =>
+            {
+                biRebuildProject.Enabled = enabled;
+                SetNativeCommandEnabled("biRebuildProject", enabled);
+            };
+            MainManager.Instance.SetCheckPageEnabled = enabled =>
+            {
+                biCheckPage.Enabled = enabled;
+                SetNativeCommandEnabled("biCheckPage", enabled);
+            };
+            MainManager.Instance.SetCopyEnabled = enabled =>
+            {
+                biCopy.Enabled = enabled;
+                SetNativeCommandEnabled("biCopy", enabled);
+            };
+            MainManager.Instance.SetPasteEnabled = enabled =>
+            {
+                biPaste.Enabled = enabled;
+                SetNativeCommandEnabled("biPaste", enabled);
+            };
+            MainManager.Instance.SetCloseProjectEnabled = enabled =>
+            {
+                biCloseProject.Enabled = enabled;
+                SetNativeCommandEnabled("biCloseProject", enabled);
+            };
+            MainManager.Instance.SetCancelLoadProjectVisible = visible =>
+            {
+                biCancelLoadProject.Visible = visible;
+                SetNativeCommandVisible("biCancelLoadProject", visible);
+            };
+            MainManager.Instance.SetCloseCurrentPageEnabled = enabled =>
+            {
+                biCloseCurrentPage.Enabled = enabled;
+                SetNativeCommandEnabled("biCloseCurrentPage", enabled);
+            };
+            MainManager.Instance.SetOpenLocalProjectEnabled = enabled =>
+            {
+                biOpenLocalProject.Enabled = enabled;
+                SetNativeCommandEnabled("biOpenLocalProject", enabled);
+            };
+            MainManager.Instance.SetNewProjectEnabled = enabled =>
+            {
+                biNewProject.Enabled = enabled;
+                SetNativeCommandEnabled("biNewProject", enabled);
+            };
             MainManager.WindowLayoutHost = this;
             MainManager.DockPanelHost = this;
             MainManager.variableBrowser1 = variableBrowser1;
