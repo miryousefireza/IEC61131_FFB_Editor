@@ -287,8 +287,11 @@ foreach ($pattern in $requiredWindowHandlerRoutes) {
         throw "MainFormNew is missing a stable Window command route: $pattern"
     }
 }
-if ($code -notmatch '(?s)void\s+IMdiWindowLayoutHost\.SelectMdiChildMenuItem\(string\s+childText\).*?foreach\s*\(BarItem\s+item\s+in\s+pbiWindow\.Items\).*?item\.Checked\s*=\s*item\.Text\s*==\s*childText') {
-    throw "The active MDI child must remain synchronized with the Window menu check state."
+if ($code -notmatch '(?s)void\s+IMdiWindowLayoutHost\.SelectMdiChildMenuItem\(string\s+childText\).*?foreach\s*\(Form\s+mdiChild\s+in\s+tabbedMDIManager\.MdiChildren\).*?nativeWindowMenu\.DropDownItems\.Add\(documentItem\)') {
+    throw "The active MDI child must remain synchronized with the native Window menu."
+}
+if ($code -match 'foreach\s*\(BarItem\s+item\s+in\s+pbiWindow\.Items\)') {
+    throw "The native Window menu must not mirror checked state into hidden Syncfusion BarItems."
 }
 
 # Command availability is driven by MainManager callbacks. Preserve every existing
