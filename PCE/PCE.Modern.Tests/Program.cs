@@ -53,8 +53,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout uses reference identity for documents", TestDocumentLayoutReferenceIdentity, ref passed);
             Run("Document layout moves and activates documents", TestDocumentLayoutMoveAndActivate, ref passed);
             Run("Document layout removes empty groups and retains a root", TestDocumentLayoutRemoveEmptyGroups, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/37");
-            return passed == 37 ? 0 : 1;
+            Run("Document layout raises active document changes", TestDocumentLayoutActiveDocumentEvents, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/38");
+            return passed == 38 ? 0 : 1;
         }
 
 
@@ -108,6 +109,27 @@ namespace DXS.PCE.Modern.Tests
             Assert(ReferenceEquals(model.ActiveDocument, first), "The moved document did not become active.");
             Assert(model.ActivateDocument(second) && ReferenceEquals(model.ActiveDocument, second),
                 "Activating a document did not update the active document.");
+        }
+
+
+        private static void TestDocumentLayoutActiveDocumentEvents()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var activeChanges = 0;
+            model.ActiveDocumentChanged += (_, _) => activeChanges++;
+            var firstGroup = model.ActiveGroupId;
+            var first = new object();
+            model.AddDocument(first, firstGroup);
+            Assert(activeChanges == 1, "Adding the first active document did not raise ActiveDocumentChanged.");
+            var secondGroup = model.CreateSplitGroup(firstGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true);
+            var second = new object();
+            model.AddDocument(second, secondGroup);
+            Assert(activeChanges == 2, "Switching to another group's document did not raise ActiveDocumentChanged.");
+            Assert(model.ActivateDocument(first) && activeChanges == 3,
+                "Selecting a document in the same group did not raise ActiveDocumentChanged.");
+            Assert(model.RemoveDocument(first) && activeChanges == 4,
+                "Removing the active document did not raise ActiveDocumentChanged.");
         }
 
         private static void TestDocumentLayoutRemoveEmptyGroups()
