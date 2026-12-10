@@ -87,7 +87,8 @@ foreach ($testName in @(
     'TestNativeDocumentHostContextMenuAndGroupOperations',
     'TestNativeDocumentHostCloseMaintainsActiveDocument',
     'TestNativeDocumentHostShutdownSnapshot',
-    'TestNativeDocumentHostRestoresMdiParent'
+    'TestNativeDocumentHostRestoresMdiParent',
+    'TestNativeDocumentHostRestoresOriginalParent'
 )) {
     Assert-Pattern $tests ([regex]::Escape($testName)) "The regression harness is missing $testName."
 }
