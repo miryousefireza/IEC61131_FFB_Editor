@@ -87,7 +87,7 @@ public delegate void ShowControlDelegateShowControlNoInvoke(Control control,bool
 
 namespace DXS.PCE.Main.Migrate
 {
-    // Shell-neutral visual options. Syncfusion types stay inside the legacy shell adapter.
+    // Shell-neutral visual options keep vendor-specific types out of the manager.
     internal enum DockingHostVisualStyle
     {
         Vs2005,
@@ -208,7 +208,7 @@ namespace DXS.PCE.Main.Migrate
 
         private static string theme = "Default";
 
-        // Expose the selected theme without leaking Syncfusion event types to the manager.
+        // Expose the selected theme without leaking UI event types to the manager.
         internal static string CurrentTheme { get { return theme; } }
         private static Project.Project currentProject;
         private static readonly ToolStripMenuItem simulationStartMenu = new ToolStripMenuItem("Start Simulation");
@@ -4454,7 +4454,7 @@ namespace DXS.PCE.Main.Migrate
             }
 
             // The last document has closed. Keep this document-lifecycle cleanup
-            // independent of Syncfusion's TabControlRemoved notification.
+            // independent of vendor-specific tab-control removal notifications.
             Form[] mdiChildren = WindowLayoutHost?.GetMdiChildren();
             if (mdiChildren != null && mdiChildren.Length == 0)
                 variableBrowser1.Clear();
