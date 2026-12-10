@@ -165,12 +165,34 @@ namespace DXS.PCE.Main.Docking
                 MainManager.WriteInfo("DesktopManager.CloseAll=>Pages count before:" + pages.Count);
                 MainManager.WriteInfo("DesktopManager.CloseAll=>undoStacksToPages count before:" + undoStacksToPages.Count);
             }
-            foreach (Page page in pages)
+            // Cleanup can release editor-owned model state. Work from a stable snapshot
+            // and detach optional Undo/page links before the editor cleanup clears them.
+            var pagesToClose = new List<Page>(pages);
+            foreach (Page page in pagesToClose)
             {
+                if (page == null)
+                    continue;
+
                 if (MainManager.LogOnClose)
-                    MainManager.WriteInfo("\tclosing page: " + page.Name);
-                if (page.Editor != null)
-                    page.Editor.CleanUpEditor();
+                    MainManager.WriteInfo("\\tclosing page: " + page.Name);
+
+                IEditor editor = page.Editor;
+                IUndoable undoable = editor;
+                if (undoable != null && undoable.UndoManager != null)
+                {
+                    RemoveEditorChangedListener(editor);
+                    undoStacksToPages.Remove(undoable.UndoManager);
+                }
+
+                page.Closing -= PageClosing;
+                page.Closed -= PageClosed;
+
+                if (editor != null && editor.BodyBase != null && editor.BodyBase.Page == page)
+                    editor.BodyBase.Page = null;
+
+                if (editor != null)
+                    editor.CleanUpEditor();
+
                 page.SetEditorToNull();
                 page.Dispose();
             }
