@@ -62,8 +62,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout state round-trips groups, documents, and active selection", TestDocumentLayoutStateRoundTrip, ref passed);
             Run("Invalid document layout restore leaves the existing model untouched", TestDocumentLayoutRestoreIsAtomic, ref passed);
             Run("Document layout capture rejects missing and duplicate persistence keys", TestDocumentLayoutCaptureValidatesKeys, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/46");
-            return passed == 46 ? 0 : 1;
+            Run("Document layout restore publishes group, document, and membership events", TestDocumentLayoutRestoreEvents, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/47");
+            return passed == 47 ? 0 : 1;
         }
 
 
@@ -184,6 +185,31 @@ namespace DXS.PCE.Modern.Tests
                 "Restoring the saved state did not preserve the active group and document.");
             Assert(ReferenceEquals(groups[0].ActiveDocument, third),
                 "Restoring the saved state did not preserve the active document of an inactive group.");
+        }
+
+        private static void TestDocumentLayoutRestoreEvents()
+        {
+            var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var sourceDocument = new object();
+            source.AddDocument(sourceDocument, source.ActiveGroupId);
+            var state = source.CaptureState(_ => "source-document");
+
+            var target = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var targetDocument = new object();
+            target.AddDocument(targetDocument, target.ActiveGroupId);
+            var groupChanges = 0;
+            var documentChanges = 0;
+            var membershipChanges = 0;
+            target.ActiveGroupChanged += (_, _) => groupChanges++;
+            target.ActiveDocumentChanged += (_, _) => documentChanges++;
+            target.DocumentMembershipChanged += (_, _) => membershipChanges++;
+
+            target.RestoreState(state, _ => sourceDocument);
+
+            Assert(groupChanges == 1 && documentChanges == 1 && membershipChanges == 1,
+                "Restoring a different layout did not publish each expected change event exactly once.");
+            Assert(ReferenceEquals(target.ActiveDocument, sourceDocument),
+                "The restore events were raised without applying the restored active document.");
         }
 
         private static void TestDocumentLayoutCaptureValidatesKeys()
