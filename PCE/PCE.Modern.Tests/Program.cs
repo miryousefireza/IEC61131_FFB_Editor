@@ -46,8 +46,9 @@ namespace DXS.PCE.Modern.Tests
             Run("A canceled embedded close can be retried and accepted", TestEmbeddedFormCloseRetry, ref passed);
             Run("Native tab selection does not update the MDI active-child property", TestNativeTabSelectionDoesNotUpdateMdiActiveChild, ref passed);
             Run("A native tab strip can activate MDI documents without detaching them", TestNativeTabStripActivatesMdiDocuments, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/30");
-            return passed == 30 ? 0 : 1;
+            Run("Native MDI tab close preserves cancellation and accepted-close cleanup", TestNativeMdiTabCloseLifecycle, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/31");
+            return passed == 31 ? 0 : 1;
         }
 
 
@@ -82,6 +83,47 @@ namespace DXS.PCE.Modern.Tests
                 Assert(ReferenceEquals(document.Controls[0], editorControl), "Detaching the MDI form replaced its editor control.");
                 Assert(ReferenceEquals(editorControl.Parent, document) && editorControl.Text == "legacy editor state",
                     "Detaching the MDI form did not preserve the editor control hierarchy and state.");
+            }
+        }
+
+        private static void TestNativeMdiTabCloseLifecycle()
+        {
+            using (var mdiParent = new Form { IsMdiContainer = true })
+            using (var tabs = new TabControl { Dock = DockStyle.Top, Height = 28 })
+            using (var document = new Form { Text = "Cancelable MDI POU" })
+            {
+                mdiParent.Controls.Add(tabs);
+                tabs.BringToFront();
+                var tab = new TabPage(document.Text);
+                tabs.TabPages.Add(tab);
+                mdiParent.Show();
+                document.MdiParent = mdiParent;
+                document.Show();
+
+                var closingEvents = 0;
+                var closedEvents = 0;
+                document.FormClosing += (_, e) =>
+                {
+                    closingEvents++;
+                    if (closingEvents == 1)
+                        e.Cancel = true;
+                };
+                document.FormClosed += (_, _) =>
+                {
+                    closedEvents++;
+                    tabs.TabPages.Remove(tab);
+                };
+
+                document.Close();
+                Assert(!document.IsDisposed && ReferenceEquals(document.MdiParent, mdiParent),
+                    "A canceled MDI close detached or disposed the document.");
+                Assert(tabs.TabPages.Contains(tab), "A canceled MDI close removed its native tab.");
+
+                document.Close();
+                Assert(document.IsDisposed, "An accepted MDI close did not dispose the document.");
+                Assert(closingEvents == 2 && closedEvents == 1,
+                    "The MDI close retry produced unexpected FormClosing/FormClosed counts.");
+                Assert(!tabs.TabPages.Contains(tab), "An accepted MDI close did not remove its native tab.");
             }
         }
 
