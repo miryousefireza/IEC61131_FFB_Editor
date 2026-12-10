@@ -983,3 +983,9 @@ The test is registered in the Windows Forms harness but has not been executed in
 
 - گارد چرخه‌ی عمر MDI با نگاشت `DockingHostVisualStyle` به `NativeDocumentVisualStyle` و نگاشت تم Office 2007 به enum مستقل میزبان هماهنگ شد.
 - این اصلاح صرفاً قرارداد بررسی منبع را با کد واقعی هم‌راستا می‌کند؛ رفتار زمان اجرا تغییر نکرد.
+
+
+## Increment 107 — اصلاح گاردهای قدیمی CodeEditor
+
+- گارد رویدادهای Designer دیگر ادعا نمی‌کند `CodeEditor.cs` در پروژه کامپایل می‌شود؛ اکنون عدم ثبت آن و باقی‌ماندن `NativeTextualEditorAdapter.cs` را الزام می‌کند.
+- پیام‌های گارد مرز CodeEditor با وضعیت فعلی هماهنگ شدند: فقط فایل سورس قدیمی به‌عنوان مرجع تاریخی باقی است؛ resource و ثبت کامپایل حذف شده‌اند.
