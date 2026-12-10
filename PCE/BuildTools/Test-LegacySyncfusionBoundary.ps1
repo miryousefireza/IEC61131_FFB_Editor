@@ -14,9 +14,6 @@ $knownConsumers = @(
     'PCE\PkgsDef.xml',
 )
 $extensions = @('.cs', '.csproj', '.config', '.licx', '.xml')
-$retiredUncompiledSources = @(
-    'PCE\FFB\ST_IL\Editor\CodeEditor.cs'
-)
 $pattern = '(?i)\bSyncfusion(?:\.[A-Za-z_][A-Za-z0-9_]*)*\b'
 $violations = New-Object System.Collections.Generic.List[object]
 $counts = @{}
@@ -40,10 +37,6 @@ foreach ($file in $files) {
     $matches = [regex]::Matches($source, $pattern)
     if ($matches.Count -eq 0) { continue }
 
-    if ($retiredUncompiledSources -contains $relative) {
-        # Kept as historical source only; it is not registered in PCE_1.csproj.
-        continue
-    }
     if ($knownConsumers -notcontains $relative) {
         $violations.Add([pscustomobject]@{ File = $relative; References = $matches.Count })
     }
