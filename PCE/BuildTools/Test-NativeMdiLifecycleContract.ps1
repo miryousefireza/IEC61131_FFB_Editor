@@ -1,12 +1,13 @@
 [CmdletBinding()]
 param(
     [string]$DesktopManagerPath = (Join-Path $PSScriptRoot "..\Main\Docking\DesktopManager.cs"),
-    [string]$MainFormPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs")
+    [string]$MainFormPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs"),
+    [string]$MainManagerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs")
 )
 
 $ErrorActionPreference = "Stop"
 
-foreach ($path in @($DesktopManagerPath, $MainFormPath)) {
+foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required source file was not found: $path"
     }
@@ -81,5 +82,31 @@ if ($snapshotIndex -lt 0 -or $detachIndex -le $snapshotIndex -or $loopIndex -le 
     throw "Shutdown must snapshot MDI children before detach and close the stable snapshot afterward."
 }
 
+
+# Internal cleanup is a separate, intentional path: ClosePage is used for
+# temporary compatibility-save pages and saved-page eviction. It must not
+# be converted into a user Form.Close request with PageClosing prompts.
+$closePage = Get-SourceSection -Source $desktop -StartMarker "public void ClosePage(Page page)" -EndMarker "private delegate void DoSetMdiPageDelegate" -SectionName "DesktopManager.ClosePage"
+Assert-Pattern $closePage 'page\.Closing\s*-=\s*PageClosing' "ClosePage must detach the user-close callback for internal teardown."
+Assert-Pattern $closePage 'page\.Closed\s*-=\s*PageClosed' "ClosePage must detach the post-user-close callback for internal teardown."
+Assert-Pattern $closePage 'pages\.Remove\(page\)' "ClosePage must remove the internal page from the application registry."
+Assert-Pattern $closePage 'page\.Dispose\(\)' "ClosePage must retain direct disposal for internal teardown."
+if ($closePage -match 'WindowLayoutHost\?*\.CloseMdiChild|\.Close\(\)') {
+    throw "ClosePage is an internal teardown path and must not be changed into a cancellable user close."
+}
+
+# The editor-count limit evicts only saved pages through the internal path.
+$openEditor = Get-SourceSection -Source $desktop -StartMarker "public void OpenEditor(Page page, string newClickedPath, FBInstance parentFB)" -EndMarker "public void PageClosing(object sender, CancelEventArgs e)" -SectionName "DesktopManager.OpenEditor"
+Assert-Pattern $openEditor 'Pages\.Count\s*>\s*MaxEditorCounts' "OpenEditor must retain its editor-count limit."
+Assert-Pattern $openEditor 'UndoManager\.IsSaved\(\)' "Editor-count eviction must only select saved pages."
+Assert-Pattern $openEditor 'ClosePage\(savePage\)' "Editor-count eviction must use the internal ClosePage path."
+
+# Compatibility-save iteration also opens, saves, and internally closes pages.
+$compatibilitySave = Get-SourceSection -Source $manager -StartMarker "private static void LoadPouUsingThread()" -EndMarker "public static void DoCancelLoad()" -SectionName "MainManager.LoadPouUsingThread compatibility save"
+Assert-Pattern $compatibilitySave 'DesktopManager\.Instance\.OpenEditor\(page,\s*""\s*,\s*null\)' "Compatibility save must open the temporary editor page."
+Assert-Pattern $compatibilitySave 'page\.Editor\.SaveEditorData\(\)' "Compatibility save must save the temporary editor data."
+Assert-Pattern $compatibilitySave 'DesktopManager\.Instance\.ClosePage\(mustBeClosePage\)' "Compatibility save must internally close the previous temporary page."
+Assert-Pattern $compatibilitySave 'if\s*\(mustBeClosePage\s*!=\s*null\)' "Compatibility save must close the final temporary page after iteration."
+
 Write-Host "Native MDI lifecycle source contract checks passed."
-Write-Host "Validated: Page hosting, cancellable close, post-close cleanup, exact-child activation, and snapshot-based shutdown."
+Write-Host "Validated: Page hosting, cancellable user close, internal disposal/eviction, compatibility-save cleanup, post-close cleanup, exact-child activation, and snapshot-based shutdown."
