@@ -645,3 +645,17 @@ This protects the collection registry from a failed editor cleanup but does not 
 - Tightened the Modern source guard added in Increment 59: it now requires `CleanUpEditor()` and `Dispose()` to be in separate `try/catch` blocks and requires each exception to be reported through `MainManager.WriteError`.
 - This prevents the source guard from passing merely because cleanup/disposal calls exist while their failure handling has been removed or reordered.
 - No production code changed. PowerShell execution and Windows CI remain pending.
+
+
+## Increment 61 — Make normal document removal tolerate optional editor state
+
+A fresh source read of the current branch showed that `DesktopManager.RemovePage` still dereferenced `(page.Editor).UndoManager` and `page.Editor.BodyBase` unconditionally, despite the direct-close and bulk-close paths already supporting optional editor/Undo state.
+
+- Added a null-Page guard and captured the editor, `IUndoable`, and optional UndoManager once before teardown.
+- Kept the existing save/discard decision, but only queries saved state when an UndoManager exists.
+- Detaches Page lifecycle handlers and removes the Undo mapping/listener only when the captured UndoManager exists.
+- Clears `BodyBase.Page` only when it still points to this Page.
+- Preserved collection removal, MDI-host close, and Page disposal ordering.
+- Extended the Windows source guard to check the optional-state and back-reference cleanup path.
+
+This is a source-reviewed lifecycle correction. PowerShell guard execution, .NET Framework CI, and Windows close/cancel runtime tests are still required; no build or runtime pass is claimed.
