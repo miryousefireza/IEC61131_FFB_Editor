@@ -1206,3 +1206,17 @@ Commitهای این بخش:
 - **تأییدنشده:** Build Legacy/Modern و تست runtime ویندوزی هنوز انجام نشده‌اند.
 
 **Gate:** این اصلاح صرفاً Guard را با پل غیرفعال هم‌راستا می‌کند؛ NativeDocumentHost همچنان instantiate/connected نشده و TabbedMDIManager و وابستگی‌های Syncfusion باقی‌اند.
+
+
+## ثبت خروجی Increment 90 — ممیزی مرز مصرف‌کننده‌های Syncfusion
+
+- خروجی Increment 90 از Library با شاخه Git تطبیق داده شد. گزارش ممیزی و بخش مربوط به آن در \`PCE/BuildTools/Syncfusion-UI-Migration.md\` به شاخه افزوده شد.
+- دو مصرف‌کنندهٔ مستقل و فعال باقی‌اند: \`MainFormNew\` با \`TabbedMDIManager\`/XPMenus و \`CodeEditor\` با Syncfusion \`EditControl\`.
+- شش Reference مستقیم، چهار Binding Redirect، ورودی License و metadata نصب همچنان باقی‌اند؛ حذف آن‌ها تا جایگزینی و آزمون مصرف‌کننده‌ها ممنوع است.
+- کارهای جاافتادهٔ Increment 88/89 نیز بازیابی شدند: مدل snapshot بدون تغییر معنا برای XML زبان/کلیدها، ارجاع پروژه، fixtureهای آزمون و regressionهای مربوط اضافه شدند.
+- در مدل بازیابی‌شده، تعریف تکراری \`LoadBindingList\` حذف شد؛ نسخهٔ دارای تعریف تکراری برای کامپایل مناسب نبود.
+- شمارندهٔ Runner پس از بازیابی چهار regression از ۸۲ به ۸۶ به‌روزرسانی شد.
+- **تأییدشده در سطح Git:** فایل مدل، دو فایل پروژه، Runner، گزارش Increment 90 و مستند مهاجرت ثبت شدند.
+- **تأییدنشده:** Build .NET Framework 4.8، اجرای ۸۶ تست، Guardهای PowerShell و تست Runtime ویندوزی در این محیط اجرا نشده‌اند.
+
+**Gate:** مرحلهٔ ۱ همچنان باز است. \`NativeDocumentHost\` به مسیر تولید وصل نشده و هیچ Reference، DLL، License یا Binding Redirect مربوط به Syncfusion حذف نشده است.
