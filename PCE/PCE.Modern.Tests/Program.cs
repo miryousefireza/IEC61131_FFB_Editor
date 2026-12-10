@@ -45,8 +45,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Embedded document child controls survive tab hosting and switching", TestEmbeddedFormChildControlsAndTabSwitching, ref passed);
             Run("A canceled embedded close can be retried and accepted", TestEmbeddedFormCloseRetry, ref passed);
             Run("Native tab selection does not update the MDI active-child property", TestNativeTabSelectionDoesNotUpdateMdiActiveChild, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/29");
-            return passed == 29 ? 0 : 1;
+            Run("A native tab strip can activate MDI documents without detaching them", TestNativeTabStripActivatesMdiDocuments, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/30");
+            return passed == 30 ? 0 : 1;
         }
 
 
@@ -81,6 +82,49 @@ namespace DXS.PCE.Modern.Tests
                 Assert(ReferenceEquals(document.Controls[0], editorControl), "Detaching the MDI form replaced its editor control.");
                 Assert(ReferenceEquals(editorControl.Parent, document) && editorControl.Text == "legacy editor state",
                     "Detaching the MDI form did not preserve the editor control hierarchy and state.");
+            }
+        }
+
+        private static void TestNativeTabStripActivatesMdiDocuments()
+        {
+            using (var mdiParent = new Form { IsMdiContainer = true })
+            using (var tabs = new TabControl { Dock = DockStyle.Top, Height = 28 })
+            using (var firstDocument = new Form { Text = "First MDI POU" })
+            using (var secondDocument = new Form { Text = "Second MDI POU" })
+            {
+                mdiParent.Controls.Add(tabs);
+                tabs.BringToFront();
+                var firstTab = new TabPage(firstDocument.Text);
+                var secondTab = new TabPage(secondDocument.Text);
+                tabs.TabPages.Add(firstTab);
+                tabs.TabPages.Add(secondTab);
+
+                mdiParent.Show();
+                firstDocument.MdiParent = mdiParent;
+                secondDocument.MdiParent = mdiParent;
+                firstDocument.Show();
+                secondDocument.Show();
+
+                tabs.SelectedIndexChanged += (_, _) =>
+                {
+                    if (tabs.SelectedTab == firstTab && !firstDocument.IsDisposed)
+                        firstDocument.Activate();
+                    else if (tabs.SelectedTab == secondTab && !secondDocument.IsDisposed)
+                        secondDocument.Activate();
+                };
+                var activationEvents = 0;
+                mdiParent.MdiChildActivate += (_, _) => activationEvents++;
+
+                tabs.SelectedTab = firstTab;
+                Assert(ReferenceEquals(mdiParent.ActiveMdiChild, firstDocument),
+                    "Selecting the first native tab did not activate its MDI document.");
+                tabs.SelectedTab = secondTab;
+                Assert(ReferenceEquals(mdiParent.ActiveMdiChild, secondDocument),
+                    "Selecting the second native tab did not activate its MDI document.");
+                Assert(firstDocument.MdiParent == mdiParent && secondDocument.MdiParent == mdiParent,
+                    "Native tab selection detached one or more MDI documents.");
+                Assert(!firstDocument.IsDisposed && !secondDocument.IsDisposed && activationEvents > 0,
+                    "Native tab selection did not preserve the MDI document lifecycle.");
             }
         }
 
