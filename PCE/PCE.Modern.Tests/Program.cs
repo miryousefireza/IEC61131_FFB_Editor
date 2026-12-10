@@ -58,8 +58,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Removing the active empty group raises active document change", TestDocumentLayoutRemoveActiveGroupEvents, ref passed);
             Run("Document layout retains split ratios for nested groups", TestDocumentLayoutSplitRatios, ref passed);
             Run("Document layout rejects invalid split ratios", TestDocumentLayoutRejectsInvalidRatios, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/42");
-            return passed == 42 ? 0 : 1;
+            Run("Document layout exposes its complete nested split tree", TestDocumentLayoutTreeSnapshot, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/43");
+            return passed == 43 ? 0 : 1;
         }
 
 
@@ -143,6 +144,26 @@ namespace DXS.PCE.Modern.Tests
                 "Selecting a document in the same group did not raise ActiveDocumentChanged.");
             Assert(model.RemoveDocument(first) && activeChanges == 4,
                 "Removing the active document did not raise ActiveDocumentChanged.");
+        }
+
+        private static void TestDocumentLayoutTreeSnapshot()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var rootGroup = model.ActiveGroupId;
+            var rightGroup = model.CreateSplitGroup(rootGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, 0.65);
+            var upperGroup = model.CreateSplitGroup(rootGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, false, 0.30);
+
+            var tree = model.GetLayoutTree();
+            Assert(!tree.IsGroup && tree.Orientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal &&
+                tree.Ratio == 0.65, "The root split orientation or ratio was not preserved.");
+            Assert(tree.First != null && tree.First.Orientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical &&
+                tree.First.Ratio == 0.30, "The nested split orientation or ratio was not preserved.");
+            Assert(tree.First.First != null && tree.First.First.IsGroup && tree.First.First.GroupId == upperGroup &&
+                tree.First.Second != null && tree.First.Second.IsGroup && tree.First.Second.GroupId == rootGroup &&
+                tree.Second != null && tree.Second.IsGroup && tree.Second.GroupId == rightGroup,
+                "The recursive layout snapshot did not preserve the exact split tree topology.");
         }
 
         private static void TestDocumentLayoutSplitRatios()
