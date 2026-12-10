@@ -54,6 +54,11 @@ Native equivalents are required for:
 - Workspace reset now deletes the native layout file as well as the legacy binary layout file.
 - The Syncfusion docking manager is still constructed by the designer, but its docking is disabled for these nine panes after initialization. This is a transitional step; the designer component, resources, package references, MDI manager, menus, and theme code still depend on Syncfusion.
 
+### Native host lifecycle and floating-pane follow-up
+- The main form now disposes the native host after it has actually closed and clears the static host references, avoiding a stale host pointing at a disposed form.
+- Floating panes now expose the same context menu as docked panes, so a floating window can be re-docked without requiring the user to close it.
+- Build verification remains pending; these changes have only been checked against the repository source and project inclusion.
+
 ### Known first-pass limitations
 - The native host uses fixed right/bottom tab groups; arbitrary drag-and-drop docking, auto-hide strips, and tab tear-off are not implemented yet.
 - Existing Syncfusion binary layouts are not imported into the native XML format. When no native XML file exists, the host uses the documented default pane visibility and grouping.
