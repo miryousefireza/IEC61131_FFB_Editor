@@ -815,3 +815,21 @@ Commitهای این بخش:
 **اعتبارسنجی:** اصلاح منبع در شاخه ثبت و دوباره خوانده شد. Build محلی کاربر باید با Rebuild مجدد تأیید شود. نتیجهٔ GitHub Actions برای این Commit هنوز باید بررسی شود؛ تا آن زمان Build و اجرای ۷۱ تست تأییدشده محسوب نمی‌شوند.
 
 **Gate:** این اصلاح مرحلهٔ ۱ است و هیچ DLL، Package، Redirect، License یا وابستگی Syncfusion حذف نشده است. مرحلهٔ ۱ باز می‌ماند.
+
+
+## ثبت مرحلهٔ ۱ — کاتالوگ و Builder مستقل برای هفت نوار ابزار
+
+**تاریخ ثبت:** 2026-12-10
+**Commit:** در انتظار ثبت Git
+
+- ممیزی مجدد Designer تأیید کرد هفت نوار ابزار Syncfusion وجود دارد: Zoom، File، Build، Edit، ViewToolBox، Help و Select؛ ترتیب و شناسهٔ آیتم‌ها از MainFormNew.Designer.cs استخراج شد.
+- کاتالوگ مستقل NativeToolbarCommandCatalog با ترتیب دقیق آیتم‌های هر هفت نوار اضافه شد.
+- NativeToolbarBuilder برای ساخت ToolStrip و ToolStripButtonهای استاندارد WinForms اضافه شد. فرمان Open به شکل ToolStripDropDownButton و زیرگزینهٔ Local Project با handler اصلی حفظ می‌شود.
+- نگاشت آیکون‌ها از ImageListهای فعلی فرم و شناسه‌های واقعی Designer انجام شده است؛ دکمه‌ها image-only هستند و متن قدیمی در tooltip حفظ می‌شود.
+- handlerهای فرمان از NativeMainMenuCommandCatalog و resolver فرم دریافت می‌شوند؛ هیچ منطق فرمانی کپی یا بازنویسی نشده است.
+- دو آزمون به harness افزوده شد: تطبیق دقیق هفت نوار و ترتیب آیتم‌ها، و ساخت ToolStripها/زیرمنوی Open و بررسی route شدن clickها به handlerهای اصلی. شمار آزمون‌های ثبت‌شده از ۷۱ به ۷۳ افزایش یافت.
+- Guard منبعی جدید به هر دو Workflow اضافه شد تا ترتیب آیتم‌های Designer، کاتالوگ، Builder، project includes و وجود آزمون‌ها کنترل شود.
+
+**مرز ادغام:** این گام فقط catalog، builder و آزمون/Guard را اضافه می‌کند. هنوز ToolStripها به فرم اصلی متصل نشده‌اند و هیچ Bar قدیمی مخفی یا حذف نشده است. در گام ادغام، وضعیت Enabled/Visible و lifecycle نوارها باید به delegateهای MainManager متصل شود و پس از بررسی ترتیب docking، نوارهای XPMenus مخفی شوند.
+
+**اعتبارسنجی:** بررسی source و ثبت تست‌ها/Guardها انجام شده است؛ اجرای Windows Forms tests، PowerShell Guard و Build باید در GitHub Actions تأیید شود. این گام هیچ DLL، Package، Redirect، License یا وابستگی Syncfusion را حذف نمی‌کند و مرحلهٔ ۱ باز می‌ماند.

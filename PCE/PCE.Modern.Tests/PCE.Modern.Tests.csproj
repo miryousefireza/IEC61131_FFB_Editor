@@ -14,6 +14,8 @@
     <Compile Include="..\\Main\\Docking\\DocumentGroupLayoutStore.cs" Link="Legacy\\DocumentGroupLayoutStore.cs" />
     <Compile Include="..\\Main\\Migrate\\NativeMainMenuCommandCatalog.cs" Link="Legacy\\NativeMainMenuCommandCatalog.cs" />
     <Compile Include="..\\Main\\Migrate\\NativeMainMenuBuilder.cs" Link="Legacy\\NativeMainMenuBuilder.cs" />
+    <Compile Include="..\\Main\\Migrate\\NativeToolbarCommandCatalog.cs" Link="Legacy\\NativeToolbarCommandCatalog.cs" />
+    <Compile Include="..\\Main\\Migrate\\NativeToolbarBuilder.cs" Link="Legacy\\NativeToolbarBuilder.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Xml" />

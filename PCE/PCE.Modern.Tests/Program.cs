@@ -46,6 +46,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Native editor diagnostic navigation selects the exact source range", TestNativeEditorDiagnosticNavigation, ref passed);
             Run("Native menu command catalog preserves all legacy click bindings", TestNativeMainMenuCommandCatalog, ref passed);
             Run("Native MenuStrip preserves legacy hierarchy and shortcuts", TestNativeMainMenuBuilder, ref passed);
+            Run("Native toolbar catalog preserves all seven legacy bars and item order", TestNativeToolbarCommandCatalog, ref passed);
+            Run("Native ToolStrips preserve toolbar commands and handler routing", TestNativeToolbarBuilder, ref passed);
             Run("Project validation checks unique referenced POU source files", TestPouProjectValidation, ref passed);
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
@@ -87,8 +89,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/71");
-            return passed == 71 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/73");
+            return passed == 73 ? 0 : 1;
         }
 
 
@@ -1487,6 +1489,102 @@ namespace DXS.PCE.Modern.Tests
             finally
             {
                 menu.Dispose();
+            }
+        }
+
+
+        private static void TestNativeToolbarCommandCatalog()
+        {
+            var toolbars = DXS.PCE.Main.Migrate.NativeToolbarCommandCatalog.All;
+            Assert(toolbars.Count == 7, "The native toolbar catalog does not contain all seven legacy toolbars.");
+
+            var expected = new[]
+            {
+                new { Key = "barZoom", Caption = "Zoom", Items = new[] { "biZoomin", "biZoomout" } },
+                new { Key = "barFile", Caption = "File", Items = new[] { "biNewProject", "biOpen", "biSaveProject" } },
+                new { Key = "barBuild", Caption = "Build", Items = new[] { "biCheckPage", "biBuildProject", "biRebuildProject" } },
+                new { Key = "barEdit", Caption = "Edit", Items = new[] { "biCut", "biCopy", "biPaste", "biDelete", "biFind", "biUndo", "biRedo" } },
+                new { Key = "barViewToolboxes", Caption = "ViewToolBox", Items = new[] { "biViewToolbox", "biViewPropertyGrid", "biViewProjectExplorer", "biViewOutput", "biViewErrorlist" } },
+                new { Key = "barHelp", Caption = "Help", Items = new[] { "biHelp" } },
+                new { Key = "tbSelect", Caption = "Select", Items = new[] { "biSelectPointer", "biSelectArea" } }
+            };
+
+            var seen = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            for (var i = 0; i < expected.Length; i++)
+            {
+                Assert(toolbars[i].Key == expected[i].Key && toolbars[i].Caption == expected[i].Caption,
+                    "The native toolbar order or caption changed at index " + i + ".");
+                Assert(toolbars[i].ItemKeys.Count == expected[i].Items.Length,
+                    "The native toolbar item count changed for " + expected[i].Key + ".");
+                for (var j = 0; j < expected[i].Items.Length; j++)
+                {
+                    var key = toolbars[i].ItemKeys[j];
+                    Assert(key == expected[i].Items[j], "The native toolbar item order changed for " + expected[i].Key + ".");
+                    Assert(seen.Add(key), "A toolbar command was registered more than once: " + key + ".");
+                }
+            }
+
+            Assert(DXS.PCE.Main.Migrate.NativeToolbarCommandCatalog.Find("barFile") != null,
+                "The native toolbar catalog cannot find the File toolbar.");
+            Assert(DXS.PCE.Main.Migrate.NativeToolbarCommandCatalog.Find("missing-toolbar") == null,
+                "The native toolbar catalog returned an unknown toolbar.");
+        }
+
+        private static void TestNativeToolbarBuilder()
+        {
+            var resolvedHandlers = new System.Collections.Generic.List<string>();
+            var invokedHandlers = new System.Collections.Generic.List<string>();
+            System.Collections.Generic.Dictionary<string, System.Windows.Forms.ToolStripItem> commands;
+            var toolbars = DXS.PCE.Main.Migrate.NativeToolbarBuilder.Build(
+                handlerName =>
+                {
+                    resolvedHandlers.Add(handlerName);
+                    return delegate { invokedHandlers.Add(handlerName); };
+                },
+                out commands);
+
+            try
+            {
+                Assert(toolbars.Count == 7, "The native toolbar builder did not create all seven ToolStrips.");
+                Assert(commands.Count == 24, "The native toolbar map does not contain 23 toolbar items and the Open dropdown command.");
+                Assert(resolvedHandlers.Count == 23, "The native toolbar builder did not resolve every legacy command handler.");
+
+                var expectedKeys = new[]
+                {
+                    "barZoom", "barFile", "barBuild", "barEdit", "barViewToolboxes", "barHelp", "tbSelect"
+                };
+                for (var i = 0; i < expectedKeys.Length; i++)
+                {
+                    Assert(toolbars[i].Name == expectedKeys[i], "The native ToolStrip order changed.");
+                    Assert(toolbars[i].GripStyle == System.Windows.Forms.ToolStripGripStyle.Visible,
+                        "The native ToolStrip does not retain a movable grip.");
+                }
+
+                var fileToolbar = toolbars[1];
+                Assert(fileToolbar.Items[0].Name == "biNewProject" &&
+                    fileToolbar.Items[1].Name == "biOpen" &&
+                    fileToolbar.Items[2].Name == "biSaveProject",
+                    "The File toolbar command order changed.");
+                var open = commands["biOpen"] as System.Windows.Forms.ToolStripDropDownButton;
+                Assert(open != null && open.DropDownItems.Count == 1 &&
+                    open.DropDownItems[0].Name == "biOpenLocalProject",
+                    "The Open toolbar dropdown lost its Local Project command.");
+
+                var save = commands["biSaveProject"] as System.Windows.Forms.ToolStripButton;
+                Assert(save != null && save.DisplayStyle == System.Windows.Forms.ToolStripItemDisplayStyle.Image &&
+                    save.ToolTipText == "&Save",
+                    "The Save toolbar button did not preserve its image-only presentation and legacy tooltip.");
+                commands["biSaveProject"].PerformClick();
+                commands["biOpenLocalProject"].PerformClick();
+                Assert(invokedHandlers.Count == 2 &&
+                    invokedHandlers[0] == "biSaveProject_Click" &&
+                    invokedHandlers[1] == "biOpenLocalProject_Click",
+                    "Native toolbar clicks did not route to the original MainFormNew handlers.");
+            }
+            finally
+            {
+                foreach (var toolbar in toolbars)
+                    toolbar.Dispose();
             }
         }
 
