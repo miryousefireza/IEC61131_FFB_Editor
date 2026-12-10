@@ -1144,3 +1144,14 @@ Commitهای این بخش:
 - **تأییدنشده:** اجرای PowerShell Guard، اجرای WinForms tests و Build ویندوزی هنوز تأیید نشده‌اند. برای Commit اخیر در لحظهٔ بررسی، نتیجهٔ Workflow قابل مشاهده نبود.
 
 **Gate:** این اصلاح فقط صحت گزارش نتیجهٔ تست را تضمین می‌کند؛ NativeDocumentHost هنوز به MainFormNew متصل نشده و MDI/Syncfusion حذف نشده است. مرحلهٔ ۱ باز است.
+
+
+## ثبت مرحلهٔ ۱ — پوشش کامل امضای قرارداد Native Page Host در Guard
+
+- Guard میزبان سند اکنون فقط وجود نام interface را بررسی نمی‌کند؛ تمام اعضای قرارداد `INativeDocumentPageHost` را نیز کنترل می‌کند: رویداد ActiveDocumentChanged، ActiveDocument، IsShuttingDown، AddDocument، GetDocuments، ContainsDocument، SelectDocument، RequestDocumentClose و CloseAllDocuments.
+- این کنترل مانع آن می‌شود که در ادامهٔ اتصال DesktopManager، امضای چرخهٔ عمر یا عملیات enumeration/activation به‌صورت ناخواسته ناقص یا حذف شود.
+- Commit: `05ecf745d8cda0ccf2d6a3927c429370d13e27df`.
+- **تأییدشده:** Guard پس از Commit بازخوانی شد و الگوی کامل interface در آن ثبت است.
+- **تأییدنشده:** اجرای PowerShell Guard، تست Runtime و Build ویندوزی هنوز انجام/تأیید نشده‌اند.
+
+**Gate:** این گام فقط قرارداد میزبان بومی را سخت‌گیرانه‌تر کنترل می‌کند. مسیر تولیدی هنوز MDI/TabbedMDIManager است و Syncfusion حذف نشده؛ مرحلهٔ ۱ باز است.
