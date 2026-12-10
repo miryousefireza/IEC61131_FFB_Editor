@@ -133,4 +133,16 @@ if ($mainForm -match 'new\s+NativeDocumentHost\s*\(' -or $mainForm -match 'nativ
     throw "NativeDocumentHost must not be instantiated or assigned in MainFormNew before its Windows lifecycle tests pass."
 }
 
+# MainFormNew must keep the legacy MDI manager as the fallback while exposing the
+# equivalent native-host path for each operation already covered by the shell-neutral contract.
+Assert-Pattern $mainForm 'CanCreateHorizontalTabGroup\(\)[\s\S]*?nativeDocumentHost\.CanCreateHorizontalGroup\(activeDocument\)[\s\S]*?tabbedMDIManager\.CanCreateNewHorizontalGroup\(\)' "Horizontal-group eligibility must delegate to the native host when present and retain the legacy fallback."
+Assert-Pattern $mainForm 'CreateHorizontalTabGroup\(\)[\s\S]*?nativeDocumentHost\.CreateNewHorizontalGroup\(activeDocument\)[\s\S]*?tabbedMDIManager\.CreateNewHorizontalGroup\(\)' "Horizontal-group creation must delegate to the native host when present and retain the legacy fallback."
+Assert-Pattern $mainForm 'CanCreateVerticalTabGroup\(\)[\s\S]*?nativeDocumentHost\.CanCreateVerticalGroup\(activeDocument\)[\s\S]*?tabbedMDIManager\.CanCreateNewVerticalGroup\(\)' "Vertical-group eligibility must delegate to the native host when present and retain the legacy fallback."
+Assert-Pattern $mainForm 'CreateVerticalTabGroup\(\)[\s\S]*?nativeDocumentHost\.CreateNewVerticalGroup\(activeDocument\)[\s\S]*?tabbedMDIManager\.CreateNewVerticalGroup\(\)' "Vertical-group creation must delegate to the native host when present and retain the legacy fallback."
+Assert-Pattern $mainForm 'GetMdiChildren\(\)[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?tabbedMDIManager\.MdiChildren' "Document enumeration must use the native host when present and preserve the legacy fallback."
+Assert-Pattern $mainForm 'GetActiveMdiChild\(\)[\s\S]*?nativeDocumentHost\.ActiveDocument[\s\S]*?this\.ActiveMdiChild' "Active-document lookup must use the native host when present and preserve the legacy fallback."
+Assert-Pattern $mainForm 'CloseMdiChild\(Form child\)[\s\S]*?nativeDocumentHost\.ContainsDocument\(child\)[\s\S]*?nativeDocumentHost\.RequestDocumentClose\(child\)[\s\S]*?tabbedMDIManager\.MdiChildren' "Close requests must route through the native host when present and retain legacy Form.Close behavior."
+Assert-Pattern $mainForm 'SelectMdiChildTab\(Form child\)[\s\S]*?nativeDocumentHost\.SelectDocument\(child\)[\s\S]*?child\.Activate\(\)' "Document selection must route through the native host when present and retain the legacy fallback."
+Assert-Pattern $mainForm 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?nativeDocumentHost\.CloseAllDocuments\(\)[\s\S]*?tabbedMDIManager\.DetachFromMdiContainer\(this,\s*false\)' "Shutdown must close native-host documents through its stable snapshot and retain the legacy detach path."
+
 Write-Host "Native document-host source contract passed. Runtime behavior still requires the Windows .NET Framework test harness."
