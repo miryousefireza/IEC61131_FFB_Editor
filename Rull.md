@@ -1297,3 +1297,9 @@ Commitهای این بخش:
 - `NativeDocumentHost` اکنون پشتیبانی از `DockingHostVisualStyle` و `DockingHostOffice2007Theme` را دارد؛ رنگ‌های تب‌ها، سطح اسناد و نوار فهرست سند با تم هماهنگ می‌شوند.
 - `MainFormNew` تم را در صورت فعال بودن میزبان بومی به آن منتقل می‌کند و در مسیر قدیمی فقط renderer مربوط به Syncfusion را تنظیم می‌کند.
 - گارد منبع به‌روزرسانی شد. Build و اجرای تست‌ها هنوز تأیید نشده‌اند؛ هیچ DLL یا Reference حذف نشده است.
+
+
+## ثبت Increment 98 — بازیابی گروه‌های سند از مدل بومی
+
+- `RestoreTabGroupStates` در حالت میزبان بومی، `NativeDocumentHost.RefreshLayout` را اجرا می‌کند تا ساختار split/tab از `DocumentGroupLayoutModel` بازسازی شود؛ مسیر `TabbedMDIManager.LoadTabGroupStates` برای حالت قدیمی حفظ شده است.
+- گارد منبع هر دو مسیر را بررسی می‌کند. تست ویندوز و اجرای PowerShell هنوز تأیید نشده‌اند؛ هیچ وابستگی Syncfusion حذف نشده است.
