@@ -638,3 +638,10 @@ A focused review of the custom `EditorPageCollection.Remove(Page)` override foun
 - Extended the Modern source guard to verify cleanup/disposal ordering and that collection removal follows both attempts.
 
 This protects the collection registry from a failed editor cleanup but does not prove that every editor's partial cleanup is recoverable. Windows runtime tests should exercise a throwing `CleanUpEditor()` and verify the Page is removed, editor disposal is attempted, and the caller can still dispose the Page.
+
+
+## Increment 60 — Verify exception boundaries in collection removal guard
+
+- Tightened the Modern source guard added in Increment 59: it now requires `CleanUpEditor()` and `Dispose()` to be in separate `try/catch` blocks and requires each exception to be reported through `MainManager.WriteError`.
+- This prevents the source guard from passing merely because cleanup/disposal calls exist while their failure handling has been removed or reordered.
+- No production code changed. PowerShell execution and Windows CI remain pending.
