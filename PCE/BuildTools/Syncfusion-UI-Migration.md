@@ -744,3 +744,15 @@ Windows regression coverage should still exercise removal of an absent Page and 
 - No production lifecycle code or legacy MDI behavior changed.
 
 The test is registered in the Windows Forms harness but has not been executed in this environment. Windows CI must run the full harness and source guard before this close/activation sequence is considered runtime-verified.
+
+## Increment 70 — Exercise native ST/IL breakpoint and Undo/Redo behavior
+
+- Extended the Windows Forms regression harness with a live `CodeEditorView` test. It inserts a source line through the editor's replacement API and verifies that a breakpoint remains attached to the unchanged source line.
+- The same test removes a source line and verifies that the breakpoint shifts back with the unchanged line rather than remaining at its old numeric line.
+- Added a native editor Undo/Redo regression that edits a selected source range and verifies restoration in both directions.
+- The Modern harness now registers 65 tests. These are integration tests against the native WinForms editor control, not source-only checks.
+- No production editor behavior or legacy model logic changed in this increment. The adapter's parser/compiler, project completion provider, debugger integration, print bridge, and `BodyTextual` contract remain unchanged.
+
+**Validation status:** The tests are registered in the Windows .NET Framework 4.8 workflow. The latest Legacy and Modern workflow runs for commit `4a2e0fd16e2ac785355007ab3fcca6d732e78b8a` were still queued at the time of this update. No build, PowerShell guard, or Windows runtime pass is claimed.
+
+**Remaining boundary:** This coverage does not remove the legacy Syncfusion-based `CodeEditor.cs` compilation unit or prove that every old editor interaction has parity. The legacy boundary guard and runtime validation remain required.
