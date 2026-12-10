@@ -10,23 +10,30 @@ namespace DXS.PCE.Main.Docking
     // Live Page instances remain owned by DesktopManager and are resolved later.
     internal static class DocumentGroupLayoutStore
     {
-        private const string FileName = "PCEDocumentLayout.native.xml";
+        private const string FileSuffix = ".document-layout.native.xml";
         private const string RootName = "DocumentLayout";
         private const string CurrentVersion = "1";
 
-        private static string GetPath(string projectDirectory)
+        private static string GetPath(string projectFilePath)
         {
-            if (String.IsNullOrWhiteSpace(projectDirectory))
-                throw new ArgumentException("A project directory is required.", "projectDirectory");
-            return Path.Combine(Path.GetFullPath(projectDirectory), FileName);
+            if (String.IsNullOrWhiteSpace(projectFilePath))
+                throw new ArgumentException("A project file path is required.", "projectFilePath");
+
+            string fullProjectPath = Path.GetFullPath(projectFilePath);
+            string projectDirectory = Path.GetDirectoryName(fullProjectPath);
+            string projectName = Path.GetFileNameWithoutExtension(fullProjectPath);
+            if (String.IsNullOrWhiteSpace(projectDirectory) || String.IsNullOrWhiteSpace(projectName))
+                throw new ArgumentException("The project file path is invalid.", "projectFilePath");
+
+            return Path.Combine(projectDirectory, projectName + FileSuffix);
         }
 
-        internal static DocumentGroupLayoutState Load(string projectDirectory)
+        internal static DocumentGroupLayoutState Load(string projectFilePath)
         {
-            if (String.IsNullOrWhiteSpace(projectDirectory))
+            if (String.IsNullOrWhiteSpace(projectFilePath))
                 return null;
 
-            string path = GetPath(projectDirectory);
+            string path = GetPath(projectFilePath);
             if (!File.Exists(path))
                 return null;
 
@@ -79,12 +86,12 @@ namespace DXS.PCE.Main.Docking
             return new DocumentGroupLayoutState(ReadNode(treeNodes[0]), activeGroupId, groups);
         }
 
-        internal static void Save(string projectDirectory, DocumentGroupLayoutState state)
+        internal static void Save(string projectFilePath, DocumentGroupLayoutState state)
         {
             if (state == null)
                 throw new ArgumentNullException("state");
 
-            string path = GetPath(projectDirectory);
+            string path = GetPath(projectFilePath);
             string directory = Path.GetDirectoryName(path);
             if (!Directory.Exists(directory))
                 Directory.CreateDirectory(directory);
