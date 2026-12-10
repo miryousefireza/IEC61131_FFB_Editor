@@ -849,3 +849,34 @@ Commitهای این بخش:
 **محدودیت‌ها:** MainFrameBarManager و XPMenus هنوز در Designer ساخته می‌شوند و TabbedMDIManager همچنان میزبان واقعی اسناد است. چیدمان قابل‌ذخیرهٔ قدیمی XPMenus هنوز معادل‌سازی نشده و باید در اجرای واقعی Windows بررسی شود؛ این گام فقط ترتیب و فرمان‌های هفت نوار را به جایگزین بومی منتقل می‌کند.
 
 **اعتبارسنجی:** بررسی منبعی انجام شده است؛ Build، اجرای ۷۴ تست (از جمله TestNativeToolbarPanelLayout)، اجرای دو PowerShell Guard نوار ابزار و آزمون بصری/تعامل واقعی ToolStripPanel در Windows CI هنوز تأیید نشده‌اند. آزمون میزبانی ToolStripPanel در Commit 27ccdbbe522f8d5b2476b24a97b20b56c2c0e933 اضافه شد. مرحلهٔ ۱ باز می‌ماند و هیچ اسمبلی/Package/Redirect/License/DLL مربوط به Syncfusion حذف نشده است.
+
+
+## ممیزی مرحلهٔ ۱ — مرزهای باقی‌ماندهٔ TabbedMDIManager و میزبان اسناد
+
+**تاریخ ثبت:** 2026-12-10
+**مبنای بررسی:** شاخه feacture/newGBT پس از Commit 27ccdbbe522f8d5b2476b24a97b20b56c2c0e933.
+
+### وابستگی‌های فعال شناسایی‌شده
+
+- MainFormNew.Designer.cs هنوز TabbedMDIManager را می‌سازد و AttachedTo، ImageSize، NeedUpdateHostedForm، TabStyle، ThemesEnabled و BeforeDropDownPopup را تنظیم می‌کند.
+- MainFormNew.cs هنوز برای cursor propagation، اتصال به MDI container، restore کردن گروه‌ها، theme، Window menu، ساخت/بستن گروه افقی و عمودی، detach/attach، فهرست اسناد، close و انتخاب tab و popup/context menu به TabbedMDIManager وابسته است.
+- IMdiWindowLayoutHost قراردادهای GetMdiChildren، GetActiveMdiChild، SubscribeMdiChildActivate، CloseMdiChild، SelectMdiChildTab، LayoutMdi و ساخت/بازیابی گروه‌های تب را به MainManager ارائه می‌کند. MainManager.ActiveMdiChild و مسیر OnMdiChildActivate از این قرارداد برای فعال‌سازی Page، پنل‌ها و Undo/focus routing استفاده می‌کنند.
+- DesktopManager.ShowEditor هنوز TopLevel و MdiParent فرم Page را تنظیم می‌کند و در fallback از mainPage.MdiChildren استفاده می‌کند. PageClosing نیز CloseReason.MdiFormClosing و وضعیت scoped خروج پنجرهٔ اصلی را برای حفظ منطق save/cancel بررسی می‌کند.
+- NativeDockPanelHost فعلی برای سطح مرکزی layout به MdiClient واقعی وابسته است: MdiClient را پیدا می‌کند، Bounds اولیه را نگه می‌دارد و در LayoutPanes همان MdiClient را تغییر اندازه می‌دهد. بنابراین جایگزینی MDI باید با سطح مرکزی Docking هماهنگ شود؛ افزودن سادهٔ یک UserControl به فرم کافی نیست.
+
+### قابلیت‌های موجود و شکاف‌های NativeDocumentHost
+
+- NativeDocumentHost فعلی فرم واقعی را داخل TabPage میزبانی می‌کند، شناسهٔ سند را با reference دقیق Form حفظ می‌کند، split groupها را از DocumentGroupLayoutModel می‌سازد، انتخاب تب را به مدل منتقل می‌کند و close cancellation، FormClosed و Dispose مستقیم را مدیریت می‌کند.
+- هنوز API عمومی یکپارچه برای Add/Get/Select سند به قرارداد IMdiWindowLayoutHost متصل نشده است.
+- close affordance روی تب، middle-click، dropdown فهرست اسناد، context menu، theme، LayoutMdi، detach/attach و persistence گروه‌ها هنوز به رفتار قدیمی وصل نشده‌اند.
+- NativeDocumentHost عمداً به MainFormNew متصل نشده است؛ Guard موجود این مرز را حفظ می‌کند تا آزمون‌های واقعی lifecycle پیش از ادغام انجام شوند.
+
+### ترتیب امن ادامه
+
+1. تکمیل facade عمومی Add/Get/Select/Close برای NativeDocumentHost و آزمون‌های مستقل آن.
+2. تکمیل UI تب‌ها برای close، middle-click، dropdown و context menu با آزمون رفتارهای لغو بستن و انتخاب سند.
+3. تعریف قرارداد انتقال Page از DesktopManager.ShowEditor به میزبان بومی، بدون استفاده از MdiParent در مسیر جدید و با حفظ fallback تا پایان مهاجرت.
+4. اتصال سطح مرکزی NativeDocumentHost به MdiClient یا جایگزین کنترل‌شدهٔ آن در NativeDockPanelHost؛ سپس انتقال GetActiveMdiChild و رویدادهای activation به مدل بومی.
+5. اتصال persistence، گروه‌بندی، shutdown snapshot، LayoutMdi و theme و اجرای سناریوهای Windows قبل از حذف TabbedMDIManager.
+
+**Gate:** این ممیزی فقط وابستگی‌ها و شکاف‌ها را ثبت می‌کند. هیچ کد production مربوط به MDI تغییر نکرده است؛ NativeDocumentHost هنوز prototype جداگانه است و مرحلهٔ ۱ باز می‌ماند.
