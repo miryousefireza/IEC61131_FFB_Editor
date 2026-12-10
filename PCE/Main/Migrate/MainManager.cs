@@ -3814,6 +3814,8 @@ namespace DXS.PCE.Main.Migrate
             StaticNums.Reset();
             ProjectExplorer.XmlTreeNodeType.Project.Instance = null;
             CurrentProject = new LibraryProject(newProjectForm.NewProjectName, newProjectForm.NewProjectFullPath);
+            DesktopManager.Instance.ResumeDocumentLayoutPersistence();
+            DesktopManager.Instance.ResetDocumentLayoutForProject();
 
            
             CreateProjectFiles();
