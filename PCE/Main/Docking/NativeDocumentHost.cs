@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -57,6 +58,8 @@ namespace DXS.PCE.Main.Docking
         private bool rebuilding;
         private bool shuttingDown;
         private bool disposing;
+        private bool closeButtonVisible = true;
+        private bool closeOnMiddleButtonClick = true;
 
         public NativeDocumentHost(DocumentGroupLayoutModel layoutModel)
         {
@@ -77,6 +80,28 @@ namespace DXS.PCE.Main.Docking
         public bool IsShuttingDown { get { return shuttingDown; } }
         public int GroupCount { get { return groupTabs.Count; } }
         public int DocumentCount { get { return documents.Count; } }
+
+        public bool CloseButtonVisible
+        {
+            get { return closeButtonVisible; }
+            set
+            {
+                closeButtonVisible = value;
+                foreach (var tabs in groupTabs.Values)
+                    ((NativeDocumentTabControl)tabs).CloseButtonVisible = value;
+            }
+        }
+
+        public bool CloseOnMiddleButtonClick
+        {
+            get { return closeOnMiddleButtonClick; }
+            set
+            {
+                closeOnMiddleButtonClick = value;
+                foreach (var tabs in groupTabs.Values)
+                    ((NativeDocumentTabControl)tabs).CloseOnMiddleButtonClick = value;
+            }
+        }
 
         /// <summary>Rebuilds the visual split tree from the model without replacing any document Form.</summary>
         public void RefreshLayout()
@@ -254,7 +279,14 @@ namespace DXS.PCE.Main.Docking
         {
             if (node.IsGroup)
             {
-                var tabs = new TabControl { Dock = DockStyle.Fill, Tag = node.GroupId };
+                var tabs = new NativeDocumentTabControl
+                {
+                    Dock = DockStyle.Fill,
+                    Tag = node.GroupId,
+                    CloseButtonVisible = closeButtonVisible,
+                    CloseOnMiddleButtonClick = closeOnMiddleButtonClick,
+                    CloseDocument = RequestDocumentClose
+                };
                 groupTabs.Add(node.GroupId, tabs);
                 tabs.SelectedIndexChanged += OnTabSelectionChanged;
                 tabs.Enter += OnGroupSurfaceEnter;
@@ -447,4 +479,125 @@ namespace DXS.PCE.Main.Docking
             base.Dispose(disposing);
         }
     }
+
+    /// <summary>
+    /// Owner-drawn native document tabs with the close affordances used by the legacy MDI tab host.
+    /// The host supplies the close delegate so FormClosing cancellation remains authoritative.
+    /// </summary>
+    public sealed class NativeDocumentTabControl : TabControl
+    {
+        private bool closeButtonVisible = true;
+        private bool closeOnMiddleButtonClick = true;
+
+        public NativeDocumentTabControl()
+        {
+            DrawMode = TabDrawMode.OwnerDrawFixed;
+            SizeMode = TabSizeMode.Normal;
+            Padding = new Point(16, 4);
+        }
+
+        public bool CloseButtonVisible
+        {
+            get { return closeButtonVisible; }
+            set
+            {
+                if (closeButtonVisible == value) return;
+                closeButtonVisible = value;
+                Invalidate();
+            }
+        }
+
+        public bool CloseOnMiddleButtonClick
+        {
+            get { return closeOnMiddleButtonClick; }
+            set { closeOnMiddleButtonClick = value; }
+        }
+
+        public Func<Form, bool> CloseDocument { get; set; } = delegate { return false; };
+
+        public Rectangle GetCloseButtonBounds(int tabIndex)
+        {
+            if (tabIndex < 0 || tabIndex >= TabPages.Count)
+                return Rectangle.Empty;
+
+            var tabBounds = GetTabRect(tabIndex);
+            return new Rectangle(tabBounds.Right - 18,
+                tabBounds.Top + Math.Max(0, (tabBounds.Height - 12) / 2), 12, 12);
+        }
+
+        public bool RequestCloseTab(int tabIndex)
+        {
+            if (tabIndex < 0 || tabIndex >= TabPages.Count)
+                return false;
+
+            var document = TabPages[tabIndex].Tag as Form;
+            return document != null && CloseDocument(document);
+        }
+
+        protected override void OnDrawItem(DrawItemEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= TabPages.Count)
+                return;
+
+            var bounds = GetTabRect(e.Index);
+            var selected = e.Index == SelectedIndex;
+            var background = selected ? SystemColors.Window : SystemColors.Control;
+            using (var brush = new SolidBrush(background))
+                e.Graphics.FillRectangle(brush, bounds);
+
+            ControlPaint.DrawBorder(e.Graphics, bounds, SystemColors.ControlDark, ButtonBorderStyle.Solid);
+
+            var textBounds = Rectangle.Inflate(bounds, -6, -2);
+            if (CloseButtonVisible)
+                textBounds.Width = Math.Max(0, textBounds.Width - 18);
+
+            TextRenderer.DrawText(e.Graphics, TabPages[e.Index].Text, Font, textBounds,
+                ForeColor, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.Left);
+
+            if (CloseButtonVisible)
+                DrawCloseGlyph(e.Graphics, GetCloseButtonBounds(e.Index));
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+
+            var tabIndex = GetTabIndexAt(e.Location);
+            if (tabIndex < 0)
+                return;
+
+            if (e.Button == MouseButtons.Middle && CloseOnMiddleButtonClick)
+            {
+                RequestCloseTab(tabIndex);
+                return;
+            }
+
+            if (e.Button == MouseButtons.Left && CloseButtonVisible &&
+                GetCloseButtonBounds(tabIndex).Contains(e.Location))
+                RequestCloseTab(tabIndex);
+        }
+
+        private int GetTabIndexAt(Point location)
+        {
+            for (var i = 0; i < TabPages.Count; i++)
+            {
+                if (GetTabRect(i).Contains(location))
+                    return i;
+            }
+            return -1;
+        }
+
+        private static void DrawCloseGlyph(Graphics graphics, Rectangle bounds)
+        {
+            if (bounds.IsEmpty) return;
+            using (var pen = new Pen(SystemColors.ControlText, 1.4f))
+            {
+                graphics.DrawLine(pen, bounds.Left + 3, bounds.Top + 3,
+                    bounds.Right - 3, bounds.Bottom - 3);
+                graphics.DrawLine(pen, bounds.Right - 3, bounds.Top + 3,
+                    bounds.Left + 3, bounds.Bottom - 3);
+            }
+        }
+    }
+
 }

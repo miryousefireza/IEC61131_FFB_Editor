@@ -899,3 +899,16 @@ Commitهای این بخش:
 - ImageList و ImageIndex همهٔ آیتم‌ها با Designer مقایسه شد؛ گروه‌بندی مشترک تصویر Open و Local Project نیز بررسی شد و نگاشت‌ها مطابق‌اند.
 - این بررسی فقط مقایسهٔ source است و جای اجرای WinForms یا مشاهدهٔ واقعی UI را نمی‌گیرد.
 - Workflowهای Commit مربوط به اتصال ToolStripPanel و facade میزبان اسناد در زمان این ثبت هنوز queued هستند؛ Build و اجرای ۷۵ تست تأییدشده نیست.
+
+
+## ثبت مرحلهٔ ۱ — بستن تب بومی و middle-click
+
+- TabControlهای هر گروه در NativeDocumentHost اکنون از NativeDocumentTabControl استفاده می‌کنند؛ تب‌ها owner-drawn هستند و دکمهٔ × برای بستن سند دارند.
+- کلیک روی × و middle-click هر دو به RequestCloseTab و delegate میزبان می‌رسند؛ delegate در production همان RequestDocumentClose است، بنابراین FormClosing همچنان مرجع تصمیم‌گیری و لغو بستن باقی می‌ماند.
+- تنظیمات CloseButtonVisible و CloseOnMiddleButtonClick در سطح NativeDocumentHost قابل تغییرند و به همهٔ گروه‌های موجود منتقل می‌شوند.
+- آزمون جدید حالت پیش‌فرض و تغییر تنظیمات، بستن لغوشده و بستن پذیرفته‌شده را پوشش می‌دهد؛ تعداد تست‌های ثبت‌شده از ۷۵ به ۷۶ افزایش یافت.
+- Guard میزبان سند وجود NativeDocumentTabControl، owner-draw، تنظیمات close و آزمون را کنترل می‌کند.
+
+**محدودیت‌ها:** context menu تب‌ها، فهرست dropdown اسناد، theme و persistence گروه‌ها هنوز به رفتار قدیمی وصل نشده‌اند. این کنترل هنوز در MainFormNew production استفاده نمی‌شود.
+
+**اعتبارسنجی:** منبع و آزمون‌ها ثبت شده‌اند؛ Build و اجرای ۷۶ تست روی Windows هنوز تأیید نشده است. مرحلهٔ ۱ باز می‌ماند.

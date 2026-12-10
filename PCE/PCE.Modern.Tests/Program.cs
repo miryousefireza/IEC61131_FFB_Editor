@@ -86,13 +86,14 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host renders nested split groups and activates exact documents", TestNativeDocumentHostNestedGroups, ref passed);
             Run("Selecting a native document tab updates the active document and raises its event", TestNativeDocumentHostTabSelection, ref passed);
             Run("Native document host exposes add, enumerate, membership, and select operations", TestNativeDocumentHostDocumentFacade, ref passed);
+            Run("Native document tabs preserve close button and middle-click close behavior", TestNativeDocumentTabCloseAffordances, ref passed);
             Run("Closing the active native document preserves cancellation and selects the remaining document", TestNativeDocumentHostCloseMaintainsActiveDocument, ref passed);
             Run("Document layout activates an empty group and clears the active document", TestDocumentLayoutActivateEmptyGroup, ref passed);
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/75");
-            return passed == 75 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/76");
+            return passed == 76 ? 0 : 1;
         }
 
 
@@ -275,6 +276,42 @@ namespace DXS.PCE.Modern.Tests
                 Expect<InvalidOperationException>(() => host.AddDocument(first, rootGroup));
                 Assert(host.DocumentCount == 2,
                     "Rejecting duplicate registration changed native host membership.");
+            }
+        }
+
+
+        private static void TestNativeDocumentTabCloseAffordances()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var document = new Form { Text = "Closable native tab" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                host.AddDocument(document);
+                System.Windows.Forms.TabControl tabs;
+                Assert(host.TryGetGroupTabControl(groupId, out tabs),
+                    "The native document group did not create its tab control.");
+                var nativeTabs = tabs as DXS.PCE.Main.Docking.NativeDocumentTabControl;
+                Assert(nativeTabs != null &&
+                    nativeTabs.DrawMode == System.Windows.Forms.TabDrawMode.OwnerDrawFixed &&
+                    nativeTabs.CloseButtonVisible && nativeTabs.CloseOnMiddleButtonClick,
+                    "The native document tabs do not expose the close glyph and middle-click affordances.");
+
+                host.CloseButtonVisible = false;
+                host.CloseOnMiddleButtonClick = false;
+                Assert(!nativeTabs.CloseButtonVisible && !nativeTabs.CloseOnMiddleButtonClick,
+                    "The host did not propagate tab close settings to existing groups.");
+                host.CloseButtonVisible = true;
+                host.CloseOnMiddleButtonClick = true;
+
+                var cancelClose = true;
+                document.FormClosing += (_, e) => e.Cancel = cancelClose;
+                Assert(!nativeTabs.RequestCloseTab(0) && host.ContainsDocument(document) && !document.IsDisposed,
+                    "A canceled tab close removed or disposed the hosted document.");
+
+                cancelClose = false;
+                Assert(nativeTabs.RequestCloseTab(0) && !host.ContainsDocument(document),
+                    "An accepted tab close did not remove the hosted document.");
             }
         }
 
