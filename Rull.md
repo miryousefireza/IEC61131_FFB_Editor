@@ -1331,3 +1331,9 @@ Commitهای این بخش:
 
 - پس‌زمینه‌ی تب انتخاب‌شده از `ControlPaint.Light(BackColor)` محاسبه می‌شود و رنگ ضربدر بستن از ForeColor فعال می‌آید تا تم تیره خوانا بماند.
 - گارد منبع به‌روزرسانی شد؛ تست WinForms و Build هنوز تأیید نشده‌اند.
+
+
+## ثبت Increment 103 — حذف resource و مستندات Edit.Windows
+
+- فایل `PCE/FFB/ST_IL/Editor/CodeEditor.resx` و مستندات `PCE_DLL/syncfusion.edit.windows.xml` حذف شدند؛ هیچ DLL اجرایی در این مرحله حذف نشد.
+- گارد CodeEditor با حذف resource هماهنگ شد. Build و اجرای تست هنوز تأیید نشده‌اند.
