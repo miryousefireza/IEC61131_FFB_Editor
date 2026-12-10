@@ -98,6 +98,14 @@ foreach ($testName in @(
     Assert-Pattern $tests ([regex]::Escape($testName)) "The regression harness is missing $testName."
 }
 
+$registeredRunCount = [regex]::Matches($tests, '(?m)^\s*Run\(').Count
+if ($registeredRunCount -ne 81) {
+    throw "The Modern regression runner has $registeredRunCount registered tests; expected 81."
+}
+Assert-Pattern $tests 'return\s+passed\s*==\s*81\s*\?\s*0\s*:\s*1' "The Modern regression runner must fail unless all 81 registered tests pass."
+Assert-Pattern $tests 'Modern editor and POU tests passed:[\s\S]*?passed\s*\+\s*"/81"' "The Modern regression runner summary must report the same 81-test total."
+
+
 # Keep the first implementation isolated until the lifecycle tests run on Windows.
 $mainFormPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs"
 $mainManagerPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"
