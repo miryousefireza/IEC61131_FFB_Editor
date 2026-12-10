@@ -7,7 +7,6 @@ using System.Windows.Forms;
 using DXS.PCE.DataTypes;
 using DXS.PCE.Main.Output;
 using DXS.PCE.Main.Splash;
-using Syncfusion.Runtime.Serialization;
 using Syncfusion.Windows.Forms.Tools;
 using System.Runtime.InteropServices;
 using Action = System.Action;
@@ -421,11 +420,6 @@ namespace DXS.PCE.Main.Migrate
         Form IMdiWindowLayoutHost.GetMainWindowForm()
         {
             return this;
-        }
-
-        void IMdiWindowLayoutHost.InitializeMdiChildrenArray()
-        {
-            tabbedMDIManager.MdiChildren.Initialize();
         }
 
         Form IMdiWindowLayoutHost.GetActiveMdiChild()
