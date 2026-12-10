@@ -493,3 +493,12 @@ The active-document audit exposed a lower-risk alternative to embedding each edi
 - The Modern harness now contains 30 checks. CI execution is pending; this is a prototype, not yet a production implementation.
 
 Architecture decision still required: evaluate whether a native tab strip can be integrated with the existing MDI client area without disturbing docking/layout, and how to represent horizontal/vertical tab groups. If validated, prefer retaining MDI ownership and activating documents over detaching/reparenting every editor Form.
+
+
+## Increment 37 — Preserve close cancellation with an MDI-backed native tab strip
+
+- Added a regression test for the native-tab-strip alternative where the document remains an actual MDI child.
+- The first `Form.Close()` is canceled. The test verifies the document remains undisposed, retains its MDI parent, and keeps its native tab header.
+- The second close is accepted. The test verifies two `FormClosing` events, one `FormClosed` event, disposal of the document, and removal of the tab header only after `FormClosed`.
+- This confirms the native tab strip can follow the existing MDI Form lifecycle instead of reimplementing editor close semantics inside a hosted TabPage.
+- The Modern harness now contains 31 checks. Execution is still pending on Windows CI.
