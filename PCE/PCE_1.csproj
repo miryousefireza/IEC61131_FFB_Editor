@@ -274,10 +274,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.core.dll</HintPath>
     </Reference>
-    <Reference Include="syncfusion.edit.windows, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.edit.windows.dll</HintPath>
-    </Reference>
     <Reference Include="syncfusion.shared.base, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.shared.base.dll</HintPath>
@@ -433,10 +429,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FFB\SFC\untFBBindIO.resx">
       <DependentUpon>untFBBindIO.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FFB\ST_IL\Editor\CodeEditor.resx">
-      <DependentUpon>CodeEditor.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Main\Docking\EditorPage.resx">
@@ -2994,9 +2986,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="FFB\ST_IL\Editor\NativeTextualEditorAdapter.cs" />
-    <Compile Include="FFB\ST_IL\Editor\CodeEditor.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="FFB\ST_IL\Editor\LegacyDiagnosticMapper.cs">
       <SubType>Code</SubType>
     </Compile>
