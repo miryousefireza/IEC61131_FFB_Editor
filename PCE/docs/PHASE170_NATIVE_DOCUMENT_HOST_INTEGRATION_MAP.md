@@ -118,7 +118,7 @@ A source recheck found a viable persisted key for editor Pages: `Page.Editor.Bod
 - A newly created object whose UID has not yet been written to its project file is a restore edge case: if the project is not saved before layout state, the UID may not exist after a crash/reload. The host should skip unresolved document entries safely while retaining valid groups, or coordinate project save before persisting layout. This policy must be tested before integration.
 - `CaptureState` / `RestoreState` now accept caller-provided stable keys, so this identity can be supplied without coupling the pure group model to Legacy editor classes.
 
-This finding identifies a viable integration key but does not implement the Page-to-key adapter or UI hookup for delayed restore. The model-level pending-restore API is documented below.
+This finding identified the key before the Legacy adapter was added. The adapter implementation and its source guard are documented in the Stable Page identity adapter section below; UI hookup for delayed restore is still outstanding.
 
 
 ## Delayed restore model implementation update
@@ -133,7 +133,7 @@ The pure document-group model now has a model-level delayed restore path:
 
 The Modern test harness now registers 51 checks, including delayed registration, out-of-order document opening, saved active-document precedence, duplicate-instance rejection and stale-handle invalidation. The tests are registered but have not yet been confirmed by a completed CI run.
 
-**Still not implemented:** Page-to-UID adapter, document-group file serialization, DesktopManager.OpenEditor hookup, Page disposal notifications, native Form hosting and the Windows runtime lifecycle harness. The Syncfusion TabbedMDIManager remains in MainFormNew; Phase 1 remains open.
+**Still not implemented:** document-group file serialization, DesktopManager.OpenEditor hookup for the adapter/pending restore, Page disposal notifications into group bookkeeping, native Form hosting and the Windows runtime lifecycle harness. The Page-to-UID adapter now exists but is not wired into those paths. The Syncfusion TabbedMDIManager remains in MainFormNew; Phase 1 remains open.
 
 
 ## Stable Page identity adapter
