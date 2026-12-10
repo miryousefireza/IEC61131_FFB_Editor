@@ -1356,3 +1356,9 @@ Commitهای این بخش:
 ## ثبت Increment 106 — هماهنگ‌سازی گارد تم بومی
 
 - امضاها و آرگومان‌های `NativeDocumentHost` در گارد MDI با enumهای مستقل `NativeDocumentVisualStyle` و `NativeDocumentOffice2007Theme` هماهنگ شدند.
+
+
+## ثبت Increment 107 — هماهنگ‌سازی گاردهای CodeEditor
+
+- گارد Designer اکنون عدم کامپایل CodeEditor قدیمی و حضور NativeTextualEditorAdapter را بررسی می‌کند.
+- متن خروجی گارد مرز CodeEditor با حذف resource و ثبت پروژه هماهنگ شد.
