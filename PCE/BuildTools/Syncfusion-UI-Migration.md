@@ -777,3 +777,15 @@ The test is registered in the Windows Forms harness but has not been executed in
 **Validation status:** The latest Modern workflow for commit `a30b49bc3c1dbf4f3aca77624bd8354d896b5787` was queued. The 69 tests and PowerShell guards have not yet been executed by Windows CI. No runtime pass is claimed.
 
 **Remaining Phase 1 work:** Replace the production XPMenus/menu-toolbar surface and Syncfusion TabbedMDIManager in the live `MainFormNew` host, complete runtime verification, then remove Syncfusion references/resources only after all consumers are gone.
+## Increment 73 — Establish a vendor-neutral catalog for the legacy main-menu commands
+
+- Added `PCE/Main/Migrate/NativeMainMenuCommandCatalog.cs`, a WinForms/Syncfusion-type-free inventory of all 47 click-bound commands in `MainFormNew.Designer.cs`.
+- Each entry preserves the designer field key, current menu group, displayed caption, handler method name, and the known hidden state of Replace. Existing oddities such as `biSaveAs` routing to `biSaveAll_Click`, the current Find captions, and the legacy `Builld Project` caption are intentionally retained as source facts rather than silently corrected.
+- Added a Modern regression test for the 47 entries, group totals, unique keys, handler presence, and selected compatibility quirks. The registered Modern test count is now 70.
+- Added `Test-NativeMainMenuCommandCatalog.ps1` and registered it in both Windows workflows. The guard compares every catalog key/handler pair with the Designer's actual Click binding and checks that both sides contain exactly 47 unique commands.
+
+**Source-level validation:** An independent comparison of the fetched Designer and catalog found 47 bindings on each side, 47 unique keys on each side, and no handler/key differences. The test is registered and the catalog is linked into the Modern test project.
+
+**Not yet validated:** The PowerShell guard and 70-test executable have not run in Windows CI. The catalog is migration metadata only; it does not yet create a visible MenuStrip/ToolStrip or replace the live XPMenus controls.
+
+**Gate:** MainFormNew still uses XPMenus and TabbedMDIManager. No Syncfusion reference, designer component, resource, license, config entry, or DLL was removed. Phase 1 remains open.
