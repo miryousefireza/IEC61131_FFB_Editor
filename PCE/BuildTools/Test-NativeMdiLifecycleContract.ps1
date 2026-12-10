@@ -109,6 +109,11 @@ $openEditor = Get-SourceSection -Source $desktop -StartMarker "public void OpenE
 Assert-Pattern $openEditor 'RegisterDocumentLayoutPage\(page\)' "OpenEditor must register/activate the real Page in the document group model."
 Assert-Pattern $desktop 'private readonly DocumentGroupLayoutModel documentLayout' "DesktopManager must own one document layout model."
 Assert-Pattern $desktop 'internal DocumentGroupLayoutModel DocumentLayout' "The future native host must consume the same lifecycle model."
+$pagesProperty = Get-SourceSection -Source $desktop -StartMarker "public EditorPageCollection Pages" -EndMarker "internal DocumentGroupLayoutModel DocumentLayout" -SectionName "DesktopManager.Pages registry replacement"
+Assert-Pattern $pagesProperty 'ReferenceEquals\(pages,\s*value\)' "Pages replacement must avoid unnecessary reconciliation when the collection instance is unchanged."
+Assert-Pattern $pagesProperty 'RemoveDocumentLayoutPage\(previousPage\)' "Pages replacement must remove documents no longer in the registry from group membership."
+Assert-Pattern $pagesProperty 'value\.Contains\(previousPage\)' "Pages replacement must retain Page instances that remain in the replacement registry."
+Assert-Pattern $pagesProperty 'RegisterDocumentLayoutPage\(page\)' "Pages replacement must register Pages introduced through the registry setter."
 Assert-Pattern $desktop 'documentLayout\.ActivateDocument\(page\)' "Existing Page instances must retain their current group when reopened."
 Assert-Pattern $desktop 'documentLayout\.AddDocument\(page,\s*documentLayout\.ActiveGroupId\)' "New Pages must enter the active document group."
 
