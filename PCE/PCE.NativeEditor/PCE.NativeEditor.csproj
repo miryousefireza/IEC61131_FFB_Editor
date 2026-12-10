@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Shared/Language/Iec61131LexicalScanner.cs" Link="Language/Iec61131LexicalScanner.cs" />
+    <Compile Include="../Shared/Language/LegacyLanguageConfiguration.cs" Link="Language/LegacyLanguageConfiguration.cs" />
     <Compile Include="../PCE.Modern/Controls/CodeEditorView.cs" Link="Controls/CodeEditorView.cs" />
     <Compile Include="../PCE.Modern/Controls/DebugMarkerLineMapper.cs" Link="Controls/DebugMarkerLineMapper.cs" />
     <Compile Include="../PCE.Modern/Theme.cs" Link="Theme.cs" />
