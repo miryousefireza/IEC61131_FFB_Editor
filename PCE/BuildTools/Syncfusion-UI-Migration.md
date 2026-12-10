@@ -401,3 +401,20 @@ Therefore, a native tab host cannot be considered compatible if it only changes 
 4. Clear active-document state when no document tab remains.
 
 No production code was changed. The current native tab tests cover parentage, child-control retention, selection, and close events, but do not yet exercise MainManager's active-document integration.
+
+## Increment 30 — Coordinated close-all and application shutdown are distinct
+
+Further audit of `MainManager.closeWindows()`, `DoBeforeClosing()`, and `MainFormNew.DoMainPageClosing()` clarifies two separate operations:
+
+- The user-facing Close All command snapshots all document forms, detaches the current MDI tab manager, closes each document through `Form.Close()`, and reattaches the manager in a `finally` block.
+- Application shutdown first performs the project-level save/exit decision in `DoBeforeClosing()`; the main form then snapshots document forms and closes them after detaching the MDI manager.
+
+A native host must retain these as separate workflows. In particular, embedded forms are no longer MDI children, so the framework's `CloseReason.MdiFormClosing` special case cannot be assumed to occur automatically. The replacement needs an explicit coordinated-shutdown/close-all policy that avoids prompting once per document after the project-level decision, while still honoring cancellation and cleanup.
+
+Acceptance criteria added:
+1. Close All snapshots the current document set and closes through the normal page lifecycle; if one page cancels, the host must not silently discard it.
+2. Application exit performs the project-level decision once and then closes/disposes all hosted documents in a deterministic order.
+3. Reattachment/host recovery is exception-safe where the operation is intended to be reversible.
+4. No tab or page is removed before the corresponding close operation has been accepted.
+
+No production code was changed.
