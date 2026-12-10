@@ -1379,3 +1379,9 @@ Commitهای این بخش:
 
 - وضعیت اولیه‌ی Export/Import فقط از وضعیت پروژه به منوی بومی اعمال می‌شود؛ خواندن از BarItem مخفی حذف شد.
 - گارد از بازگشت نوشتن state به BarItemهای Syncfusion جلوگیری می‌کند.
+
+
+## ثبت Increment 111 — حذف سورس قدیمی Syncfusion CodeEditor
+
+- سورس بازنشسته‌ی `PCE/FFB/ST_IL/Editor/CodeEditor.cs` پس از حذف از Compile و حذف Referenceهای Edit.Windows پاک شد؛ NativeTextualEditorAdapter مسیر فعال ST/IL است.
+- گارد اکنون نبود فایل و نبود ارجاع باقی‌مانده را بررسی می‌کند. امکان استفاده‌ی reflection توسط افزونه‌های خارجی از این اسکن قابل اثبات نیست.
