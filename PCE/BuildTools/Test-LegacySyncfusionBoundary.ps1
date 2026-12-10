@@ -13,7 +13,6 @@ $knownConsumers = @(
     'PCE\app.config',
     'PCE\licenses.licx',
     'PCE\PkgsDef.xml',
-    'PCE\ControlLibrary\PCETreeListView\TreeListView\licenses.licx'
 )
 $extensions = @('.cs', '.csproj', '.config', '.licx', '.xml')
 $pattern = '(?i)\bSyncfusion(?:\.[A-Za-z_][A-Za-z0-9_]*)*\b'
