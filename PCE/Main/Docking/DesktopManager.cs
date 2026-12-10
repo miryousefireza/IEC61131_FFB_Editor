@@ -191,7 +191,25 @@ namespace DXS.PCE.Main.Docking
                     editor.BodyBase.Page = null;
 
                 if (editor != null)
-                    editor.CleanUpEditor();
+                {
+                    try
+                    {
+                        editor.CleanUpEditor();
+                    }
+                    catch (Exception e)
+                    {
+                        MainManager.WriteError(e);
+                    }
+
+                    try
+                    {
+                        editor.Dispose();
+                    }
+                    catch (Exception e)
+                    {
+                        MainManager.WriteError(e);
+                    }
+                }
 
                 page.SetEditorToNull();
                 page.Dispose();
