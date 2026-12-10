@@ -409,21 +409,35 @@ namespace DXS.PCE.Modern.Tests
         private static void TestNativeDocumentHostPageContract()
         {
             var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
-            using (var document = new Form { Text = "Native Page contract" })
+            using (var first = new Form { Text = "Native Page contract first" })
+            using (var second = new Form { Text = "Native Page contract second" })
             using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
             {
                 DXS.PCE.Main.Docking.INativeDocumentPageHost pageHost = host;
-                pageHost.AddDocument(document);
-                Assert(pageHost.ContainsDocument(document) &&
-                    pageHost.GetDocuments().Length == 1 &&
-                    ReferenceEquals(pageHost.ActiveDocument, document),
-                    "The native Page host contract did not expose the exact registered document.");
-                Assert(pageHost.SelectDocument(document),
-                    "The native Page host contract could not activate the registered document.");
-                Assert(pageHost.RequestDocumentClose(document) && document.IsDisposed,
+                pageHost.AddDocument(first);
+                pageHost.AddDocument(second);
+                Assert(pageHost.ContainsDocument(first) && pageHost.ContainsDocument(second) &&
+                    pageHost.GetDocuments().Length == 2 &&
+                    ReferenceEquals(pageHost.ActiveDocument, second),
+                    "The native Page host contract did not expose the exact registered documents.");
+                Assert(pageHost.SelectDocument(first),
+                    "The native Page host contract could not activate the exact registered Form.");
+                Assert(pageHost.CanCreateHorizontalGroup(second) &&
+                    pageHost.CanCreateVerticalGroup(second) &&
+                    pageHost.CreateNewHorizontalGroup(second) &&
+                    model.GetGroups().Count == 2 &&
+                    ReferenceEquals(pageHost.ActiveDocument, second),
+                    "The shell-neutral Page host contract did not create and activate a horizontal group.");
+                Assert(pageHost.CanMoveDocumentToAdjacentGroup(second, false) &&
+                    pageHost.MoveDocumentToAdjacentGroup(second, false) &&
+                    pageHost.CanMoveDocumentToAdjacentGroup(second, true) &&
+                    pageHost.MoveDocumentToAdjacentGroup(second, true),
+                    "The shell-neutral Page host contract did not move the exact Form between adjacent groups.");
+                Assert(pageHost.CreateNewVerticalGroup(second) && model.GetGroups().Count == 3,
+                    "The shell-neutral Page host contract did not create a vertical group.");
+                Assert(pageHost.RequestDocumentClose(first) && first.IsDisposed &&
+                    pageHost.GetDocuments().Length == 1,
                     "The native Page host contract did not preserve the accepted Form.Close lifecycle.");
-                Assert(pageHost.GetDocuments().Length == 0,
-                    "The native Page host contract retained a closed document.");
             }
         }
 
