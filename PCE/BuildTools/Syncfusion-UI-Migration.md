@@ -859,3 +859,14 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Changes were committed and re-read. .NET Framework 4.8 builds, Modern tests, PowerShell guards and Windows Forms lifecycle tests remain **unverified**.
 
 **Gate:** This is adapter preparation only. The native host is not created or parented in the form. ActiveDocumentChanged wiring, control placement, MDI attach/detach, Tile/Cascade behavior, restore sequencing, hosted-form locking and theme parity remain unresolved. CodeEditor still consumes Syncfusion EditControl. Do not remove vendor DLLs or references yet.
+
+
+## Increment 94 — Native active-document event bridge
+
+- Added `IMdiWindowLayoutHost.IsNativeDocumentHostActive` so shared document activation logic can distinguish real MDI children from Forms embedded in the native document surface.
+- Added a dedicated `MainFormNew.NativeDocumentHost_ActiveDocumentChanged` callback that forwards native tab selection into the existing `MainManager.OnMdiChildActivate` refresh pipeline.
+- Updated `MainManager.OnMdiChildActivate` to call `Form.Activate()` only on the legacy MDI path. Native TabControl selection already activates the hosted document; calling top-level Form activation on an embedded Form is not the correct native path.
+- Extended the source guard to require the host-mode property, event callback and guarded activation behavior.
+- Source changes were committed. Builds, Modern tests, PowerShell guards and Windows runtime validation remain **unverified**.
+
+**Gate:** The native event is not yet subscribed, the host is not instantiated or parented in the production form, and lifecycle integration is incomplete. Keep Syncfusion MDI/XPMenus and all related dependencies.
