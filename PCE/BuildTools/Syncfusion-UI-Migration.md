@@ -76,6 +76,30 @@ Native equivalents are required for:
 - Existing Syncfusion binary layouts are not imported into the native XML format. When no native XML file exists, the host uses the documented default pane visibility and grouping.
 - This change has not passed a runtime smoke test yet. Verify all nine panes, floating-window close/re-dock, visibility commands, workspace reset, and restart persistence before treating Phase 1 as complete.
 
+## Phase 2 audit — document tabs and MDI groups
+
+The native tool-pane migration is now separated from the document-tab implementation. The active document shell still depends on Syncfusion `TabbedMDIManager`; it must not be removed as part of the docking cleanup.
+
+### Active MDI behaviors that must be preserved
+- Attach and detach the MDI container, including the `preserveWindowState` option used by the legacy shell.
+- Create horizontal and vertical tab groups, and report whether each operation is currently available.
+- Restore saved tab-group state after tool-pane layout loading.
+- Select an existing document tab by its child Form, including documents in non-active groups.
+- Close an MDI child and keep the manager's tab-removal notification in sync.
+- Preserve middle-click close, close-button visibility, drop-down menu behavior, and the active document's checked state in the Window menu.
+- Keep the existing document Form instances and editor controls; the migration must not reopen documents or reconstruct editor state merely to move tabs.
+
+### Current Syncfusion touchpoints
+- `TabbedMDIManager.AttachToMdiContainer` / `DetachFromMdiContainer`
+- `CanCreateNewHorizontalGroup` / `CreateNewHorizontalGroup`
+- `CanCreateNewVerticalGroup` / `CreateNewVerticalGroup`
+- `LoadTabGroupStates` and `TabGroupHosts[].MDITabPanel`
+- `TabControlAdded`, `TabControlRemoved`, `BeforeDropDownPopup`, and `ContextMenuItem.BeforePopup`
+- `TabStyle`, `CloseOnMiddleButtonClick`, `CloseButtonVisible`, and `DropDownButtonVisible`
+
+### Migration constraint
+A single ordinary `TabControl` is not an equivalent replacement: it would lose the existing horizontal/vertical tab groups and saved group restoration. The next implementation must first define a native document-group model and prove that it can host the existing MDI child Forms without changing their lifetime, active-child semantics, or editor state. Until then, `TabbedMDIManager` remains in place.
+
 ## Migration phases and exit criteria
 
 ### Phase 1 — Native tool-window host
