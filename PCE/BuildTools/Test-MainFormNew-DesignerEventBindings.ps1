@@ -51,6 +51,22 @@ foreach ($match in $formEventMatches) {
     }
 }
 
+# MDI activation must refresh document-dependent UI. The selected document
+# and the focus-owned Undo target are separate state channels.
+if (-not [regex]::IsMatch($code, 'DoMdiChildActivated\s*\(\s*ActiveMdiChild\s*\)')) {
+    throw "MainManager.OnMdiChildActivate must forward the active child to DoMdiChildActivated."
+}
+
+# Repeated tab activation must not register duplicate mouse handlers.
+foreach ($eventName in @("MouseDown", "MouseUp", "MouseMove")) {
+    $escapedEvent = [regex]::Escape($eventName)
+    $handlerPattern = '(?s)' + $escapedEvent + '\s*-=\s*Instance\.ActiveMdiChild_' + $escapedEvent +
+        '\s*;.*?' + $escapedEvent + '\s*\+=\s*Instance\.ActiveMdiChild_' + $escapedEvent + '\s*;'
+    if (-not [regex]::IsMatch($code, $handlerPattern)) {
+        throw "DoMdiChildActivated must remove then add the $eventName handler to keep activation idempotent."
+    }
+}
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
@@ -64,5 +80,5 @@ if ($missing.Count -gt 0) {
     exit 1
 }
 
-Write-Host "All designer event handlers have matching method references."
+Write-Host "All designer event handlers and MDI activation lifecycle guards passed."
 exit 0
