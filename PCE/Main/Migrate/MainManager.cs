@@ -2805,9 +2805,17 @@ namespace DXS.PCE.Main.Migrate
                 }
                 else
                 {
-                    ActiveMdiChild.MouseDown += Instance.ActiveMdiChild_MouseDown;
-                    ActiveMdiChild.MouseUp += Instance.ActiveMdiChild_MouseUp;
-                    ActiveMdiChild.MouseMove += Instance.ActiveMdiChild_MouseMove;
+                    if (ActiveMdiChild is Page)
+                    {
+                        // Activation can occur repeatedly while switching tabs. Keep
+                        // these handlers idempotent instead of accumulating duplicates.
+                        ActiveMdiChild.MouseDown -= Instance.ActiveMdiChild_MouseDown;
+                        ActiveMdiChild.MouseUp -= Instance.ActiveMdiChild_MouseUp;
+                        ActiveMdiChild.MouseMove -= Instance.ActiveMdiChild_MouseMove;
+                        ActiveMdiChild.MouseDown += Instance.ActiveMdiChild_MouseDown;
+                        ActiveMdiChild.MouseUp += Instance.ActiveMdiChild_MouseUp;
+                        ActiveMdiChild.MouseMove += Instance.ActiveMdiChild_MouseMove;
+                    }
 
 
                     ////TODO: May be deleted                
@@ -4381,6 +4389,10 @@ namespace DXS.PCE.Main.Migrate
        
         internal void OnMdiChildActivate(object sender, EventArgs e)
         {
+            // Keep document-dependent panes and editor toolbars synchronized with
+            // the active MDI child. This is separate from focus-based Undo routing.
+            DoMdiChildActivated(ActiveMdiChild);
+
             if (ActiveMdiChild != null)
             {
                 ActiveMdiChild.Activate();
