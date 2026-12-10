@@ -54,3 +54,34 @@
 - هیچ‌گاه برای سبز نشان‌دادن آزمون، تست یا Guard حذف یا تضعیف نشود.
 - در گزارش پیشرفت، موارد «انجام‌شده»، «باقی‌مانده» و «تأییدنشده» از هم جدا شوند. صرفاً وجود کد جایگزین، بدون آزمون معتبر، به معنی تکمیل مرحله نیست.
 - مستندات این فایل در صورت تغییر توافق کاربر، فقط با ثبت صریح تغییرات به‌روزرسانی شوند.
+
+
+## وضعیت اجرای مهاجرت — بررسی اولیه مرحله ۱
+
+**وضعیت: در حال انجام؛ معیار تکمیل مرحله ۱ محقق نشده است.**
+
+مبنای بررسی: شاخه `feacture/newGBT`، Commit پیش از ایجاد این گزارش: `81a100f47a65dc5cb1c015cf71192b4ac671d19a`.
+
+### موارد تأییدشده در بررسی منبع
+
+- پروژه `PCE.Modern` یک میزبان مستقل Windows Forms با Target Framework برابر .NET Framework 4.8 است و ارجاع مستقیم Syncfusion ندارد؛ اما هنوز به مدل/Session ویرایشگر Legacy و مجموعه کامل ویرایشگرهای FBD/Ladder/SFC متصل نیست.
+- پروژه Legacy یعنی `PCE_1.csproj` هنوز شش ارجاع مستقیم Syncfusion دارد: `syncfusion.core`، `syncfusion.edit.windows`، `syncfusion.shared.base`، `syncfusion.shared.windows`، `syncfusion.tools.base` و `syncfusion.tools.windows`.
+- مصرف‌کننده‌های فعال کد شناسایی‌شده شامل `CodeEditor.cs`، `MainFormNew.cs`، `MainFormNew.Designer.cs` و `MainManager.cs` هستند.
+- Designer فرم اصلی هنوز کنترل‌های `Syncfusion.Windows.Forms.Tools.XPMenus` را می‌سازد؛ در نتیجه جایگزینی منوها و رویدادهای آن با کنترل‌های استاندارد WinForms کامل نشده است.
+- `MainFormNew.cs` هنوز از Syncfusion Tabbed MDI و ابزارهای آن استفاده می‌کند. میزبان Dock بومی موجود، به‌تنهایی جایگزین MDI و گروه‌بندی سندها نشده است.
+- `PCE/app.config` هنوز Binding Redirectهای Syncfusion دارد.
+- `PCE/licenses.licx` هنوز ورودی مجوز Syncfusion دارد.
+- `PCE/PkgsDef.xml` هنوز ثبت نصب SyncFusion را دارد.
+- در درخت فعلی مخزن، `PCE_DLL/syncfusion.tools.windows.dll` و چندین فایل XML مستندات Syncfusion دیده می‌شود. فایل باینری از طریق خواندن متنی قابل بررسی نیست و حذف آن تا پایان مهاجرت مصرف‌کننده‌ها ممنوع است.
+- فایل پروژه `PCE/ControlLibrary/PCETreeListView/APIs/APIsWatch.csproj` در نسخه فعلی هیچ ارجاع متنی Syncfusion ندارد؛ گزارش‌های قدیمی‌تر که خلاف این را می‌گویند باید با وضعیت فعلی جایگزین شوند.
+
+### ترتیب کار باقی‌مانده در مرحله ۱
+
+1. تکمیل جایگزین بومی و قابل اتصال برای ST/IL Editor با حفظ parser، completion، breakpoint/bookmark، چاپ و Undo/Redo.
+2. جایگزینی کامل منوها و Designer فرم اصلی با `MenuStrip`، `ToolStrip` و کنترل‌های استاندارد WinForms.
+3. اتصال میزبان بومی سندها به چرخه عمر واقعی `Page` و مدل پروژه Legacy؛ حفظ بستن قابل لغو، فعال‌سازی سند، گروه‌بندی، Undo routing و بازیابی چیدمان.
+4. جایگزینی کامل MDI و docking باقی‌مانده در `MainFormNew` و هماهنگ‌سازی `MainManager` با میزبان جدید.
+5. حذف ارجاعات پروژه، Binding Redirectها، مجوز و metadata نصب Syncfusion پس از پاک‌شدن تمام مصرف‌کننده‌ها.
+6. اجرای اسکن کامل و Build/Test ویندوزی و آزمون سناریوهای باز/بستن/لغو بستن، چند سند، فوکوس و Undo/Redo، layout restore و ویرایشگرهای گرافیکی.
+
+**ممنوعیت عبور به مرحله ۲:** تا زمانی که همه موارد بالا انجام و معیار تکمیل مرحله ۱ در Build و آزمون‌های معتبر تأیید نشود، هیچ DLL غیر Syncfusion برای شروع مرحله ۲ حذف نمی‌شود و تغییر نام پروژه یا فضای نام نیز آغاز نخواهد شد.
