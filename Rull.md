@@ -1040,3 +1040,17 @@ Commitهای این بخش:
 **گام بعدی:** تعریف و آزمون قرارداد Page-hosting برای Add/Activate/Close/Close-cancel و Undo routing؛ سپس مهاجرت کنترل‌شدهٔ `ShowEditor` از MDI به NativeDocumentHost. تا آن زمان TabbedMDIManager و مسیر Legacy حفظ می‌شوند.
 
 **Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+
+## ثبت مرحلهٔ ۱ — Guard برای همگام‌سازی سند فعال با پنل‌ها و منوی Window
+
+- ممیزی `MainManager.OnMdiChildActivate` نشان داد تغییر سند فعال فقط انتخاب تب نیست؛ باید `DoMdiChildActivated(ActiveMdiChild)` برای همگام‌سازی پنل‌ها و نوارهای ابزار اجرا شود، آیتم سند در منوی Window انتخاب شود و با بسته‌شدن آخرین سند `variableBrowser1` پاک‌سازی شود.
+- این رفتارها برای میزبان بومی باید از رویداد `ActiveDocumentChanged` یا معادل آن حفظ شوند؛ انتقال صرف انتخاب تب به DocumentGroupLayoutModel کافی نیست.
+- Guard در `Test-NativeMdiLifecycleContract.ps1` اکنون هر سه قرارداد را در مسیر activation کنترل می‌کند.
+- Commit: `b48e4555b46ad2fd01d1d3ee96836bcef54ab2d2`.
+- **تأییدشده:** منبع Guard پس از Commit بازخوانی می‌شود؛ تغییر production انجام نشده است.
+- **تأییدنشده:** اجرای PowerShell، Build ویندوزی و تست Runtime برای این Commit هنوز تأیید نشده‌اند.
+
+**گام بعدی:** تعریف bridge رویداد فعال‌سازی بین `NativeDocumentHost.ActiveDocumentChanged` و `MainManager.OnMdiChildActivate`؛ این bridge باید رفتار پنل‌ها، منوی Window، variable browser و Undo routing مبتنی بر فوکوس را جداگانه حفظ کند.
+
+**Gate:** مرحلهٔ ۱ باز است؛ تا آزمون Runtime چرخهٔ عمر Page و activation، NativeDocumentHost به MainFormNew متصل نمی‌شود.
