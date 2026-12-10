@@ -343,16 +343,15 @@ namespace DXS.PCE.Main.Docking
             if (document == null) throw new ArgumentNullException("document");
 
             string groupId;
+            GroupNode group;
             if (!pending.GroupByDocumentKey.TryGetValue(documentKey, out groupId) ||
-                !pending.RegisteredDocumentKeys.Add(documentKey))
+                pending.RegisteredDocumentKeys.Contains(documentKey) ||
+                !groups.TryGetValue(groupId, out group))
                 return false;
             if (documentGroups.ContainsKey(document))
-            {
-                pending.RegisteredDocumentKeys.Remove(documentKey);
                 throw new InvalidOperationException("The document is already registered.");
-            }
 
-            var group = groups[groupId];
+            pending.RegisteredDocumentKeys.Add(documentKey);
             group.Documents.Add(document);
             documentGroups.Add(document, groupId);
             if (pending.ActiveDocumentKeys.Contains(documentKey) || group.ActiveDocument == null)
