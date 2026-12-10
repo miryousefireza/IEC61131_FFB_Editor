@@ -165,3 +165,10 @@ The pure group model is no longer only a standalone utility. `DesktopManager` no
 - The lifecycle source guard now checks registration and all three teardown paths.
 
 The Modern shell's `TabControl` is a separate application shell and is not treated as a replacement for the Legacy `MainFormNew` MDI surface. The Legacy host must continue to embed the original `Page` Forms and preserve their cancellation, focus, Undo and editor-pane behavior.
+
+
+## Active document state follows real MDI tab activation
+
+The first lifecycle bridge registered and removed Page instances, but a further check showed that selecting an already-open MDI tab did not update the model's active document. `MainManager.OnMdiChildActivate` now calls `DesktopManager.ActivateDocumentLayoutPage` with the exact active `Page` instance. This updates group-model activation without changing focus-based Undo routing.
+
+The native MDI source guard also had a script defect: it read DesktopManager and MainFormNew but later consumed `$manager` without loading MainManager.cs. The script now reads the declared MainManagerPath and checks the active-page bridge. This fixes the guard's own input contract; CI still needs to execute it.
