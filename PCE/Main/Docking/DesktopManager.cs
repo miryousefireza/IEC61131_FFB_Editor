@@ -67,6 +67,12 @@ namespace DXS.PCE.Main.Docking
                 documentLayout.RemoveDocument(page);
         }
 
+        internal void ActivateDocumentLayoutPage(Page page)
+        {
+            if (page != null)
+                documentLayout.ActivateDocument(page);
+        }
+
         public bool EditEnabled
         {
             get { return EditorAuthorized && EditAllowed&MainManager.Instance.AvailableMemoryCheckOk(); }
