@@ -185,9 +185,29 @@ namespace DXS.PCE.Main.Docking
 
         public void ClosePage(Page page)
         {
-            undoStacksToPages.Remove(page.Editor.UndoManager);            
+            if (page == null)
+                return;
+
+            IEditor editor = page.Editor;
+            IUndoable undoable = editor;
+
+            // ClosePage is also used for temporary import/save pages and by the
+            // editor-count limit. Those pages may not have an UndoManager.
+            if (undoable != null && undoable.UndoManager != null)
+            {
+                RemoveEditorChangedListener(editor);
+                undoStacksToPages.Remove(undoable.UndoManager);
+            }
+
+            page.Closing -= PageClosing;
+            page.Closed -= PageClosed;
+
+            if (editor != null && editor.BodyBase != null && editor.BodyBase.Page == page)
+                editor.BodyBase.Page = null;
+
             if (pages.Contains(page))
                 pages.Remove(page);
+
             page.Dispose();
         }
 
