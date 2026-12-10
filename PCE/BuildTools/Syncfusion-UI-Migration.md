@@ -559,3 +559,11 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - CodeEditor exposes the body's UndoManager but the reviewed CodeEditor constructor contains no corresponding Enter/Leave registration to MainManager. This textual-editor path remains an explicit audit item rather than assuming it behaves like FBD/Ladder/SFC.
 - The reviewed MainManager.OnMdiChildActivate handler activates the current form and updates the document menu, while DoMdiChildActivated contains the property-grid, variable-browser and editor-toolbar refresh logic. The call site for DoMdiChildActivated was not established in the inspected host path; locate and verify that wiring before using it as the native tab activation callback.
 - No production code was changed. This increment records the focus ownership rules and the remaining textual-editor/activation-call-site gaps.
+
+## Increment 45 — Remove an orphaned MDI activation hookup and guard designer bindings
+
+- The MainFormNew designer subscribed MdiChildActivate to MainFormNew_MdiChildActivate, but MainFormNew.cs contained no such handler. The active runtime subscription is already provided through IMdiWindowLayoutHost.SubscribeMdiChildActivate by MainManager during startup.
+- Removed the orphaned designer hookup; this avoids retaining an unresolved handler reference and leaves the existing MainManager subscription path as the single MDI activation registration.
+- Extended Test-MainFormNew-DesignerEventBindings.ps1 to validate direct Form-level event subscriptions as well as control event subscriptions. The prior pattern only covered this.control.event and therefore missed this.MdiChildActivate.
+- Added the designer binding guard to the Modern Windows CI workflow so this class of stale generated event hookup is checked on future pushes.
+- This change does not add a new call to DoMdiChildActivated or alter active-document UI logic. That integration gap remains separate and must be traced before native tab production integration.
