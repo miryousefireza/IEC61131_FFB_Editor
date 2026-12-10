@@ -123,7 +123,11 @@ if ($snapshotIndex -lt 0 -or $detachIndex -le $snapshotIndex -or $loopIndex -le 
 $activation = Get-SourceSection -Source $manager -StartMarker "internal void OnMdiChildActivate(object sender, EventArgs e)" -EndMarker "internal static void DoBindToServerClicked()" -SectionName "MainManager.OnMdiChildActivate"
 Assert-Pattern $activation 'DesktopManager\.Instance\.ActivateDocumentLayoutPage\(ActiveMdiChild\s+as\s+Page\)' "MDI tab activation must update the document-group model using the exact active Page."
 Assert-Pattern $activation 'DoMdiChildActivated\(ActiveMdiChild\)' "Changing the active document must continue synchronizing document-dependent panes and editor toolbars."
-Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMdiChild\.Text\)' "Changing the active document must continue updating the native Window menu selection."
+Assert-Pattern $manager 'void SelectMdiChildMenuItem\(Form activeChild\)' "The Window menu selection contract must receive the exact active Form instance."
+$windowMenuSelection = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.SelectMdiChildMenuItem(Form activeChild)" -EndMarker "void IDockPanelLayoutHost.LoadDefaultDockLayout" -SectionName "MainFormNew exact Window menu selection"
+Assert-Pattern $windowMenuSelection 'ReferenceEquals\(document,\s*activeChild\)' "The native Window menu must check the exact active Form, not compare potentially duplicated captions."
+if ($windowMenuSelection -match 'document\.Text\s*==') { throw "The native Window menu must not infer active document identity from captions." }
+Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMdiChild\)' "Changing the active document must continue updating the native Window menu selection using exact Form identity."
 Assert-Pattern $activation 'mdiChildren\.Length\s*==\s*0[\s\S]*?variableBrowser1\.Clear\(\)' "Closing the last document must continue clearing the variable browser."
 if ($activation -match 'SetCurFocusedUndoableTo|ClearCurFocusedUndoable') { throw "MDI activation must not replace the focus-based Undo/Redo ownership contract." }
 Assert-Pattern $manager 'public\s+Form\s+ActiveMdiChild\s*\{\s*get\s*\{\s*return\s+WindowLayoutHost\?\.GetActiveMdiChild\(\);\s*\}\s*\}' "Legacy commands must resolve the active document through the shell-neutral host contract."
