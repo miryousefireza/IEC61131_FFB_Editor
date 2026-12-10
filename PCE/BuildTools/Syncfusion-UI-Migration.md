@@ -44,6 +44,21 @@ Native equivalents are required for:
 - Window-menu checked state and close/restore behavior
 - Main-window layout suspension and UI-thread dispatch
 
+## Implementation progress
+
+### Native tool-pane host — first integration pass
+- Added `NativeDockPanelHost.cs` and included it in the legacy `PCE_1.csproj`.
+- Routed the existing `IDockPanelLayoutHost` implementation in `MainFormNew` through the native host.
+- Transferred the same nine existing control instances into native WinForms tab groups: project/tool panes on the right, and output/errors/search along the bottom.
+- Added show/hide, activation, floating owned forms, re-docking, a pane context menu, default visibility, and versioned XML layout persistence in `PCEDockingState.native.xml`.
+- Workspace reset now deletes the native layout file as well as the legacy binary layout file.
+- The Syncfusion docking manager is still constructed by the designer, but its docking is disabled for these nine panes after initialization. This is a transitional step; the designer component, resources, package references, MDI manager, menus, and theme code still depend on Syncfusion.
+
+### Known first-pass limitations
+- The native host uses fixed right/bottom tab groups; arbitrary drag-and-drop docking, auto-hide strips, and tab tear-off are not implemented yet.
+- Existing Syncfusion binary layouts are not imported into the native XML format. When no native XML file exists, the host uses the documented default pane visibility and grouping.
+- This change has not passed a runtime smoke test yet. Verify all nine panes, floating-window close/re-dock, visibility commands, workspace reset, and restart persistence before treating Phase 1 as complete.
+
 ## Migration phases and exit criteria
 
 ### Phase 1 — Native tool-window host
