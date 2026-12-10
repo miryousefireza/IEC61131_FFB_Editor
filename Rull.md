@@ -89,7 +89,7 @@
 
 ## ثبت پیشرفت مرحله ۱ — هم‌راستاسازی فوکوس و Undo در ST/IL بومی
 
-**تاریخ ثبت:** 2026-12-10  
+**تاریخ ثبت:** 2026-12-10
 **وضعیت مرحله ۱:** همچنان در حال انجام؛ معیار خروج محقق نشده است.
 
 ### یافته و اصلاح انجام‌شده
@@ -328,7 +328,7 @@ Commitهای این بخش:
 
 ## گام مرحلهٔ ۱ — نقشهٔ یکپارچه‌سازی میزبان سند بومی
 
-**مبنای بررسی:** Commit `ee9c652d0fc63f7013da93a3a3de3a22382fe950`  
+**مبنای بررسی:** Commit `ee9c652d0fc63f7013da93a3a3de3a22382fe950`
 **وضعیت:** ممیزی اتصال‌های MDI تکمیل و مستند شد؛ پیاده‌سازی میزبان بومی هنوز انجام نشده است.
 
 ### یافته‌های جدید
@@ -678,3 +678,66 @@ Commitهای این بخش:
 
 
 - مسیر ساخت پروژهٔ جدید (`DoNewProjectClicked`) نیز بعد از تعیین `CurrentProject`، persistence را resume و مدل گروه‌ها را reset می‌کند؛ بنابراین چیدمان پروژهٔ قبلی به پروژهٔ تازه منتقل نمی‌شود.
+
+### جلوگیری از ثبت UID ناپایدار در فایل layout
+
+- بازبینی مسیر ذخیرهٔ خودکار نشان داد `BodyContainer.UId` در صورت خالی‌بودن، GUID جدید می‌سازد. اگر `SaveDocumentLayoutState` پیش از ذخیرهٔ خود پروژه این getter را فراخوانی کند، ممکن است XML چیدمان به UIDی اشاره کند که هنوز در فایل پروژه ثبت نشده است.
+- `TryGetDocumentLayoutKey` اکنون از `BodyContainer.ExistingUId` استفاده می‌کند؛ بنابراین فقط UID بارگذاری‌شده یا قبلاً پایدارشده وارد کلید سند می‌شود و تولید شناسهٔ lazy صرفاً برای ذخیرهٔ layout رخ نمی‌دهد.
+- Source Guard چرخهٔ عمر MDI نیز به‌روزرسانی شد تا استفاده از `ExistingUId` را الزام کند و فراخوانی `BodyContainer.UId` در adapter کلید را رد کند.
+- این اصلاح با ترتیب ثبت‌شدهٔ ذخیرهٔ پروژه سپس layout سازگار است. برای Page فاقد UID پایدار، ذخیرهٔ layout تا زمان پایدارشدن UID انجام نمی‌شود و نباید کلید ساختگی تولید کند.
+
+**اعتبارسنجی:** کنترل‌های متنی منبع و Guard بررسی می‌شوند؛ اجرای PowerShell، Build و آزمون ویندوزی در این محیط ممکن نیست و باید پس از اتصال GitHub Actions تأیید شوند.
+
+**Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+
+## ثبت پیشرفت مرحلهٔ ۱ — پیاده‌سازی مستقل میزبان اسناد بومی WinForms
+
+- کلاس `PCE/Main/Docking/NativeDocumentHost.cs` به‌عنوان یک `UserControl` مستقل اضافه شد؛ درخت split مدل را با `SplitContainer`های تو‌در‌تو و هر گروه را با `TabControl` استاندارد نمایش می‌دهد.
+- هر Tab به reference دقیق Form واقعی سند در `Tag` متصل است؛ عنوان سند صرفاً متن نمایشی است و برای هویت استفاده نمی‌شود. خود Form اصلی، بدون proxy، داخل `TabPage` میزبانی می‌شود و کنترل‌های ویرایشگر آن حفظ می‌شوند.
+- انتخاب تب، سند دقیق را در مدل فعال می‌کند؛ ورود فوکوس به گروه خالی نیز گروه را فعال می‌کند.
+- درخواست بستن از `Form.Close()` عبور می‌کند؛ لغو `FormClosing` عضویت و Tab را نگه می‌دارد. مسیرهای `FormClosed` و `Disposed` عضویت را از مدل پاک می‌کنند. Dispose میزبان نیز فرم‌های زنده را از سطح native جدا و parentage قبلی را بازمی‌گرداند.
+- حرکت splitter نسبت گروه‌ها را با شناسهٔ گروه‌های دو سوی split در مدل ثبت می‌کند. رویداد `SplitRatioChanged` برای ذخیرهٔ نسبت جدید به persistence موجود متصل شد.
+- شش آزمون WinForms برای میزبانی Form اصلی، لغو بستن، بستن پذیرفته‌شده/Dispose مستقیم، گروه‌های split تو‌در‌تو، shutdown با snapshot و لغو بستن، و بازگرداندن MDI parent اولیه هنگام Dispose میزبان اضافه شد. دو آزمون مدل نیز فعال‌سازی گروه خالی و تغییر نسبت split را بررسی می‌کنند. تعداد ثبت آزمون‌های Modern از ۵۳ به ۶۱ رسید.
+- فایل `Test-NativeDocumentHostContract.ps1` اضافه و در هر دو workflow ویندوزی Legacy و Modern ثبت شد.
+
+**محدودیت و مرز ادغام:** این میزبان هنوز به `MainFormNew` متصل نشده و `TabbedMDIManager` همچنان میزبان زندهٔ برنامه است. پیش از ادغام باید تفاوت `CloseReason.MdiFormClosing` با shutdown میزبان بومی و همچنین middle-click، close affordance، dropdown، context menu، Window menu، theme، cursor، keyboard routing و Undo/focus به‌صورت هماهنگ پیاده‌سازی و آزمایش شوند. `IsShuttingDown` در میزبان جدید فقط نقطهٔ اتصال آینده است و هنوز جایگزین منطق `PageClosing` نشده است.
+
+**اعتبارسنجی:** فایل‌های پروژه و workflow و source guard به‌روزرسانی شدند؛ اما در محیط فعلی `pwsh`، `dotnet` و `msbuild` در دسترس نیستند. بنابراین اجرای guard، Build .NET Framework 4.8 و اجرای ۵۹ آزمون WinForms تأیید نشده است و باید در Windows CI انجام شود.
+
+**Gate:** مرحلهٔ ۱ همچنان باز است. هیچ ارجاع/پکیج/DLL/مجوز/Binding Redirect/کنترل Designer مربوط به Syncfusion حذف نشده و مراحل ۲ تا ۴ شروع نمی‌شوند.
+
+
+## اصلاح مرحلهٔ ۱ — ترتیب بازگردانی فرم MDI از میزبان بومی
+
+**تاریخ ثبت:** 2026-12-10
+**وضعیت:** اصلاح منبعی و پوشش تست/Guard اضافه شد؛ اجرای runtime ویندوز هنوز تأیید نشده است.
+
+- در `NativeDocumentHost.DetachAndForgetDocument` مشخص شد که فرم هنگام میزبانی داخل `TabPage` دارای `TopLevel = false` است.
+- بازگرداندن مستقیم `MdiParent` پیش از بازگرداندن TopLevel با قرارداد میزبانی MDI در WinForms سازگار نیست. مسیر بازگردانی اکنون ابتدا `document.TopLevel = true` و سپس `document.MdiParent = entry.OriginalMdiParent` را اجرا می‌کند.
+- تست `TestNativeDocumentHostRestoresMdiParent` اکنون هم مرجع MDI Parent و هم `TopLevel` را بررسی می‌کند.
+- `Test-NativeDocumentHostContract.ps1` ترتیب این دو انتساب را کنترل می‌کند.
+- مستند `PHASE171_NATIVE_DOCUMENT_HOST_IMPLEMENTATION.md` دلیل و محدودیت اعتبارسنجی را ثبت می‌کند.
+
+**اعتبارسنجی:** بررسی متنی و ساختاری منبع انجام می‌شود؛ اجرای تست WinForms، PowerShell Guard و Build .NET Framework در این محیط انجام نشده است. `NativeDocumentHost` هنوز به `MainFormNew` متصل نیست؛ بنابراین مرحلهٔ ۱ همچنان باز است.
+
+
+## ثبت پیشرفت مرحله ۱ — حفظ معنای PageClosing هنگام خروج میزبان
+
+**تاریخ ثبت:** 2026-12-10
+**وضعیت مرحله ۱:** همچنان باز؛ NativeDocumentHost هنوز به MainFormNew متصل نشده است.
+
+### اصلاح انجام‌شده
+
+- `IMdiWindowLayoutHost` اکنون وضعیت scoped با نام `IsClosingDocumentsForMainWindowShutdown` را ارائه می‌کند.
+- `MainFormNew_FormClosing` این وضعیت را فقط هنگام اجرای `DoMainPageClosing` و بستن snapshot فرم‌های فرزند فعال می‌کند و در `finally` خاموش می‌کند.
+- `DesktopManager.PageClosing` علاوه بر `CloseReason.MdiFormClosing` قدیمی، این وضعیت scoped را نیز بررسی می‌کند؛ بنابراین در میزبان بومی که فرم‌های embed شده را صریحاً می‌بندد، رفتار skip-validation مربوط به خروج پنجرهٔ اصلی قابل حفظ است.
+- بستن عادی یک سند و فرمان Window-menu برای بستن همهٔ پنجره‌ها این وضعیت را فعال نمی‌کنند.
+- Guard قرارداد NativeDocumentHost اکنون وجود property، فعال‌سازی و reset آن، و مصرف آن در PageClosing را کنترل می‌کند.
+
+### مرز و اعتبارسنجی
+
+- این تغییر فقط قرارداد چرخهٔ عمر خروج میزبان را آماده می‌کند؛ `NativeDocumentHost` همچنان عمداً به `MainFormNew` متصل نشده است.
+- تغییر در منطق تصمیم‌گیری save/discard سایر مسیرهای PageClosing ایجاد نشده است.
+- اجرای Windows Forms و PowerShell Guard در این محیط هنوز ممکن نیست؛ فقط بررسی منبعی و ساختاری انجام می‌شود.
+- مرحلهٔ ۱ باز است و مراحل ۲ تا ۴ آغاز نمی‌شوند.

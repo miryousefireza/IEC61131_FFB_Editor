@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
   <PropertyGroup>
     <ProjectType>Local</ProjectType>
@@ -3039,6 +3039,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Main\Docking\DocumentGroupLayoutModel.cs" />
+    <Compile Include="Main\Docking\NativeDocumentHost.cs" />
     <Compile Include="Main\Docking\DocumentGroupLayoutStore.cs" />
     <Compile Include="Main\Docking\DesktopManager.cs">
       <SubType>Code</SubType>

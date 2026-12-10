@@ -1,4 +1,4 @@
-# Syncfusion UI Migration Inventory
+﻿# Syncfusion UI Migration Inventory
 
 ## Objective
 Remove Syncfusion from PCE and replace the legacy Windows Forms shell with native WinForms controls while preserving engineering workflows and command behavior. Do not remove a vendor reference while source, designer, resources, serialization, or runtime paths still depend on it.
@@ -734,3 +734,13 @@ The safe next major migration is to replace the remaining legacy UI consumers be
 - Extended the source guard to require the membership check before notification or cleanup.
 
 Windows regression coverage should still exercise removal of an absent Page and confirm its editor remains alive.
+
+
+## Increment 69 — Preserve active-document state across native-host close cancellation
+
+- Added a Windows Forms regression test that starts with two documents in one native tab group and attempts to close the active document.
+- The first close is canceled and must leave the document registered and active; the second close is accepted and must dispose it, activate the remaining document, and publish the active-document change.
+- Extended `Test-NativeDocumentHostContract.ps1` to require the new test in the harness.
+- No production lifecycle code or legacy MDI behavior changed.
+
+The test is registered in the Windows Forms harness but has not been executed in this environment. Windows CI must run the full harness and source guard before this close/activation sequence is considered runtime-verified.

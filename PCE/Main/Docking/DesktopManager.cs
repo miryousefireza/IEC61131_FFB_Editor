@@ -317,6 +317,7 @@ namespace DXS.PCE.Main.Docking
             documentLayout.ActiveGroupChanged += OnDocumentLayoutChanged;
             documentLayout.ActiveDocumentChanged += OnDocumentLayoutChanged;
             documentLayout.DocumentMembershipChanged += OnDocumentLayoutChanged;
+            documentLayout.SplitRatioChanged += OnDocumentLayoutChanged;
             Debugging.DebuggerDesignEngine.Instance.UpdateUI += RemoveDebuggingUI;
         }
 
@@ -582,7 +583,10 @@ namespace DXS.PCE.Main.Docking
                 page.Editor.BodyBase.Parent == null)
                 return false;
 
-            var uid = page.Editor.BodyBase.Parent.UId;
+            // Do not call the lazy-creating UId getter while persisting layout.
+            // A newly generated UID is not durable until the project itself is saved;
+            // writing it to the layout first could leave an orphaned document key.
+            var uid = page.Editor.BodyBase.Parent.ExistingUId;
             if (string.IsNullOrWhiteSpace(uid))
                 return false;
 
@@ -727,8 +731,10 @@ namespace DXS.PCE.Main.Docking
         {
             try
             {
-                var mdiReson = ((FormClosingEventArgs) (e)).CloseReason;
-                if (mdiReson == CloseReason.MdiFormClosing)
+                var mdiReason = ((FormClosingEventArgs)(e)).CloseReason;
+                if (mdiReason == CloseReason.MdiFormClosing ||
+                    (MainManager.WindowLayoutHost != null &&
+                     MainManager.WindowLayoutHost.IsClosingDocumentsForMainWindowShutdown))
                 {
                     return;
                 }

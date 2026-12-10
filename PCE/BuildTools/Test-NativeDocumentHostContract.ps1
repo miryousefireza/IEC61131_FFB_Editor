@@ -1,0 +1,86 @@
+﻿[CmdletBinding()]
+param(
+    [string]$HostPath = (Join-Path $PSScriptRoot "..\Main\Docking\NativeDocumentHost.cs"),
+    [string]$ModelPath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutModel.cs"),
+    [string]$LegacyProjectPath = (Join-Path $PSScriptRoot "..\PCE_1.csproj"),
+    [string]$TestProjectPath = (Join-Path $PSScriptRoot "..\PCE.Modern.Tests\PCE.Modern.Tests.csproj"),
+    [string]$TestProgramPath = (Join-Path $PSScriptRoot "..\PCE.Modern.Tests\Program.cs")
+)
+
+$ErrorActionPreference = "Stop"
+foreach ($path in @($HostPath, $ModelPath, $LegacyProjectPath, $TestProjectPath, $TestProgramPath)) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Required native document-host source was not found: $path" }
+}
+
+$nativeHostSource = Get-Content -LiteralPath $HostPath -Raw
+$model = Get-Content -LiteralPath $ModelPath -Raw
+$legacyProject = Get-Content -LiteralPath $LegacyProjectPath -Raw
+$testProject = Get-Content -LiteralPath $TestProjectPath -Raw
+$tests = Get-Content -LiteralPath $TestProgramPath -Raw
+
+function Assert-Pattern {
+    param([string]$Source, [string]$Pattern, [string]$Message)
+    if (-not [regex]::IsMatch($Source, $Pattern)) { throw $Message }
+}
+
+Assert-Pattern $nativeHostSource 'class\s+NativeDocumentHost\s*:\s*UserControl' "The native document host must be a WinForms UserControl."
+Assert-Pattern $nativeHostSource 'DocumentGroupLayoutModel\s+model' "The native host must use the shared document-group model."
+Assert-Pattern $nativeHostSource 'model\.GetLayoutTree\(\)' "The native host must render the model's recursive split tree."
+Assert-Pattern $nativeHostSource 'new\s+SplitContainer' "Nested document groups must use standard WinForms SplitContainer controls."
+Assert-Pattern $nativeHostSource 'new\s+TabControl' "Each document group must use a standard WinForms TabControl."
+Assert-Pattern $nativeHostSource 'new\s+TabPage\(document\.Text\)\s*\{\s*Tag\s*=\s*document\s*\}' "Tab identity must retain the exact Form instance, not its caption."
+Assert-Pattern $nativeHostSource 'document\.MdiParent\s*=\s*null' "Native hosting must detach a Form from its MDI parent before embedding it."
+Assert-Pattern $nativeHostSource 'document\.TopLevel\s*=\s*false' "The original Form must become embeddable without a proxy Form."
+Assert-Pattern $nativeHostSource 'tab\.Controls\.Add\(document\)' "The actual document Form must be parented into its TabPage."
+Assert-Pattern $nativeHostSource 'document\.FormClosed\s*\+=\s*OnDocumentFormClosed' "Accepted document closes must remove native host membership."
+Assert-Pattern $nativeHostSource 'document\.Disposed\s*\+=\s*OnDocumentDisposed' "Direct Form.Dispose must remove native host membership."
+Assert-Pattern $nativeHostSource 'document\.Close\(\)' "User close requests must pass through Form.Close so FormClosing can cancel."
+Assert-Pattern $nativeHostSource 'Form\[\]\s+snapshot\s*=\s*documents\.Keys\.ToArray\(\)' "Host shutdown must close a stable snapshot of original document Forms."
+Assert-Pattern $nativeHostSource 'shuttingDown\s*=\s*true' "Host shutdown state must be set before requesting document closes."
+Assert-Pattern $nativeHostSource 'shuttingDown\s*=\s*false' "Host shutdown state must be reset even when close handlers fail."
+Assert-Pattern $nativeHostSource 'model\.RemoveDocument\(document\)' "Closed or disposed Forms must be removed from the group model."
+Assert-Pattern $nativeHostSource 'model\.ActivateDocument\(document\)' "Selecting a tab must activate the exact document in the model."
+Assert-Pattern $nativeHostSource 'model\.ActivateGroup\(tabs\.Tag\s+as\s+string\)' "Focusing an empty group must still activate that group."
+Assert-Pattern $nativeHostSource 'document\.FormBorderStyle\s*=\s*FormBorderStyle\.None' "Embedded Forms must not retain a second top-level window border."
+Assert-Pattern $nativeHostSource 'document\.TextChanged\s*\+=\s*OnDocumentTextChanged' "Document caption changes must update the native tab header."
+Assert-Pattern $nativeHostSource 'DetachAndForgetDocument\(document,\s*true\)' "Disposing the host must detach Forms and restore their original parentage."
+Assert-Pattern $nativeHostSource 'document\.TopLevel\s*=\s*true;\s*document\.MdiParent\s*=\s*entry\.OriginalMdiParent' "The original MDI parent must be restored only after the embedded Form becomes top-level again."
+Assert-Pattern $nativeHostSource 'document\.WindowState\s*=\s*entry\.OriginalWindowState' "Host disposal must restore the document's original window state."
+Assert-Pattern $nativeHostSource 'else\s+if\s*\(!entry\.OriginalVisible\s+&&\s+document\.Visible\)\s+document\.Hide\(\)' "Host disposal must restore originally hidden Forms to their hidden state."
+Assert-Pattern $model 'public\s+bool\s+ActivateGroup\(string\s+groupId\)' "The group model must expose explicit group activation for native surfaces."
+Assert-Pattern $model 'public\s+bool\s+UpdateSplitRatio\(string\s+firstGroupId,\s*string\s+secondGroupId,\s*double\s+splitRatio\)' "The group model must persist user-adjusted split ratios by stable group identity."
+Assert-Pattern $nativeHostSource 'split\.SplitterMoved\s*\+=\s*OnSplitterMoved' "User splitter movement must update the model's split ratio."
+Assert-Pattern $nativeHostSource 'model\.UpdateSplitRatio\(pair\.FirstGroupId,\s*pair\.SecondGroupId,\s*ratio\)' "Native splitter movement must update the corresponding model split."
+Assert-Pattern $model 'SplitRatioChanged' "Split ratio updates must publish a persistence event."
+Assert-Pattern $legacyProject 'Main\\Docking\\NativeDocumentHost\.cs' "The native document host must be compiled by the Legacy PCE project."
+Assert-Pattern (Get-Content -LiteralPath (Join-Path $PSScriptRoot "..\Main\Docking\DesktopManager.cs") -Raw) 'documentLayout\.SplitRatioChanged\s*\+=\s*OnDocumentLayoutChanged' "DesktopManager must persist user-adjusted split ratios."
+Assert-Pattern $testProject 'NativeDocumentHost\.cs' "The native document host source must be linked into the Windows Forms regression harness."
+foreach ($testName in @(
+    'TestNativeDocumentHostEmbedsOriginalForm',
+    'TestNativeDocumentHostCloseCancellation',
+    'TestNativeDocumentHostRemovalPaths',
+    'TestNativeDocumentHostNestedGroups',
+    'TestNativeDocumentHostTabSelection',
+    'TestNativeDocumentHostCloseMaintainsActiveDocument',
+    'TestNativeDocumentHostShutdownSnapshot',
+    'TestNativeDocumentHostRestoresMdiParent'
+)) {
+    Assert-Pattern $tests ([regex]::Escape($testName)) "The regression harness is missing $testName."
+}
+
+# Keep the first implementation isolated until the lifecycle tests run on Windows.
+$mainFormPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs"
+$mainManagerPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"
+$desktopManagerPath = Join-Path $PSScriptRoot "..\Main\Docking\DesktopManager.cs"
+$mainForm = Get-Content -LiteralPath $mainFormPath -Raw
+$mainManager = Get-Content -LiteralPath $mainManagerPath -Raw
+$desktopManager = Get-Content -LiteralPath $desktopManagerPath -Raw
+Assert-Pattern $mainManager 'bool\s+IsClosingDocumentsForMainWindowShutdown\s*\{\s*get;\s*\}' "The MDI host contract must expose the scoped main-window shutdown state."
+Assert-Pattern $mainForm 'bool\s+IMdiWindowLayoutHost\.IsClosingDocumentsForMainWindowShutdown\s*\{\s*get\s*\{\s*return\s+closingDocumentsForMainWindowShutdown;\s*\}\s*\}' "MainFormNew must expose its scoped shutdown state through the MDI host contract."
+Assert-Pattern $mainForm 'closingDocumentsForMainWindowShutdown\s*=\s*true;\s*try\s*\{\s*DoMainPageClosing\(\);\s*\}\s*finally\s*\{\s*closingDocumentsForMainWindowShutdown\s*=\s*false;' "Main-window shutdown state must be scoped around the child-close snapshot and reset in finally."
+Assert-Pattern $desktopManager 'mdiReason\s*==\s*CloseReason\.MdiFormClosing\s*\|\|[\s\S]*?WindowLayoutHost\.IsClosingDocumentsForMainWindowShutdown' "PageClosing must preserve MDI-parent shutdown behavior when hosted Forms are closed explicitly."
+if ($mainForm -match 'NativeDocumentHost') {
+    throw "NativeDocumentHost must not be wired into MainFormNew before its Windows lifecycle tests pass."
+}
+
+Write-Host "Native document-host source contract passed. Runtime behavior still requires the Windows .NET Framework test harness."

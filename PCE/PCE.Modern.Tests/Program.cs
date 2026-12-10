@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -69,11 +69,288 @@ namespace DXS.PCE.Modern.Tests
             Run("Document group layout XML store round-trips topology and rejects DTDs", TestDocumentGroupLayoutStoreRoundTrip, ref passed);
             Run("Delayed restore can skip missing documents without removing saved groups", TestDocumentLayoutCompleteRestoreSkippingMissing, ref passed);
             Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/53");
-            return passed == 53 ? 0 : 1;
+            Run("Native document host embeds the original Form and preserves its controls", TestNativeDocumentHostEmbedsOriginalForm, ref passed);
+            Run("Native document host retains tabs when FormClosing cancels", TestNativeDocumentHostCloseCancellation, ref passed);
+            Run("Native document host removes accepted and directly disposed documents", TestNativeDocumentHostRemovalPaths, ref passed);
+            Run("Native document host renders nested split groups and activates exact documents", TestNativeDocumentHostNestedGroups, ref passed);
+            Run("Selecting a native document tab updates the active document and raises its event", TestNativeDocumentHostTabSelection, ref passed);
+            Run("Closing the active native document preserves cancellation and selects the remaining document", TestNativeDocumentHostCloseMaintainsActiveDocument, ref passed);
+            Run("Document layout activates an empty group and clears the active document", TestDocumentLayoutActivateEmptyGroup, ref passed);
+            Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
+            Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
+            Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/63");
+            return passed == 63 ? 0 : 1;
         }
 
 
+
+        private static void TestNativeDocumentHostEmbedsOriginalForm()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var document = new Form { Text = "Native host POU" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                var editor = new TextBox { Text = "retained editor state", Dock = DockStyle.Fill };
+                document.Controls.Add(editor);
+                model.AddDocument(document, groupId);
+                host.RefreshLayout();
+
+                System.Windows.Forms.TabPage tab;
+                Assert(host.TryGetDocumentTab(document, out tab), "The original Form was not assigned a native tab.");
+                Assert(document.MdiParent == null && !document.TopLevel && ReferenceEquals(document.Parent, tab),
+                    "The original Form was not reparented into the native tab surface.");
+                Assert(ReferenceEquals(document.Controls[0], editor) && editor.Text == "retained editor state",
+                    "Hosting the original Form replaced its editor control hierarchy or state.");
+                Assert(ReferenceEquals(host.ActiveDocument, document), "The hosted document did not become active.");
+                host.Dispose();
+                Assert(document.TopLevel && !document.Visible,
+                    "Disposing the host did not restore the original top-level and hidden state of the Form.");
+            }
+        }
+
+        private static void TestNativeDocumentHostCloseCancellation()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var document = new Form { Text = "Cancelable native POU" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                model.AddDocument(document, groupId);
+                host.RefreshLayout();
+                var closingEvents = 0;
+                document.FormClosing += (_, e) =>
+                {
+                    closingEvents++;
+                    e.Cancel = true;
+                };
+
+                Assert(!host.RequestDocumentClose(document), "A canceled close was reported as successful.");
+                System.Windows.Forms.TabPage tab;
+                Assert(closingEvents == 1 && !document.IsDisposed && host.TryGetDocumentTab(document, out tab),
+                    "A canceled close removed or disposed the hosted document.");
+                Assert(model.GetGroups().Single(group => group.Id == groupId).Documents.Contains(document),
+                    "A canceled close removed document-group membership.");
+            }
+        }
+
+        private static void TestNativeDocumentHostRemovalPaths()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var accepted = new Form { Text = "Accepted native POU" })
+            using (var directlyDisposed = new Form { Text = "Disposed native POU" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                model.AddDocument(accepted, groupId);
+                model.AddDocument(directlyDisposed, groupId);
+                host.RefreshLayout();
+
+                Assert(host.RequestDocumentClose(accepted), "An accepted document close did not complete.");
+                Assert(!model.GetGroups().Single(group => group.Id == groupId).Documents.Contains(accepted),
+                    "An accepted close left stale model membership.");
+
+                directlyDisposed.Dispose();
+                Assert(!model.GetGroups().Single(group => group.Id == groupId).Documents.Contains(directlyDisposed),
+                    "Direct Form.Dispose left stale model membership.");
+                Assert(host.DocumentCount == 0, "The host retained a closed or directly disposed Form.");
+            }
+        }
+
+        private static void TestNativeDocumentHostNestedGroups()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var firstGroup = model.ActiveGroupId;
+            var secondGroup = model.CreateSplitGroup(firstGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, 0.35);
+            var thirdGroup = model.CreateSplitGroup(firstGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, false, 0.60);
+            using (var first = new Form { Text = "Duplicate caption" })
+            using (var second = new Form { Text = "Duplicate caption" })
+            using (var third = new Form { Text = "Third document" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                model.AddDocument(first, firstGroup);
+                model.AddDocument(second, secondGroup);
+                model.AddDocument(third, thirdGroup);
+                host.RefreshLayout();
+
+                System.Windows.Forms.TabPage firstTab;
+                System.Windows.Forms.TabPage secondTab;
+                System.Windows.Forms.TabControl secondTabs;
+                Assert(host.GroupCount == 3 && host.DocumentCount == 3,
+                    "The nested split tree did not produce three document groups.");
+                Assert(host.TryGetDocumentTab(first, out firstTab) && host.TryGetDocumentTab(second, out secondTab) &&
+                    !ReferenceEquals(firstTab, secondTab),
+                    "Duplicate captions caused two Forms to share a tab identity.");
+                Assert(host.TryGetGroupTabControl(secondGroup, out secondTabs) &&
+                    ReferenceEquals(secondTabs.SelectedTab.Tag, second),
+                    "The second group's selected tab did not reference its exact Form.");
+
+                second.Text = "Renamed document";
+                Assert(secondTab.Text == "Renamed document", "A document caption change was not reflected in its tab.");
+                Assert(ReferenceEquals(host.ActiveDocument, third),
+                    "The last group activation did not become the active document.");
+            }
+        }
+
+        private static void TestNativeDocumentHostTabSelection()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var first = new Form { Text = "First selectable document" })
+            using (var second = new Form { Text = "Second selectable document" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                model.AddDocument(first, groupId);
+                model.AddDocument(second, groupId);
+                host.RefreshLayout();
+
+                System.Windows.Forms.TabPage firstTab;
+                System.Windows.Forms.TabPage secondTab;
+                System.Windows.Forms.TabControl tabs;
+                Assert(host.TryGetDocumentTab(first, out firstTab) &&
+                    host.TryGetDocumentTab(second, out secondTab) &&
+                    host.TryGetGroupTabControl(groupId, out tabs),
+                    "The documents were not attached to the expected native tab group.");
+
+                int activeDocumentChanged = 0;
+                host.ActiveDocumentChanged += (_, __) => activeDocumentChanged++;
+
+                tabs.SelectedTab = firstTab;
+                Assert(ReferenceEquals(model.ActiveDocument, first) &&
+                    ReferenceEquals(host.ActiveDocument, first),
+                    "Selecting the first tab did not update the model's active document.");
+
+                tabs.SelectedTab = secondTab;
+                Assert(ReferenceEquals(model.ActiveDocument, second) &&
+                    ReferenceEquals(host.ActiveDocument, second),
+                    "Selecting the second tab did not update the model's active document.");
+                Assert(activeDocumentChanged >= 2,
+                    "User tab selection did not publish active-document change notifications.");
+            }
+        }
+
+        private static void TestNativeDocumentHostCloseMaintainsActiveDocument()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var first = new Form { Text = "Remaining native document" })
+            using (var second = new Form { Text = "Active native document" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                model.AddDocument(first, groupId);
+                model.AddDocument(second, groupId);
+                host.RefreshLayout();
+
+                var activeDocumentChanges = 0;
+                host.ActiveDocumentChanged += (_, __) => activeDocumentChanges++;
+                FormClosingEventHandler cancelClose = (_, e) => e.Cancel = true;
+                second.FormClosing += cancelClose;
+
+                Assert(!host.RequestDocumentClose(second),
+                    "A canceled close of the active document was reported as successful.");
+                Assert(ReferenceEquals(model.ActiveDocument, second) &&
+                    ReferenceEquals(host.ActiveDocument, second) && host.DocumentCount == 2,
+                    "Canceling the active document close changed active selection or removed the document.");
+
+                second.FormClosing -= cancelClose;
+                Assert(host.RequestDocumentClose(second),
+                    "The active document could not be closed after its cancellation handler was removed.");
+                Assert(second.IsDisposed && ReferenceEquals(model.ActiveDocument, first) &&
+                    ReferenceEquals(host.ActiveDocument, first) && host.DocumentCount == 1,
+                    "Accepting the active document close did not activate the remaining document.");
+                Assert(activeDocumentChanges >= 1,
+                    "Closing the active document did not publish an active-document change.");
+            }
+        }
+
+        private static void TestDocumentLayoutActivateEmptyGroup()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var firstDocument = new object();
+            model.AddDocument(firstDocument, model.ActiveGroupId);
+            var emptyGroup = model.CreateSplitGroup(model.ActiveGroupId,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, true);
+
+            Assert(model.ActivateGroup(emptyGroup), "An existing empty group could not be activated.");
+            Assert(model.ActiveGroupId == emptyGroup && model.ActiveDocument == null,
+                "Activating an empty group did not clear the active document.");
+            Assert(!model.ActivateGroup("missing-group"), "A nonexistent group was unexpectedly activated.");
+        }
+
+        private static void TestDocumentLayoutUpdateSplitRatio()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var firstGroup = model.ActiveGroupId;
+            var secondGroup = model.CreateSplitGroup(firstGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, 0.4);
+            var thirdGroup = model.CreateSplitGroup(firstGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, false, 0.6);
+
+            Assert(model.UpdateSplitRatio(firstGroup, secondGroup, 0.3),
+                "The split ratio between two direct child groups was not updated.");
+            Assert(Math.Abs(model.GetLayoutTree().Second.Ratio.Value - 0.3) < 0.000001,
+                "The updated split ratio was not reflected in the layout snapshot.");
+            Assert(model.UpdateSplitRatio(thirdGroup, firstGroup, 0.25),
+                "The split ratio between nested branches was not updated.");
+            Assert(Math.Abs(model.GetLayoutTree().Ratio.Value - 0.25) < 0.000001,
+                "The outer split ratio was not updated by descendant group identity.");
+            Assert(model.UpdateSplitRatio(firstGroup, thirdGroup, 0.2),
+                "The reversed group order did not resolve the same split.");
+            Assert(Math.Abs(model.GetLayoutTree().Ratio.Value - 0.8) < 0.000001,
+                "Reversing group order did not invert the stored first-child ratio.");
+            Expect<ArgumentOutOfRangeException>(() => model.UpdateSplitRatio(firstGroup, secondGroup, 1.0));
+        }
+
+        private static void TestNativeDocumentHostShutdownSnapshot()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var groupId = model.ActiveGroupId;
+            using (var first = new Form { Text = "Cancel during shutdown" })
+            using (var second = new Form { Text = "Close during shutdown" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                model.AddDocument(first, groupId);
+                model.AddDocument(second, groupId);
+                host.RefreshLayout();
+                var shutdownObserved = false;
+                first.FormClosing += (_, e) =>
+                {
+                    if (host.IsShuttingDown) shutdownObserved = true;
+                    e.Cancel = true;
+                };
+                second.FormClosing += (_, _) => shutdownObserved = shutdownObserved || host.IsShuttingDown;
+
+                Assert(!host.CloseAllDocuments(), "A canceled document did not make the shutdown result incomplete.");
+                Assert(shutdownObserved && !host.IsShuttingDown,
+                    "The shutdown state was not visible during close handlers or was not reset afterward.");
+                Assert(!first.IsDisposed && second.IsDisposed && host.DocumentCount == 1,
+                    "Shutdown did not retain only the document whose close was canceled.");
+            }
+        }
+
+        private static void TestNativeDocumentHostRestoresMdiParent()
+        {
+            using (var mdiParent = new Form { IsMdiContainer = true })
+            using (var document = new Form { Text = "Restore original MDI parent" })
+            {
+                mdiParent.Show();
+                document.MdiParent = mdiParent;
+                document.Show();
+                var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+                model.AddDocument(document, model.ActiveGroupId);
+                var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model);
+                host.RefreshLayout();
+
+                Assert(document.MdiParent == null && !document.TopLevel,
+                    "The MDI document was not detached before native hosting.");
+                host.Dispose();
+                Assert(ReferenceEquals(document.MdiParent, mdiParent) && document.TopLevel,
+                    "Disposing the native host did not restore the original top-level MDI parent state.");
+            }
+        }
 
         private static void TestDocumentGroupLayoutStoreRoundTrip()
         {

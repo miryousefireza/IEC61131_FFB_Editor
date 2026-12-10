@@ -40,6 +40,10 @@ jobs:
         shell: pwsh
         run: ./PCE/BuildTools/Test-NativeMdiLifecycleContract.ps1
 
+      - name: Guard isolated native document host contract
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-NativeDocumentHostContract.ps1
+
       - name: Restore
         run: dotnet restore "PCE/PCE.Modern.sln"
 

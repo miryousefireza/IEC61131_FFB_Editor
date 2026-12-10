@@ -53,9 +53,9 @@ Assert-Pattern $documentIdentity 'page\s*==\s*null' "Document identity must tole
 Assert-Pattern $documentIdentity 'page\.Editor\s*==\s*null' "Document identity must reject Pages without an editor."
 Assert-Pattern $documentIdentity 'page\.Editor\.BodyBase\s*==\s*null' "Document identity must reject Pages without a Body."
 Assert-Pattern $documentIdentity 'page\.Editor\.BodyBase\.Parent\s*==\s*null' "Document identity must reject Pages without a BodyContainer owner."
-Assert-Pattern $documentIdentity 'BodyBase\.Parent\.UId' "Document identity must use the BodyContainer UID."
+Assert-Pattern $documentIdentity 'BodyBase\.Parent\.ExistingUId' "Document identity must use only an already-persisted BodyContainer UID."
 Assert-Pattern $documentIdentity 'body-container:' "Document identity must namespace BodyContainer keys."
-if ($documentIdentity -match 'key\s*=\s*page\.Text|key\s*=\s*page\.Editor\.BodyBase\.BodyName|PouFarinehType\.Guid') { throw "Document identity must not fall back to mutable captions, names, or POU-only identifiers." }
+if ($documentIdentity -match 'BodyBase\.Parent\.UId\b|key\s*=\s*page\.Text|key\s*=\s*page\.Editor\.BodyBase\.BodyName|PouFarinehType\.Guid') { throw "Document identity must not create a UID or fall back to mutable captions, names, or POU-only identifiers." }
 
 # A close request must pass through PageClosing and may be cancelled.
 $pageClosing = Get-SourceSection -Source $desktop -StartMarker "public void PageClosing(object sender, CancelEventArgs e)" -EndMarker "private void PageClosed(object sender, EventArgs e)" -SectionName "DesktopManager.PageClosing"

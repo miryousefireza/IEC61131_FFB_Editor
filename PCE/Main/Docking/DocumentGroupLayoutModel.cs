@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -140,7 +140,7 @@ namespace DXS.PCE.Main.Docking
         private sealed class SplitNode : Node
         {
             internal readonly DocumentGroupSplitOrientation Orientation;
-            internal readonly double Ratio;
+            internal double Ratio;
             internal Node First;
             internal Node Second;
             internal SplitNode(DocumentGroupSplitOrientation orientation, double ratio, Node first, Node second)
@@ -169,6 +169,7 @@ namespace DXS.PCE.Main.Docking
         public event EventHandler ActiveGroupChanged;
         public event EventHandler ActiveDocumentChanged;
         public event EventHandler DocumentMembershipChanged;
+        public event EventHandler SplitRatioChanged;
         public string ActiveGroupId { get { return activeGroupId; } }
         public object ActiveDocument
         {
@@ -508,6 +509,58 @@ namespace DXS.PCE.Main.Docking
             SetGroupActiveDocument(groups[groupId], document);
             SetActiveGroup(groupId);
             return true;
+        }
+
+        // Allows a native host to make an empty group active when its surface receives focus.
+        public bool ActivateGroup(string groupId)
+        {
+            if (string.IsNullOrEmpty(groupId) || !groups.ContainsKey(groupId)) return false;
+            SetActiveGroup(groupId);
+            return true;
+        }
+
+        // Updates the split separating two groups. The group IDs may identify any
+        // descendant groups on the corresponding sides of the same split node.
+        public bool UpdateSplitRatio(string firstGroupId, string secondGroupId, double splitRatio)
+        {
+            if (double.IsNaN(splitRatio) || double.IsInfinity(splitRatio) ||
+                splitRatio <= 0.0 || splitRatio >= 1.0)
+                throw new ArgumentOutOfRangeException("splitRatio", "The split ratio must be greater than zero and less than one.");
+            if (string.IsNullOrEmpty(firstGroupId) || string.IsNullOrEmpty(secondGroupId) ||
+                firstGroupId == secondGroupId || !groups.ContainsKey(firstGroupId) || !groups.ContainsKey(secondGroupId))
+                return false;
+
+            if (!UpdateSplitRatio(root, firstGroupId, secondGroupId, splitRatio))
+                return false;
+            EventHandler handler = SplitRatioChanged;
+            if (handler != null) handler(this, EventArgs.Empty);
+            return true;
+        }
+
+        private static bool UpdateSplitRatio(Node node, string firstGroupId, string secondGroupId, double ratio)
+        {
+            var split = node as SplitNode;
+            if (split == null) return false;
+            if (ContainsGroup(split.First, firstGroupId) && ContainsGroup(split.Second, secondGroupId))
+            {
+                split.Ratio = ratio;
+                return true;
+            }
+            if (ContainsGroup(split.First, secondGroupId) && ContainsGroup(split.Second, firstGroupId))
+            {
+                split.Ratio = 1.0 - ratio;
+                return true;
+            }
+            return UpdateSplitRatio(split.First, firstGroupId, secondGroupId, ratio) ||
+                UpdateSplitRatio(split.Second, firstGroupId, secondGroupId, ratio);
+        }
+
+        private static bool ContainsGroup(Node node, string groupId)
+        {
+            var group = node as GroupNode;
+            if (group != null) return group.Id == groupId;
+            var split = (SplitNode)node;
+            return ContainsGroup(split.First, groupId) || ContainsGroup(split.Second, groupId);
         }
 
         public bool RemoveDocument(object document)

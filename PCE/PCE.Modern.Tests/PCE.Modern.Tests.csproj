@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net48</TargetFramework>
@@ -10,6 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\\Main\\Docking\\DocumentGroupLayoutModel.cs" Link="Legacy\\DocumentGroupLayoutModel.cs" />
+    <Compile Include="..\\Main\\Docking\\NativeDocumentHost.cs" Link="Legacy\\NativeDocumentHost.cs" />
     <Compile Include="..\\Main\\Docking\\DocumentGroupLayoutStore.cs" Link="Legacy\\DocumentGroupLayoutStore.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -154,6 +154,7 @@ namespace DXS.PCE.Main.Migrate
         void SetMainWindowIcon(Icon icon);
         bool CloseMdiChild(Form child);
         void SelectMdiChildTab(Form child);
+        bool IsClosingDocumentsForMainWindowShutdown { get; }
 
 
 

@@ -1,0 +1,407 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace DXS.PCE.Main.Docking
+{
+    /// <summary>
+    /// A native WinForms document surface for the existing document Forms.
+    /// The host owns only their visual parentage; DocumentGroupLayoutModel remains
+    /// the source of truth for group topology, membership and active selection.
+    /// This control is intentionally not wired into MainFormNew until its lifecycle
+    /// contract has been exercised by the Windows Forms test harness.
+    /// </summary>
+    public sealed class NativeDocumentHost : UserControl
+    {
+        private sealed class SplitGroupPair
+        {
+            internal readonly string FirstGroupId;
+            internal readonly string SecondGroupId;
+            internal SplitGroupPair(string firstGroupId, string secondGroupId)
+            {
+                FirstGroupId = firstGroupId;
+                SecondGroupId = secondGroupId;
+            }
+        }
+
+        private sealed class DocumentEntry
+        {
+            internal readonly Form Document;
+            internal readonly Control OriginalParent;
+            internal readonly Form OriginalMdiParent;
+            internal readonly bool OriginalTopLevel;
+            internal readonly FormBorderStyle OriginalBorderStyle;
+            internal readonly DockStyle OriginalDock;
+            internal readonly FormWindowState OriginalWindowState;
+            internal readonly bool OriginalVisible;
+            internal TabPage Tab;
+
+            internal DocumentEntry(Form document)
+            {
+                Document = document;
+                OriginalParent = document.Parent;
+                OriginalMdiParent = document.MdiParent;
+                OriginalTopLevel = document.TopLevel;
+                OriginalBorderStyle = document.FormBorderStyle;
+                OriginalDock = document.Dock;
+                OriginalWindowState = document.WindowState;
+                OriginalVisible = document.Visible;
+            }
+        }
+
+        private readonly DocumentGroupLayoutModel model;
+        private readonly Panel surface;
+        private readonly Dictionary<string, TabControl> groupTabs = new Dictionary<string, TabControl>(StringComparer.Ordinal);
+        private readonly Dictionary<Form, DocumentEntry> documents = new Dictionary<Form, DocumentEntry>();
+        private bool rebuilding;
+        private bool shuttingDown;
+        private bool disposing;
+
+        public NativeDocumentHost(DocumentGroupLayoutModel layoutModel)
+        {
+            if (layoutModel == null) throw new ArgumentNullException("layoutModel");
+            model = layoutModel;
+            surface = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
+            Controls.Add(surface);
+            model.DocumentMembershipChanged += OnDocumentMembershipChanged;
+            model.ActiveGroupChanged += OnActiveStateChanged;
+            model.ActiveDocumentChanged += OnActiveStateChanged;
+            RebuildLayout();
+        }
+
+        public event EventHandler ActiveDocumentChanged;
+
+        public DocumentGroupLayoutModel LayoutModel { get { return model; } }
+        public Form ActiveDocument { get { return model.ActiveDocument as Form; } }
+        public bool IsShuttingDown { get { return shuttingDown; } }
+        public int GroupCount { get { return groupTabs.Count; } }
+        public int DocumentCount { get { return documents.Count; } }
+
+        /// <summary>Rebuilds the visual split tree from the model without replacing any document Form.</summary>
+        public void RefreshLayout()
+        {
+            RebuildLayout();
+        }
+
+        /// <summary>Requests a cancellable close. A canceled FormClosing leaves its tab and membership intact.</summary>
+        public bool RequestDocumentClose(Form document)
+        {
+            if (document == null || document.IsDisposed) return false;
+            document.Close();
+            return document.IsDisposed;
+        }
+
+        /// <summary>
+        /// Closes a stable snapshot. Documents that cancel FormClosing remain hosted;
+        /// callers can inspect the return value and IsShuttingDown during close handlers.
+        /// </summary>
+        public bool CloseAllDocuments()
+        {
+            shuttingDown = true;
+            try
+            {
+                Form[] snapshot = documents.Keys.ToArray();
+                foreach (Form document in snapshot)
+                {
+                    if (document != null && !document.IsDisposed)
+                        document.Close();
+                }
+            }
+            finally
+            {
+                shuttingDown = false;
+            }
+            return documents.Count == 0;
+        }
+
+        public bool TryGetDocumentTab(Form document, out TabPage tab)
+        {
+            DocumentEntry entry;
+            if (document != null && documents.TryGetValue(document, out entry))
+            {
+                tab = entry.Tab;
+                return tab != null;
+            }
+            tab = null;
+            return false;
+        }
+
+        public bool TryGetGroupTabControl(string groupId, out TabControl tabControl)
+        {
+            return groupTabs.TryGetValue(groupId, out tabControl);
+        }
+
+        private void OnDocumentMembershipChanged(object sender, EventArgs e)
+        {
+            if (!disposing) RebuildLayout();
+        }
+
+        private void OnActiveStateChanged(object sender, EventArgs e)
+        {
+            if (disposing || rebuilding) return;
+            UpdateActiveSelection();
+            EventHandler handler = ActiveDocumentChanged;
+            if (handler != null) handler(this, EventArgs.Empty);
+        }
+
+        private void RebuildLayout()
+        {
+            if (disposing || rebuilding || IsDisposed) return;
+            rebuilding = true;
+            try
+            {
+                var groups = model.GetGroups();
+                var desiredDocuments = new HashSet<Form>(groups.SelectMany(group => group.Documents).OfType<Form>());
+
+                // Detach every live Form before disposing the old split/tab controls.
+                foreach (DocumentEntry entry in documents.Values.ToArray())
+                {
+                    if (entry.Document.IsDisposed) continue;
+                    if (entry.Document.Parent != null)
+                        entry.Document.Parent.Controls.Remove(entry.Document);
+                    entry.Tab = null;
+                }
+
+                Control oldRoot = surface.Controls.Count == 0 ? null : surface.Controls[0];
+                surface.Controls.Clear();
+                groupTabs.Clear();
+                if (oldRoot != null) oldRoot.Dispose();
+
+                Control newRoot = BuildNode(model.GetLayoutTree());
+                newRoot.Dock = DockStyle.Fill;
+                surface.Controls.Add(newRoot);
+
+                foreach (var group in groups)
+                {
+                    TabControl tabs;
+                    if (!groupTabs.TryGetValue(group.Id, out tabs)) continue;
+                    foreach (Form document in group.Documents.OfType<Form>())
+                    {
+                        if (document.IsDisposed) continue;
+                        DocumentEntry entry;
+                        if (!documents.TryGetValue(document, out entry))
+                        {
+                            entry = new DocumentEntry(document);
+                            documents.Add(document, entry);
+                            document.FormClosed += OnDocumentFormClosed;
+                            document.Disposed += OnDocumentDisposed;
+                            document.TextChanged += OnDocumentTextChanged;
+                        }
+
+                        var tab = new TabPage(document.Text) { Tag = document };
+                        entry.Tab = tab;
+                        tabs.TabPages.Add(tab);
+                        AttachDocument(entry, tab);
+                    }
+                }
+
+                foreach (Form staleDocument in documents.Keys.Where(document => !desiredDocuments.Contains(document)).ToArray())
+                    DetachAndForgetDocument(staleDocument, true);
+
+                UpdateActiveSelection();
+            }
+            finally
+            {
+                rebuilding = false;
+            }
+        }
+
+        private Control BuildNode(DocumentGroupLayoutNodeSnapshot node)
+        {
+            if (node.IsGroup)
+            {
+                var tabs = new TabControl { Dock = DockStyle.Fill, Tag = node.GroupId };
+                groupTabs.Add(node.GroupId, tabs);
+                tabs.SelectedIndexChanged += OnTabSelectionChanged;
+                tabs.Enter += OnGroupSurfaceEnter;
+                return tabs;
+            }
+
+            var split = new SplitContainer
+            {
+                Dock = DockStyle.Fill,
+                Orientation = node.Orientation == DocumentGroupSplitOrientation.Horizontal
+                    ? Orientation.Horizontal : Orientation.Vertical,
+                SplitterWidth = 5,
+                Panel1MinSize = 24,
+                Panel2MinSize = 24
+            };
+            split.Tag = new SplitGroupPair(FindFirstGroupId(node.First), FindFirstGroupId(node.Second));
+            split.Panel1.Controls.Add(BuildNode(node.First));
+            split.Panel2.Controls.Add(BuildNode(node.Second));
+            split.SizeChanged += delegate { ApplySplitRatio(split, node.Ratio.Value); };
+            split.SplitterMoved += OnSplitterMoved;
+            return split;
+        }
+
+        private static string FindFirstGroupId(DocumentGroupLayoutNodeSnapshot node)
+        {
+            while (node != null && !node.IsGroup)
+                node = node.First;
+            return node == null ? null : node.GroupId;
+        }
+
+        private void OnSplitterMoved(object sender, SplitterEventArgs e)
+        {
+            var split = sender as SplitContainer;
+            var pair = split == null ? null : split.Tag as SplitGroupPair;
+            if (split == null || pair == null) return;
+            int available = split.Orientation == Orientation.Vertical
+                ? split.ClientSize.Width - split.SplitterWidth
+                : split.ClientSize.Height - split.SplitterWidth;
+            if (available <= 0) return;
+            double ratio = (double)split.SplitterDistance / available;
+            if (ratio > 0.0 && ratio < 1.0)
+                model.UpdateSplitRatio(pair.FirstGroupId, pair.SecondGroupId, ratio);
+        }
+
+        private static void ApplySplitRatio(SplitContainer split, double ratio)
+        {
+            if (split.IsDisposed || split.ClientSize.Width <= 0 || split.ClientSize.Height <= 0) return;
+            int available = split.Orientation == Orientation.Vertical
+                ? split.ClientSize.Width - split.SplitterWidth
+                : split.ClientSize.Height - split.SplitterWidth;
+            int minimum = split.Panel1MinSize + split.Panel2MinSize;
+            if (available <= minimum) return;
+            int distance = (int)Math.Round(available * ratio);
+            int lower = split.Panel1MinSize;
+            int upper = available - split.Panel2MinSize;
+            distance = Math.Max(lower, Math.Min(upper, distance));
+            try { split.SplitterDistance = distance; }
+            catch (InvalidOperationException) { }
+            catch (ArgumentOutOfRangeException) { }
+        }
+
+        private static void AttachDocument(DocumentEntry entry, TabPage tab)
+        {
+            Form document = entry.Document;
+            if (document.IsDisposed) return;
+            if (document.MdiParent != null)
+                document.MdiParent = null;
+            document.TopLevel = false;
+            document.FormBorderStyle = FormBorderStyle.None;
+            document.WindowState = FormWindowState.Normal;
+            document.Dock = DockStyle.Fill;
+            tab.Controls.Add(document);
+            document.Show();
+        }
+
+        private void OnTabSelectionChanged(object sender, EventArgs e)
+        {
+            if (rebuilding) return;
+            var tabs = sender as TabControl;
+            var tab = tabs == null ? null : tabs.SelectedTab;
+            var document = tab == null ? null : tab.Tag as Form;
+            if (document != null)
+                model.ActivateDocument(document);
+        }
+
+        private void OnGroupSurfaceEnter(object sender, EventArgs e)
+        {
+            var tabs = sender as TabControl;
+            if (tabs == null) return;
+            model.ActivateGroup(tabs.Tag as string);
+            if (tabs.SelectedTab != null)
+            {
+                var document = tabs.SelectedTab.Tag as Form;
+                if (document != null) model.ActivateDocument(document);
+            }
+        }
+
+        private void UpdateActiveSelection()
+        {
+            Form active = model.ActiveDocument as Form;
+            if (active == null) return;
+            foreach (var pair in groupTabs)
+            {
+                TabControl tabs = pair.Value;
+                foreach (TabPage tab in tabs.TabPages)
+                {
+                    if (ReferenceEquals(tab.Tag, active))
+                    {
+                        if (!ReferenceEquals(tabs.SelectedTab, tab)) tabs.SelectedTab = tab;
+                        return;
+                    }
+                }
+            }
+        }
+
+        private void OnDocumentFormClosed(object sender, FormClosedEventArgs e)
+        {
+            var document = sender as Form;
+            if (document == null) return;
+            DetachAndForgetDocument(document, false);
+            model.RemoveDocument(document);
+        }
+
+        private void OnDocumentDisposed(object sender, EventArgs e)
+        {
+            var document = sender as Form;
+            if (document == null) return;
+            bool wasRegistered = documents.ContainsKey(document);
+            DetachAndForgetDocument(document, false);
+            if (wasRegistered) model.RemoveDocument(document);
+        }
+
+        private void OnDocumentTextChanged(object sender, EventArgs e)
+        {
+            var document = sender as Form;
+            DocumentEntry entry;
+            if (document != null && documents.TryGetValue(document, out entry) && entry.Tab != null)
+                entry.Tab.Text = document.Text;
+        }
+
+        private void DetachAndForgetDocument(Form document, bool restoreOriginalParent)
+        {
+            DocumentEntry entry;
+            if (!documents.TryGetValue(document, out entry)) return;
+            documents.Remove(document);
+            document.FormClosed -= OnDocumentFormClosed;
+            document.Disposed -= OnDocumentDisposed;
+            document.TextChanged -= OnDocumentTextChanged;
+            if (document.IsDisposed) return;
+            if (document.Parent != null)
+                document.Parent.Controls.Remove(document);
+            if (!restoreOriginalParent) return;
+
+            document.Dock = entry.OriginalDock;
+            document.FormBorderStyle = entry.OriginalBorderStyle;
+            if (entry.OriginalMdiParent != null && !entry.OriginalMdiParent.IsDisposed)
+            {
+                // A Form must be top-level before it can be assigned an MDI parent.
+                // It was made non-top-level while hosted inside the native TabPage.
+                document.TopLevel = true;
+                document.MdiParent = entry.OriginalMdiParent;
+            }
+            else if (entry.OriginalParent != null && !entry.OriginalParent.IsDisposed)
+            {
+                document.TopLevel = false;
+                entry.OriginalParent.Controls.Add(document);
+            }
+            else
+            {
+                document.TopLevel = entry.OriginalTopLevel;
+            }
+            document.WindowState = entry.OriginalWindowState;
+            if (entry.OriginalVisible && !document.Visible)
+                document.Show();
+            else if (!entry.OriginalVisible && document.Visible)
+                document.Hide();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && !this.disposing)
+            {
+                this.disposing = true;
+                model.DocumentMembershipChanged -= OnDocumentMembershipChanged;
+                model.ActiveGroupChanged -= OnActiveStateChanged;
+                model.ActiveDocumentChanged -= OnActiveStateChanged;
+                foreach (Form document in documents.Keys.ToArray())
+                    DetachAndForgetDocument(document, true);
+            }
+            base.Dispose(disposing);
+        }
+    }
+}

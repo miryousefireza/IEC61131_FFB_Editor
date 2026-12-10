@@ -20,6 +20,12 @@ namespace DXS.PCE.Main.Migrate
         private static MainFormNew mainPageInstance = null;
         private Cursor pastCursor;
         private NativeDockPanelHost nativeDockPanelHost;
+        private bool closingDocumentsForMainWindowShutdown;
+
+        bool IMdiWindowLayoutHost.IsClosingDocumentsForMainWindowShutdown
+        {
+            get { return closingDocumentsForMainWindowShutdown; }
+        }
 
         // Keep the command identifiers stable when the legacy XPMenus controls are
         // replaced by native WinForms menu items. These values match the IDs assigned
@@ -825,8 +831,22 @@ namespace DXS.PCE.Main.Migrate
 
         private void MainFormNew_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (!e.Cancel)
+            if (e.Cancel)
+                return;
+
+            // The legacy PageClosing handler skips its per-document save checks when
+            // WinForms closes MDI children as part of parent shutdown. The native host
+            // closes embedded Forms explicitly, so preserve that same boundary with a
+            // narrowly scoped state that is visible only during this close snapshot.
+            closingDocumentsForMainWindowShutdown = true;
+            try
+            {
                 DoMainPageClosing();
+            }
+            finally
+            {
+                closingDocumentsForMainWindowShutdown = false;
+            }
         }
 
         private void MainFormNew_FormClosed(object sender, FormClosedEventArgs e)
