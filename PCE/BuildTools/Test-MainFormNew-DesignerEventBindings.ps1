@@ -253,6 +253,44 @@ foreach ($pattern in $requiredNativeTextualFocusPatterns) {
     }
 }
 
+# Preserve the legacy Window command contract while its Syncfusion menu is migrated.
+# The menu handlers translate UI events into stable command IDs consumed by MainManager.
+$mainManagerPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"
+$mainManager = Get-Content -LiteralPath $mainManagerPath -Raw
+$windowCommandStart = $mainManager.IndexOf("private void ApplyBarItemClick(string barItemID)")
+$windowCommandEnd = $mainManager.IndexOf("private void closeWindows()", $windowCommandStart)
+if ($windowCommandStart -lt 0 -or $windowCommandEnd -le $windowCommandStart) {
+    throw "Could not isolate MainManager.ApplyBarItemClick for Window command validation."
+}
+$windowCommandHandler = $mainManager.Substring($windowCommandStart, $windowCommandEnd - $windowCommandStart)
+$requiredWindowCommandIds = @(
+    'case "biTabbedMDI":',
+    'case "biWindowCascade":',
+    'case "biWindowTileHorizental":',
+    'case "biWindowTileVertical":',
+    'case "biCloseAllWindow":'
+)
+foreach ($commandId in $requiredWindowCommandIds) {
+    if (-not $windowCommandHandler.Contains($commandId)) {
+        throw "MainManager.ApplyBarItemClick is missing Window command mapping: $commandId"
+    }
+}
+$requiredWindowHandlerRoutes = @(
+    'MainManager\.Instance\.DoOnBarClick\(WindowTabbedMdiCommandId\)',
+    'MainManager\.Instance\.DoOnBarClick\(WindowCascadeCommandId\)',
+    'MainManager\.Instance\.DoOnBarClick\(WindowTileHorizontalCommandId\)',
+    'MainManager\.Instance\.DoOnBarClick\(WindowTileVerticalCommandId\)',
+    'MainManager\.Instance\.DoOnBarClick\(WindowCloseAllCommandId\)'
+)
+foreach ($pattern in $requiredWindowHandlerRoutes) {
+    if (-not [regex]::IsMatch($code, $pattern)) {
+        throw "MainFormNew is missing a stable Window command route: $pattern"
+    }
+}
+if ($code -notmatch '(?s)void\s+IMdiWindowLayoutHost\.SelectMdiChildMenuItem\(string\s+childText\).*?foreach\s*\(BarItem\s+item\s+in\s+pbiWindow\.Items\).*?item\.Checked\s*=\s*item\.Text\s*==\s*childText') {
+    throw "The active MDI child must remain synchronized with the Window menu check state."
+}
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
