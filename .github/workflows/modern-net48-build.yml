@@ -28,6 +28,10 @@ jobs:
         shell: pwsh
         run: ./PCE/BuildTools/Test-NoSyncfusionInModern.ps1
 
+      - name: Guard legacy CodeEditor reference boundary
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-LegacyCodeEditorReferenceBoundary.ps1
+
       - name: Guard tracked legacy Syncfusion boundary
         shell: pwsh
         run: ./PCE/BuildTools/Test-LegacySyncfusionBoundary.ps1

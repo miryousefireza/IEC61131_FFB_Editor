@@ -756,3 +756,14 @@ The test is registered in the Windows Forms harness but has not been executed in
 **Validation status:** The tests are registered in the Windows .NET Framework 4.8 workflow. The latest Legacy and Modern workflow runs for commit `4a2e0fd16e2ac785355007ab3fcca6d732e78b8a` were still queued at the time of this update. No build, PowerShell guard, or Windows runtime pass is claimed.
 
 **Remaining boundary:** This coverage does not remove the legacy Syncfusion-based `CodeEditor.cs` compilation unit or prove that every old editor interaction has parity. The legacy boundary guard and runtime validation remain required.
+
+## Increment 71 — Add a repository-wide legacy CodeEditor symbol boundary guard
+
+- Added `Test-LegacyCodeEditorReferenceBoundary.ps1`. It scans tracked-source areas under PCE for the exact `CodeEditor` type token, including source, project, resource, configuration and XML files; `CodeEditorView` is not treated as the legacy type.
+- The guard permits the implementation file, its resource, and the project registration, but fails if another in-repository file refers to the legacy type. It reports file and line locations.
+- Registered the guard in both Windows workflows so the legacy implementation can be considered for removal only after CI confirms the reference scan and a separate compatibility review is complete.
+- The guard explicitly does not claim to detect external plugins or separately deployed assemblies that load the public type by reflection.
+
+**Validation status:** Source and workflow wiring are committed; PowerShell execution and both Windows workflows remain unverified until Actions completes.
+
+**Gate:** No Syncfusion source, project reference, resource, license or DLL was removed in this increment. Stage 1 remains open.
