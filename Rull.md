@@ -1115,3 +1115,18 @@ Commitهای این بخش:
 **محدودیت:** این interface هنوز به `DesktopManager` یا `MainFormNew` متصل نشده است. bridge رویدادها، فرمان‌های Window، shutdown واقعی و انتقال Undo/Redo باید جداگانه طراحی و آزموده شوند؛ این گام به‌تنهایی جایگزینی MDI محسوب نمی‌شود.
 
 **Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+
+## ثبت مرحلهٔ ۱ — آزمون همگام‌سازی خودکار NativeDocumentHost با مدل مشترک
+
+- یک تست جدید اضافه شد که بدون فراخوانی دستی `RefreshLayout`، سند را مستقیماً به `DocumentGroupLayoutModel` اضافه می‌کند و انتظار دارد NativeDocumentHost از رویداد membership همان Form را در TabPage میزبانی کند.
+- تست سپس سند را از مدل حذف می‌کند و بازگردانی Form به وضعیت top-level اولیه و حذف membership از میزبان را بررسی می‌کند. این سناریو برای اتصال آینده به DesktopManager مهم است، چون DesktopManager مالک مدل گروه‌بندی است.
+- آزمون در Runner ثبت و به فهرست اجباری Guard میزبان سند اضافه شد.
+- Commitها:
+  - `2f33baedcd37e183a89ed907d8a422ca04340270` — افزودن تست همگام‌سازی.
+  - `2ef52d74e7d19790de72eb169b240f23189d4bfa` — اصلاح assertion والد به TabPage/TabControl.
+  - `236143d692014725125eaf2d68acacb0b73339b4` — اجباری‌کردن تست در Guard.
+- **تأییدشده:** تست در source و runner و فهرست Guard ثبت شده است.
+- **تأییدنشده:** اجرای تست، PowerShell Guard و Build ویندوزی هنوز انجام/تأیید نشده‌اند.
+
+**Gate:** این گام فقط قرارداد مدل مشترک را آزمایش‌پذیر می‌کند؛ هنوز NativeDocumentHost به DesktopManager یا MainFormNew متصل نشده است. مرحلهٔ ۱ باز می‌ماند.
