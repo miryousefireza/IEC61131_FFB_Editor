@@ -989,3 +989,8 @@ The test is registered in the Windows Forms harness but has not been executed in
 
 - گارد رویدادهای Designer دیگر ادعا نمی‌کند `CodeEditor.cs` در پروژه کامپایل می‌شود؛ اکنون عدم ثبت آن و باقی‌ماندن `NativeTextualEditorAdapter.cs` را الزام می‌کند.
 - پیام‌های گارد مرز CodeEditor با وضعیت فعلی هماهنگ شدند: فقط فایل سورس قدیمی به‌عنوان مرجع تاریخی باقی است؛ resource و ثبت کامپایل حذف شده‌اند.
+
+
+## Increment 108 — تکمیل helper گارد میزبان بومی
+
+- تابع `Get-SourceSection` که گارد برای بررسی seam تزریق کنترل‌شده‌ی میزبان استفاده می‌کند، به خود اسکریپت اضافه شد؛ اجرای مستقل گارد دیگر به helper اسکریپت دیگری وابسته نیست.
