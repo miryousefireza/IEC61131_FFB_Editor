@@ -55,8 +55,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout removes empty groups and retains a root", TestDocumentLayoutRemoveEmptyGroups, ref passed);
             Run("Document layout raises active document changes", TestDocumentLayoutActiveDocumentEvents, ref passed);
             Run("Document layout rejects undefined split orientations", TestDocumentLayoutRejectsInvalidOrientation, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/39");
-            return passed == 39 ? 0 : 1;
+            Run("Removing the active empty group raises active document change", TestDocumentLayoutRemoveActiveGroupEvents, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/40");
+            return passed == 40 ? 0 : 1;
         }
 
 
@@ -140,6 +141,31 @@ namespace DXS.PCE.Modern.Tests
                 "Selecting a document in the same group did not raise ActiveDocumentChanged.");
             Assert(model.RemoveDocument(first) && activeChanges == 4,
                 "Removing the active document did not raise ActiveDocumentChanged.");
+        }
+
+        private static void TestDocumentLayoutRemoveActiveGroupEvents()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var rootGroup = model.ActiveGroupId;
+            var rootDocument = new object();
+            model.AddDocument(rootDocument, rootGroup);
+            var activeDocumentChanges = 1;
+            var activeGroupChanges = 0;
+            model.ActiveDocumentChanged += (_, _) => activeDocumentChanges++;
+            model.ActiveGroupChanged += (_, _) => activeGroupChanges++;
+
+            var extraGroup = model.CreateSplitGroup(rootGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true);
+            var extraDocument = new object();
+            model.AddDocument(extraDocument, extraGroup);
+            Assert(model.RemoveDocument(extraDocument), "The extra group's document could not be removed.");
+            Assert(activeDocumentChanges == 3, "Removing the active group's last document did not publish its empty state.");
+            Assert(model.RemoveEmptyGroup(extraGroup), "The now-empty active group could not be removed.");
+            Assert(model.ActiveGroupId == rootGroup && ReferenceEquals(model.ActiveDocument, rootDocument),
+                "Removing the active group did not activate the remaining group's document.");
+            Assert(activeGroupChanges == 2, "Removing the active group did not raise ActiveGroupChanged.");
+            Assert(activeDocumentChanges == 4,
+                "Removing the active group did not raise ActiveDocumentChanged for the newly active document.");
         }
 
         private static void TestDocumentLayoutRemoveEmptyGroups()
