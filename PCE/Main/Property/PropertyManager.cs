@@ -5,7 +5,6 @@ namespace DXS.PCE.Main.Property
 {
     public class PropertyManager
     {
-        protected MainFormNew MainPage { get; set; }
         protected ImageList ToolBarImages { get; set; }
 
         private static PropertyManager instance;
@@ -14,13 +13,12 @@ namespace DXS.PCE.Main.Property
             get
             {
                 if (instance == null)
-                    instance = new PropertyManager(MainFormNew.Instance, MainManager.PropertyGrid, Instance.ToolBarImages);
+                    instance = new PropertyManager(MainManager.PropertyGrid, Instance.ToolBarImages);
                 return instance;
             }
         }
-        public PropertyManager(MainFormNew mainPage, PropertyGrid mainToolbox, ImageList ToolBarImages)
+        public PropertyManager(PropertyGrid mainToolbox, ImageList ToolBarImages)
         {
-            MainPage = mainPage;
             pceToolBox = mainToolbox;
             this.ToolBarImages = ToolBarImages;
         }
