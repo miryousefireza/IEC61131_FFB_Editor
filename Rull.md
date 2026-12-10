@@ -635,10 +635,10 @@ Commitهای این بخش:
 
 - کلاس `DocumentGroupLayoutStore` برای ذخیرهٔ نسخه‌دار XML اضافه شد. ساختار ذخیره‌شده شامل درخت split تو‌در‌تو، جهت و نسبت split، شناسهٔ گروه‌ها، ترتیب اسناد، کلید پایدار هر سند و سند فعال هر گروه است.
 - بارگذاری XML با DTD ممنوع و resolver خارجی غیرفعال انجام می‌شود؛ نوشتن با فایل موقت و جایگزینی اتمیک انجام می‌شود.
-- پس از `CurrentProject.LoadProject`، متد `MainManager.OpenProject` فایل layout مختص همان پروژه را از `CurrentProject.PCEPath` می‌خواند و `BeginDocumentLayoutRestore` را اجرا می‌کند؛ بازیابی دیگر به رویداد startup مربوط به Docking وابسته نیست.
+- پس از `CurrentProject.LoadProject`، متد `MainManager.OpenProject` فایل layout مختص همان پروژه را از `CurrentProject.FileName` می‌خواند و `BeginDocumentLayoutRestore` را اجرا می‌کند؛ بازیابی دیگر به رویداد startup مربوط به Docking وابسته نیست.
 - `DesktopManager` با تغییر گروه فعال، سند فعال یا عضویت اسناد state را ذخیره می‌کند. تا وقتی restore تأخیری کامل نشده، نوشتن متوقف می‌ماند تا state نیمه‌بازیابی‌شده روی فایل قبلی نوشته نشود.
 - در شروع shutdown ابتدا snapshot ذخیره می‌شود و سپس persistence موقتاً متوقف می‌شود تا حذف Pageها هنگام بستن برنامه، فایل layout را با گروه خالی جایگزین نکند.
-- فایل ذخیره‌سازی در پوشهٔ اختصاصی همان پروژه (`CurrentProject.PCEPath`) با نام `PCEDocumentLayout.native.xml` قرار می‌گیرد؛ چیدمان پروژه‌ها با هم مخلوط نمی‌شود.
+- فایل ذخیره‌سازی در پوشهٔ اختصاصی همان پروژه (`CurrentProject.PCEPath`) با نام `<ProjectName>.document-layout.native.xml` قرار می‌گیرد؛ چیدمان پروژه‌ها با هم مخلوط نمی‌شود.
 
 **اتصال بازیابی خودکار:** پس از پایان `LoadPousNew` و `CurrentProject.LoadUnloadedPous`، بارگذاری اسناد ذخیره‌شده به UI thread واگذار می‌شود. کلیدها با UID موجود POU، SFC Action و Transition تطبیق داده می‌شوند؛ UID جدید صرفاً برای جست‌وجو ساخته نمی‌شود. Pageهای موجود با `Body.GetPage()` ساخته و از مسیر `OpenEditor` باز می‌شوند. کلیدهای ناموجود پس از پایان بارگذاری حذف می‌شوند، اما گروه‌های ذخیره‌شده حفظ می‌شوند و سند فعال باقی‌مانده انتخاب می‌شود.
 
@@ -661,7 +661,7 @@ Commitهای این بخش:
 
 ### بازیابی چیدمان به‌صورت project-scoped و بازکردن خودکار اسناد
 
-- فایل XML اکنون زیر مسیر `CurrentProject.PCEPath` هر پروژه ذخیره می‌شود؛ فایل یک پروژه برای پروژهٔ دیگر استفاده نمی‌شود.
+- فایل XML در کنار فایل پروژه و با نام `<ProjectName>.document-layout.native.xml` ذخیره می‌شود؛ کلید مسیر از `CurrentProject.FileName` ساخته می‌شود تا دو پروژه در یک پوشه نیز فایل جدا داشته باشند.
 - `MainManager.OpenProject` پس از `CurrentProject.LoadProject` وضعیت مختص پروژه را بارگذاری می‌کند. اگر فایل وجود نداشته باشد، مدل گروه‌ها برای پروژهٔ جدید به یک گروه خالی بازنشانی می‌شود.
 - پس از پایان بارگذاری POUها و `CurrentProject.LoadUnloadedPous`، عملیات بازیابی به UI thread واگذار می‌شود.
 - `DesktopManager.RestorePendingDocumentPages` کلیدها را با UIDهای از قبل موجود در `PouBase`، `SFCAction` و `Transition` تطبیق می‌دهد؛ برای اسکن مدل، UID جدید تولید نمی‌کند. سپس Page واقعی را با `Body.GetPage()` می‌سازد و از `OpenEditor` عبور می‌دهد.
