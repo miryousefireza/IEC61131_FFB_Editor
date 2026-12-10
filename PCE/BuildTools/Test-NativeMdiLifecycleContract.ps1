@@ -101,6 +101,20 @@ if ($snapshotIndex -lt 0 -or $detachIndex -le $snapshotIndex -or $loopIndex -le 
 # Internal cleanup is a separate, intentional path: ClosePage is used for
 # temporary compatibility-save pages and saved-page eviction. It must not
 # be converted into a user Form.Close request with PageClosing prompts.
+# Document group model membership must follow the actual Page object lifecycle.
+$openEditor = Get-SourceSection -Source $desktop -StartMarker "public void OpenEditor(Page page, string newClickedPath, FBInstance parentFB)" -EndMarker "public void PageClosing(object sender, CancelEventArgs e)" -SectionName "DesktopManager.OpenEditor"
+Assert-Pattern $openEditor 'RegisterDocumentLayoutPage\(page\)' "OpenEditor must register/activate the real Page in the document group model."
+Assert-Pattern $desktop 'private readonly DocumentGroupLayoutModel documentLayout' "DesktopManager must own one document layout model."
+Assert-Pattern $desktop 'internal DocumentGroupLayoutModel DocumentLayout' "The future native host must consume the same lifecycle model."
+Assert-Pattern $desktop 'documentLayout\.ActivateDocument\(page\)' "Existing Page instances must retain their current group when reopened."
+Assert-Pattern $desktop 'documentLayout\.AddDocument\(page,\s*documentLayout\.ActiveGroupId\)' "New Pages must enter the active document group."
+
+$closeAll = Get-SourceSection -Source $desktop -StartMarker "public void CloseAll()" -EndMarker "public void ClosePage(Page page)" -SectionName "DesktopManager.CloseAll"
+Assert-Pattern $closeAll 'RemoveDocumentLayoutPage\(page\)' "CloseAll must remove each disposed Page from document membership."
+$closePage = Get-SourceSection -Source $desktop -StartMarker "public void ClosePage(Page page)" -EndMarker "private delegate void DoSetMdiPageDelegate" -SectionName "DesktopManager.ClosePage"
+Assert-Pattern $closePage 'RemoveDocumentLayoutPage\(page\)' "Internal ClosePage disposal must remove document membership."
+$removePage = Get-SourceSection -Source $desktop -StartMarker "private void RemovePage(Page page, bool save, bool closeHostedChild)" -EndMarker "private void SetEditorChangedListener" -SectionName "DesktopManager.RemovePage"
+Assert-Pattern $removePage 'RemoveDocumentLayoutPage\(page\)' "User close cleanup must remove document membership."
 $closePage = Get-SourceSection -Source $desktop -StartMarker "public void ClosePage(Page page)" -EndMarker "private delegate void DoSetMdiPageDelegate" -SectionName "DesktopManager.ClosePage"
 Assert-Pattern $closePage 'page\.Closing\s*-=\s*PageClosing' "ClosePage must detach the user-close callback for internal teardown."
 Assert-Pattern $closePage 'page\.Closed\s*-=\s*PageClosed' "ClosePage must detach the post-user-close callback for internal teardown."
