@@ -18,6 +18,12 @@
     <Compile Include="..\\Main\\Migrate\\NativeToolbarBuilder.cs" Link="Legacy\\NativeToolbarBuilder.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\\Resources\\Configuration\\FarinehConfig.xml" Link="Fixtures\\FarinehConfig.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\\Resources\\Configuration\\FarinehConfigST.xml" Link="Fixtures\\FarinehConfigST.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\\Resources\\Configuration\\FarinehConfigIL.xml" Link="Fixtures\\FarinehConfigIL.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\\Resources\\Configuration\\BindingList.xml" Link="Fixtures\\BindingList.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="System.Xml" />
     <Reference Include="System.Windows.Forms" />
     <ProjectReference Include="..\PCE.Modern\PCE.Modern.csproj" />
