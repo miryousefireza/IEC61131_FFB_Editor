@@ -179,3 +179,16 @@
 پیش از تغییر Designer، باید طراحی و پیاده‌سازی یک لایهٔ command binding مستقل از Syncfusion برای کنترل‌های استاندارد WinForms انجام شود. این لایه باید تمام callbackهای state، ۴۷ handler، میانبرها، منوی پویا و toolbar itemهای مشترک را پوشش دهد. پس از آن مهاجرت کنترل‌ها در خود MainFormNew انجام می‌شود؛ نه در فرم Modern مستقل.
 
 **Gate:** مرحله ۱ همچنان باز است. هیچ DLL، پکیج یا فایل پیکربندی Syncfusion حذف نشده و مراحل ۲ تا ۴ آغاز نشده‌اند.
+
+
+### تکمیل ممیزی رفتار handlerها و Guard وضعیت منو
+
+- بدنهٔ هر ۴۷ handler از MainFormNew خوانده شد و اثر عملیاتی هر کدام در PHASE168 ثبت شد.
+- موارد مهمی که باید در مهاجرت عیناً لحاظ شوند: هر دو فرمان Close Current Page و Close Project در حال حاضر MainManager.CloseProject را فراخوانی می‌کنند؛ Save As به biSaveAll_Click وصل است؛ Find Next مستقیماً SearchResultControl را جلو می‌برد؛ Replace فعلاً handler خالی و آیتم مخفی دارد.
+- Guard منبعی علاوه بر فرمان‌های Window، اکنون اتصال‌های state در SetMainManagerControls را هم بررسی می‌کند: Enabled/Visible آیتم‌های Save، Build، Excel، Copy/Paste، Close/Open/New و I/O Pins، به‌علاوه ارجاع به میزبان‌های MDI و Docking.
+- Commitهای تکمیلی:
+  - bdef722e7730509204e515ce55ccdababadba909 — ثبت رفتار دقیق handlerها.
+  - 61ef392703451f057e8f5abfd578759db46bdd99 — افزودن کنترل callbackهای وضعیت منو.
+  - 326fa2581a13c3298b2742c2b79897de44260b08 — تکمیل مستند Guard وضعیت منو.
+
+این کنترل‌ها source-level هستند؛ اجرای PowerShell، Build و تست runtime همچنان تأیید نشده‌اند.
