@@ -1176,7 +1176,6 @@ namespace DXS.PCE.Main.Migrate
             this.tabbedMDIManager.TabStyle = typeof(Syncfusion.Windows.Forms.Tools.TabRendererDockingWhidbeyBeta);
             this.tabbedMDIManager.ThemesEnabled = true;
             this.tabbedMDIManager.BeforeDropDownPopup += new Syncfusion.Windows.Forms.Tools.DropDownPopupEventHandler(this.tabbedMDIManager_BeforeDropDownPopup);
-            this.tabbedMDIManager.TabControlAdded += new Syncfusion.Windows.Forms.Tools.TabbedMDITabControlEventHandler(this.tabbedMDIManager_TabControlAdded);
             // Native WinForms status strip and progress indicator
             this.statusBarAdv1 = new System.Windows.Forms.StatusStrip();
             this.statusBarAdvPanel1 = new System.Windows.Forms.ToolStripStatusLabel();
