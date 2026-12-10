@@ -473,6 +473,16 @@ namespace DXS.PCE.Main.Migrate
             this.Refresh();
         }
 
+        void IMdiWindowLayoutHost.SuspendMainWindowLayout()
+        {
+            this.SuspendLayout();
+        }
+
+        void IMdiWindowLayoutHost.ResumeMainWindowLayout(bool performLayout)
+        {
+            this.ResumeLayout(performLayout);
+        }
+
         void IMdiWindowLayoutHost.PastCursor()
         {
             PastCursor();
