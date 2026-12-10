@@ -508,9 +508,22 @@ namespace DXS.PCE.Main.Migrate
             Pane pane = FindPane(form);
             if (pane == null) return;
             e.Cancel = true;
-            DockPane(pane, false);
             pane.Visible = false;
-            NotifyLayoutChanged();
+            form.Hide();
+            try
+            {
+                form.BeginInvoke((MethodInvoker)delegate
+                {
+                    if (pane.FloatingForm == form)
+                        DockPane(pane, false);
+                    NotifyLayoutChanged();
+                });
+            }
+            catch (InvalidOperationException)
+            {
+                DockPane(pane, false);
+                NotifyLayoutChanged();
+            }
         }
 
         private void FloatingForm_FormClosed(object sender, FormClosedEventArgs e)
