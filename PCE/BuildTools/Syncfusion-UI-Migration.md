@@ -272,3 +272,12 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - `MainManager.OnDockLayoutLoaded` is the only call site found in `MainManager.cs` that invokes this host operation. The companion `OnDockLayoutChanged` currently persists only the tool-pane layout through `DockPanelHost.SaveDockLayout("PCEDockingState")`.
 - No tab-group save call or event subscription for these two handlers is present in the inspected `MainManager.cs` and `MainFormNew.cs` files. The actual persistence producer and event wiring therefore remain unverified and must be traced before replacing or removing tab-group restoration.
 - No runtime or build claim is made. The Syncfusion MDI group-state path remains intentionally intact.
+
+## Increment 18 — Trace the implicit MDI tab-group persistence lifecycle
+
+- The persistence path is implicit in Syncfusion's API: `TabbedMDIManager.AttachToMdiContainer(Form)` automatically loads saved tab-group state, and `DetachFromMdiContainer(Form, Boolean)` automatically saves the current state to Isolated Storage. The existing `closeWindows` and shutdown detach paths therefore participate in saving even though the application has no explicit `SaveTabGroupStates` call.
+- `MainFormNew` attaches the manager during construction, before project documents are necessarily opened. Syncfusion documents that a load applies only to child forms already present and is not cached for later-created forms.
+- The later `MainManager.OnDockLayoutLoaded` callback is raised by `NativeDockPanelHost.LoadDockLayout` during startup, after `DoInitializeMainForm`; its explicit `LoadTabGroupStates()` call can therefore reapply the persisted group layout to the then-existing MDI documents. This is a distinct, intentional second load, not the source of persistence.
+- This confirms that removing the explicit restore or moving the initial attach without accounting for document creation order can change restored group placement. Keep both paths until startup and project-open lifecycle are tested.
+- References: Syncfusion API documentation for `AttachToMdiContainer`, `DetachFromMdiContainer`, `LoadTabGroupStates`, and `SaveTabGroupStates`; see https://help.syncfusion.com/cr/windowsforms/Syncfusion.Windows.Forms.Tools.TabbedMDIManager.html and https://help.syncfusion.com/windowsforms/tabbedmdi/serialization-support.
+- Build and runtime verification remain pending.
