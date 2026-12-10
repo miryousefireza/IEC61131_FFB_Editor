@@ -1362,3 +1362,8 @@ Commitهای این بخش:
 
 - گارد Designer اکنون عدم کامپایل CodeEditor قدیمی و حضور NativeTextualEditorAdapter را بررسی می‌کند.
 - متن خروجی گارد مرز CodeEditor با حذف resource و ثبت پروژه هماهنگ شد.
+
+
+## ثبت Increment 108 — تکمیل گارد NativeDocumentHost
+
+- تابع کمکی `Get-SourceSection` داخل `Test-NativeDocumentHostContract.ps1` تعریف شد تا گارد مستقل و قابل اجرا باشد.
