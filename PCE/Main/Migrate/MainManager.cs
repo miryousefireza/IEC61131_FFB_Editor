@@ -1701,7 +1701,7 @@ namespace DXS.PCE.Main.Migrate
                 DesktopManager.Instance.ResumeDocumentLayoutPersistence();
                 try
                 {
-                    DocumentGroupLayoutState savedLayout = DocumentGroupLayoutStore.Load(CurrentProject.PCEPath);
+                    DocumentGroupLayoutState savedLayout = DocumentGroupLayoutStore.Load(CurrentProject.FileName);
                     if (savedLayout != null)
                         DesktopManager.Instance.BeginDocumentLayoutRestore(savedLayout);
                     else
