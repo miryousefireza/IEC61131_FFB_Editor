@@ -111,7 +111,8 @@ namespace DXS.PCE.Main.Docking
         internal void SaveDocumentLayoutState()
         {
             if (documentLayoutPersistenceSuspended || pendingDocumentLayoutRestore != null ||
-                MainManager.CurrentProject == null)
+                MainManager.CurrentProject == null ||
+                String.IsNullOrWhiteSpace(MainManager.CurrentProject.FileName))
                 return;
 
             try
