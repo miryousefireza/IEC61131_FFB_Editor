@@ -1,0 +1,86 @@
+# Syncfusion UI Migration Inventory
+
+## Objective
+Remove Syncfusion from PCE and replace the legacy Windows Forms shell with native WinForms controls while preserving engineering workflows and command behavior. Do not remove a vendor reference while source, designer, resources, serialization, or runtime paths still depend on it.
+
+## Baseline
+- Branch: `feacture/newGBT`
+- Audited commit: `c0612a225fa1d940dd1218a4a4ca27059b717bb8`
+- Production startup remains `DXS.PCE.Main.Migrate.MigrateFormLoader`.
+- `MainFormNew` is still the live shell.
+- `PCE.Modern` is a separate prototype, not yet a behavior-complete replacement.
+
+## Active Syncfusion UI surface
+
+| Area | Legacy implementation | Responsibilities to preserve | Native replacement |
+|---|---|---|---|
+| Docking | `DockingManager` in `MainFormNew.Designer.cs` | Tool-window arrangement, visibility, activation, floating, save/restore, dock events | Nested `SplitContainer`/panels, tabbed tool panes, owned forms for floating panes |
+| MDI tabs | `TabbedMDIManager` in `MainFormNew.cs` | Attach/detach, tab groups, active tab, close button, context menu, group restore | Native document `TabControl` hosts and split document groups |
+| Menus/toolbars | `XPMenus.MainFrameBarManager`, `BarItem`, `ParentBarItem` | File/Edit/View/Build/Tools/Window/Help commands and dynamic enabled/visible/checked state | `MenuStrip`, `ToolStrip`, shared command definitions |
+| State persistence | `AppStateSerializer` and docking state | Persist user layout and restore defaults | Versioned vendor-neutral layout DTO (JSON/XML), with legacy-state migration while reader remains |
+| Themes | Syncfusion visual styles and tab renderers | VS2005/Office2003/Office2007 options | Central native palette and custom ToolStrip/TabControl rendering |
+
+## Dockable controls identified in the designer
+The designer registers these controls with the docking manager:
+- `pceToolbox1` — Toolbox
+- `pcePropertyGrid1` — Property Grid
+- `variableBrowser1` — Variable Browser
+- `errorlistView1` — Errors
+- `_outputView` — Output
+- `projectExplorer1` — Project Explorer
+- `pnlSearchResult` — Search
+- `debuggingFbdInstanceWindow1` — Debugging FBD Instance
+- `overviewUI1` — Overview
+
+Preserve each control instance and its manager wiring. Move controls between host panels/forms; do not recreate them.
+
+## Existing abstraction boundary
+`IMdiWindowLayoutHost` in `MainManager.cs` isolates most shell operations from the manager. `MainFormNew` currently implements it with Syncfusion. Keep command/business logic in `MainManager`; replace the implementation behind the host boundary.
+
+Native equivalents are required for:
+- Dock visibility, activation, floating state, disable-docking, and float-all
+- Save/load/default layout and layout-changed/layout-loaded notifications
+- Horizontal/vertical document groups, attach/detach, MDI enumeration and selection
+- Window-menu checked state and close/restore behavior
+- Main-window layout suspension and UI-thread dispatch
+
+## Migration phases and exit criteria
+
+### Phase 1 — Native tool-window host
+- Implement a vendor-neutral dock host behind `IMdiWindowLayoutHost`.
+- Support all nine panes, hide/show/activate, close, and persisted placement.
+- Support floating panes as owned forms and re-docking without disposing/recreating controls.
+- Verify existing commands still address the same control instances.
+
+### Phase 2 — Native document tabs and groups
+- Replace `TabbedMDIManager` with native tab hosts.
+- Preserve activation, close semantics, modified-title markers, context actions, horizontal/vertical groups, and Window-menu synchronization.
+- Verify FBD, ST, IL, debugging, and other MDI child forms.
+
+### Phase 3 — Native menus, toolbars, and themes
+- Replace XPMenus with `MenuStrip`/`ToolStrip`.
+- Preserve handlers and dynamic Enabled/Visible/Checked updates.
+- Verify shortcuts, context menus, toolbar commands, and theme choices.
+
+### Phase 4 — Remove vendor dependencies
+Only after all active consumers are migrated:
+- Remove Syncfusion namespaces/types from source and designer files.
+- Replace legacy docking serialization and remove Syncfusion-specific resource entries.
+- Remove Syncfusion entries from `PCE_1.csproj`, `app.config`, package definitions, and license files as applicable.
+- Run full legacy and modern builds and search the complete repository.
+- Remove vendor DLLs only after runtime smoke tests pass without them.
+
+## Regression checklist
+- Launch/close; restore previous layout.
+- Open/close projects and multiple editor documents.
+- Activate/close tabs; preserve dirty-document prompts and title markers.
+- Split document area horizontally/vertically and switch active group.
+- Show/hide/activate each of the nine tool panes.
+- Float/re-dock panes; close/reopen floating panes.
+- Reset default layout and verify persistence after restart.
+- Exercise project explorer, toolbox, property grid, variable browser, output, errors, search, overview, and debugging.
+- Exercise File/Edit/View/Build/Tools/Window/Help commands and shortcuts.
+- Verify FBD/ST/IL editing, build, debugging, project load/save, and command-line startup.
+
+## Safety rule
+Do not switch production startup to `PCE.Modern`, delete `MainFormNew.Designer.cs`, remove Syncfusion references, or alter engineering command implementations until the relevant replacement phase passes its regression checklist.
