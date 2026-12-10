@@ -42,8 +42,9 @@ namespace DXS.PCE.Modern.Tests
             Run("MDI child form can be detached and hosted in a native tab", TestMdiFormTabHosting, ref passed);
             Run("Embedded document close cancellation retains its tab", TestEmbeddedFormCloseCancellation, ref passed);
             Run("Accepted embedded document close removes its tab", TestEmbeddedFormAcceptedClose, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/26");
-            return passed == 26 ? 0 : 1;
+            Run("Embedded document child controls survive tab hosting and switching", TestEmbeddedFormChildControlsAndTabSwitching, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/27");
+            return passed == 27 ? 0 : 1;
         }
 
 
@@ -110,6 +111,47 @@ namespace DXS.PCE.Modern.Tests
 
                 Assert(document.IsDisposed, "An accepted document close did not dispose the editor form.");
                 Assert(!tabs.TabPages.Contains(tab), "An accepted document close left an empty tab behind.");
+            }
+        }
+
+        private static void TestEmbeddedFormChildControlsAndTabSwitching()
+        {
+            using (var host = new Form())
+            using (var tabs = new TabControl { Dock = DockStyle.Fill })
+            using (var firstDocument = new Form { Text = "First POU", TopLevel = false })
+            using (var secondDocument = new Form { Text = "Second POU", TopLevel = false })
+            {
+                var firstEditor = new TextBox { Text = "first editor control", Dock = DockStyle.Fill };
+                var secondEditor = new TextBox { Text = "second editor control", Dock = DockStyle.Fill };
+                firstDocument.Controls.Add(firstEditor);
+                secondDocument.Controls.Add(secondEditor);
+
+                var firstTab = new TabPage(firstDocument.Text);
+                var secondTab = new TabPage(secondDocument.Text);
+                tabs.TabPages.Add(firstTab);
+                tabs.TabPages.Add(secondTab);
+                firstTab.Controls.Add(firstDocument);
+                secondTab.Controls.Add(secondDocument);
+                firstDocument.Dock = DockStyle.Fill;
+                secondDocument.Dock = DockStyle.Fill;
+                host.Controls.Add(tabs);
+                host.Show();
+                firstDocument.Show();
+                secondDocument.Show();
+
+                tabs.SelectedTab = firstTab;
+                Assert(ReferenceEquals(firstDocument.Parent, firstTab), "The first document lost its tab parent.");
+                Assert(ReferenceEquals(firstDocument.Controls[0], firstEditor), "The first editor control was replaced during tab hosting.");
+                Assert(ReferenceEquals(firstEditor.Parent, firstDocument), "The first editor control lost its document parent.");
+
+                tabs.SelectedTab = secondTab;
+                Assert(ReferenceEquals(tabs.SelectedTab, secondTab), "The second document tab could not be activated.");
+                Assert(ReferenceEquals(secondDocument.Controls[0], secondEditor), "The second editor control was replaced during tab switching.");
+
+                tabs.SelectedTab = firstTab;
+                Assert(ReferenceEquals(tabs.SelectedTab, firstTab), "The first document tab could not be reactivated.");
+                Assert(firstEditor.Text == "first editor control" && secondEditor.Text == "second editor control",
+                    "Switching tabs changed the hosted editor control state.");
             }
         }
 
