@@ -115,7 +115,7 @@ A source recheck found a viable persisted key for editor Pages: `Page.Editor.Bod
 - `BodyContainer.UId` lazily creates a GUID when first accessed. The base type is inherited by `PouBase`, `SFCAction` and `Transition`.
 - The POU, Action and Transition XML load/store paths read and write their `uid` attribute. This gives the host a better key than a caption, mutable body name or the POU file path, and it survives rename operations when the object retains its UID.
 - The key provider must reject a missing `Editor`, `BodyBase` or `Parent`; it must not silently fall back to `Page.Text`.
-- A newly created object whose UID has not yet been written to its project file is a restore edge case: if the project is not saved before layout state, the UID may not exist after a crash/reload. The host should skip unresolved document entries safely while retaining valid groups, or coordinate project save before persisting layout. This policy must be tested before integration.
+- A newly created object whose UID has not yet been written to its project file remains a restore edge case. The resolver now reads only an existing UID and does not generate IDs while scanning. If the UID was not saved before a crash/reload, that document key is treated as missing; after project loading, missing keys are discarded while valid documents and the saved groups are retained. The Modern test harness covers this policy.
 - `CaptureState` / `RestoreState` now accept caller-provided stable keys, so this identity can be supplied without coupling the pure group model to Legacy editor classes.
 
 This finding identified the key before the Legacy adapter was added. The adapter implementation and its source guard are documented in the Stable Page identity adapter section below; The stable identity adapter and delayed Page registration were later wired into the project-open lifecycle; the native tab/split UI hookup remains outstanding.
@@ -185,7 +185,7 @@ The native MDI source guard also had a script defect: it read DesktopManager and
 
 ## File-backed document-group persistence
 
-A versioned XML store now writes the recursive split tree, split orientation/ratio, group IDs, per-group document order, stable BodyContainer keys and each group's active document to `PCEDocumentLayout.native.xml` inside the current project's `PCEPath`. Layout files are project-scoped.
+A versioned XML store now writes the recursive split tree, split orientation/ratio, group IDs, per-group document order, stable BodyContainer keys and each group's active document to `PCEDocumentLayout.native.xml` beside the current project file, using `<ProjectName>.document-layout.native.xml` derived from `CurrentProject.FileName`. Layout files are project-scoped.
 
 - XML loading prohibits DTDs and disables external resolution.
 - Saving uses a temporary file followed by atomic replacement.
@@ -203,7 +203,7 @@ The Modern test harness now links the same Legacy `DocumentGroupLayoutStore` sou
 
 ## Project-scoped restore and automatic Page reopening
 
-The store path is now derived from `CurrentProject.PCEPath`. `MainManager.OpenProject` loads the matching layout after the project identity is established. Once all POU loading, including `CurrentProject.LoadUnloadedPous`, has finished, the worker schedules restoration on the UI thread.
+The store path is now derived from `CurrentProject.FileName`, producing a separate `<ProjectName>.document-layout.native.xml` beside each project file. `MainManager.OpenProject` loads the matching layout after the project identity is established. Once all POU loading, including `CurrentProject.LoadUnloadedPous`, has finished, the worker schedules restoration on the UI thread.
 
 The resolver scans `DefaultDevicePous`, their SFC Actions and Transitions using `BodyContainer.ExistingUId`, which reads the loaded UID without lazily generating a new one. Matching bodies are converted into real Page Forms through `Body.GetPage()` and opened through the existing `DesktopManager.OpenEditor` lifecycle. Missing keys are discarded only after the project load completes; groups and available Pages are retained. The saved active Page is selected afterward.
 
