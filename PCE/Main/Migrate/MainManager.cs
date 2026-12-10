@@ -4389,6 +4389,10 @@ namespace DXS.PCE.Main.Migrate
        
         internal void OnMdiChildActivate(object sender, EventArgs e)
         {
+            // Keep the document-group model aligned with the actual selected Page.
+            // Undo ownership remains focus-based and is intentionally not changed.
+            DesktopManager.Instance.ActivateDocumentLayoutPage(ActiveMdiChild as Page);
+
             // Keep document-dependent panes and editor toolbars synchronized with
             // the active MDI child. This is separate from focus-based Undo routing.
             DoMdiChildActivated(ActiveMdiChild);
