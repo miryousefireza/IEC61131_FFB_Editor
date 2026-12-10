@@ -45,6 +45,42 @@ namespace DXS.PCE.Main.Docking
         public DocumentGroupLayoutNodeSnapshot Second { get; private set; }
     }
 
+    public sealed class DocumentGroupDocumentState
+    {
+        internal DocumentGroupDocumentState(string key, bool active)
+        {
+            Key = key;
+            IsActive = active;
+        }
+        public string Key { get; private set; }
+        public bool IsActive { get; private set; }
+    }
+
+    public sealed class DocumentGroupState
+    {
+        internal DocumentGroupState(string id, IList<DocumentGroupDocumentState> documents)
+        {
+            Id = id;
+            Documents = new ReadOnlyCollection<DocumentGroupDocumentState>(documents);
+        }
+        public string Id { get; private set; }
+        public IList<DocumentGroupDocumentState> Documents { get; private set; }
+    }
+
+    public sealed class DocumentGroupLayoutState
+    {
+        internal DocumentGroupLayoutState(DocumentGroupLayoutNodeSnapshot root, string activeGroupId,
+            IList<DocumentGroupState> groups)
+        {
+            Root = root;
+            ActiveGroupId = activeGroupId;
+            Groups = new ReadOnlyCollection<DocumentGroupState>(groups);
+        }
+        public DocumentGroupLayoutNodeSnapshot Root { get; private set; }
+        public string ActiveGroupId { get; private set; }
+        public IList<DocumentGroupState> Groups { get; private set; }
+    }
+
     // A pure layout model: it owns document identity and split topology, never Form parenting.
     public sealed class DocumentGroupLayoutModel
     {
@@ -111,6 +147,120 @@ namespace DXS.PCE.Main.Docking
                     group.ActiveDocument, item.ParentOrientation, item.ParentRatio));
             }
             return new ReadOnlyCollection<DocumentGroupSnapshot>(result);
+        }
+
+        public DocumentGroupLayoutState CaptureState(Func<object, string> getDocumentKey)
+        {
+            if (getDocumentKey == null) throw new ArgumentNullException("getDocumentKey");
+            var capturedKeys = new HashSet<string>(StringComparer.Ordinal);
+            var capturedGroups = new List<DocumentGroupState>();
+            foreach (var item in Flatten(root, null, null))
+            {
+                var documents = new List<DocumentGroupDocumentState>();
+                foreach (var document in item.Group.Documents)
+                {
+                    var key = getDocumentKey(document);
+                    if (string.IsNullOrEmpty(key))
+                        throw new InvalidOperationException("Every document must have a stable, non-empty persistence key.");
+                    if (!capturedKeys.Add(key))
+                        throw new InvalidOperationException("Document persistence keys must be unique.");
+                    documents.Add(new DocumentGroupDocumentState(key,
+                        ReferenceEquals(item.Group.ActiveDocument, document)));
+                }
+                capturedGroups.Add(new DocumentGroupState(item.Group.Id, documents));
+            }
+            return new DocumentGroupLayoutState(GetLayoutTree(), activeGroupId, capturedGroups);
+        }
+
+        public void RestoreState(DocumentGroupLayoutState state, Func<string, object> resolveDocument)
+        {
+            if (state == null) throw new ArgumentNullException("state");
+            if (resolveDocument == null) throw new ArgumentNullException("resolveDocument");
+
+            var restoredGroups = new Dictionary<string, GroupNode>(StringComparer.Ordinal);
+            var restoredDocuments = new Dictionary<object, string>(new ReferenceComparer());
+            var stateGroups = new Dictionary<string, DocumentGroupState>(StringComparer.Ordinal);
+            var allKeys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var groupState in state.Groups)
+            {
+                if (groupState == null || string.IsNullOrEmpty(groupState.Id) ||
+                    stateGroups.ContainsKey(groupState.Id))
+                    throw new ArgumentException("The saved layout contains an invalid or duplicate group.", "state");
+                stateGroups.Add(groupState.Id, groupState);
+            }
+
+            var restoredRoot = BuildRestoredTree(state.Root, restoredGroups, stateGroups);
+            if (restoredGroups.Count == 0 || restoredGroups.Count != stateGroups.Count ||
+                !restoredGroups.ContainsKey(state.ActiveGroupId))
+                throw new ArgumentException("The saved layout tree and group records do not match.", "state");
+
+            foreach (var pair in restoredGroups)
+            {
+                var groupState = stateGroups[pair.Key];
+                object activeDocument = null;
+                foreach (var documentState in groupState.Documents)
+                {
+                    if (documentState == null || string.IsNullOrEmpty(documentState.Key) ||
+                        !allKeys.Add(documentState.Key))
+                        throw new ArgumentException("The saved layout contains an invalid or duplicate document key.", "state");
+                    var document = resolveDocument(documentState.Key);
+                    if (document == null || restoredDocuments.ContainsKey(document))
+                        throw new ArgumentException("A saved document key could not be resolved uniquely.", "state");
+                    pair.Value.Documents.Add(document);
+                    restoredDocuments.Add(document, pair.Key);
+                    if (documentState.IsActive)
+                    {
+                        if (activeDocument != null)
+                            throw new ArgumentException("A group cannot contain more than one active document.", "state");
+                        activeDocument = document;
+                    }
+                }
+                pair.Value.ActiveDocument = activeDocument;
+            }
+
+            var oldActiveGroup = activeGroupId;
+            var oldActiveDocument = ActiveDocument;
+            root = restoredRoot;
+            groups.Clear();
+            foreach (var pair in restoredGroups) groups.Add(pair.Key, pair.Value);
+            documentGroups.Clear();
+            foreach (var pair in restoredDocuments) documentGroups.Add(pair.Key, pair.Value);
+            activeGroupId = state.ActiveGroupId;
+
+            if (oldActiveGroup != activeGroupId)
+            {
+                var groupHandler = ActiveGroupChanged;
+                if (groupHandler != null) groupHandler(this, EventArgs.Empty);
+            }
+            if (!ReferenceEquals(oldActiveDocument, ActiveDocument))
+                RaiseActiveDocumentChanged();
+            OnMembershipChanged();
+        }
+
+        private static Node BuildRestoredTree(DocumentGroupLayoutNodeSnapshot snapshot,
+            IDictionary<string, GroupNode> restoredGroups, IDictionary<string, DocumentGroupState> stateGroups)
+        {
+            if (snapshot == null)
+                throw new ArgumentException("The saved layout tree is incomplete.", "state");
+            if (snapshot.IsGroup)
+            {
+                if (string.IsNullOrEmpty(snapshot.GroupId) || snapshot.Orientation.HasValue ||
+                    snapshot.Ratio.HasValue || snapshot.First != null || snapshot.Second != null ||
+                    !stateGroups.ContainsKey(snapshot.GroupId) || restoredGroups.ContainsKey(snapshot.GroupId))
+                    throw new ArgumentException("The saved layout contains an invalid group node.", "state");
+                var group = new GroupNode(snapshot.GroupId);
+                restoredGroups.Add(group.Id, group);
+                return group;
+            }
+            if (snapshot.GroupId != null || !snapshot.Orientation.HasValue ||
+                !Enum.IsDefined(typeof(DocumentGroupSplitOrientation), snapshot.Orientation.Value) ||
+                !snapshot.Ratio.HasValue || double.IsNaN(snapshot.Ratio.Value) ||
+                double.IsInfinity(snapshot.Ratio.Value) || snapshot.Ratio.Value <= 0.0 ||
+                snapshot.Ratio.Value >= 1.0 || snapshot.First == null || snapshot.Second == null)
+                throw new ArgumentException("The saved layout contains an invalid split node.", "state");
+            return new SplitNode(snapshot.Orientation.Value, snapshot.Ratio.Value,
+                BuildRestoredTree(snapshot.First, restoredGroups, stateGroups),
+                BuildRestoredTree(snapshot.Second, restoredGroups, stateGroups));
         }
 
         public DocumentGroupLayoutNodeSnapshot GetLayoutTree()
