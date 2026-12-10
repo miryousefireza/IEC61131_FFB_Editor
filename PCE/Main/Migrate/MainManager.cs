@@ -4211,13 +4211,6 @@ namespace DXS.PCE.Main.Migrate
 
         
 
-        internal void OnMdiTabRemoved()
-        {
-            Form[] mdiChildren = WindowLayoutHost?.GetMdiChildren();
-            if (mdiChildren != null && mdiChildren.Length == 0)
-                variableBrowser1.Clear();
-        }
-
         public void DoMainPageClosed()
         {
             
