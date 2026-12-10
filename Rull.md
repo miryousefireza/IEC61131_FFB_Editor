@@ -1281,3 +1281,12 @@ Commitهای این بخش:
 - **تأییدنشده:** build و تست‌های Windows/PowerShell هنوز اجرا نشده‌اند.
 
 **Gate:** عملیات Close All برای میزبان بومی آمادهٔ اتصال است، اما خود میزبان همچنان instantiate/connect نشده است. Attach/Detach، Tile/Cascade، Restore، theme و Window menu sync همچنان نیازمند parity و آزمون هستند. حذف Syncfusion هنوز مجاز نیست.
+
+
+## ثبت Increment 96 — حفظ هویت سند در منوی Window
+
+- امضای `SelectMdiChildMenuItem` از `string childText` به `Form activeChild` تغییر کرد.
+- `MainManager.OnMdiChildActivate` نمونه‌ی دقیق سند فعال را به میزبان می‌فرستد و `MainFormNew` آیتم منو را با `ReferenceEquals` علامت می‌زند؛ بنابراین دو سند با عنوان یکسان با هم اشتباه نمی‌شوند.
+- گارد چرخه‌ی عمر MDI برای امضای جدید و مقایسه‌ی هویتی به‌روزرسانی شد.
+- اجرای گارد PowerShell، تست‌های WinForms و Buildهای ویندوز هنوز انجام/تأیید نشده‌اند.
+- میزبان سند بومی هنوز متصل نیست و هیچ وابستگی Syncfusion حذف نشده است.
