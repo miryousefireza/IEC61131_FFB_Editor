@@ -23,6 +23,18 @@ function Assert-Pattern {
     if (-not [regex]::IsMatch($Source, $Pattern)) { throw $Message }
 }
 
+function Get-SourceSection {
+    param([string]$Source, [string]$StartMarker, [string]$EndMarker, [string]$SectionName)
+
+    $start = $Source.IndexOf($StartMarker, [StringComparison]::Ordinal)
+    if ($start -lt 0) { throw "Could not locate start of $SectionName." }
+
+    $end = $Source.IndexOf($EndMarker, $start + $StartMarker.Length, [StringComparison]::Ordinal)
+    if ($end -le $start) { throw "Could not locate end of $SectionName." }
+
+    return $Source.Substring($start, $end - $start)
+}
+
 Assert-Pattern $nativeHostSource 'class\s+NativeDocumentHost\s*:\s*UserControl' "The native document host must be a WinForms UserControl."
 Assert-Pattern $nativeHostSource 'DocumentGroupLayoutModel\s+model' "The native host must use the shared document-group model."
 Assert-Pattern $nativeHostSource 'public\s+void\s+AddDocument\(Form\s+document\)' "The native host must expose a public AddDocument facade."
