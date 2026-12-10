@@ -567,3 +567,14 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - Extended Test-MainFormNew-DesignerEventBindings.ps1 to validate direct Form-level event subscriptions as well as control event subscriptions. The prior pattern only covered this.control.event and therefore missed this.MdiChildActivate.
 - Added the designer binding guard to the Modern Windows CI workflow so this class of stale generated event hookup is checked on future pushes.
 - This change does not add a new call to DoMdiChildActivated or alter active-document UI logic. That integration gap remains separate and must be traced before native tab production integration.
+
+## Increment 46 — Connect MDI activation to the legacy document UI refresh
+
+- Traced the runtime event subscription: MainManager subscribes OnMdiChildActivate through IMdiWindowLayoutHost, and MainFormNew forwards that subscription to the WinForms MdiChildActivate event.
+- Found that DoMdiChildActivated contained the actual document-dependent refresh work (I/O pin visibility, overview, variable browser, property selection and editor toolbars), but the current OnMdiChildActivate handler did not call it.
+- OnMdiChildActivate now forwards the current ActiveMdiChild to DoMdiChildActivated before updating the Window menu. A null active child therefore also reaches the existing PropertyGrid and variable-browser cleanup path.
+- Made Page mouse-handler registration idempotent by removing each handler before adding it. Tab switching can raise repeated activation events; without this, mouse interactions could be delivered multiple times to the same MainManager handlers.
+- Restricted these mouse-handler registrations to Page instances because the handlers cast ActiveMdiChild to Page and are editor-document interactions, not generic MDI-window interactions.
+- Extended the Windows CI source guard to require the activation refresh call and the remove-before-add pattern for MouseDown, MouseUp and MouseMove.
+- This change intentionally leaves CurFocusedUndoable untouched. Undo routing remains governed by the legacy focused-control Enter/Leave handlers, not by selected document tabs.
+- Source-level checks confirmed the refresh call and all three idempotent event pairs. The Legacy .NET Framework 4.8 workflow is queued; runtime build/test confirmation is pending.
