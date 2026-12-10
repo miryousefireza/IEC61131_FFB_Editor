@@ -41,6 +41,17 @@ Assert-Pattern $showEditor 'form\.Activate\(\)' "ShowEditor must activate the ex
 Assert-Pattern $showEditor 'MainManager\.WindowLayoutHost\?\.SelectMdiChildTab\(form\)' "ShowEditor must select the exact existing document through the host."
 Assert-Pattern $showEditor 'editorPage\.Show\(\)' "ShowEditor must show a new document page."
 
+# Document layout identity must come from the persisted BodyContainer UID,
+# never from mutable captions, names, or a POU-only identity.
+$documentIdentity = Get-SourceSection -Source $desktop -StartMarker "internal static bool TryGetDocumentLayoutKey(Page page, out string key)" -EndMarker "public void OpenEditor(Page page, string newClickedPath, FBInstance parentFB)" -SectionName "DesktopManager stable document identity"
+Assert-Pattern $documentIdentity 'page\s*==\s*null' "Document identity must tolerate a null Page."
+Assert-Pattern $documentIdentity 'page\.Editor\s*==\s*null' "Document identity must reject Pages without an editor."
+Assert-Pattern $documentIdentity 'page\.Editor\.BodyBase\s*==\s*null' "Document identity must reject Pages without a Body."
+Assert-Pattern $documentIdentity 'page\.Editor\.BodyBase\.Parent\s*==\s*null' "Document identity must reject Pages without a BodyContainer owner."
+Assert-Pattern $documentIdentity 'BodyBase\.Parent\.UId' "Document identity must use the persisted BodyContainer UID."
+Assert-Pattern $documentIdentity 'body-container:' "Document identity must namespace BodyContainer keys."
+if ($documentIdentity -match 'page\.Text|BodyName|PouFarinehType\.Guid') { throw "Document identity must not fall back to mutable captions, names, or POU-only identifiers." }
+
 # A close request must pass through PageClosing and may be cancelled.
 $pageClosing = Get-SourceSection -Source $desktop -StartMarker "public void PageClosing(object sender, CancelEventArgs e)" -EndMarker "private void PageClosed(object sender, EventArgs e)" -SectionName "DesktopManager.PageClosing"
 Assert-Pattern $pageClosing 'FormClosingEventArgs' "PageClosing must retain the WinForms close-reason contract."
