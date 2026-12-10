@@ -137,3 +137,8 @@ The lifecycle guard now also reads `MainManager.cs` and verifies the second, non
 - `MainManager.LoadPouUsingThread` retains the compatibility-save sequence: open temporary Page, save editor data, close the previous temporary Page, and close the final Page after iteration.
 
 This extends the source-level contract only. It does not prove that Syncfusion or a future native host removes all tab/group bookkeeping after direct Page disposal. That behavior still requires Windows runtime tests. The guard itself has been updated and fetched back from the branch; execution remains pending on CI.
+
+
+### Additional ordering assertions
+
+The guard also asserts that internal `ClosePage` removes the Page from the application registry before direct disposal and detaches the editor Undo listener. For the compatibility-save loop it checks that the current Page is saved before the previous temporary Page is closed, and that the final temporary Page is closed after the iteration. These checks protect the existing ordering; they do not simulate WinForms disposal or prove native tab cleanup.
