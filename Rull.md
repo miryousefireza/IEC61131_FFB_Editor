@@ -1068,3 +1068,17 @@ Commitهای این بخش:
 **گام بعدی:** ممیزی تمام call siteهای `ActiveMdiChild` و `GetMdiChildren` برای جداسازی عملیات واقعاً MDI از عملیات عمومی سند؛ فرمان‌های عمومی باید از قرارداد میزبان استفاده کنند و عملیات MDI-specific باید پیش از حذف Syncfusion معادل WinForms داشته باشند.
 
 **Gate:** مرحلهٔ ۱ باز است؛ مراحل ۲ تا ۴ آغاز نمی‌شوند.
+
+
+## ثبت مرحلهٔ ۱ — قرارداد فرمان‌های چیدمان پنجره‌ها
+
+- ممیزی `MainManager.ApplyBarItemClick` سه فرمان قدیمی `TileVertical`، `TileHorizontal` و `Cascade` را شناسایی کرد؛ هر سه اکنون از `IMdiWindowLayoutHost.LayoutMdi` عبور می‌کنند. فرمان `biTabbedMDI` نیز به `AttachToMdiContainer` وابسته است.
+- این فرمان‌ها در میزبان تب/گروه بومی معادل مستقیم MDI ندارند. پیش از حذف TabbedMDIManager باید معنای آن‌ها مشخص و پیاده‌سازی شود؛ صرفاً نگه‌داشتن امضای متد یا حذف فرمان کافی نیست.
+- Guard در `Test-NativeMdiLifecycleContract.ps1` اکنون مسیر dispatch هر چهار فرمان را کنترل می‌کند. Regexهای افزوده‌شده پس از بازخوانی منبع اصلاح شدند تا escape صحیح PowerShell/.NET داشته باشند.
+- Commitهای Guard: `8f06616781e8660ea279aa83358b1e48d3accc68` و اصلاح Regex: `70f574aff9e6f12405980010d2c94edfae423c91`.
+- **تأییدشده:** منبع Guard پس از اصلاح از شاخه بازخوانی شد.
+- **تأییدنشده:** اجرای PowerShell Guard، Build ویندوزی و تست Runtime هنوز تأیید نشده‌اند.
+
+**گام بعدی:** تعریف نگاشت رفتاری Tile افقی/عمودی به split گروه‌های بومی و تعیین رفتار سازگار برای Cascade و Tabbed MDI؛ این تصمیم باید با حفظ گروه‌بندی ذخیره‌شده و انتخاب سند فعال آزموده شود.
+
+**Gate:** مرحلهٔ ۱ باز است؛ حذف TabbedMDIManager و Referenceهای Syncfusion تا تکمیل و آزمون این قرارداد مجاز نیست.
