@@ -321,3 +321,14 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - Therefore the existing modern `TabControl` is useful as a native document-hosting precedent, but it is not a behavior-equivalent replacement for the legacy Syncfusion tab groups. Reusing it as-is would lose multi-group layout and document-group persistence.
 - No runtime code was changed. A native replacement still needs an explicit group container model (orientation, ordered members, active member), stable document keys, restoration after documents are created, and reset semantics. The legacy shell and the separate modern shell must not be conflated.
 - Build/runtime verification remains pending.
+
+
+## Increment 23 — Trace the actual editor-form hosting and close lifecycle
+
+- `DesktopManager.ShowEditor(Page, Form)` explicitly sets `Page.TopLevel = false`, assigns `Page.MdiParent`, and then shows/activates the page. The editor page is therefore already configured as a non-top-level form, but its current parentage and activation are still WinForms MDI.
+- Existing duplicate-open activation enumerates `IMdiWindowLayoutHost.GetMdiChildren()`, activates the matching form, and calls `SelectMdiChildTab`. A native document-group host can preserve this application-level behavior by resolving the page's owning group and selecting its tab; it must not rely on MDI activation events.
+- `DesktopManager.PageClosing` contains a special early return for `CloseReason.MdiFormClosing`. That path deliberately skips the normal per-document save/dependency prompts during MDI-parent shutdown. A tab-host replacement cannot assume the same close reason will be generated when it closes embedded forms; it needs an explicit, exception-safe host-shutdown mode that preserves the current distinction between user close and application shutdown.
+- The current document close path also depends on `Page.Closing` / `Page.Closed` events to run dependency checks, save prompts, registry removal, and undo-stack cleanup. A replacement must continue to call the normal close lifecycle for individual tabs and must not dispose pages directly when that would bypass cancellation.
+- This confirms that a native tab-group host is technically plausible because pages are already `TopLevel = false`, but it is not a drop-in replacement: parent assignment, active-page resolution, close cancellation, MDI shutdown semantics, and group-aware activation must be migrated together.
+- No runtime code was changed. Before changing `ShowEditor`, build a small isolated WinForms prototype to verify hosting a `Page` form inside a group panel, close cancellation, disposal, focus routing, and editor mouse/keyboard behavior. Do not remove MDI manager calls until those checks pass.
+- Build/runtime verification remains pending.
