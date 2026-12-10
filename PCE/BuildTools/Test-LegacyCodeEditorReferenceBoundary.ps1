@@ -4,10 +4,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$knownLegacyFiles = @(
-    'PCE\FFB\ST_IL\Editor\CodeEditor.cs',
-    'PCE\PCE_1.csproj'
-)
+$knownLegacyFiles = @()
 
 $projectFile = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'PCE\PCE_1.csproj') -Raw
 $appConfig = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'PCE\app.config') -Raw
@@ -24,6 +21,10 @@ if ($projectFile -notmatch '(?i)<Compile Include="FFB\\ST_IL\\Editor\\NativeText
     throw 'The native textual editor adapter must remain part of the PCE build.'
 }
 $extensions = @('.cs', '.csproj', '.resx', '.config', '.xml')
+$retiredSourcePath = Join-Path $RepositoryRoot 'PCE\FFB\ST_IL\Editor\CodeEditor.cs'
+if (Test-Path -LiteralPath $retiredSourcePath) {
+    throw 'The retired Syncfusion CodeEditor source must be deleted after its project registration was removed.'
+}
 $pattern = '(?<![A-Za-z0-9_])CodeEditor(?![A-Za-z0-9_])'
 $violations = New-Object System.Collections.Generic.List[object]
 $knownReferences = @{}
@@ -65,7 +66,7 @@ if ($violations.Count -gt 0) {
     exit 1
 }
 
-Write-Host 'Retained uncompiled legacy CodeEditor source:' -ForegroundColor Yellow
+Write-Host 'Retired CodeEditor source boundary:' -ForegroundColor Yellow
 foreach ($path in $knownLegacyFiles) {
     if ($knownReferences.ContainsKey($path)) {
         Write-Host ("  {0}: {1} symbol references" -f $path, $knownReferences[$path])
@@ -74,5 +75,5 @@ foreach ($path in $knownLegacyFiles) {
         Write-Host ("  {0}: no symbol references" -f $path)
     }
 }
-Write-Host 'PASS: no in-repository source/config references to the retired CodeEditor symbol exist outside its retained uncompiled source file.' -ForegroundColor Green
-Write-Host 'NOTE: This source scan does not prove that external plugins or separately deployed assemblies do not load the public type by name.' -ForegroundColor Yellow
+Write-Host 'PASS: no in-repository source/config references to the retired CodeEditor symbol remain.' -ForegroundColor Green
+Write-Host 'NOTE: This source scan does not prove that external plugins or separately deployed assemblies do not load the retired public type by name.' -ForegroundColor Yellow
