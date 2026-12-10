@@ -417,6 +417,11 @@ namespace DXS.PCE.Main.Migrate
             return this.MdiChildren;
         }
 
+        void IMdiWindowLayoutHost.InitializeMdiChildrenArray()
+        {
+            this.MdiChildren.Initialize();
+        }
+
         Form IMdiWindowLayoutHost.GetActiveMdiChild()
         {
             return this.ActiveMdiChild;
