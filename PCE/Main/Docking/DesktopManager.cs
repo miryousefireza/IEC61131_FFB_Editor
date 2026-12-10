@@ -115,19 +115,25 @@ namespace DXS.PCE.Main.Docking
                 String.IsNullOrWhiteSpace(MainManager.CurrentProject.FileName))
                 return;
 
+            DocumentGroupLayoutState state;
             try
             {
-                DocumentGroupLayoutState state = documentLayout.CaptureState(document =>
+                state = documentLayout.CaptureState(document =>
                 {
                     string key;
                     return TryGetDocumentLayoutKey(document as Page, out key) ? key : null;
                 });
-                DocumentGroupLayoutStore.Save(MainManager.CurrentProject.FileName, state);
             }
             catch (InvalidOperationException)
             {
                 // Do not replace a previously valid layout if a live Page has no
                 // stable identity yet or two Pages expose the same persisted key.
+                return;
+            }
+
+            try
+            {
+                DocumentGroupLayoutStore.Save(MainManager.CurrentProject.FileName, state);
             }
             catch (Exception e)
             {
