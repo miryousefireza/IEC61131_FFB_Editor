@@ -180,6 +180,15 @@ foreach ($pattern in $requiredRemovePagePatterns) {
     }
 }
 
+if ($removePage -notmatch '(?s)try\\s*\\{\\s*if\\s*\\(Pages\\.Contains\\(page\\)\\)\\s*Pages\\.Remove\\(page\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+ee\\)\\s*\\{\\s*MainManager\\.WriteError\\(ee\\)\\s*;\\s*\\}') {
+    throw "RemovePage must isolate and report collection-removal failures."
+}
+if ($removePage -notmatch '(?s)try\\s*\\{\\s*if\\s*\\(MainManager\\.WindowLayoutHost\\s*!=\\s*null\\)\\s*MainManager\\.WindowLayoutHost\\.CloseMdiChild\\(page\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+ee\\)\\s*\\{\\s*MainManager\\.WriteError\\(ee\\)\\s*;\\s*\\}') {
+    throw "RemovePage must isolate and report MDI-host close failures."
+}
+if ($removePage -notmatch '(?s)try\\s*\\{\\s*page\\.Dispose\\(\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+ee\\)\\s*\\{\\s*MainManager\\.WriteError\\(ee\\)\\s*;\\s*\\}') {
+    throw "RemovePage must still attempt Page disposal after earlier teardown failures."
+}
 # EditorPageCollection.Remove must not strand a Page if editor cleanup throws.
 $editorPageCollectionPath = Join-Path $PSScriptRoot "..\\Main\\Docking\\EditorPageCollection.cs"
 $editorPageCollection = Get-Content -LiteralPath $editorPageCollectionPath -Raw
