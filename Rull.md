@@ -192,3 +192,16 @@
   - 326fa2581a13c3298b2742c2b79897de44260b08 — تکمیل مستند Guard وضعیت منو.
 
 این کنترل‌ها source-level هستند؛ اجرای PowerShell، Build و تست runtime همچنان تأیید نشده‌اند.
+
+
+### بازبینی مرز Syncfusion در ST/IL
+
+- BodyTextual.GetPage در مسیر فعلی NativeTextualEditorAdapter را ایجاد می‌کند و آن را به Page.Editor متصل می‌کند؛ Guard منبعی جدید این مسیر را بررسی می‌کند.
+- با این حال CodeEditor.cs هنوز در PCE_1.csproj کامپایل می‌شود، از Syncfusion EditControl ارث می‌برد و namespaceهای Syncfusion.Windows.Forms.Edit را وارد می‌کند. فایل CodeEditor.resx نیز به آن وابسته ثبت شده است.
+- CodeEditor.resx در حال حاضر فقط ساختار خالی استاندارد RESX را دارد؛ اما این موضوع به‌تنهایی مجوز حذف کلاس نیست.
+- جست‌وجوی کد موجود برای ارجاعات سازنده نتیجهٔ کامل و قابل اتکایی نداد. بنابراین حذف CodeEditor.cs یا DLLهای Syncfusion انجام نمی‌شود تا ارجاعات مستقیم، Reflection، Serialization، Designer/Resource و بارگذاری افزونه‌ها به‌طور کامل بررسی شوند.
+- مستند PHASE168 به‌روزرسانی شد و این مورد را به‌عنوان مانع باز مرحلهٔ ۱ ثبت می‌کند.
+
+Commitهای این بخش:
+- 7d8315b4f85d485fa073a3fed9042bf1093a242f — Guard مسیر ساخت صفحهٔ ST/IL بومی.
+- f1b1debf961e9f39e054390daaeb5b65a6333ee3 — ثبت مرز باقی‌ماندهٔ CodeEditor قدیمی.
