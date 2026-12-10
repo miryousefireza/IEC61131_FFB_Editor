@@ -638,7 +638,7 @@ Commitهای این بخش:
 - پس از `CurrentProject.LoadProject`، متد `MainManager.OpenProject` فایل layout مختص همان پروژه را از `CurrentProject.FileName` می‌خواند و `BeginDocumentLayoutRestore` را اجرا می‌کند؛ بازیابی دیگر به رویداد startup مربوط به Docking وابسته نیست.
 - `DesktopManager` با تغییر گروه فعال، سند فعال یا عضویت اسناد state را ذخیره می‌کند. تا وقتی restore تأخیری کامل نشده، نوشتن متوقف می‌ماند تا state نیمه‌بازیابی‌شده روی فایل قبلی نوشته نشود.
 - در شروع shutdown ابتدا snapshot ذخیره می‌شود و سپس persistence موقتاً متوقف می‌شود تا حذف Pageها هنگام بستن برنامه، فایل layout را با گروه خالی جایگزین نکند.
-- فایل ذخیره‌سازی در پوشهٔ اختصاصی همان پروژه (`CurrentProject.PCEPath`) با نام `<ProjectName>.document-layout.native.xml` قرار می‌گیرد؛ چیدمان پروژه‌ها با هم مخلوط نمی‌شود.
+- فایل ذخیره‌سازی در پوشهٔ اختصاصی همان پروژه (`CurrentProject.FileName`) با نام `<ProjectName>.document-layout.native.xml` قرار می‌گیرد؛ چیدمان پروژه‌ها با هم مخلوط نمی‌شود.
 
 **اتصال بازیابی خودکار:** پس از پایان `LoadPousNew` و `CurrentProject.LoadUnloadedPous`، بارگذاری اسناد ذخیره‌شده به UI thread واگذار می‌شود. کلیدها با UID موجود POU، SFC Action و Transition تطبیق داده می‌شوند؛ UID جدید صرفاً برای جست‌وجو ساخته نمی‌شود. Pageهای موجود با `Body.GetPage()` ساخته و از مسیر `OpenEditor` باز می‌شوند. کلیدهای ناموجود پس از پایان بارگذاری حذف می‌شوند، اما گروه‌های ذخیره‌شده حفظ می‌شوند و سند فعال باقی‌مانده انتخاب می‌شود.
 
