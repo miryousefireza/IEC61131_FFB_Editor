@@ -977,3 +977,9 @@ The test is registered in the Windows Forms harness but has not been executed in
 - گارد مرز NativeDocumentHost اکنون setter کنترل‌شده‌ی `SetNativeDocumentHost` را مجاز می‌داند، اما ساخت میزبان یا انتساب مستقیم خارج از این seam را همچنان ممنوع می‌کند؛ بنابراین شرط عدم اتصال تولیدی حفظ شده است.
 - گارد میزبان بومی با تست جدید تم‌ها و شمار 87 تست هماهنگ شد.
 - `Test-LegacySyncfusionBoundary` دیگر `CodeEditor.cs` را مصرف‌کننده‌ی فعال نمی‌شمارد؛ آن فایل فقط به‌عنوان منبع تاریخیِ کامپایل‌نشده نگه داشته می‌شود.
+
+
+## Increment 106 — اصلاح گاردهای امضای مستقل تم بومی
+
+- گارد چرخه‌ی عمر MDI با نگاشت `DockingHostVisualStyle` به `NativeDocumentVisualStyle` و نگاشت تم Office 2007 به enum مستقل میزبان هماهنگ شد.
+- این اصلاح صرفاً قرارداد بررسی منبع را با کد واقعی هم‌راستا می‌کند؛ رفتار زمان اجرا تغییر نکرد.
