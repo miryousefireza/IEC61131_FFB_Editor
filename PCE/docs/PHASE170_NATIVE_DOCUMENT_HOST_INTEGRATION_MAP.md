@@ -213,3 +213,6 @@ The Modern test harness now expects 53 registered tests, including the missing-k
 ## Project-save ordering for lazy UIDs
 
 `DesktopManager.SaveDocumentLayoutState` does not write until `CurrentProject.FileName` is available. `MainManager.SaveProject` writes the project first and then persists the layout, ensuring lazily-created BodyContainer UIDs are serialized before the layout refers to them. If a crash occurs before the project save, the next restore skips the unresolved key without generating a new UID during the scan.
+
+
+New-project creation also resumes layout persistence and resets the document-group model immediately after assigning the new `CurrentProject`, so a previous project's groups cannot leak into a newly created project.
