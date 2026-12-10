@@ -127,6 +127,11 @@ Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMd
 Assert-Pattern $activation 'mdiChildren\.Length\s*==\s*0[\s\S]*?variableBrowser1\.Clear\(\)' "Closing the last document must continue clearing the variable browser."
 if ($activation -match 'SetCurFocusedUndoableTo|ClearCurFocusedUndoable') { throw "MDI activation must not replace the focus-based Undo/Redo ownership contract." }
 Assert-Pattern $manager 'public\s+Form\s+ActiveMdiChild\s*\{\s*get\s*\{\s*return\s+WindowLayoutHost\?\.GetActiveMdiChild\(\);\s*\}\s*\}' "Legacy commands must resolve the active document through the shell-neutral host contract."
+$closeCommand = Get-SourceSection -Source $manager -StartMarker "private void ApplyBarItemClick(string barItemID)" -EndMarker "private void " -SectionName "MainManager.ApplyBarItemClick"
+Assert-Pattern $closeCommand 'case\s+"Close":\s*\{[\s\S]*?WindowLayoutHost\.CloseMdiChild\(activeDocument\)' "The Close command must request the active document close through the host contract."
+if ($closeCommand -match 'case\s+"Close":[\s\S]*?ActiveMdiChild\.Close\s*\(') {
+    throw "The Close command must not bypass the host's cancellable Form.Close lifecycle."
+}
 $openEditor = Get-SourceSection -Source $desktop -StartMarker "public void OpenEditor(Page page, string newClickedPath, FBInstance parentFB)" -EndMarker "public void PageClosing(object sender, CancelEventArgs e)" -SectionName "DesktopManager.OpenEditor"
 Assert-Pattern $openEditor 'RegisterDocumentLayoutPage\(page\)' "OpenEditor must register/activate the real Page in the document group model."
 Assert-Pattern $desktop 'private readonly DocumentGroupLayoutModel documentLayout' "DesktopManager must own one document layout model."
