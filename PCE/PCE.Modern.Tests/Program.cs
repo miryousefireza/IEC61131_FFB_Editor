@@ -140,7 +140,7 @@ namespace DXS.PCE.Modern.Tests
                 File.WriteAllText(path,
                     "<!DOCTYPE DocumentLayout [<!ENTITY x SYSTEM \"file:///layout-secret.txt\">]>" +
                     "<DocumentLayout version=\"1\" activeGroupId=\"group\"><Tree><Group id=\"group\" /></Tree><Groups /></DocumentLayout>");
-                Expect<System.Xml.XmlException>(() => DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load());
+                Expect<System.Xml.XmlException>(() => DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load(directory));
             }
             finally
             {
