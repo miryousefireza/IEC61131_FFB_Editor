@@ -2,8 +2,8 @@
 param(
     [string]$DesktopManagerPath = (Join-Path $PSScriptRoot "..\Main\Docking\DesktopManager.cs"),
     [string]$MainFormPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs"),
-    [string]$MainManagerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs",
-    [string]$DocumentLayoutStorePath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutStore.cs"))
+    [string]$MainManagerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"),
+    [string]$DocumentLayoutStorePath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutStore.cs")
 )
 
 $ErrorActionPreference = "Stop"
