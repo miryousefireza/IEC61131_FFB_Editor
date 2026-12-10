@@ -204,3 +204,11 @@ Files included:
 - `PCE/BuildTools/Syncfusion-UI-Migration.md` — this record.
 
 Build and runtime verification on Windows/.NET Framework 4.8 are still required.
+
+## Increment 08 — Remove MainManager's concrete main-form dependency
+
+- Changed `MainManager.MainPage` from the concrete `MainFormNew` type to the WinForms `Form` abstraction.
+- The property now resolves the current shell through `IMdiWindowLayoutHost.GetMainWindowForm()`; `MainManager` no longer creates the legacy shell through `MainFormNew.Instance`.
+- This keeps the legacy shell as the active host while allowing a future native shell to implement the same host contract. It does not change editor, project, compiler, or MDI behavior.
+- Callers must access `MainPage` after the shell has registered `MainManager.WindowLayoutHost`; before registration the property returns `null`.
+- Build and runtime verification are pending for this increment.
