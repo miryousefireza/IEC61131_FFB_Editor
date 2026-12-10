@@ -1257,3 +1257,15 @@ Commitهای این بخش:
 - **تأییدنشده:** buildهای .NET Framework 4.8، تست‌های Modern، PowerShell Guard و تست چرخهٔ عمر WinForms هنوز اجرا/تأیید نشده‌اند.
 
 **Gate:** این فقط آماده‌سازی adapter است. NativeDocumentHost هنوز ساخته یا در Controls فرم قرار داده نشده؛ اتصال رویداد ActiveDocumentChanged، محل‌گذاری کنترل، attach/detach، Tile/Cascade، Restore sequencing، lock و theme هنوز حل نشده‌اند. CodeEditor همچنان مصرف‌کنندهٔ Syncfusion EditControl است. حذف DLL/Reference همچنان ممنوع است.
+
+
+## ثبت Increment 94 — پل رویداد فعال‌شدن سند بومی
+
+- قرارداد `IMdiWindowLayoutHost` ویژگی `IsNativeDocumentHostActive` را اضافه کرد تا منطق مشترک بتواند بین MDI واقعی و Formهای embedشده تفاوت بگذارد.
+- `MainFormNew` یک handler مشخص برای `NativeDocumentHost.ActiveDocumentChanged` فراهم می‌کند که به مسیر موجود `MainManager.OnMdiChildActivate` می‌رسد؛ بنابراین refresh پنل‌ها، PropertyGrid، Variable Browser و منوی Window در آینده از همان منطق موجود استفاده می‌کنند.
+- `MainManager.OnMdiChildActivate` دیگر روی Form جاسازی‌شده `Activate()` صدا نمی‌زند؛ این فراخوانی فقط برای MDI قدیمی باقی می‌ماند، چون انتخاب Tab بومی قبلاً توسط خود میزبان انجام شده است.
+- Guard منبع اکنون ویژگی جدید، handler و شرط جلوگیری از Activate روی Form جاسازی‌شده را بررسی می‌کند.
+- **تأییدشده در سطح Git:** تغییرات MainManager، MainFormNew و Guard ثبت شدند.
+- **تأییدنشده:** build، اجرای تست Modern، PowerShell Guard و تست runtime ویندوزی انجام نشده‌اند.
+
+**Gate:** این گام فقط callback را آماده می‌کند. هنوز `NativeDocumentHost.ActiveDocumentChanged` به handler وصل نشده، میزبان ساخته/در فرم قرار داده نشده و lifecycle bridge کامل نیست. بنابراین Syncfusion MDI/XPMenus و وابستگی‌های آن باقی می‌مانند.
