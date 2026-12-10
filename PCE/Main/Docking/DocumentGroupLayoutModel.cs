@@ -84,14 +84,16 @@ namespace DXS.PCE.Main.Docking
     public sealed class PendingDocumentGroupLayoutRestore
     {
         internal readonly DocumentGroupLayoutModel Owner;
+        internal readonly object Generation;
         internal readonly Dictionary<string, string> GroupByDocumentKey;
         internal readonly HashSet<string> ActiveDocumentKeys;
         internal readonly HashSet<string> RegisteredDocumentKeys;
 
-        internal PendingDocumentGroupLayoutRestore(DocumentGroupLayoutModel owner,
+        internal PendingDocumentGroupLayoutRestore(DocumentGroupLayoutModel owner, object generation,
             Dictionary<string, string> groupByDocumentKey, HashSet<string> activeDocumentKeys)
         {
             Owner = owner;
+            Generation = generation;
             GroupByDocumentKey = groupByDocumentKey;
             ActiveDocumentKeys = activeDocumentKeys;
             RegisteredDocumentKeys = new HashSet<string>(StringComparer.Ordinal);
@@ -149,6 +151,7 @@ namespace DXS.PCE.Main.Docking
         private readonly Dictionary<object, string> documentGroups = new Dictionary<object, string>(new ReferenceComparer());
         private Node root;
         private string activeGroupId;
+        private object restoreGeneration = new object();
 
         public DocumentGroupLayoutModel()
         {
@@ -260,6 +263,7 @@ namespace DXS.PCE.Main.Docking
             documentGroups.Clear();
             foreach (var pair in restoredDocuments) documentGroups.Add(pair.Key, pair.Value);
             activeGroupId = state.ActiveGroupId;
+            restoreGeneration = new object();
 
             if (oldActiveGroup != activeGroupId)
             {
@@ -319,6 +323,7 @@ namespace DXS.PCE.Main.Docking
             foreach (var pair in restoredGroups) groups.Add(pair.Key, pair.Value);
             documentGroups.Clear();
             activeGroupId = state.ActiveGroupId;
+            restoreGeneration = new object();
 
             if (oldActiveGroup != activeGroupId)
             {
@@ -329,7 +334,7 @@ namespace DXS.PCE.Main.Docking
                 RaiseActiveDocumentChanged();
             OnMembershipChanged();
 
-            return new PendingDocumentGroupLayoutRestore(this, groupByDocumentKey, activeDocumentKeys);
+            return new PendingDocumentGroupLayoutRestore(this, restoreGeneration, groupByDocumentKey, activeDocumentKeys);
         }
 
         // Returns false for a key that is not part of this pending restore or was
@@ -339,6 +344,7 @@ namespace DXS.PCE.Main.Docking
         {
             if (pending == null) throw new ArgumentNullException("pending");
             if (pending.Owner != this) throw new ArgumentException("The pending restore belongs to another layout model.", "pending");
+            if (!ReferenceEquals(pending.Generation, restoreGeneration)) return false;
             if (string.IsNullOrEmpty(documentKey)) throw new ArgumentException("A document key is required.", "documentKey");
             if (document == null) throw new ArgumentNullException("document");
 
