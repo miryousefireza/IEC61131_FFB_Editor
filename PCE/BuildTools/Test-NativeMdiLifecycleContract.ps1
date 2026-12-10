@@ -135,6 +135,9 @@ Assert-Pattern $nativeDocumentTheme 'nativeDockPanelHost\.SetDockingVisualStyle\
 Assert-Pattern $host 'public void SetDockingVisualStyle\(NativeDocumentVisualStyle style\)' "NativeDocumentHost must implement native document tab styling."
 Assert-Pattern $host 'public void SetDockingOffice2007Theme\(DockingHostOffice2007Theme theme\)' "NativeDocumentHost must support the shared Office 2007 theme palette."
 Assert-Pattern $host 'ControlPaint\.Dark\(BackColor\)' "Native document tab borders must derive from the active native theme."
+Assert-Pattern $host 'ControlPaint\.Light\(BackColor\)' "Selected native document tabs must remain distinguishable in light and dark themes."
+Assert-Pattern $host 'DrawCloseGlyph\(e\.Graphics,\s*GetCloseButtonBounds\(e\.Index\),\s*ForeColor\)' "Native tab close glyphs must use the active theme foreground color."
+
 $restoreBridge = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -EndMarker "void IDockPanelLayoutHost.SaveDockLayout" -SectionName "MainFormNew document group restore bridge"
 Assert-Pattern $restoreBridge 'nativeDocumentHost\.RefreshLayout\(\)' "Native document restore must rebuild from the shared document-group model."
 Assert-Pattern $restoreBridge 'tabbedMDIManager\.LoadTabGroupStates\(\)' "Legacy Syncfusion tab-group restoration must remain as the fallback."
