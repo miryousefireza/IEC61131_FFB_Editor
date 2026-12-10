@@ -291,3 +291,13 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - The constructor's initial `AttachToMdiContainer(this)` has the same limitation: it occurs before project/page opening. The existing explicit restore is therefore not evidence that page groups are restored after opening a project.
 - No code was changed in this increment; this is a verified lifecycle constraint. A correct replacement needs a deliberate document identity + deferred group restoration strategy, or a confirmed application flow that opens all intended documents before restoring. Do not simply move `LoadTabGroupStates()` to the end of `OpenProject`, because that method does not instantiate the editor pages.
 - Build/runtime verification remains pending.
+
+
+## Increment 20 — Identify the application-owned document collection
+
+- Traced `DesktopManager.OpenEditor(Page, ...)`: a page is added to `DesktopManager.Pages` before `ShowEditor` assigns its MDI parent and displays it. The collection is therefore the application's own editor-document registry, not a view of Syncfusion's internal tab controls.
+- `DesktopManager.PageClosed` and `ClosePage` remove pages from that registry as their document lifecycle ends. `Page` is a WinForms `Form`, and its editor is hosted as a child control.
+- The registry can provide the document set for a Syncfusion-independent layout model and avoid persisting vendor-internal MDI child windows. It must not be treated as a durable identity by itself: it stores live `Page` object references and is cleared/repopulated as editors are opened and closed.
+- The existing `EditorPageCollection.FindPage(string)` compares a normalized display caption. Captions can contain contextual suffixes and unsaved markers, so they are not a safe persistence key. A replacement should use a stable document identity derived from the underlying project/model (and include project identity), then map that identity to the live `Page` instance.
+- No runtime code was changed. Before implementing persistence, the next audit must establish which stable identifiers exist on the editor's underlying `BodyBase` / POU model and how duplicate views (for example, context-specific editor captions) are distinguished. Group orientation, group membership, active document, and reset-layout behavior must all be represented explicitly.
+- Build/runtime verification remains pending.
