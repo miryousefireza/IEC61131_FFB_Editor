@@ -857,9 +857,17 @@ namespace DXS.PCE.Main.Migrate
             try
             {
                 MdiChildActivate -= MainFormNew_MdiChildActivate;
+
+                // Capture the application documents before detaching the tab manager.
+                // Detach can change the manager's internal child collection, so shutdown
+                // must close a stable snapshot of the original document Forms.
+                Form[] mdiChildren = tabbedMDIManager.MdiChildren;
                 tabbedMDIManager.DetachFromMdiContainer(this, false);
-                foreach (Form f in tabbedMDIManager.MdiChildren)
-                    f.Close();
+                foreach (Form child in mdiChildren)
+                {
+                    if (child != null && !child.IsDisposed)
+                        child.Close();
+                }
             }
             catch (Exception e)
             {
