@@ -7,7 +7,6 @@ $ErrorActionPreference = 'Stop'
 $knownConsumers = @(
     'PCE\Main\Migrate\MainFormNew.Designer.cs',
     'PCE\Main\Migrate\MainFormNew.cs',
-    'PCE\Main\Migrate\MainManager.cs',
     'PCE\PCE_1.csproj',
     'PCE\app.config',
     'PCE\licenses.licx',
