@@ -170,7 +170,7 @@ namespace DXS.PCE.Main.Migrate
 
         void SetDockingVisualStyle(DockingHostVisualStyle style);
 
-        void SelectMdiChildMenuItem(string childText);
+        void SelectMdiChildMenuItem(Form activeChild);
     }
 
     public enum RepeatConfirmationType
@@ -4449,7 +4449,7 @@ namespace DXS.PCE.Main.Migrate
                 // Calling Form.Activate() here is only valid for the legacy MDI path.
                 if (WindowLayoutHost == null || !WindowLayoutHost.IsNativeDocumentHostActive)
                     ActiveMdiChild.Activate();
-                WindowLayoutHost?.SelectMdiChildMenuItem(ActiveMdiChild.Text);
+                WindowLayoutHost?.SelectMdiChildMenuItem(ActiveMdiChild);
                 return;
             }
 
