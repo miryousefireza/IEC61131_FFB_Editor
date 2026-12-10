@@ -25,6 +25,26 @@ namespace DXS.PCE.Main.Docking
         public double? ParentSplitRatio { get; private set; }
     }
 
+    public sealed class DocumentGroupLayoutNodeSnapshot
+    {
+        internal DocumentGroupLayoutNodeSnapshot(string groupId, DocumentGroupSplitOrientation? orientation,
+            double? ratio, DocumentGroupLayoutNodeSnapshot first, DocumentGroupLayoutNodeSnapshot second)
+        {
+            GroupId = groupId;
+            Orientation = orientation;
+            Ratio = ratio;
+            First = first;
+            Second = second;
+        }
+
+        public bool IsGroup { get { return GroupId != null; } }
+        public string GroupId { get; private set; }
+        public DocumentGroupSplitOrientation? Orientation { get; private set; }
+        public double? Ratio { get; private set; }
+        public DocumentGroupLayoutNodeSnapshot First { get; private set; }
+        public DocumentGroupLayoutNodeSnapshot Second { get; private set; }
+    }
+
     // A pure layout model: it owns document identity and split topology, never Form parenting.
     public sealed class DocumentGroupLayoutModel
     {
@@ -91,6 +111,21 @@ namespace DXS.PCE.Main.Docking
                     group.ActiveDocument, item.ParentOrientation, item.ParentRatio));
             }
             return new ReadOnlyCollection<DocumentGroupSnapshot>(result);
+        }
+
+        public DocumentGroupLayoutNodeSnapshot GetLayoutTree()
+        {
+            return CreateSnapshot(root);
+        }
+
+        private static DocumentGroupLayoutNodeSnapshot CreateSnapshot(Node node)
+        {
+            var group = node as GroupNode;
+            if (group != null)
+                return new DocumentGroupLayoutNodeSnapshot(group.Id, null, null, null, null);
+            var split = (SplitNode)node;
+            return new DocumentGroupLayoutNodeSnapshot(null, split.Orientation, split.Ratio,
+                CreateSnapshot(split.First), CreateSnapshot(split.Second));
         }
 
         public string CreateSplitGroup(string targetGroupId, DocumentGroupSplitOrientation orientation, bool insertAfter, double splitRatio = 0.5)
