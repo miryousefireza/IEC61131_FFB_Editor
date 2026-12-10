@@ -113,6 +113,7 @@ namespace DXS.PCE.Main.Migrate
         void AttachToMdiContainer();
         void LayoutMdi(MdiLayout layout);
         Form[] GetMdiChildren();
+        void InitializeMdiChildrenArray();
         Form GetActiveMdiChild();
         Cursor GetCursor();
         void SetCursor(Cursor cursor);
@@ -1688,7 +1689,7 @@ namespace DXS.PCE.Main.Migrate
                 try
                 {
                     WritePlanInfo("Before MainPage.MdiChildren.Initialize();", null, "Memory");                  
-                    MainPage.MdiChildren.Initialize();
+                    WindowLayoutHost.InitializeMdiChildrenArray();
                     WritePlanInfo("After MainPage.MdiChildren.Initialize();", null, "Memory");
 
                     WritePlanInfo("Before Dal Config", null, "Memory");
