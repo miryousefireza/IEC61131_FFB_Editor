@@ -545,23 +545,13 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.SelectMdiChildTab(Form child)
         {
-            if (child == null)
+            if (child == null || child.IsDisposed || child.MdiParent != this)
                 return;
 
-            foreach (var groupHost in tabbedMDIManager.TabGroupHosts)
-            {
-                foreach (var tabPage in groupHost.MDITabPanel.TabPages)
-                {
-                    var tabText = tabPage.Text.Replace("*", "");
-                    var childText = child.Text.Replace("*", "");
-                    if (string.Equals(tabText, childText, StringComparison.CurrentCultureIgnoreCase))
-                    {
-                        groupHost.MDITabPanel.SelectedIndex =
-                            groupHost.MDITabPanel.TabPages.IndexOf(tabPage);
-                        return;
-                    }
-                }
-            }
+            // Activate the actual MDI child instead of resolving its tab by caption.
+            // Captions are not unique (and may contain the unsaved marker), while the
+            // MDI manager already owns the mapping between each child and its tab/group.
+            child.Activate();
         }
 
         private void tabbedMDIManager_BeforeDropDownPopup(object sender, DropDownPopupEventArgs e)
