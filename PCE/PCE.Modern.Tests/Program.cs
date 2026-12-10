@@ -85,11 +85,20 @@ namespace DXS.PCE.Modern.Tests
                 var tab = new TabPage(document.Text);
                 tabs.TabPages.Add(tab);
                 tab.Controls.Add(document);
+                var closingEvents = 0;
+                var closedEvents = 0;
                 document.Show();
-                document.FormClosing += (_, e) => e.Cancel = true;
+                document.FormClosing += (_, e) =>
+                {
+                    closingEvents++;
+                    e.Cancel = true;
+                };
+                document.FormClosed += (_, _) => closedEvents++;
 
                 document.Close();
 
+                Assert(closingEvents == 1, "A canceled close did not raise FormClosing exactly once.");
+                Assert(closedEvents == 0, "A canceled close raised FormClosed.");
                 Assert(!document.IsDisposed, "A canceled document close disposed the editor form.");
                 Assert(tabs.TabPages.Contains(tab), "A canceled document close removed its tab.");
                 Assert(ReferenceEquals(document.Parent, tab), "A canceled close detached the document from its tab.");
@@ -104,11 +113,23 @@ namespace DXS.PCE.Modern.Tests
                 var tab = new TabPage(document.Text);
                 tabs.TabPages.Add(tab);
                 tab.Controls.Add(document);
-                document.FormClosed += (_, _) => tabs.TabPages.Remove(tab);
+                var closeEventOrder = 0;
+                document.FormClosing += (_, e) =>
+                {
+                    Assert(closeEventOrder == 0, "FormClosing was raised more than once or out of order.");
+                    closeEventOrder = 1;
+                };
+                document.FormClosed += (_, _) =>
+                {
+                    Assert(closeEventOrder == 1, "FormClosed did not follow FormClosing.");
+                    closeEventOrder = 2;
+                    tabs.TabPages.Remove(tab);
+                };
                 document.Show();
 
                 document.Close();
 
+                Assert(closeEventOrder == 2, "An accepted close did not complete both close events in order.");
                 Assert(document.IsDisposed, "An accepted document close did not dispose the editor form.");
                 Assert(!tabs.TabPages.Contains(tab), "An accepted document close left an empty tab behind.");
             }
