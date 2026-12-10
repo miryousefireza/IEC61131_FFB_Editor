@@ -540,3 +540,12 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - Source review found that WinForms selects the first TabPage by default. The native MDI tab-strip tests were assigning that already-selected page after registering SelectedIndexChanged, which could skip the activation callback and make the test fail to exercise its intended path.
 - Updated both MDI tab-strip activation tests to select the second tab first and then select the first tab, forcing a real selection transition before asserting ActiveMdiChild.
 - This is a test-harness correction, not a production behavior change. CI execution is still required to confirm the WinForms event sequence on the target Windows/.NET Framework runtime.
+
+## Increment 43 — Trace the legacy focus-to-Undo ownership path
+
+- Confirmed that GoFbdEditorBase subscribes its own WinForms Enter/Leave events to FocusEntered/FocusLeft. Enter sets MainManager.CurFocusedUndoable to that editor; Leave moves the current target to PreFocusedUndoable and clears the current target.
+- LadderEditor and SFCEditor use the same Enter/Leave ownership pattern. Their focus handlers are attached to the editor controls during construction, independently of MDI child activation.
+- MainManager.DoBiUndoClick and DoBiRedoClicked dispatch directly to CurFocusedUndoable. They do not resolve the target from ActiveMdiChild or the selected document tab.
+- MainManager.OnMdiChildActivate separately updates active-document-dependent UI and menu state. This confirms two distinct state channels: active document selection and keyboard focus/Undo ownership.
+- A native tab host must preserve both channels: selecting a document must activate its Page and run the existing MDI transition, while focus entering/leaving the editor controls must continue to own CurFocusedUndoable. Do not assign CurFocusedUndoable from the selected tab as a shortcut.
+- No production code was changed. The source audit covered FBD, Ladder, SFC and the MainManager dispatch path; textual-editor focus handling and the full set of other IUndoable producers remain to be audited.
