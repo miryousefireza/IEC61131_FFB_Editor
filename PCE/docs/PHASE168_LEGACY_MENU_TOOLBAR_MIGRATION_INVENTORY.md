@@ -167,3 +167,6 @@ The following operations were read from the current MainFormNew handler bodies. 
 - Help Contents, Index and Search call Help.ShowHelp with distinct HelpNavigator values; About creates and shows Aboutdlg.
 
 These are observed current source behaviors, including legacy oddities. They are not endorsements that every label or method name is ideal.
+
+
+The source guard also validates the full SetMainManagerControls command-state bridge: export/import, I/O Pins visibility, Save/Save As/Print, Build/Rebuild/Check Page, Copy/Paste, project/page close, Cancel Load visibility, New/Open Local Project, and both shell host references. These checks protect the current Legacy callback contract until each binding is deliberately redirected to a native WinForms item.
