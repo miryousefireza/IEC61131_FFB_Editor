@@ -237,15 +237,15 @@ if ($collectionCleanIndex -lt 0 -or $collectionDisposeIndex -le $collectionClean
 
 # Native ST/IL editors must participate in the same focus-driven Undo/Redo routing as
 # the legacy graphical editors. Verify both focus transitions and symmetric cleanup.
-$nativeTextualAdapterPath = Join-Path $PSScriptRoot "..\\FFB\\ST_IL\\Editor\\NativeTextualEditorAdapter.cs"
+$nativeTextualAdapterPath = Join-Path $PSScriptRoot "..\FFB\ST_IL\Editor\NativeTextualEditorAdapter.cs"
 $nativeTextualAdapter = Get-Content -LiteralPath $nativeTextualAdapterPath -Raw
 $requiredNativeTextualFocusPatterns = @(
-    'Enter\\s*\\+=\\s*FocusEntered\\s*;',
-    'Leave\\s*\\+=\\s*FocusLeft\\s*;',
-    'MainManager\\.Instance\\.SetCurFocusedUndoableTo\\(this\\)',
-    'MainManager\\.Instance\\.ClearCurFocusedUndoable\\(\\)',
-    'Enter\\s*-\\s*=\\s*FocusEntered\\s*;',
-    'Leave\\s*-\\s*=\\s*FocusLeft\\s*;'
+    'Enter\s*\+=\s*FocusEntered\s*;',
+    'Leave\s*\+=\s*FocusLeft\s*;',
+    'MainManager\.Instance\.SetCurFocusedUndoableTo\(this\)',
+    'MainManager\.Instance\.ClearCurFocusedUndoable\(\)',
+    'Enter\s*-=\s*FocusEntered\s*;',
+    'Leave\s*-=\s*FocusLeft\s*;'
 )
 foreach ($pattern in $requiredNativeTextualFocusPatterns) {
     if (-not [regex]::IsMatch($nativeTextualAdapter, $pattern)) {
@@ -253,7 +253,7 @@ foreach ($pattern in $requiredNativeTextualFocusPatterns) {
     }
 }
 
-$xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\\.Windows\\.Forms\\.Tools\\.XPMenus')).Count
+$xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
 Write-Host "MainFormNew designer event bindings: $($matches.Count + $formEventMatches.Count)"
