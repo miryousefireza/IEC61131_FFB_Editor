@@ -170,3 +170,12 @@ These are observed current source behaviors, including legacy oddities. They are
 
 
 The source guard also validates the full SetMainManagerControls command-state bridge: export/import, I/O Pins visibility, Save/Save As/Print, Build/Rebuild/Check Page, Copy/Paste, project/page close, Cancel Load visibility, New/Open Local Project, and both shell host references. These checks protect the current Legacy callback contract until each binding is deliberately redirected to a native WinForms item.
+
+
+## ST/IL Syncfusion editor boundary re-check
+
+- BodyTextual.GetPage currently creates NativeTextualEditorAdapter and assigns it to Page.Editor, then wires PropertyGrid and EditorBase. A source guard was added to Test-MainFormNew-DesignerEventBindings.ps1 to protect this factory path.
+- The legacy CodeEditor.cs is still included by PCE_1.csproj and directly derives from Syncfusion EditControl; it imports Syncfusion.Windows.Forms.Edit namespaces. The project also declares CodeEditor.resx as a dependent resource.
+- The CodeEditor.resx currently contains only the standard empty RESX schema/headers; however, this alone does not prove that the legacy class can be removed.
+- Repository code-search results were incomplete/empty for constructor references. No deletion is justified until a complete repository-wide reference audit covers direct construction, reflection, serialization, designer/resource paths and any plugin/extension loading.
+- Therefore CodeEditor.cs, CodeEditor.resx and the six project Syncfusion references remain untouched in this step. This is a known Phase 1 blocker, not a completed migration.
