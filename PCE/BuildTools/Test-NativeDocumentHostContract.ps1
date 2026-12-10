@@ -94,17 +94,18 @@ foreach ($testName in @(
     'TestNativeDocumentHostRestoresMdiParent',
     'TestNativeDocumentHostRestoresOriginalParent',
     'TestNativeDocumentHostPageContract',
-    'TestNativeDocumentHostTracksModelMembershipAutomatically'
+    'TestNativeDocumentHostTracksModelMembershipAutomatically',
+    'TestNativeDocumentHostPublishesActiveDocumentChanges'
 )) {
     Assert-Pattern $tests ([regex]::Escape($testName)) "The regression harness is missing $testName."
 }
 
 $registeredRunCount = [regex]::Matches($tests, '(?m)^\s*Run\(').Count
-if ($registeredRunCount -ne 81) {
-    throw "The Modern regression runner has $registeredRunCount registered tests; expected 81."
+if ($registeredRunCount -ne 82) {
+    throw "The Modern regression runner has $registeredRunCount registered tests; expected 82."
 }
-Assert-Pattern $tests 'return\s+passed\s*==\s*81\s*\?\s*0\s*:\s*1' "The Modern regression runner must fail unless all 81 registered tests pass."
-Assert-Pattern $tests 'Modern editor and POU tests passed:[\s\S]*?passed\s*\+\s*"/81"' "The Modern regression runner summary must report the same 81-test total."
+Assert-Pattern $tests 'return\s+passed\s*==\s*82\s*\?\s*0\s*:\s*1' "The Modern regression runner must fail unless all 82 registered tests pass."
+Assert-Pattern $tests 'Modern editor and POU tests passed:[\s\S]*?passed\s*\+\s*"/82"' "The Modern regression runner summary must report the same 82-test total."
 
 
 # Keep the first implementation isolated until the lifecycle tests run on Windows.
