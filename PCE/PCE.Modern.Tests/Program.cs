@@ -56,8 +56,10 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout raises active document changes", TestDocumentLayoutActiveDocumentEvents, ref passed);
             Run("Document layout rejects undefined split orientations", TestDocumentLayoutRejectsInvalidOrientation, ref passed);
             Run("Removing the active empty group raises active document change", TestDocumentLayoutRemoveActiveGroupEvents, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/40");
-            return passed == 40 ? 0 : 1;
+            Run("Document layout retains split ratios for nested groups", TestDocumentLayoutSplitRatios, ref passed);
+            Run("Document layout rejects invalid split ratios", TestDocumentLayoutRejectsInvalidRatios, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/42");
+            return passed == 42 ? 0 : 1;
         }
 
 
@@ -141,6 +143,34 @@ namespace DXS.PCE.Modern.Tests
                 "Selecting a document in the same group did not raise ActiveDocumentChanged.");
             Assert(model.RemoveDocument(first) && activeChanges == 4,
                 "Removing the active document did not raise ActiveDocumentChanged.");
+        }
+
+        private static void TestDocumentLayoutSplitRatios()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var root = model.ActiveGroupId;
+            var right = model.CreateSplitGroup(root,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, 0.65);
+            var upper = model.CreateSplitGroup(root,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, false, 0.30);
+            var groups = model.GetGroups();
+            Assert(groups.Count == 3 && groups[0].Id == upper && groups[1].Id == root && groups[2].Id == right,
+                "Nested split groups did not retain their requested order.");
+            Assert(groups[0].ParentSplitRatio == 0.30 && groups[1].ParentSplitRatio == 0.30 &&
+                groups[2].ParentSplitRatio == 0.65,
+                "A group snapshot did not retain the ratio of its immediate parent split.");
+        }
+
+        private static void TestDocumentLayoutRejectsInvalidRatios()
+        {
+            var invalidRatios = new[] { 0.0, 1.0, -0.1, 1.1, double.NaN, double.PositiveInfinity, double.NegativeInfinity };
+            foreach (var ratio in invalidRatios)
+            {
+                var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+                Expect<ArgumentOutOfRangeException>(() => model.CreateSplitGroup(model.ActiveGroupId,
+                    DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, ratio));
+                Assert(model.GetGroups().Count == 1, "An invalid split ratio changed the document layout.");
+            }
         }
 
         private static void TestDocumentLayoutRemoveActiveGroupEvents()
