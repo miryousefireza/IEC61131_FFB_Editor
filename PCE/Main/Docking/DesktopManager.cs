@@ -346,6 +346,23 @@ namespace DXS.PCE.Main.Docking
             }
         }
 
+        // Stable identity for document-layout persistence. Never use the visible caption:
+        // Page.Text and BodyName can change while the underlying BodyContainer remains the same.
+        internal static bool TryGetDocumentLayoutKey(Page page, out string key)
+        {
+            key = null;
+            if (page == null || page.Editor == null || page.Editor.BodyBase == null ||
+                page.Editor.BodyBase.Parent == null)
+                return false;
+
+            var uid = page.Editor.BodyBase.Parent.UId;
+            if (string.IsNullOrWhiteSpace(uid))
+                return false;
+
+            key = "body-container:" + uid;
+            return true;
+        }
+
         public void OpenEditor(Page page, string newClickedPath, FBInstance parentFB)
         {
             if (page == null)
