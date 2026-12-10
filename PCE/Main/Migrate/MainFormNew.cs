@@ -298,7 +298,14 @@ namespace DXS.PCE.Main.Migrate
         {
             nativeDockPanelHost.SetDockingVisualStyle(style);
             if (nativeDocumentHost != null)
-                nativeDocumentHost.SetDockingVisualStyle(style);
+            {
+                var nativeStyle = style == DockingHostVisualStyle.Office2003
+                    ? NativeDocumentVisualStyle.Office2003
+                    : style == DockingHostVisualStyle.Office2007
+                        ? NativeDocumentVisualStyle.Office2007
+                        : NativeDocumentVisualStyle.Vs2005;
+                nativeDocumentHost.SetDockingVisualStyle(nativeStyle);
+            }
             else
             {
                 switch (style)
@@ -315,7 +322,14 @@ namespace DXS.PCE.Main.Migrate
         {
             nativeDockPanelHost.SetDockingOffice2007Theme(theme);
             if (nativeDocumentHost != null)
-                nativeDocumentHost.SetDockingOffice2007Theme(theme);
+            {
+                var nativeTheme = theme == DockingHostOffice2007Theme.Blue
+                    ? NativeDocumentOffice2007Theme.Blue
+                    : theme == DockingHostOffice2007Theme.Black
+                        ? NativeDocumentOffice2007Theme.Black
+                        : NativeDocumentOffice2007Theme.Silver;
+                nativeDocumentHost.SetDockingOffice2007Theme(nativeTheme);
+            }
         }
 
         void IMdiWindowLayoutHost.SelectMdiChildMenuItem(Form activeChild)
