@@ -344,3 +344,12 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - This is deliberately an isolated prototype in the Modern test harness; it does not alter the production legacy MDI shell or the existing editor lifecycle.
 - The prototype tests the most uncertain technical step: whether a live MDI child can be detached and reparented to a native tab without replacing the editor form. It does not yet test the legacy PageClosing dependency prompts, undo stack behavior, keyboard routing, graphical editor focus, or multi-group persistence.
 - GitHub Actions did not report a run for these commits, and no Windows/.NET Framework execution is available in this session. Treat the prototype as added but NOT YET EXECUTED; do not infer that MDI detachment or close semantics have passed.
+
+
+## Increment 25 — Verify WinForms MDI detachment semantics against .NET Framework source
+
+- The .NET Framework WinForms implementation of the `Form.MdiParent` setter explicitly sets the form's parent to null and calls `SetTopLevel(true)` when the MDI parent is cleared.
+- Therefore, the prototype must explicitly set `TopLevel = false` after detaching and before adding the same form to a `TabPage`. The test now follows that order and starts with a normal top-level form before assigning its MDI parent.
+- This is a required lifecycle transition, not an optional cosmetic property assignment. Any production adapter would need to perform it in a controlled UI-thread operation and restore/recreate top-level/MDI state only if the design still supports returning to MDI.
+- Reference: Microsoft .NET Framework WinForms Form.cs implementation (MdiParentInternal setter): https://dotnetframework.org/default.aspx/4%400/4%400/untmp/DEVDIV_TFS/Dev10/Releases/RTMRel/ndp/fx/src/WinForms/Managed/System/WinForms/Form%40cs/1305376/Form%40cs
+- The test remains unexecuted while the Windows Actions jobs are queued. This source inspection validates the required property order only; it does not prove that the legacy editor forms can safely operate as embedded controls.
