@@ -1318,3 +1318,10 @@ Commitهای این بخش:
 - Reference اسمبلی `syncfusion.edit.windows` و Binding Redirect آن حذف شد. فایل‌های سورس/Resource قدیمی و DLL فیزیکی برای این مرحله نگه داشته شدند.
 - Syncfusion.Core/Shared/Tools باقی ماندند؛ مهاجرت MDI/XPMenus هنوز کامل نیست.
 - گارد برای جلوگیری از بازگشت Reference و Compile entry به‌روزرسانی شد. Build و اجرای PowerShell هنوز تأیید نشده‌اند.
+
+
+## ثبت Increment 101 — قرارداد مستقل تم بومی و تست پالت‌ها
+
+- enumهای تم بومی به `NativeDocumentHost` منتقل شدند تا تست‌های مستقل میزبان به namespace فرم اصلی و Syncfusion وابسته نباشند.
+- `MainFormNew` تم قدیمی را به enumهای مستقل نگاشت می‌کند.
+- تست پالت Office 2003، Office 2007 Blue/Black و Vs2005 افزوده شد و شمار تست‌ها به 87 رسید. Build و اجرای تست هنوز تأیید نشده است.
