@@ -21,13 +21,6 @@ namespace DXS.PCE.Main.Migrate
         private Cursor pastCursor;
         private NativeDockPanelHost nativeDockPanelHost;
 
-        // Stable command IDs keep Window command dispatch independent of XPMenus senders.
-        private const string WindowTabbedMdiCommandId = "biTabbedMDI";
-        private const string WindowCascadeCommandId = "biWindowCascade";
-        private const string WindowTileHorizontalCommandId = "biWindowTileHorizental";
-        private const string WindowTileVerticalCommandId = "biWindowTileVertical";
-        private const string WindowCloseAllCommandId = "biCloseAllWindow";
-
         public void removeComponent(Control control)
         {
             MainManager.DockPanelHost?.DisableDocking(control);
@@ -35,36 +28,23 @@ namespace DXS.PCE.Main.Migrate
 
         internal void PastCursor()
         {
-            if (pastCursor == null)
-                return;
-
-            Cursor restoreCursor = pastCursor;
-            pastCursor = null;
-            Cursor = restoreCursor;
-
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
-            {
-                mdiChild.Cursor = restoreCursor;
-            }
+            
         }
 
         internal void WaitCursor()
         {
-            if (Cursor != Cursors.WaitCursor && pastCursor == null)
-                pastCursor = Cursor;
-
-            Cursor = Cursors.WaitCursor;
+            if (Cursor == Cursors.WaitCursor)
+                return;
+           
             foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
             {
-                mdiChild.Cursor = Cursors.WaitCursor;
+                mdiChild.Cursor = Cursor;
             }
         }
-
         internal void DefaultCursor()
         {
-            pastCursor = null;
-            Cursor = Cursors.Default;
-
+            if (Cursor == Cursors.Default)
+                return;
             foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
             {
                 mdiChild.Cursor = Cursors.Default;
@@ -90,9 +70,6 @@ namespace DXS.PCE.Main.Migrate
                 mainPageInstance = this;
                 ShowStepMessage("MainPage InitializeComponent Enter");
                 InitializeComponent();
-
-                // The designer still creates the legacy docking component for backward
-                // compatibility, but all nine tool panes are transferred to the native host.
 
                 nativeDockPanelHost = new NativeDockPanelHost(this, new[]
                 {
@@ -606,7 +583,6 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-
         private void biOpenLocalProject_Click(object sender, EventArgs e)
         {
             MainManager.OpenProjectDialog();
@@ -753,12 +729,12 @@ namespace DXS.PCE.Main.Migrate
 
         private void biWindowCascade_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(WindowCascadeCommandId);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
         private void biWindowTileHorizental_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(WindowTileHorizontalCommandId);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
         private void biAbout_Click(object sender, EventArgs e)
@@ -769,12 +745,12 @@ namespace DXS.PCE.Main.Migrate
 
         private void biCloseAllWindows_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(WindowCloseAllCommandId);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
         private void biWindowTileVertical_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(WindowTileVerticalCommandId);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
    
@@ -901,7 +877,7 @@ namespace DXS.PCE.Main.Migrate
 
         private void biTabbedMDI_Click(object sender, EventArgs e)
         {
-            MainManager.Instance.DoOnBarClick(WindowTabbedMdiCommandId);
+            MainManager.Instance.DoOnBarClick((sender as BarItem)?.ID);
         }
 
 
