@@ -84,6 +84,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Delayed restore can skip missing documents without removing saved groups", TestDocumentLayoutCompleteRestoreSkippingMissing, ref passed);
             Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
             Run("Native document host embeds the original Form and preserves its controls", TestNativeDocumentHostEmbedsOriginalForm, ref passed);
+            Run("Native document host applies native Office and Visual Studio tab palettes", TestNativeDocumentHostTheme, ref passed);
             Run("Native document host retains tabs when FormClosing cancels", TestNativeDocumentHostCloseCancellation, ref passed);
             Run("Native document host removes accepted and directly disposed documents", TestNativeDocumentHostRemovalPaths, ref passed);
             Run("Native document host renders nested split groups and activates exact documents", TestNativeDocumentHostNestedGroups, ref passed);
@@ -104,8 +105,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Disposing native document host detaches model events and is idempotent", TestNativeDocumentHostDisposalDetachesModelEvents, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
             Run("Disposing native document host restores the original embedded parent and Form properties", TestNativeDocumentHostRestoresOriginalParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/86");
-            return passed == 86 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/87");
+            return passed == 87 ? 0 : 1;
         }
 
 
@@ -180,6 +181,37 @@ namespace DXS.PCE.Modern.Tests
             {
                 if (node.Name == "Binding") yield return node;
                 foreach (var nested in FlattenBindingNodes(node.Children)) yield return nested;
+            }
+        }
+
+        private static void TestNativeDocumentHostTheme()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                System.Windows.Forms.TabControl tabs;
+                Assert(host.TryGetGroupTabControl(model.ActiveGroupId, out tabs),
+                    "The initial native document group has no tab control.");
+
+                host.SetDockingVisualStyle(DXS.PCE.Main.Docking.NativeDocumentVisualStyle.Office2003);
+                Assert(tabs.BackColor == System.Drawing.Color.FromArgb(226, 232, 240) &&
+                    tabs.ForeColor == System.Drawing.Color.FromArgb(35, 55, 80),
+                    "Office 2003 colors were not applied to the native document tabs.");
+
+                host.SetDockingOffice2007Theme(DXS.PCE.Main.Docking.NativeDocumentOffice2007Theme.Blue);
+                Assert(tabs.BackColor == System.Drawing.Color.FromArgb(221, 232, 247) &&
+                    tabs.ForeColor == System.Drawing.Color.FromArgb(30, 57, 91),
+                    "The Office 2007 Blue palette was not applied to the native document tabs.");
+
+                host.SetDockingOffice2007Theme(DXS.PCE.Main.Docking.NativeDocumentOffice2007Theme.Black);
+                Assert(tabs.BackColor == System.Drawing.Color.FromArgb(55, 55, 55) &&
+                    tabs.ForeColor == System.Drawing.Color.WhiteSmoke,
+                    "The Office 2007 Black palette was not applied to the native document tabs.");
+
+                host.SetDockingVisualStyle(DXS.PCE.Main.Docking.NativeDocumentVisualStyle.Vs2005);
+                Assert(tabs.BackColor == System.Drawing.SystemColors.Control &&
+                    tabs.ForeColor == System.Drawing.SystemColors.ControlText,
+                    "The Visual Studio palette did not restore system control colors.");
             }
         }
 
