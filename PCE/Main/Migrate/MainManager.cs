@@ -4379,7 +4379,14 @@ namespace DXS.PCE.Main.Migrate
             {
                 ActiveMdiChild.Activate();
                 WindowLayoutHost?.SelectMdiChildMenuItem(ActiveMdiChild.Text);
+                return;
             }
+
+            // The last document has closed. Keep this document-lifecycle cleanup
+            // independent of Syncfusion's TabControlRemoved notification.
+            Form[] mdiChildren = WindowLayoutHost?.GetMdiChildren();
+            if (mdiChildren != null && mdiChildren.Length == 0)
+                variableBrowser1.Clear();
         }
 
 
