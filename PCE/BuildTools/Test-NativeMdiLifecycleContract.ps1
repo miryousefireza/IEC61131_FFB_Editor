@@ -156,6 +156,9 @@ $layoutPersistenceIndex = $saveProject.IndexOf("SaveDocumentLayoutState")
 if ($projectSerializationIndex -lt 0 -or $layoutPersistenceIndex -le $projectSerializationIndex) {
     throw "Document layout must be saved after project serialization so BodyContainer UIDs are durable."
 }
+$newProject = Get-SourceSection -Source $manager -StartMarker "public static void DoNewProjectClicked()" -EndMarker "internal void UpdateFormCaption()" -SectionName "MainManager new project layout initialization"
+Assert-Pattern $newProject 'ResumeDocumentLayoutPersistence\(\)' "Creating a new project must resume layout persistence after any previous project close."
+Assert-Pattern $newProject 'ResetDocumentLayoutForProject\(\)' "A new project must not inherit the previous project's document groups."
 $closeProject = Get-SourceSection -Source $manager -StartMarker "private static void CloseProjectResetIDE()" -EndMarker "private readonly PCEEventLogger" -SectionName "MainManager project close layout persistence"
 Assert-Pattern $closeProject 'SaveDocumentLayoutState\(\)' "The current project's document layout must be saved before project teardown."
 Assert-Pattern $closeProject 'SuspendDocumentLayoutPersistence\(\)' "Project teardown must not overwrite the saved layout while Pages are disposed."
