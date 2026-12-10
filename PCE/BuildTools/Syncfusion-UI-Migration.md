@@ -951,3 +951,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - گارد منبع هر دو رفتار را بررسی می‌کند.
 
 **اعتبارسنجی:** تغییر منبع ثبت شده؛ تست تصویری/اجرای WinForms و Build ویندوز هنوز انجام نشده‌اند.
+
+
+## Increment 103 — پاک‌سازی فایل‌های جانبی ویرایشگر Syncfusion بازنشسته
+
+- فایل resource قدیمی `CodeEditor.resx` که دیگر در پروژه ثبت/کامپایل نمی‌شود، حذف شد.
+- فایل مستندات اسمبلی `syncfusion.edit.windows.xml` نیز پس از حذف Reference آن از پروژه حذف شد. DLL اجرایی این اسمبلی در `PCE_DLL` وجود نداشت و هیچ DLL دیگری در این مرحله حذف نشد.
+- گارد مرز CodeEditor دیگر resource حذف‌شده را به‌عنوان فایل legacy فهرست نمی‌کند.
+
+**اعتبارسنجی:** تغییرات فایل و گارد ثبت شده‌اند؛ Build ویندوز و اجرای PowerShell هنوز تأیید نشده‌اند.
