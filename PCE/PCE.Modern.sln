@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCE.Modern.Tests", "PCE.Mod
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCE.NativeEditor", "PCE.NativeEditor\PCE.NativeEditor.csproj", "{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PCE.Completion.Contracts", "PCE.Completion.Contracts\PCE.Completion.Contracts.csproj", "{D4F1A2B3-7C8D-4E9F-A102-5B6C7D8E9F10}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -26,5 +28,9 @@ Global
 		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F7A1C2D3-4E5B-4689-A012-3456789ABCDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D4F1A2B3-7C8D-4E9F-A102-5B6C7D8E9F10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4F1A2B3-7C8D-4E9F-A102-5B6C7D8E9F10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4F1A2B3-7C8D-4E9F-A102-5B6C7D8E9F10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4F1A2B3-7C8D-4E9F-A102-5B6C7D8E9F10}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
