@@ -19,6 +19,12 @@ namespace DXS.PCE.Main.Docking
         Form[] GetDocuments();
         bool ContainsDocument(Form document);
         bool SelectDocument(Form document);
+        bool CanCreateHorizontalGroup(Form document);
+        bool CanCreateVerticalGroup(Form document);
+        bool CreateNewHorizontalGroup(Form document);
+        bool CreateNewVerticalGroup(Form document);
+        bool CanMoveDocumentToAdjacentGroup(Form document, bool next);
+        bool MoveDocumentToAdjacentGroup(Form document, bool next);
         bool RequestDocumentClose(Form document);
         bool CloseAllDocuments();
     }
