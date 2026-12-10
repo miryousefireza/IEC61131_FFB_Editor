@@ -787,3 +787,18 @@ Commitهای این بخش:
 **تأییدنشده:** اجرای PowerShell Guard در Windows CI هنوز تأیید نشده است؛ نتیجهٔ source comparison جایگزین اجرای واقعی نیست.
 
 **Gate:** این تغییر قرارداد مهاجرت را دقیق‌تر می‌کند، اما UI قابل‌مشاهده هنوز Syncfusion-backed است. مرحلهٔ ۱ باز می‌ماند.
+
+## ثبت پیشرفت مرحلهٔ ۱ — اتصال MenuStrip بومی به MainFormNew
+
+- کلاس `NativeMainMenuBuilder` اضافه شد و منوی استاندارد WinForms را از کاتالوگ ۴۷ فرمان می‌سازد. ترتیب هفت منوی اصلی، زیرمنوهای Open، Select Tools و View/Window، عنوان‌ها، وضعیت مخفی Replace، میانبرهای قدیمی و ImageListهای موجود حفظ می‌شوند.
+- handlerهای موجود `MainFormNew` با نام‌های ثبت‌شده در کاتالوگ Resolve می‌شوند؛ بررسی منبعی وجود هر ۴۷ handler را تأیید کرد.
+- `MainFormNew` اکنون MenuStrip بومی را به `MainMenuStrip` فرم متصل می‌کند و فقط نوار منوی قدیمی `bar1` را مخفی می‌کند. نوارهای ابزار XPMenus و `TabbedMDIManager` هنوز فعال‌اند.
+- callbackهای موجود MainManager برای فعال/غیرفعال‌کردن و نمایش فرمان‌های اصلی به آیتم‌های MenuStrip نیز منتقل می‌شوند. منوی Window فهرست اسناد MDI باز را بازسازی می‌کند و با انتخاب هر سند همان Form را فعال می‌کند.
+- فایل Builder در پروژهٔ Legacy و پروژهٔ تست Modern وارد شد. آزمون جدید ترتیب منوها، nesting، تعداد handlerها، میانبرها و مخفی‌بودن Replace را بررسی می‌کند؛ تعداد تست‌های ثبت‌شدهٔ Modern اکنون ۷۱ است.
+- Guard جدید `Test-NativeMainMenuIntegration.ps1` در هر دو Workflow ثبت شد تا اتصال منوی بومی، وجود ۴۷ handler، callbackهای وضعیت و فهرست پویا را کنترل کند.
+
+**بررسی منبعی:** هر ۴۷ handler در MainFormNew پیدا شد و فایل‌های Builder، project includeها، ثبت تست و هر دو Workflow دوباره از شاخه خوانده شدند.
+
+**تأییدنشده:** اجرای ۷۱ تست، اجرای PowerShell Guard و Buildهای Legacy و Modern هنوز از Windows CI تأیید نشده‌اند.
+
+**باقی‌مانده و Gate:** `bar1` هنوز توسط Designer ساخته می‌شود ولی مخفی است؛ هفت نوار ابزار XPMenus، `MainFrameBarManager` و `TabbedMDIManager` هنوز باقی‌اند. هیچ اسمبلی، پکیج، redirect، مجوز یا DLL مربوط به Syncfusion حذف نشده است. مرحلهٔ ۱ باز است و مراحل ۲ تا ۴ آغاز نمی‌شوند.
