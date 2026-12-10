@@ -118,7 +118,7 @@ A source recheck found a viable persisted key for editor Pages: `Page.Editor.Bod
 - A newly created object whose UID has not yet been written to its project file is a restore edge case: if the project is not saved before layout state, the UID may not exist after a crash/reload. The host should skip unresolved document entries safely while retaining valid groups, or coordinate project save before persisting layout. This policy must be tested before integration.
 - `CaptureState` / `RestoreState` now accept caller-provided stable keys, so this identity can be supplied without coupling the pure group model to Legacy editor classes.
 
-This finding identifies a viable integration key but does not implement the Page-to-key adapter or delayed restore.
+This finding identifies a viable integration key but does not implement the Page-to-key adapter or UI hookup for delayed restore. The model-level pending-restore API is documented below.
 
 
 ## Delayed restore model implementation update
