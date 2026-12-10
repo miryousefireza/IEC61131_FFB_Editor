@@ -38,6 +38,11 @@ function Assert-Pattern {
     if (-not [regex]::IsMatch($Source, $Pattern)) { throw $FailureMessage }
 }
 
+# A native-host shutdown must be visible to the existing PageClosing bypass,
+# while the legacy main-form shutdown flag remains authoritative during shell teardown.
+Assert-Pattern $mainForm 'private NativeDocumentHost nativeDocumentHost\s*;' "MainFormNew must retain the native document-host shutdown bridge."
+Assert-Pattern $mainForm 'closingDocumentsForMainWindowShutdown\s*\|\|[\s\S]*?nativeDocumentHost\s*!=\s*null\s*&&\s*nativeDocumentHost\.IsShuttingDown' "PageClosing must observe both legacy shell shutdown and native document-host shutdown."
+
 # The real Page form is hosted, not replaced by a proxy document.
 $showEditor = Get-SourceSection -Source $desktop -StartMarker "private static void ShowEditor(Page editorPage, Form mainPage)" -EndMarker "internal static void ShowEditor(Page editorPage)" -SectionName "DesktopManager.ShowEditor"
 Assert-Pattern $showEditor 'editorPage\.TopLevel\s*=\s*false\s*;' "ShowEditor must make the existing Page form embeddable."
