@@ -424,3 +424,10 @@ No production code was changed.
 - Extended the MDI-to-TabPage prototype test to place a real editor-like `TextBox` inside the document before it becomes an MDI child.
 - After detaching the same form from the MDI parent and hosting it in a native tab, the test verifies the exact child-control instance, its parent relationship, and its text state.
 - This closes a gap in the earlier tests: the child-control/tab-switch test covered already-embedded forms, while this test now covers the full MDI detach and reparent transition.
+
+## Increment 32 — Retry a document close after legacy cancellation
+
+- Added a regression test that cancels the first embedded-form close request, verifies the form and tab remain alive, then accepts a second close request.
+- The test verifies two `FormClosing` notifications, exactly one `FormClosed` notification, and tab removal only after the accepted retry.
+- This models the real editor workflow where dependency or unsaved-change checks can reject a close request and the user may retry after resolving the condition.
+- The Modern regression harness now contains 28 checks. Execution remains pending on GitHub Actions.
