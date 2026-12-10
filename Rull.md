@@ -1232,3 +1232,15 @@ Commitهای این بخش:
 - **تأییدنشده:** اجرای Guard، Build .NET Framework 4.8، اجرای ۸۶ تست و Windows Forms runtime انجام نشده‌اند.
 
 **Gate:** NativeDocumentHost همچنان به فرم اصلی متصل نمی‌شود؛ هیچ Reference یا DLL مربوط به Syncfusion حذف نشده است.
+
+
+## ثبت Increment 92 — تکمیل قرارداد بومی گروه‌های سند
+
+- قرارداد `INativeDocumentPageHost` اکنون علاوه بر ثبت/انتخاب/بستن Form، عملیات `CanCreate` و `Create` برای گروه افقی و عمودی و جابه‌جایی سند بین گروه‌های مجاور را نیز به‌صورت shell-neutral ارائه می‌کند.
+- این API روی قابلیت‌های موجود `NativeDocumentHost` سوار است؛ منطق مدل گروه و حفظ هویت دقیق Form تغییر نکرده است.
+- regression موجود `TestNativeDocumentHostPageContract` گسترش یافت تا عملیات افقی، عمودی و جابه‌جایی رفت‌وبرگشت را از طریق خود interface بررسی کند؛ تعداد تست‌های ثبت‌شده همچنان ۸۶ است.
+- Guard منبع نیز برای امضای کامل قرارداد جدید و سناریوی تست گسترش یافت.
+- **تأییدشده در سطح Git:** تغییرات NativeDocumentHost، تست و Guard در شاخه ثبت و فایل‌ها بازخوانی شدند.
+- **تأییدنشده:** اجرای تست، PowerShell Guard، buildهای .NET Framework 4.8 و تست runtime ویندوزی انجام نشده‌اند.
+
+**Gate:** این گام فقط قرارداد میزبان بومی را کامل‌تر می‌کند؛ هنوز bridge آن به `IMdiWindowLayoutHost` و `MainFormNew` پیاده‌سازی نشده است. بنابراین `TabbedMDIManager`، XPMenus، Syncfusion EditControl و تمام Reference/DLLها باقی می‌مانند. حذف وابستگی هنوز مجاز نیست.
