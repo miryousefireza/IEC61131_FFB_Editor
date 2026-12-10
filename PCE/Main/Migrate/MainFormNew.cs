@@ -148,22 +148,22 @@ namespace DXS.PCE.Main.Migrate
             return ((IMdiWindowLayoutHost)this).GetControlVisibility(c);
         }
 
-        void IMdiWindowLayoutHost.DisableDocking(Control control)
+        void IDockPanelLayoutHost.DisableDocking(Control control)
         {
             mainPageDockingManager.SetEnableDocking(control, false);
         }
 
-        bool IMdiWindowLayoutHost.IsControlFloating(Control control)
+        bool IDockPanelLayoutHost.IsControlFloating(Control control)
         {
             return mainPageDockingManager.IsFloating(control);
         }
 
-        bool IMdiWindowLayoutHost.GetControlVisibility(Control control)
+        bool IDockPanelLayoutHost.GetControlVisibility(Control control)
         {
             return mainPageDockingManager.GetDockVisibility(control);
         }
 
-        void IMdiWindowLayoutHost.SetControlVisibility(Control control, bool visible)
+        void IDockPanelLayoutHost.SetControlVisibility(Control control, bool visible)
         {
             if (mainPageDockingManager.GetDockVisibility(control) == visible)
             {
@@ -176,7 +176,7 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        void IMdiWindowLayoutHost.LockDockPanelsUpdate()
+        void IDockPanelLayoutHost.LockDockPanelsUpdate()
         {
             mainPageDockingManager.LockDockPanelsUpdate();
         }
@@ -191,14 +191,14 @@ namespace DXS.PCE.Main.Migrate
             tabbedMDIManager.LoadTabGroupStates();
         }
 
-        void IMdiWindowLayoutHost.SaveDockLayout(string stateName)
+        void IDockPanelLayoutHost.SaveDockLayout(string stateName)
         {
             AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, stateName);
             mainPageDockingManager.SaveDockState(app);
             app.PersistNow();
         }
 
-        void IMdiWindowLayoutHost.LoadDockLayout(string stateName)
+        void IDockPanelLayoutHost.LoadDockLayout(string stateName)
         {
             AppStateSerializer app = new AppStateSerializer(SerializeMode.BinaryFile, stateName);
             mainPageDockingManager.LoadDockState(app);
@@ -225,7 +225,7 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        void IMdiWindowLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
+        void IDockPanelLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
         {
             switch (theme)
             {
@@ -247,7 +247,7 @@ namespace DXS.PCE.Main.Migrate
                 item.Checked = item.Text == childText;
         }
 
-        void IMdiWindowLayoutHost.LoadDefaultDockLayout(string stateName)
+        void IDockPanelLayoutHost.LoadDefaultDockLayout(string stateName)
         {
             if (File.Exists(stateName + ".bin"))
             {
@@ -260,7 +260,7 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        void IMdiWindowLayoutHost.FloatAllDockControls()
+        void IDockPanelLayoutHost.FloatAllDockControls()
         {
             var enumerator = (IEnumerator)mainPageDockingManager.Controls;
             while (enumerator.MoveNext())
