@@ -22,6 +22,9 @@ namespace DXS.PCE.Main.Migrate
         private static MainFormNew mainPageInstance = null;
         private Cursor pastCursor;
         private NativeDockPanelHost nativeDockPanelHost;
+        // The native document host exposes its shutdown window to the legacy PageClosing bridge.
+        // It remains null until the production MDI host is migrated and runtime-tested.
+        private NativeDocumentHost nativeDocumentHost;
         private MenuStrip nativeMainMenuStrip;
         private Dictionary<string, ToolStripMenuItem> nativeMainMenuItems;
         private Dictionary<string, ToolStripItem> nativeToolbarItems;
@@ -30,7 +33,11 @@ namespace DXS.PCE.Main.Migrate
 
         bool IMdiWindowLayoutHost.IsClosingDocumentsForMainWindowShutdown
         {
-            get { return closingDocumentsForMainWindowShutdown; }
+            get
+            {
+                return closingDocumentsForMainWindowShutdown ||
+                    (nativeDocumentHost != null && nativeDocumentHost.IsShuttingDown);
+            }
         }
 
         // Keep the command identifiers stable when the legacy XPMenus controls are
