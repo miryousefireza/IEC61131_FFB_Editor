@@ -994,3 +994,18 @@ Commitهای این بخش:
 - این تغییر فقط آزمون است و هیچ رفتار production یا وابستگی Syncfusion را حذف نمی‌کند.
 
 **اعتبارسنجی:** بررسی منبع و یکتایی نقاط درج انجام می‌شود؛ اجرای واقعی تست، Build ویندوزی و رفتار runtime هنوز باید از GitHub Actions تأیید شوند.
+
+## ثبت نتیجهٔ Rebuild محلی — تشخیص وابستگی‌های Legacy
+
+**تاریخ ثبت:** 2026-12-10  
+**منبع:** خروجی Rebuild All ارائه‌شده توسط کاربر در Visual Studio 2019.
+
+- `PCE.Completion.Contracts`، `PCE.NativeEditor` و `PCE.Modern` با موفقیت Build شدند.
+- `DXS.EventLogger` به‌دلیل Resolve نشدن `XmlHandling` و `ZetaCompressionLibrary` کامپایل نشد. هر دو Reference در `PCE/DXSEventLogger/DXS.EventLogger.csproj` به مسیر `PCE_DLL` اشاره دارند؛ این DLLها در درخت Git فعلی Track نشده‌اند.
+- `PCE_1` چند Reference مفقود دیگر از جمله `PathAppProvider` گزارش کرد. `PathAppProvider.dll` نیز در مسیر مورد انتظار در درخت Git Track نشده است.
+- مرحلهٔ License Compiler پروژهٔ `PCE_1` هنگام بارگذاری `Janus.Windows.GridEX.v3` با `E_POINTER` متوقف شد. فایل `PCE_DLL/Janus/Janus.Windows.GridEX.v3.dll` در مخزن Track شده است؛ بنابراین این خطا فعلاً به‌عنوان مشکل مستقل License Compiler/محیط یا سازگاری اسمبلی ثبت می‌شود و علت قطعی آن هنوز مشخص نیست.
+- `PCE/DXSEventLogger/Properties/licenses.licx` ورودی مجوز Janus GridEX دارد؛ `PCE/licenses.licx` ورودی مجوز Syncfusion دارد. این دو نباید با هم اشتباه شوند.
+- هشدارهای Nullable در `PCE.Modern/Controls/CodeEditorView.cs` علت شکست Build گزارش‌شده نیستند.
+- این نتیجه Build واقعی محلی است که کاربر گزارش کرده؛ با CI queued قبلی متفاوت است. هیچ‌یک از این خطاها مجوز حذف DLLهای غیر Syncfusion یا تغییر منطق پروژه را ایجاد نمی‌کند.
+
+**Gate:** Build کامل Legacy هنوز تأیید نشده است. ابتدا باید DLLهای وابسته از منبع معتبر محیط پروژه بازیابی شوند و خطای Janus License Compiler جداگانه بررسی شود. مهاجرت Syncfusion همچنان مرحلهٔ ۱ است و حذف وابستگی‌های غیر Syncfusion ممنوع می‌ماند.
