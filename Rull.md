@@ -1169,3 +1169,18 @@ Commitهای این بخش:
 - **تأییدنشده:** اجرای واقعی WinForms test، PowerShell Guard و Build ویندوزی هنوز تأیید نشده‌اند.
 
 **Gate:** این تست فقط قرارداد رویداد میزبان را تقویت می‌کند. تا وقتی Workflow ویندوزی و تست Runtime موفق نشده‌اند، NativeDocumentHost به MainFormNew متصل نمی‌شود و TabbedMDIManager/Syncfusion حذف نمی‌شوند.
+
+## ثبت مرحلهٔ ۱ — پل‌زدن وضعیت Shutdown میزبان بومی به PageClosing
+
+- بازبینی چرخهٔ عمر نشان داد `DesktopManager.PageClosing` هنگام shutdown اصلی، بررسی‌های بستن انفرادی را با `IMdiWindowLayoutHost.IsClosingDocumentsForMainWindowShutdown` کنار می‌گذارد؛ این رفتار با مسیر بستن عادی سند متفاوت است و باید در میزبان بومی حفظ شود.
+- `NativeDocumentHost` از قبل وضعیت `IsShuttingDown` را فقط در طول `CloseAllDocuments()` منتشر می‌کند. اما `MainFormNew` تا این گام فقط پرچم shutdown قدیمی خودش را به `IMdiWindowLayoutHost` ارائه می‌کرد.
+- در `MainFormNew` یک مرجع آماده‌سازی‌شده برای `NativeDocumentHost` اضافه شد و getter قرارداد `IsClosingDocumentsForMainWindowShutdown` اکنون وضعیت shutdown قدیمی یا وضعیت shutdown میزبان بومی را منعکس می‌کند. تا پیش از اتصال تولیدی، این مرجع null باقی می‌ماند و مسیر فعلی Legacy تغییر نمی‌کند.
+- در `Test-NativeMdiLifecycleContract.ps1` Guard منبعی افزوده شد تا وجود مرجع میزبان و ترکیب صحیح دو وضعیت shutdown را کنترل کند.
+- Commitها:
+  - `8d2034f864460946e06fa5edcfd53cbfaf3044aa` — آماده‌سازی bridge وضعیت shutdown در MainFormNew.
+  - `63842abf8cba3a08953feaa20462d8d31104c76d` — Guard قرارداد bridge.
+- **تأییدشده در سطح منبع:** پس از Commit، فیلد میزبان، getter ترکیبی و دو assertion جدید Guard از شاخه بازخوانی شدند.
+- **تأییدنشده:** اجرای PowerShell Guard، تست Windows Forms و Build ویندوزی هنوز انجام نشده‌اند.
+- **باقی‌مانده:** هنگام اتصال واقعی NativeDocumentHost باید فراخوانی shutdown میزبان با مسیر shutdown فرم اصلی هماهنگ شود و سناریوی بستن لغوشونده/پذیرفته‌شده در Windows runtime آزموده شود. این تغییر به‌تنهایی میزبان تولیدی را جابه‌جا نمی‌کند.
+
+**Gate:** `TabbedMDIManager` همچنان میزبان فعال اسناد است؛ NativeDocumentHost هنوز متصل نیست و هیچ Reference یا DLL مربوط به Syncfusion حذف نشده است. مرحلهٔ ۱ باز می‌ماند و مراحل ۲ تا ۴ آغاز نمی‌شوند.
