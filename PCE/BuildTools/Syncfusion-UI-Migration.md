@@ -378,3 +378,9 @@ No production behavior was changed in this increment. The Windows CI jobs for th
 - The test hosts both forms in separate native `TabPage` instances, switches selection in both directions, and verifies that the original child controls, parent relationships, and text state survive.
 - This is intentionally a structural/lifecycle test. It does not yet prove focus routing, keyboard accelerators, graphical editor mouse capture, or legacy Undo integration.
 - The Modern test count is now 27. The Windows CI run for the prior commit remains queued; this new test has not yet been executed by CI.
+
+## Increment 28 — Assert close-event ordering and cancellation semantics
+
+- Strengthened the canceled-close test: `FormClosing` must run exactly once, `FormClosed` must not run, and the embedded form and tab must remain alive.
+- Strengthened the accepted-close test: `FormClosing` must precede `FormClosed`; tab removal is performed from `FormClosed`, and the test verifies the complete sequence.
+- This provides a clearer contract for tab removal: a close request is not proof of a successful close. The host must wait for the accepted close lifecycle.
