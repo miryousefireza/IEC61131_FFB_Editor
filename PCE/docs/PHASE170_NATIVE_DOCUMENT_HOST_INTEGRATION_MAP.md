@@ -119,3 +119,18 @@ A source recheck found a viable persisted key for editor Pages: `Page.Editor.Bod
 - `CaptureState` / `RestoreState` now accept caller-provided stable keys, so this identity can be supplied without coupling the pure group model to Legacy editor classes.
 
 This finding identifies a viable integration key but does not implement the Page-to-key adapter or delayed restore.
+
+
+## Delayed restore model implementation update
+
+The pure document-group model now has a model-level delayed restore path:
+
+- BeginRestore validates the saved group tree and document keys, reconstructs all groups immediately with no Page objects, and returns a PendingDocumentGroupLayoutRestore handle.
+- TryRegisterRestoredDocument accepts each actual Page instance as DesktopManager opens it and assigns it to the saved group using the stable key supplied by the future Page adapter.
+- Per-group saved document order is preserved even if Page instances open in a different order. The saved active document takes precedence when it becomes available; until then, the first available document is used as a temporary active fallback.
+- Pending handles are invalidated by a later BeginRestore or strict RestoreState operation. Duplicate Page instances do not consume pending keys; missing keys remain pending without removing the saved group topology.
+- The strict all-at-once RestoreState API remains unchanged for callers that can resolve every document before applying the layout.
+
+The Modern test harness now registers 51 checks, including delayed registration, out-of-order document opening, saved active-document precedence, duplicate-instance rejection and stale-handle invalidation. The tests are registered but have not yet been confirmed by a completed CI run.
+
+**Still not implemented:** Page-to-UID adapter, document-group file serialization, DesktopManager.OpenEditor hookup, Page disposal notifications, native Form hosting and the Windows runtime lifecycle harness. The Syncfusion TabbedMDIManager remains in MainFormNew; Phase 1 remains open.
