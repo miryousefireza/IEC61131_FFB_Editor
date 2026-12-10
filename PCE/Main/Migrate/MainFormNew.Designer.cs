@@ -1226,7 +1226,6 @@ namespace DXS.PCE.Main.Migrate
             this.Text = "DXS PCE";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainFormNew_FormClosing);
             this.Load += new System.EventHandler(this.newMainForm_Load);
-            this.MdiChildActivate += new System.EventHandler(this.MainFormNew_MdiChildActivate);
             this.pnlSearchResult.ResumeLayout(false);
             this.searchResultControl1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.mainFrameBarManager1)).EndInit();
