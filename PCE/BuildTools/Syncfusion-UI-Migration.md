@@ -824,3 +824,15 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Do not remove vendor references or binaries until both production consumers and any remaining designer/resource/runtime paths are gone and Windows builds/guards pass.
 
 **Gate:** Phase 1 remains open; no DLL/reference cleanup or later migration phase is permitted.
+
+
+## Increment 91 — Native MDI bridge audit
+
+- Reconciled the IMdiWindowLayoutHost contract with the current native document-host capabilities before any production connection.
+- Found and corrected a stale direct-close path in MainManager.ApplyBarItemClick("Close"): the command now captures the active Form once and calls WindowLayoutHost.CloseMdiChild(activeDocument).
+- Extended Test-NativeMdiLifecycleContract.ps1 to require host-routed close and reject direct ActiveMdiChild.Close() in the command dispatcher.
+- Confirmed native equivalents exist for document enumeration, active document, cancellable close, close-all snapshot and exact document selection. The bridge to the live shell is still absent.
+- Explicit blockers remain: old MDI attach/detach and Tile/Cascade semantics, split-group creation eligibility/placement, restore ordering, hosted-form locking, theme parity and native Window-menu selection synchronization.
+- No production host connection was made and no Syncfusion dependency was removed.
+
+**Gate:** Phase 1 remains open. Complete and Windows-test the missing bridge operations before connecting NativeDocumentHost to MainFormNew.
