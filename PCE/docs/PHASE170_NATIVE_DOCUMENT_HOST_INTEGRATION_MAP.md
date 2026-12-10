@@ -1,0 +1,88 @@
+# Phase 170 — Native document-host integration map
+
+**Branch:** `feacture/newGBT`  
+**Base commit inspected:** `ee9c652d0fc63f7013da93a3a3de3a22382fe950`  
+**Phase 1 status:** open. This document is an implementation map, not a claim that the MDI replacement is complete.
+
+## Scope of this pass
+
+The current `IMdiWindowLayoutHost` implementation and its call sites were re-read in:
+
+- `PCE/Main/Migrate/MainFormNew.cs`
+- `PCE/Main/Migrate/MainFormNew.Designer.cs`
+- `PCE/Main/Migrate/MainManager.cs`
+- `PCE/Main/Docking/DesktopManager.cs`
+- `PCE/Main/Docking/NativeDockPanelHost.cs`
+
+No runtime behavior or Syncfusion reference was changed in this pass.
+
+## Verified Syncfusion MDI responsibilities in MainFormNew
+
+The current shell still delegates these operations to `TabbedMDIManager`:
+
+| Responsibility | Current implementation |
+|---|---|
+| Initial attach | Constructor calls `AttachToMdiContainer(this)` |
+| Tab UX | Middle-button close, close button, dropdown document list, context menu |
+| Grouping | `CanCreateNewHorizontalGroup`, `CreateNewHorizontalGroup`, vertical equivalents |
+| MDI detach/attach | `DetachFromMdiContainer` / `AttachToMdiContainer` |
+| Child enumeration | `tabbedMDIManager.MdiChildren` |
+| Group restore | `LoadTabGroupStates()` |
+| Active document selection | WinForms MDI activation plus exact-child activation |
+| Theme | Tab renderer and popup style changes |
+| Shutdown | Snapshot children, detach manager, close snapshot |
+
+The manager's child collection is not interchangeable with `Form.MdiChildren` without proving identical membership and ordering. Existing code intentionally reads the Syncfusion collection in several paths.
+
+## Cross-component contract dependencies
+
+### MainManager
+
+- `ActiveMdiChild` is exposed through `WindowLayoutHost.GetActiveMdiChild()`; it is consumed throughout editor commands, property panes, selection, cursor handling and project actions.
+- `OnMdiChildActivate` calls `DoMdiChildActivated`, updates the Window menu's checked item, and clears variable-browser state when the final document closes.
+- `SubscribeMdiChildActivate` currently subscribes to the main Form's `MdiChildActivate` event. A tab-host replacement must publish an equivalent activation event when the active document changes, including tab selection and group focus changes.
+- Window commands close the active child, create horizontal/vertical groups, detach for cascade/tile, and reattach for tabbed mode.
+- `closeWindows()` snapshots the child list, detaches, closes each live child and reattaches in `finally`.
+
+### DesktopManager and Page
+
+- `ShowEditor` currently sets `Page.TopLevel = false`, assigns `Page.MdiParent`, then shows/activates that same Page instance.
+- Many existing consumers require `ActiveMdiChild` to be a `Page`, not a proxy form.
+- `PageClosing` has a special-case for `CloseReason.MdiFormClosing`; it bypasses normal per-document prompts during MDI parent shutdown.
+- User close must remain cancellable through `FormClosing`.
+- Internal compatibility-save and editor-count eviction use direct `Page.Dispose()` after detaching Page callbacks; they must remove any native host tab/group bookkeeping without triggering a user close prompt.
+
+## Critical design consequence: native tabs are not native MDI
+
+A WinForms `TabControl`/split-container host cannot simply be placed behind the existing interface while retaining the current `MdiParent` assignment. The native host must take ownership of document parenting and activation, and `DesktopManager.ShowEditor` must be adapted as part of the same integration step. Otherwise a Page cannot safely be both an MDI child and a child hosted in a native tab page.
+
+A second semantic mismatch is shutdown: a non-MDI tab host will not naturally produce `CloseReason.MdiFormClosing`. The replacement needs an explicit, testable host-shutdown state or equivalent close policy so that main-window shutdown preserves the current distinction between parent shutdown and user-initiated document close. Do not silently remove the existing `PageClosing` special-case.
+
+## Required native-host contract before implementation
+
+1. **Document identity:** map the actual `Page` instance to one document entry and one group; never key by caption.
+2. **Parenting:** define a single supported parentage path for Page forms; remove the MDI-parent assignment only when the native host integration is ready to host the same instance.
+3. **Activation:** expose the active Page and raise a host activation event for tab selection, group changes and focus changes. Preserve focus-based Undo ownership separately.
+4. **Close transaction:** request `Page.Close()`; keep the tab until FormClosing completes and the close is not cancelled; remove tab/group membership only after successful close/disposal.
+5. **Internal disposal:** detect/receive Page disposal and remove native bookkeeping without re-entering PageClosing or converting disposal into user close.
+6. **Shutdown:** snapshot documents, enter explicit host-shutdown mode, close the snapshot, retain cancelled/live documents, and always restore host state consistently.
+7. **Groups:** support horizontal and vertical groups, active group, active document per group, group split ratios, and stable document membership.
+8. **Restore:** store pending group state independently of live Page objects; apply it as documents are opened after project load. Current `LoadTabGroupStates()` timing alone does not demonstrate this.
+9. **Compatibility UX:** middle-click close, close affordance, document dropdown, context commands, Window menu checked state, theme, cursor propagation and keyboard routing.
+10. **Regression tests:** close accepted/cancelled, shutdown, direct disposal, compatibility-save temporary pages, editor-count eviction, duplicate captions, switching groups, reopen/restore after project load, and Undo/Redo focus.
+
+## Integration sequence
+
+1. Implement and unit-test the native host's document/group model without wiring it to MainFormNew.
+2. Add a Windows Forms integration harness that hosts actual test Form instances and validates close cancellation, disposal and activation events.
+3. Integrate parenting, activation and close transaction together through `IMdiWindowLayoutHost` and `DesktopManager.ShowEditor`; do not introduce a half-MDI/half-tabbed state.
+4. Move group persistence and delayed restore into the native host and validate after real project/editor creation.
+5. Port middle-click, context menu, dropdown and theme behavior.
+6. Only after these pass, remove `TabbedMDIManager` from the Designer and continue the complete Syncfusion reference audit.
+
+## Validation boundary
+
+- Source observations above were verified by reading the named files at the base commit.
+- No PowerShell guard, build, automated test or Windows runtime test was executed as part of this pass.
+- No Syncfusion assembly, package, license entry, binding redirect, Designer control or project name/namespace was changed.
+- Phase 1 remains open; Phases 2–4 remain prohibited by `Rull.md`.
