@@ -118,7 +118,7 @@ A source recheck found a viable persisted key for editor Pages: `Page.Editor.Bod
 - A newly created object whose UID has not yet been written to its project file is a restore edge case: if the project is not saved before layout state, the UID may not exist after a crash/reload. The host should skip unresolved document entries safely while retaining valid groups, or coordinate project save before persisting layout. This policy must be tested before integration.
 - `CaptureState` / `RestoreState` now accept caller-provided stable keys, so this identity can be supplied without coupling the pure group model to Legacy editor classes.
 
-This finding identified the key before the Legacy adapter was added. The adapter implementation and its source guard are documented in the Stable Page identity adapter section below; UI hookup for delayed restore is still outstanding.
+This finding identified the key before the Legacy adapter was added. The adapter implementation and its source guard are documented in the Stable Page identity adapter section below; The stable identity adapter and delayed Page registration were later wired into the project-open lifecycle; the native tab/split UI hookup remains outstanding.
 
 
 ## Delayed restore model implementation update
@@ -131,16 +131,16 @@ The pure document-group model now has a model-level delayed restore path:
 - Pending handles are invalidated by a later BeginRestore or strict RestoreState operation. Duplicate Page instances do not consume pending keys; missing keys remain pending without removing the saved group topology.
 - The strict all-at-once RestoreState API remains unchanged for callers that can resolve every document before applying the layout.
 
-The Modern test harness now registers 51 checks, including delayed registration, out-of-order document opening, saved active-document precedence, duplicate-instance rejection and stale-handle invalidation. The tests are registered but have not yet been confirmed by a completed CI run.
+At the time of this entry, the Modern harness registered 51 checks, including delayed registration, out-of-order document opening, saved active-document precedence, duplicate-instance rejection and stale-handle invalidation. Later entries extend the harness to 53 checks; no completed CI run has yet confirmed execution.
 
-**At the time of this entry, still not implemented:** document-group file serialization and DesktopManager.OpenEditor hookup. Later entries below record the XML store and delayed Page registration integration. Still outstanding are automatic resolution/opening of saved Page instances, native Form hosting and the Windows runtime lifecycle harness. The Syncfusion TabbedMDIManager remains in MainFormNew; Phase 1 remains open.
+**At the time of this entry, still not implemented:** document-group file serialization and DesktopManager.OpenEditor hookup. Later entries below record the XML store, project-scoped restore and automatic Page reopening. Still outstanding are the native Form/tab/split host and the Windows runtime lifecycle harness. The Syncfusion TabbedMDIManager remains in MainFormNew; Phase 1 remains open.
 
 
 ## Stable Page identity adapter
 
 DesktopManager.TryGetDocumentLayoutKey(Page, out key) now defines the Legacy Page-to-layout-key boundary. It reads Page.Editor.BodyBase.Parent.UId, prefixes it with body-container:, and refuses Pages without an Editor, Body, or owning BodyContainer. It deliberately does not fall back to Page.Text, BodyName, or a POU-only GUID because captions/names can change and SFC Action/Transition bodies need their own owning container identity.
 
-The Legacy MDI lifecycle source guard now checks this identity contract. The helper is now called by RegisterDocumentLayoutPage during delayed restore and by CaptureState during file-backed persistence. It is still not connected to a native tab host, and saved keys are not yet used to automatically reopen Pages. The BodyContainer UID getter lazily creates a GUID if one is absent; the project-save/layout-save ordering must therefore ensure a newly-created body's UID is persisted before relying on crash-recovery layout restoration.
+The Legacy MDI lifecycle source guard now checks this identity contract. The helper is now called by RegisterDocumentLayoutPage during delayed restore and by CaptureState during file-backed persistence. Saved keys are also resolved against already-loaded BodyContainer.ExistingUId values after project load, so the scan does not generate new IDs. The helper is still not connected to a native tab host. The BodyContainer.UId getter lazily creates a GUID if one is absent; if a new body's UID was not saved into the project before a crash, its saved layout key is treated as missing and skipped safely.
 
 
 ## Post-close cleanup no longer repeats the host close request
@@ -161,7 +161,7 @@ The pure group model is no longer only a standalone utility. `DesktopManager` no
 
 - `OpenEditor` registers each actual `Page` once, or activates it in its existing group if it was previously registered. The model uses Page object identity, not a caption or a newly constructed proxy.
 - `PageClosed` / `RemovePage`, internal `ClosePage`, and `CloseAll` remove the same Page instance from group membership as their existing cleanup runs.
-- This is lifecycle bookkeeping only: it does not yet create split UI, replace Syncfusion, serialize layout, or change which group is visible. The current UI remains the Syncfusion MDI host until the native host is ready.
+- At the time of this lifecycle integration, it was bookkeeping only. Later entries add file-backed group persistence and automatic Page reopening; this does not create split UI or replace Syncfusion. The current UI remains the Syncfusion MDI host until the native host is ready.
 - The lifecycle source guard now checks registration and all three teardown paths.
 
 The Modern shell's `TabControl` is a separate application shell and is not treated as a replacement for the Legacy `MainFormNew` MDI surface. The Legacy host must continue to embed the original `Page` Forms and preserve their cancellation, focus, Undo and editor-pane behavior.
@@ -180,7 +180,7 @@ The native MDI source guard also had a script defect: it read DesktopManager and
 - `RegisterDocumentLayoutPage` now attempts to match each arriving Page using `TryGetDocumentLayoutKey` and `TryRegisterRestoredDocument` before using the active-group fallback.
 - Pages absent from the saved layout continue to join the current active group; Pages matched by a saved key are inserted into their saved group and order.
 - The pending restore handle is released once every saved document key has been registered.
-- This is an integration seam only. There is still no file serializer/load-save owner invoking BeginDocumentLayoutRestore, and no native split/tab UI consumes the topology yet.
+- At the time of this delayed-restore integration, no file serializer/load-save owner invoked BeginDocumentLayoutRestore. Later entries add the project-scoped XML store and call it from MainManager.OpenProject. The native split/tab UI still does not consume the topology.
 
 
 ## File-backed document-group persistence
