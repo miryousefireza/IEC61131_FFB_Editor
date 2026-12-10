@@ -85,7 +85,8 @@ namespace DXS.PCE.Main.Dialog
             {
                 lock (_lock)
                 {
-                    if (MainManager.MainPage.InvokeRequired)
+                    var windowHost = MainManager.WindowLayoutHost;
+                    if (windowHost.IsMainWindowInvokeRequired())
                     {
                         var obj = new object[5];
                         obj[0] = message;
@@ -93,7 +94,7 @@ namespace DXS.PCE.Main.Dialog
                         obj[2] = messageBoxButtons;
                         obj[3] = messageBoxIcon;
                         obj[4] = messageBoxDefaultButton;
-                        var dialogRes = MainManager.MainPage.Invoke(new ShowDelegate(ShowNoInvoke), obj);
+                        var dialogRes = windowHost.InvokeOnMainWindow(new ShowDelegate(ShowNoInvoke), obj);
                         dr = (DialogResult)dialogRes;
                         return dr;
                     }
@@ -119,7 +120,7 @@ namespace DXS.PCE.Main.Dialog
             if (MainManager.CommandLineShowDialog)
                 return DialogResult.Yes;
             
-            dr = MessageBox.Show(MainManager.MainPage, message, caption, messageBoxButtons, messageBoxIcon, messageBoxDefaultButton);
+            dr = MessageBox.Show(MainManager.WindowLayoutHost.GetMainWindowForm(), message, caption, messageBoxButtons, messageBoxIcon, messageBoxDefaultButton);
             return dr;
         }
 
