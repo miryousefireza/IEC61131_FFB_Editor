@@ -1008,3 +1008,10 @@ The test is registered in the Windows Forms harness but has not been executed in
 
 - مقدار اولیه‌ی Export/Import اکنون مستقیماً از `MainManager.CurrentProject` به کنترل‌های native می‌رود؛ خواندن مقدار از BarItemهای مخفی Syncfusion حذف شد.
 - گارد منبع نوشتن propertyهای Enabled/Visible روی BarItemهای legacy را ممنوع می‌کند.
+
+
+## Increment 111 — حذف سورس بازنشسته‌ی Syncfusion CodeEditor
+
+- پس از حذف Compile entry، EmbeddedResource، Reference و Binding Redirect و تأیید نبود ارجاع در BodyST/BodyIL، فایل 55KB `PCE/FFB/ST_IL/Editor/CodeEditor.cs` نیز حذف شد؛ ویرایشگر فعال ST/IL همان `NativeTextualEditorAdapter` باقی می‌ماند.
+- گارد مرز CodeEditor اکنون حذف فیزیکی فایل و نبود هرگونه ارجاع باقیمانده در سورس/پروژه/config را الزام می‌کند.
+- این حذف به معنای اثبات نبود مصرف‌کننده‌ی reflection در افزونه‌های خارجی نیست؛ اسمبلی اجرایی Edit.Windows قبلاً از PCE حذف شده بود.
