@@ -43,24 +43,44 @@ namespace DXS.PCE.Main.Docking
 
         public new void Remove(Page value)
         {
+            if (value == null)
+                return;
+
             try
             {
                 if (OnChange != null)
                     OnChange(this);
-                value.OnChange -= OnChangeValue;
-                if(value.Editor != null)
-                {
-                    value.Editor.CleanUpEditor();
-                    value.Editor.Dispose();                
-                }
-                value.SetEditorToNull();
-                base.Remove(value);
             }
             catch (System.Exception e)
             {
-                value.Editor.CleanUpEditor();
-                try { value.Editor.Dispose(); } catch {/* Editor page is closed and it disposed before*/}
+                Main.Migrate.MainManager.WriteError(e);
             }
+
+            value.OnChange -= OnChangeValue;
+            var editor = value.Editor;
+            if (editor != null)
+            {
+                try
+                {
+                    editor.CleanUpEditor();
+                }
+                catch (System.Exception e)
+                {
+                    Main.Migrate.MainManager.WriteError(e);
+                }
+
+                try
+                {
+                    editor.Dispose();
+                }
+                catch (System.Exception e)
+                {
+                    Main.Migrate.MainManager.WriteError(e);
+                }
+            }
+
+            value.SetEditorToNull();
+            base.Remove(value);
         }
     }
 }
