@@ -161,11 +161,15 @@ namespace DXS.PCE.Main.Migrate
 
         private Pane GetSelectedPane()
         {
-            TabControl source = _paneMenu.SourceControl as TabControl;
-            TabPage page = source == null ? null : source.SelectedTab;
-            if (page == null) return null;
-            foreach (Pane pane in _panes)
-                if (pane.Page == page) return pane;
+            Control source = _paneMenu.SourceControl;
+            TabControl tabs = source as TabControl;
+            if (tabs != null)
+                return FindPane(tabs.SelectedTab);
+
+            Form floatingForm = source as Form;
+            if (floatingForm != null)
+                return FindPane(floatingForm);
+
             return null;
         }
 
@@ -492,6 +496,7 @@ namespace DXS.PCE.Main.Migrate
                 Location = pane.FloatingBounds.IsEmpty ? new Point(100, 100) : pane.FloatingBounds.Location
             };
             floating.Controls.Add(pane.Control);
+            floating.ContextMenuStrip = _paneMenu;
             pane.FloatingForm = floating;
             floating.FormClosing += FloatingForm_FormClosing;
             floating.FormClosed += FloatingForm_FormClosed;
