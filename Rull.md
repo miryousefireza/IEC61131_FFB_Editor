@@ -1367,3 +1367,9 @@ Commitهای این بخش:
 ## ثبت Increment 108 — تکمیل گارد NativeDocumentHost
 
 - تابع کمکی `Get-SourceSection` داخل `Test-NativeDocumentHostContract.ps1` تعریف شد تا گارد مستقل و قابل اجرا باشد.
+
+
+## ثبت Increment 109 — وضعیت فرمان‌های منوی بومی
+
+- وضعیت Enable/Visible فرمان‌های اصلی اکنون مستقیماً به MenuStrip/ToolStrip بومی ارسال می‌شود و دیگر به BarItemهای Syncfusion وابسته نیست.
+- گارد منبع با مسیر native هماهنگ شد. IO Pins و MDI/XPMenus هنوز مصرف‌کننده‌اند؛ اسمبلی‌های Syncfusion فعلاً باقی می‌مانند.
