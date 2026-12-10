@@ -145,6 +145,7 @@ Assert-Pattern $projectOpen 'BeginDocumentLayoutRestore\(savedLayout\)' "Project
 Assert-Pattern $projectOpen 'ResetDocumentLayoutForProject\(\)' "Projects without saved layout must start with an empty document layout."
 $loadWorker = Get-SourceSection -Source $manager -StartMarker "private static void LoadPouUsingThread()" -EndMarker "public static void DoCancelLoad()" -SectionName "MainManager post-load Page restoration"
 Assert-Pattern $loadWorker 'CurrentProject\.LoadUnloadedPous\(\)' "Saved Page restoration must wait until unloaded project Pous have been loaded."
+Assert-Pattern $loadWorker 'projectModelLoadCompleted\s*=\s*true' "Automatic document restore must run only after the complete project model load succeeds."
 Assert-Pattern $loadWorker 'BeginInvokeOnMainWindow\(' "Saved Page Forms must be created on the UI thread after project loading."
 Assert-Pattern $loadWorker 'RestorePendingDocumentPages' "The project load worker must invoke automatic saved Page restoration."
 $closeProject = Get-SourceSection -Source $manager -StartMarker "private static void CloseProjectResetIDE()" -EndMarker "private readonly PCEEventLogger" -SectionName "MainManager project close layout persistence"
