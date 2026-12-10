@@ -144,6 +144,9 @@ $pageNullIndex = $closeAll.IndexOf("page.SetEditorToNull()")
 if ($editorDisposeIndex -lt 0 -or $pageNullIndex -le $editorDisposeIndex) {
     throw "CloseAll must dispose the captured editor before clearing the Page editor reference."
 }
+if ($closeAll -notmatch '(?s)try\\s*\\{\\s*page\\.Dispose\\(\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+e\\)\\s*\\{\\s*MainManager\\.WriteError\\(e\\)\\s*;\\s*\\}') {
+    throw "CloseAll must report Page disposal failures and continue closing the remaining pages."
+}
 $bodyDetachIndex = $closeAll.IndexOf("editor.BodyBase.Page = null")
 $cleanupIndex = $closeAll.IndexOf("editor.CleanUpEditor()")
 if ($bodyDetachIndex -lt 0 -or $cleanupIndex -le $bodyDetachIndex) {
