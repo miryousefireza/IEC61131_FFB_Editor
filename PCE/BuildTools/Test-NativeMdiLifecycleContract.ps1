@@ -2,12 +2,13 @@
 param(
     [string]$DesktopManagerPath = (Join-Path $PSScriptRoot "..\Main\Docking\DesktopManager.cs"),
     [string]$MainFormPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs"),
-    [string]$MainManagerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs")
+    [string]$MainManagerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs",
+    [string]$DocumentLayoutStorePath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutStore.cs"))
 )
 
 $ErrorActionPreference = "Stop"
 
-foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath)) {
+foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath, $DocumentLayoutStorePath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required source file was not found: $path"
     }
@@ -16,6 +17,7 @@ foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath)) {
 $desktop = Get-Content -LiteralPath $DesktopManagerPath -Raw
 $mainForm = Get-Content -LiteralPath $MainFormPath -Raw
 $manager = Get-Content -LiteralPath $MainManagerPath -Raw
+$layoutStore = Get-Content -LiteralPath $DocumentLayoutStorePath -Raw
 
 function Get-SourceSection {
     param([string]$Source, [string]$StartMarker, [string]$EndMarker, [string]$SectionName)
@@ -115,6 +117,22 @@ $registerPage = Get-SourceSection -Source $desktop -StartMarker "private void Re
 Assert-Pattern $registerPage 'TryGetDocumentLayoutKey\(page,\s*out documentKey\)' "Delayed Page registration must resolve the stable BodyContainer key."
 Assert-Pattern $registerPage 'TryRegisterRestoredDocument\(pendingDocumentLayoutRestore,\s*documentKey,\s*page\)' "Open Page instances must be assigned to their saved document groups."
 Assert-Pattern $registerPage 'pendingDocumentLayoutRestore\.IsComplete' "The pending restore handle must be released after all saved documents are registered."
+Assert-Pattern $desktop 'documentLayout\.ActiveGroupChanged\s*\+=\s*OnDocumentLayoutChanged' "DesktopManager must persist active-group changes."
+Assert-Pattern $desktop 'documentLayout\.ActiveDocumentChanged\s*\+=\s*OnDocumentLayoutChanged' "DesktopManager must persist active-document changes."
+Assert-Pattern $desktop 'documentLayout\.DocumentMembershipChanged\s*\+=\s*OnDocumentLayoutChanged' "DesktopManager must persist document membership changes."
+Assert-Pattern $desktop 'DocumentGroupLayoutStore\.Save\(state\)' "DesktopManager must persist a captured group state."
+Assert-Pattern $desktop 'pendingDocumentLayoutRestore\s*!=\s*null' "Document persistence must wait for delayed restore registration to finish."
+Assert-Pattern $layoutStore 'DtdProcessing\s*=\s*DtdProcessing\.Prohibit' "Layout persistence must reject DTD declarations."
+Assert-Pattern $layoutStore 'XmlResolver\s*=\s*null' "Layout persistence must disable external XML resolution."
+Assert-Pattern $layoutStore 'File\.Replace\(temporaryPath,\s*path,\s*null\)' "Layout persistence must replace files atomically."
+Assert-Pattern $layoutStore 'DocumentGroupLayoutNodeSnapshot' "Layout persistence must serialize and restore split topology."
+Assert-Pattern $layoutStore 'DocumentGroup|Document' "Layout persistence must include group and document records."
+$restoreGroups = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -EndMarker "void IDockPanelLayoutHost.SaveDockLayout" -SectionName "MainFormNew document layout restore"
+Assert-Pattern $restoreGroups 'DocumentGroupLayoutStore\.Load\(\)' "The startup host must load the persisted document layout."
+Assert-Pattern $restoreGroups 'BeginDocumentLayoutRestore\(state\)' "The startup host must initialize delayed restore before editor Pages are opened."
+$shutdown = Get-SourceSection -Source $mainForm -StartMarker "private void DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
+Assert-Pattern $shutdown 'SuspendDocumentLayoutPersistence\(\)' "Shutdown must prevent child teardown events from overwriting the pre-close document layout snapshot."
+
 $pagesProperty = Get-SourceSection -Source $desktop -StartMarker "public EditorPageCollection Pages" -EndMarker "internal DocumentGroupLayoutModel DocumentLayout" -SectionName "DesktopManager.Pages registry replacement"
 Assert-Pattern $pagesProperty 'ReferenceEquals\(pages,\s*value\)' "Pages replacement must avoid unnecessary reconciliation when the collection instance is unchanged."
 Assert-Pattern $pagesProperty 'RemoveDocumentLayoutPage\(previousPage\)' "Pages replacement must remove documents no longer in the registry from group membership."
