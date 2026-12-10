@@ -1303,3 +1303,10 @@ Commitهای این بخش:
 
 - `RestoreTabGroupStates` در حالت میزبان بومی، `NativeDocumentHost.RefreshLayout` را اجرا می‌کند تا ساختار split/tab از `DocumentGroupLayoutModel` بازسازی شود؛ مسیر `TabbedMDIManager.LoadTabGroupStates` برای حالت قدیمی حفظ شده است.
 - گارد منبع هر دو مسیر را بررسی می‌کند. تست ویندوز و اجرای PowerShell هنوز تأیید نشده‌اند؛ هیچ وابستگی Syncfusion حذف نشده است.
+
+
+## ثبت Increment 99 — تم Office 2007 و Cursor اسناد
+
+- تغییرات تم Office 2007 به NativeDocumentHost نیز منتقل می‌شود.
+- WaitCursor، DefaultCursor و بازیابی Cursor اسناد را از `IMdiWindowLayoutHost.GetMdiChildren` می‌گیرند تا در حالت میزبانی بومی هم روی همه‌ی اسناد اعمال شوند.
+- گارد منبع به‌روزرسانی شد؛ Build و اجرای تست‌ها هنوز تأیید نشده‌اند. هیچ DLL یا Reference حذف نشده است.
