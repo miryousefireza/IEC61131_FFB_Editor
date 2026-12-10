@@ -85,13 +85,14 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host removes accepted and directly disposed documents", TestNativeDocumentHostRemovalPaths, ref passed);
             Run("Native document host renders nested split groups and activates exact documents", TestNativeDocumentHostNestedGroups, ref passed);
             Run("Selecting a native document tab updates the active document and raises its event", TestNativeDocumentHostTabSelection, ref passed);
+            Run("Native document host exposes add, enumerate, membership, and select operations", TestNativeDocumentHostDocumentFacade, ref passed);
             Run("Closing the active native document preserves cancellation and selects the remaining document", TestNativeDocumentHostCloseMaintainsActiveDocument, ref passed);
             Run("Document layout activates an empty group and clears the active document", TestDocumentLayoutActivateEmptyGroup, ref passed);
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/74");
-            return passed == 74 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/75");
+            return passed == 75 ? 0 : 1;
         }
 
 
@@ -240,6 +241,40 @@ namespace DXS.PCE.Modern.Tests
                     "Selecting the second tab did not update the model's active document.");
                 Assert(activeDocumentChanged >= 2,
                     "User tab selection did not publish active-document change notifications.");
+            }
+        }
+
+
+        private static void TestNativeDocumentHostDocumentFacade()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var rootGroup = model.ActiveGroupId;
+            var secondGroup = model.CreateSplitGroup(rootGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, 0.50);
+            using (var first = new Form { Text = "Facade first document" })
+            using (var second = new Form { Text = "Facade second document" })
+            using (var unattached = new Form { Text = "Not hosted" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                host.AddDocument(first);
+                host.AddDocument(second, secondGroup);
+
+                Assert(host.DocumentCount == 2 && host.ContainsDocument(first) && host.ContainsDocument(second),
+                    "The native host did not register both Forms through its public AddDocument API.");
+                var documents = host.GetDocuments();
+                Assert(documents.Length == 2 && documents.Contains(first) && documents.Contains(second),
+                    "The native host did not enumerate the exact hosted Form instances.");
+                Assert(!host.ContainsDocument(unattached) && !host.SelectDocument(unattached),
+                    "The native host reported or selected a Form that it does not own.");
+
+                Assert(host.SelectDocument(first) && ReferenceEquals(host.ActiveDocument, first),
+                    "Selecting the first hosted Form did not activate its native tab.");
+                Assert(host.SelectDocument(second) && ReferenceEquals(host.ActiveDocument, second),
+                    "Selecting the second hosted Form did not activate its native tab.");
+
+                Expect<InvalidOperationException>(() => host.AddDocument(first, rootGroup));
+                Assert(host.DocumentCount == 2,
+                    "Rejecting duplicate registration changed native host membership.");
             }
         }
 

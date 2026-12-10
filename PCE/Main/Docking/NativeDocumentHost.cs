@@ -84,6 +84,49 @@ namespace DXS.PCE.Main.Docking
             RebuildLayout();
         }
 
+        public void AddDocument(Form document)
+        {
+            AddDocument(document, model.ActiveGroupId);
+        }
+
+        public void AddDocument(Form document, string groupId)
+        {
+            if (document == null) throw new ArgumentNullException("document");
+            if (document.IsDisposed) throw new ObjectDisposedException("document");
+            if (disposing) throw new ObjectDisposedException("NativeDocumentHost");
+            if (documents.ContainsKey(document))
+                throw new InvalidOperationException("The document is already hosted.");
+
+            if (string.IsNullOrEmpty(groupId))
+                groupId = model.ActiveGroupId;
+
+            model.AddDocument(document, groupId);
+        }
+
+        public Form[] GetDocuments()
+        {
+            return documents.Keys.ToArray();
+        }
+
+        public bool ContainsDocument(Form document)
+        {
+            return document != null && documents.ContainsKey(document);
+        }
+
+        public bool SelectDocument(Form document)
+        {
+            TabPage tab;
+            if (!TryGetDocumentTab(document, out tab))
+                return false;
+
+            var tabs = tab.Parent as TabControl;
+            if (tabs == null)
+                return false;
+
+            tabs.SelectedTab = tab;
+            return model.ActivateDocument(document);
+        }
+
         /// <summary>Requests a cancellable close. A canceled FormClosing leaves its tab and membership intact.</summary>
         public bool RequestDocumentClose(Form document)
         {

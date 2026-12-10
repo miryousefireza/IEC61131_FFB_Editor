@@ -880,3 +880,14 @@ Commitهای این بخش:
 5. اتصال persistence، گروه‌بندی، shutdown snapshot، LayoutMdi و theme و اجرای سناریوهای Windows قبل از حذف TabbedMDIManager.
 
 **Gate:** این ممیزی فقط وابستگی‌ها و شکاف‌ها را ثبت می‌کند. هیچ کد production مربوط به MDI تغییر نکرده است؛ NativeDocumentHost هنوز prototype جداگانه است و مرحلهٔ ۱ باز می‌ماند.
+
+
+## ثبت مرحلهٔ ۱ — تکمیل Facade عمومی NativeDocumentHost
+
+- NativeDocumentHost اکنون APIهای عمومی AddDocument (با انتخاب گروه اختیاری)، GetDocuments، ContainsDocument و SelectDocument را ارائه می‌کند.
+- AddDocument ورودی null، فرم Disposeشده، میزبان در حال Dispose و ثبت تکراری همان Form را رد می‌کند؛ ثبت سند همچنان از DocumentGroupLayoutModel و رویداد membership برای ساخت TabPage استفاده می‌کند.
+- SelectDocument از reference دقیق Form به TabPage می‌رسد و TabControl همان گروه را انتخاب می‌کند؛ عنوان سند برای هویت استفاده نمی‌شود.
+- آزمون جدید ثبت سند در دو گروه، enumeration، membership، انتخاب هر دو سند و رد duplicate/foreign Form را پوشش می‌دهد. تعداد تست‌های ثبت‌شده از ۷۴ به ۷۵ افزایش یافت.
+- Test-NativeDocumentHostContract.ps1 اکنون وجود APIهای جدید و آزمون facade را نیز کنترل می‌کند. این گام هنوز میزبان را به MainFormNew متصل نمی‌کند.
+
+**اعتبارسنجی:** بررسی source و ثبت آزمون/Guard انجام شده است؛ اجرای ۷۵ تست، PowerShell Guard و Build ویندوزی هنوز از CI تأیید نشده است. مرحلهٔ ۱ باز می‌ماند.

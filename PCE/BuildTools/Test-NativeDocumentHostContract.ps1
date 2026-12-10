@@ -25,6 +25,10 @@ function Assert-Pattern {
 
 Assert-Pattern $nativeHostSource 'class\s+NativeDocumentHost\s*:\s*UserControl' "The native document host must be a WinForms UserControl."
 Assert-Pattern $nativeHostSource 'DocumentGroupLayoutModel\s+model' "The native host must use the shared document-group model."
+Assert-Pattern $nativeHostSource 'public\s+void\s+AddDocument\(Form\s+document\)' "The native host must expose a public AddDocument facade."
+Assert-Pattern $nativeHostSource 'public\s+Form\[\]\s+GetDocuments\(\)' "The native host must enumerate hosted Forms through its public API."
+Assert-Pattern $nativeHostSource 'public\s+bool\s+ContainsDocument\(Form\s+document\)' "The native host must expose reference-based document membership."
+Assert-Pattern $nativeHostSource 'public\s+bool\s+SelectDocument\(Form\s+document\)' "The native host must expose exact-Form tab selection."
 Assert-Pattern $nativeHostSource 'model\.GetLayoutTree\(\)' "The native host must render the model's recursive split tree."
 Assert-Pattern $nativeHostSource 'new\s+SplitContainer' "Nested document groups must use standard WinForms SplitContainer controls."
 Assert-Pattern $nativeHostSource 'new\s+TabControl' "Each document group must use a standard WinForms TabControl."
@@ -61,6 +65,7 @@ foreach ($testName in @(
     'TestNativeDocumentHostRemovalPaths',
     'TestNativeDocumentHostNestedGroups',
     'TestNativeDocumentHostTabSelection',
+    'TestNativeDocumentHostDocumentFacade',
     'TestNativeDocumentHostCloseMaintainsActiveDocument',
     'TestNativeDocumentHostShutdownSnapshot',
     'TestNativeDocumentHostRestoresMdiParent'
