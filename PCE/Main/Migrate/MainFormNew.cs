@@ -282,11 +282,33 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.SelectMdiChildMenuItem(string childText)
         {
-            foreach (ToolStripItem item in nativeMainMenuItems["pbiWindow"].DropDownItems)
+            var nativeWindowMenu = nativeMainMenuItems["pbiWindow"];
+
+            for (var i = nativeWindowMenu.DropDownItems.Count - 1; i >= 0; i--)
             {
-                var menuItem = item as ToolStripMenuItem;
-                if (menuItem != null)
-                    menuItem.Checked = menuItem.Text == childText;
+                var existing = nativeWindowMenu.DropDownItems[i];
+                if (existing.Tag is Form)
+                {
+                    nativeWindowMenu.DropDownItems.RemoveAt(i);
+                    existing.Dispose();
+                }
+            }
+
+            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            {
+                var document = mdiChild;
+                var documentItem = new ToolStripMenuItem(document.Text)
+                {
+                    Tag = document,
+                    Checked = document.Text == childText
+                };
+                documentItem.Click += (sender, args) =>
+                {
+                    var selectedDocument = ((ToolStripMenuItem)sender).Tag as Form;
+                    if (selectedDocument != null && !selectedDocument.IsDisposed)
+                        ((IMdiWindowLayoutHost)this).SelectMdiChildTab(selectedDocument);
+                };
+                nativeWindowMenu.DropDownItems.Add(documentItem);
             }
 
             foreach (BarItem item in pbiWindow.Items)
