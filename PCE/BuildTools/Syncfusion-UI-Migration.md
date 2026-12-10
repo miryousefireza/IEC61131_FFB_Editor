@@ -384,3 +384,20 @@ No production behavior was changed in this increment. The Windows CI jobs for th
 - Strengthened the canceled-close test: `FormClosing` must run exactly once, `FormClosed` must not run, and the embedded form and tab must remain alive.
 - Strengthened the accepted-close test: `FormClosing` must precede `FormClosed`; tab removal is performed from `FormClosed`, and the test verifies the complete sequence.
 - This provides a clearer contract for tab removal: a close request is not proof of a successful close. The host must wait for the accepted close lifecycle.
+
+## Increment 29 — Active-document routing is a hard compatibility boundary
+
+Inspection of `MainManager.cs` shows that the active document is not merely a visual selection:
+
+- `MainManager.ActiveMdiChild` delegates to `IMdiWindowLayoutHost.GetActiveMdiChild()`.
+- Editing commands (copy, paste, delete, undo/redo context, graphical-editor operations) resolve their target through this active-document property.
+- `OnMdiChildActivate` re-activates the selected child and updates the document menu selection; when the final child disappears it clears the variable browser.
+- `DoMdiChildActivated` attaches mouse handlers and updates editor-dependent UI, including I/O pin visibility and automatic checks.
+
+Therefore, a native tab host cannot be considered compatible if it only changes `TabControl.SelectedTab`. On every tab selection it must also:
+1. Expose the corresponding live `Page` through `GetActiveMdiChild()`.
+2. Run the existing active-document transition path once, without recursive activation loops.
+3. Keep the menu, property grid, variable browser, I/O pin view, and command routing synchronized with the selected page.
+4. Clear active-document state when no document tab remains.
+
+No production code was changed. The current native tab tests cover parentage, child-control retention, selection, and close events, but do not yet exercise MainManager's active-document integration.
