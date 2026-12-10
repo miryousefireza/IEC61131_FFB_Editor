@@ -3,10 +3,23 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using DXS.PCE.Main.Migrate;
 
 namespace DXS.PCE.Main.Docking
 {
+    public enum NativeDocumentVisualStyle
+    {
+        Vs2005,
+        Office2003,
+        Office2007
+    }
+
+    public enum NativeDocumentOffice2007Theme
+    {
+        Blue,
+        Black,
+        Silver
+    }
+
     /// <summary>
     /// Shell-neutral contract for hosting the existing legacy Page Forms in a native
     /// WinForms document surface. Implementations must preserve cancellable Form.Close.
@@ -178,15 +191,15 @@ namespace DXS.PCE.Main.Docking
         }
 
         /// <summary>Applies the shell's visual style to native document tabs and list controls.</summary>
-        public void SetDockingVisualStyle(DockingHostVisualStyle style)
+        public void SetDockingVisualStyle(NativeDocumentVisualStyle style)
         {
             switch (style)
             {
-                case DockingHostVisualStyle.Office2003:
+                case NativeDocumentVisualStyle.Office2003:
                     ApplyColors(Color.FromArgb(226, 232, 240), Color.FromArgb(35, 55, 80));
                     break;
-                case DockingHostVisualStyle.Office2007:
-                    SetDockingOffice2007Theme(DockingHostOffice2007Theme.Silver);
+                case NativeDocumentVisualStyle.Office2007:
+                    SetDockingOffice2007Theme(NativeDocumentOffice2007Theme.Silver);
                     break;
                 default:
                     ApplyColors(SystemColors.Control, SystemColors.ControlText);
@@ -194,17 +207,17 @@ namespace DXS.PCE.Main.Docking
             }
         }
 
-        public void SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
+        public void SetDockingOffice2007Theme(NativeDocumentOffice2007Theme theme)
         {
             Color backColor;
             Color foreColor;
             switch (theme)
             {
-                case DockingHostOffice2007Theme.Blue:
+                case NativeDocumentOffice2007Theme.Blue:
                     backColor = Color.FromArgb(221, 232, 247);
                     foreColor = Color.FromArgb(30, 57, 91);
                     break;
-                case DockingHostOffice2007Theme.Black:
+                case NativeDocumentOffice2007Theme.Black:
                     backColor = Color.FromArgb(55, 55, 55);
                     foreColor = Color.WhiteSmoke;
                     break;
