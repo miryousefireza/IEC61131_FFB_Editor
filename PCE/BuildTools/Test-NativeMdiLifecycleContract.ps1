@@ -109,6 +109,9 @@ if ($snapshotIndex -lt 0 -or $detachIndex -le $snapshotIndex -or $loopIndex -le 
 # Document group model membership must follow the actual Page object lifecycle.
 $activation = Get-SourceSection -Source $manager -StartMarker "internal void OnMdiChildActivate(object sender, EventArgs e)" -EndMarker "internal static void DoBindToServerClicked()" -SectionName "MainManager.OnMdiChildActivate"
 Assert-Pattern $activation 'DesktopManager\.Instance\.ActivateDocumentLayoutPage\(ActiveMdiChild\s+as\s+Page\)' "MDI tab activation must update the document-group model using the exact active Page."
+Assert-Pattern $activation 'DoMdiChildActivated\(ActiveMdiChild\)' "Changing the active document must continue synchronizing document-dependent panes and editor toolbars."
+Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMdiChild\.Text\)' "Changing the active document must continue updating the native Window menu selection."
+Assert-Pattern $activation 'mdiChildren\.Length\s*==\s*0[\s\S]*?variableBrowser1\.Clear\(\)' "Closing the last document must continue clearing the variable browser."
 $openEditor = Get-SourceSection -Source $desktop -StartMarker "public void OpenEditor(Page page, string newClickedPath, FBInstance parentFB)" -EndMarker "public void PageClosing(object sender, CancelEventArgs e)" -SectionName "DesktopManager.OpenEditor"
 Assert-Pattern $openEditor 'RegisterDocumentLayoutPage\(page\)' "OpenEditor must register/activate the real Page in the document group model."
 Assert-Pattern $desktop 'private readonly DocumentGroupLayoutModel documentLayout' "DesktopManager must own one document layout model."
