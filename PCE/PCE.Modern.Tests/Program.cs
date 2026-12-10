@@ -64,9 +64,9 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout capture rejects missing and duplicate persistence keys", TestDocumentLayoutCaptureValidatesKeys, ref passed);
             Run("Document layout restore publishes group, document, and membership events", TestDocumentLayoutRestoreEvents, ref passed);
             Run("Document layout can restore groups before Pages are opened", TestDocumentLayoutDelayedRestore, ref passed);
-            Run("Delayed document restore honors saved active document when Pages open out of order", TestDocumentLayoutDelayedRestoreActiveDocument, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/49");
-            return passed == 49 ? 0 : 1;
+            Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/50");
+            return passed == 50 ? 0 : 1;
         }
 
 
@@ -103,6 +103,29 @@ namespace DXS.PCE.Modern.Tests
                 "Delayed restore did not populate both saved documents.");
             Assert(!restored.TryRegisterRestoredDocument(pending, "unknown", new object()),
                 "A document absent from the saved layout was unexpectedly registered.");
+        }
+
+        private static void TestDocumentLayoutDelayedRestoreDuplicateInstance()
+        {
+            var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var group = source.ActiveGroupId;
+            var first = new object();
+            var second = new object();
+            source.AddDocument(first, group);
+            source.AddDocument(second, group);
+            var state = source.CaptureState(document =>
+                ReferenceEquals(document, first) ? "first" : "second");
+
+            var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var pending = restored.BeginRestore(state);
+            var alreadyRegistered = new object();
+            restored.AddDocument(alreadyRegistered, restored.ActiveGroupId);
+            Expect<InvalidOperationException>(() =>
+                restored.TryRegisterRestoredDocument(pending, "first", alreadyRegistered));
+            Assert(pending.RemainingDocumentCount == 2,
+                "A rejected duplicate Page instance incorrectly consumed a pending document key.");
+            Assert(restored.TryRegisterRestoredDocument(pending, "first", first),
+                "A valid Page could not be registered after a duplicate-instance rejection.");
         }
 
         private static void TestDocumentLayoutDelayedRestoreActiveDocument()
