@@ -245,3 +245,10 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - This keeps the cleanup tied to document lifecycle rather than the creation/removal of Syncfusion tab-control groups, and removes one more Syncfusion event dependency from the shell.
 - The existing active-child behavior (activate the child and select its Window-menu entry) is unchanged.
 - Build and runtime verification remain pending, including closing the last document and switching between multiple tab groups.
+## Increment 14 — Make close-all MDI operation exception-safe
+
+- `MainManager.closeWindows` now captures the MDI child forms before detaching the tab manager, matching the shutdown snapshot strategy.
+- Child forms are checked for null/disposed state before `Close()` is called.
+- The tabbed MDI host is reattached in a `finally` block after a successful detach, so an exception from a child close handler cannot leave the main window detached.
+- Normal `Form.Close()` cancellation remains respected; this change does not force-dispose documents or suppress close exceptions.
+- Build and runtime verification remain pending.
