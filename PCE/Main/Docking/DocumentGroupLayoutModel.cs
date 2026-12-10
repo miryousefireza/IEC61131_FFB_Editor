@@ -381,6 +381,28 @@ namespace DXS.PCE.Main.Docking
             return true;
         }
 
+        // Once the project model has been fully loaded, unresolved keys represent
+        // deleted or unavailable documents. Drop only those keys while retaining all
+        // saved groups and every Page that was successfully registered.
+        public int CompleteRestoreSkippingMissing(PendingDocumentGroupLayoutRestore pending)
+        {
+            if (pending == null) throw new ArgumentNullException("pending");
+            if (pending.Owner != this)
+                throw new ArgumentException("The pending restore belongs to another layout model.", "pending");
+            if (!ReferenceEquals(pending.Generation, restoreGeneration))
+                throw new InvalidOperationException("The pending restore has been superseded.");
+
+            var missingKeys = pending.GetRemainingDocumentKeys().ToList();
+            foreach (var key in missingKeys)
+            {
+                pending.GroupByDocumentKey.Remove(key);
+                pending.DocumentIndexByKey.Remove(key);
+                pending.ActiveDocumentKeys.Remove(key);
+            }
+            pending.OrderedDocumentKeys.RemoveAll(key => !pending.RegisteredDocumentKeys.Contains(key));
+            return missingKeys.Count;
+        }
+
         private static Node BuildRestoredTree(DocumentGroupLayoutNodeSnapshot snapshot,
             IDictionary<string, GroupNode> restoredGroups, IDictionary<string, DocumentGroupState> stateGroups)
         {
