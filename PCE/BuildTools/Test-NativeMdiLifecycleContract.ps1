@@ -135,6 +135,10 @@ Assert-Pattern $nativeDocumentTheme 'nativeDockPanelHost\.SetDockingVisualStyle\
 Assert-Pattern $host 'public void SetDockingVisualStyle\(DockingHostVisualStyle style\)' "NativeDocumentHost must implement native document tab styling."
 Assert-Pattern $host 'public void SetDockingOffice2007Theme\(DockingHostOffice2007Theme theme\)' "NativeDocumentHost must support the shared Office 2007 theme palette."
 Assert-Pattern $host 'ControlPaint\.Dark\(BackColor\)' "Native document tab borders must derive from the active native theme."
+$restoreBridge = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -EndMarker "void IDockPanelLayoutHost.SaveDockLayout" -SectionName "MainFormNew document group restore bridge"
+Assert-Pattern $restoreBridge 'nativeDocumentHost\.RefreshLayout\(\)' "Native document restore must rebuild from the shared document-group model."
+Assert-Pattern $restoreBridge 'tabbedMDIManager\.LoadTabGroupStates\(\)' "Legacy Syncfusion tab-group restoration must remain as the fallback."
+
 Assert-Pattern $activation 'mdiChildren\.Length\s*==\s*0[\s\S]*?variableBrowser1\.Clear\(\)' "Closing the last document must continue clearing the variable browser."
 if ($activation -match 'SetCurFocusedUndoableTo|ClearCurFocusedUndoable') { throw "MDI activation must not replace the focus-based Undo/Redo ownership contract." }
 Assert-Pattern $manager 'public\s+Form\s+ActiveMdiChild\s*\{\s*get\s*\{\s*return\s+WindowLayoutHost\?\.GetActiveMdiChild\(\);\s*\}\s*\}' "Legacy commands must resolve the active document through the shell-neutral host contract."
