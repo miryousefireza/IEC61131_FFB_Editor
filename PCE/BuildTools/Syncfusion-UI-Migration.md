@@ -836,3 +836,14 @@ The test is registered in the Windows Forms harness but has not been executed in
 - No production host connection was made and no Syncfusion dependency was removed.
 
 **Gate:** Phase 1 remains open. Complete and Windows-test the missing bridge operations before connecting NativeDocumentHost to MainFormNew.
+
+
+## Increment 92 — Native document-group contract
+
+- Expanded `INativeDocumentPageHost` to expose horizontal/vertical group eligibility and creation plus exact-Form movement between adjacent groups.
+- The implementation delegates to existing `NativeDocumentHost` group operations and the shared `DocumentGroupLayoutModel`; no document identity or lifecycle behavior was redesigned.
+- Extended the existing Page-host contract regression to exercise both split orientations and adjacent-group movement through the interface. The registered test count remains 86.
+- Updated `Test-NativeDocumentHostContract.ps1` to require the expanded interface and regression coverage.
+- Source files were committed and re-read. The PowerShell guard, Modern test executable, .NET Framework 4.8 builds and Windows Forms runtime tests have **not** been run here.
+
+**Gate:** This is a preparatory contract increment only. The adapter into `IMdiWindowLayoutHost` / `MainFormNew` is still missing, so `TabbedMDIManager`, XPMenus, Syncfusion EditControl and all vendor references/binaries remain. Do not remove Syncfusion dependencies yet.
