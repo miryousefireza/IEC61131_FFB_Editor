@@ -599,3 +599,17 @@ A focused call-site audit of `DesktopManager.ClosePage(Page)` found that the met
 - Extended the Windows source guard to assert the null/optional-state checks, listener and event detachment, conditional body-page cleanup, registry removal, and disposal.
 
 Validation in this increment is source-level only. The guard has not been executed in this environment, and no .NET Framework build or Windows runtime test is claimed. The GitHub Actions workflows are the required follow-up verification.
+
+
+## Increment 57 — Trace textual-editor focus ownership and Undo routing
+
+A focused audit compared the legacy Syncfusion-backed `CodeEditor` with the current vendor-neutral `NativeTextualEditorAdapter` and the shared Undo dispatch path.
+
+- `CodeEditor` exposes the body's `UndoManager` and creates `TextualEditorAction` instances, but its `OnLeave` override only calls the base implementation; no Enter/Leave or GotFocus/LostFocus handler in that class registers it with `MainManager.SetCurFocusedUndoableTo` / `ClearCurFocusedUndoable`.
+- `NativeTextualEditorAdapter` also exposes the body's Undo manager and pushes `TextualEditorAction`, but its constructor does not wire focus ownership to the MainManager global target. Its child `CodeEditorView` is the actual focusable surface, so attaching focus handlers only to the wrapper would need validation against WinForms child focus behavior.
+- `TextualEditorAction.Undo/Redo` delegates to `body.Editor`, while the toolbar Undo/Redo handlers dispatch to `MainManager.CurFocusedUndoable`. These are separate routes: an action knows how to reverse a text edit, but this alone does not establish which target the global toolbar should invoke.
+- Repository search found explicit focus ownership handlers for FBD, Ladder, SFC, XmlTreeView, VariableTree, and the property grid, but no equivalent registration in either textual-editor class.
+
+No production focus behavior was changed: the active textual-editor lifecycle and desired legacy semantics need a Windows focus/Undo regression test before adding handlers. Required test: focus the text surface, verify toolbar Undo/Redo acts on its Body's manager; move focus to the property grid and back; switch documents; close the active document; and ensure no disposed textual editor remains the global target.
+
+This increment is an audit finding, not a claim that the textual editor is necessarily active in every legacy configuration. `BodyST` contains commented construction of the old `CodeEditor`, while the native adapter is the concrete vendor-neutral implementation. GitHub connectivity was restored after Increment 56: Increment 56's three repository files were committed to `feacture/newGBT`; Windows CI is still queued and no build/runtime pass is claimed.
