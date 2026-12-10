@@ -122,6 +122,8 @@ namespace DXS.PCE.Modern.Tests
 
                 document.Close();
                 Assert(document.IsDisposed, "An accepted MDI close did not dispose the document.");
+                Assert(mdiParent.ActiveMdiChild == null,
+                    "Closing the final MDI document left a stale active-child reference.");
                 Assert(closingEvents == 2 && closedEvents == 1,
                     "The MDI close retry produced unexpected FormClosing/FormClosed counts.");
                 Assert(!tabs.TabPages.Contains(tab), "An accepted MDI close did not remove its native tab.");
