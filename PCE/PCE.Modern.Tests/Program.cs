@@ -75,7 +75,11 @@ namespace DXS.PCE.Modern.Tests
             var third = model.CreateSplitGroup(first, DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, false);
             var groups = model.GetGroups();
             Assert(groups.Count == 3 && groups[0].Id == third && groups[1].Id == first && groups[2].Id == second,
-                "Nested split insertion did not preserve requested orientation topology and order.");
+                "Nested split insertion did not preserve requested group order.");
+            Assert(groups[0].ParentSplitOrientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical &&
+                groups[1].ParentSplitOrientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical &&
+                groups[2].ParentSplitOrientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal,
+                "Nested split orientation was not retained for each group.");
         }
 
         private static void TestDocumentLayoutReferenceIdentity()
