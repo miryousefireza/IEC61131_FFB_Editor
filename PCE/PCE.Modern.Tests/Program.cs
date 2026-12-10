@@ -88,13 +88,14 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host exposes add, enumerate, membership, and select operations", TestNativeDocumentHostDocumentFacade, ref passed);
             Run("Native document tabs preserve close button and middle-click close behavior", TestNativeDocumentTabCloseAffordances, ref passed);
             Run("Native document dropdown lists exact Forms and activates selected documents", TestNativeDocumentHostDropDownDocumentList, ref passed);
+            Run("Native document tab context menu preserves group operations", TestNativeDocumentHostContextMenuAndGroupOperations, ref passed);
             Run("Closing the active native document preserves cancellation and selects the remaining document", TestNativeDocumentHostCloseMaintainsActiveDocument, ref passed);
             Run("Document layout activates an empty group and clears the active document", TestDocumentLayoutActivateEmptyGroup, ref passed);
             Run("Document layout updates persisted split ratios by group identity", TestDocumentLayoutUpdateSplitRatio, ref passed);
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/77");
-            return passed == 77 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/78");
+            return passed == 78 ? 0 : 1;
         }
 
 
@@ -348,6 +349,49 @@ namespace DXS.PCE.Modern.Tests
                 host.DropDownButtonVisible = true;
                 Assert(host.DocumentListButton.Visible && host.DropDownButtonVisible,
                     "The native document dropdown could not be restored.");
+            }
+        }
+
+
+        private static void TestNativeDocumentHostContextMenuAndGroupOperations()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            using (var first = new Form { Text = "Context first" })
+            using (var second = new Form { Text = "Context second" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                host.AddDocument(first);
+                host.AddDocument(second);
+
+                System.Windows.Forms.TabControl tabs;
+                Assert(host.TryGetGroupTabControl(model.ActiveGroupId, out tabs),
+                    "The native document group did not create its tab control.");
+                var nativeTabs = tabs as DXS.PCE.Main.Docking.NativeDocumentTabControl;
+                var menu = nativeTabs == null ? null : nativeTabs.ContextMenuStrip;
+                Assert(menu != null && menu.Items.Count == 7 &&
+                    menu.Items[0].Text == "Close" &&
+                    menu.Items[1].Text == "Move Next" &&
+                    menu.Items[2].Text == "Move Previous" &&
+                    menu.Items[3].Text == "New Horizontal Tab Group" &&
+                    menu.Items[4].Text == "New Vertical Tab Group" &&
+                    menu.Items[5] is System.Windows.Forms.ToolStripSeparator &&
+                    menu.Items[6].Text == "Cancel",
+                    "The native tab context menu does not preserve the legacy command set and order.");
+
+                Assert(host.CanCreateHorizontalGroup(second) && host.CanCreateVerticalGroup(second),
+                    "The native host did not enable group creation for a hosted document.");
+                Assert(host.CreateNewHorizontalGroup(second) && host.GroupCount == 2 &&
+                    ReferenceEquals(host.ActiveDocument, second),
+                    "New Horizontal Tab Group did not move the active document into a new group.");
+                Assert(host.CanMoveDocumentToAdjacentGroup(first, true) &&
+                    host.MoveDocumentToAdjacentGroup(first, true) &&
+                    ReferenceEquals(host.ActiveDocument, first),
+                    "Move Next did not move the exact document into the adjacent group.");
+                Assert(host.CanMoveDocumentToAdjacentGroup(first, false) &&
+                    host.MoveDocumentToAdjacentGroup(first, false),
+                    "Move Previous did not return the exact document to the previous group.");
+                Assert(host.CreateNewVerticalGroup(second) && host.GroupCount == 3,
+                    "New Vertical Tab Group did not create and activate a vertical group.");
             }
         }
 

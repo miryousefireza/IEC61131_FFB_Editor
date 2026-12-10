@@ -38,6 +38,12 @@ Assert-Pattern $nativeHostSource 'ToolStripDropDownButton\("Documents"\)' "The n
 Assert-Pattern $nativeHostSource 'public\s+bool\s+DropDownButtonVisible' "The native document host must expose the legacy dropdown visibility setting."
 Assert-Pattern $nativeHostSource 'RefreshDocumentList\(\)' "The native document list must refresh as documents and captions change."
 Assert-Pattern $nativeHostSource 'public\s+ToolStripDropDownButton\s+DocumentListButton' "The native document dropdown must expose its exact Form menu items for the regression harness."
+Assert-Pattern $nativeHostSource 'CreateDocumentTabContextMenu\(\)' "The native host must provide a document tab context menu."
+Assert-Pattern $nativeHostSource 'New Horizontal Tab Group' "The native tab context menu must expose horizontal group creation."
+Assert-Pattern $nativeHostSource 'New Vertical Tab Group' "The native tab context menu must expose vertical group creation."
+Assert-Pattern $nativeHostSource 'Move Next' "The native tab context menu must expose moving to the next group."
+Assert-Pattern $nativeHostSource 'Move Previous' "The native tab context menu must expose moving to the previous group."
+Assert-Pattern $nativeHostSource 'public\s+bool\s+MoveDocumentToAdjacentGroup\(Form\s+document,\s*bool\s+next\)' "The native host must move exact Forms between adjacent groups."
 Assert-Pattern $nativeHostSource 'GetCloseButtonBounds\(int\s+tabIndex\)' "Native document tabs must expose the close glyph hit target."
 Assert-Pattern $nativeHostSource 'model\.GetLayoutTree\(\)' "The native host must render the model's recursive split tree."
 Assert-Pattern $nativeHostSource 'new\s+SplitContainer' "Nested document groups must use standard WinForms SplitContainer controls."
@@ -78,6 +84,7 @@ foreach ($testName in @(
     'TestNativeDocumentHostDocumentFacade',
     'TestNativeDocumentTabCloseAffordances',
     'TestNativeDocumentHostDropDownDocumentList',
+    'TestNativeDocumentHostContextMenuAndGroupOperations',
     'TestNativeDocumentHostCloseMaintainsActiveDocument',
     'TestNativeDocumentHostShutdownSnapshot',
     'TestNativeDocumentHostRestoresMdiParent'

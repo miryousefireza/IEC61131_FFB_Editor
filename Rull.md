@@ -933,3 +933,16 @@ Commitهای این بخش:
 
 
 **اصلاح تکمیلی dropdown:** انتخاب سند اکنون فقط وضعیت Checked گزینه‌های موجود را به‌روزرسانی می‌کند؛ بازسازی کامل فهرست فقط هنگام تغییر membership یا عنوان سند انجام می‌شود تا حین کلیک، آیتم انتخاب‌شده از منوی باز حذف نشود. خاموش‌کردن DropDownButtonVisible هم خود دکمه و هم ToolStrip میزبان را مخفی می‌کند. تعداد تست‌ها همچنان ۷۷ است؛ اجرای واقعی هنوز منتظر CI ویندوزی است.
+
+
+## ثبت مرحلهٔ ۱ — Context Menu و عملیات گروه‌بندی تب‌ها
+
+- برای هر NativeDocumentTabControl یک ContextMenuStrip استاندارد WinForms نصب شد. ترتیب گزینه‌ها: Close، Move Next، Move Previous، New Horizontal Tab Group، New Vertical Tab Group و Cancel.
+- وضعیت فعال/غیرفعال گزینه‌های Move بر اساس وجود گروه مجاور و گزینه‌های New Group بر اساس عضویت واقعی سند تعیین می‌شود.
+- عملیات گروه‌بندی از DocumentGroupLayoutModel استفاده می‌کند: ایجاد split با نسبت اولیهٔ ۰٫۵ و انتقال همان Form به گروه جدید؛ Move Next/Previous نیز بر اساس ترتیب گروه‌ها و reference دقیق سند انجام می‌شود.
+- آزمون جدید ترتیب منو و عملیات ساخت گروه افقی/عمودی و جابه‌جایی سند بین گروه‌های مجاور را بررسی می‌کند. تعداد تست‌های ثبت‌شده از ۷۷ به ۷۸ افزایش یافت.
+- Guard میزبان سند وجود ContextMenuStrip و commandهای group/move را بررسی می‌کند.
+
+**محدودیت‌ها:** رفتار واقعی منو با right-click، drag-and-drop تب‌ها، split ratio UI، persistence و theme هنوز باید روی Windows بررسی شود. این میزبان هنوز به MainFormNew وصل نشده و TabbedMDIManager هنوز وابستگی فعال است.
+
+**اعتبارسنجی:** source و تست‌ها ثبت شده‌اند؛ Build و اجرای ۷۸ تست در Windows هنوز تأیید نشده است.

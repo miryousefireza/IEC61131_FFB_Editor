@@ -55,6 +55,13 @@ namespace DXS.PCE.Main.Docking
         private readonly Panel surface;
         private readonly ToolStrip documentListStrip;
         private readonly ToolStripDropDownButton documentListButton;
+        private readonly ContextMenuStrip documentTabContextMenu;
+        private Form contextDocument;
+        private ToolStripMenuItem contextCloseItem;
+        private ToolStripMenuItem contextMoveNextItem;
+        private ToolStripMenuItem contextMovePreviousItem;
+        private ToolStripMenuItem contextNewHorizontalItem;
+        private ToolStripMenuItem contextNewVerticalItem;
         private readonly Dictionary<string, TabControl> groupTabs = new Dictionary<string, TabControl>(StringComparer.Ordinal);
         private readonly Dictionary<Form, DocumentEntry> documents = new Dictionary<Form, DocumentEntry>();
         private bool rebuilding;
@@ -85,6 +92,7 @@ namespace DXS.PCE.Main.Docking
                 ShowItemToolTips = true
             };
             documentListStrip.Items.Add(documentListButton);
+            documentTabContextMenu = CreateDocumentTabContextMenu();
             Controls.Add(surface);
             Controls.Add(documentListStrip);
             model.DocumentMembershipChanged += OnDocumentMembershipChanged;
@@ -186,6 +194,145 @@ namespace DXS.PCE.Main.Docking
 
             tabs.SelectedTab = tab;
             return model.ActivateDocument(document);
+        }
+
+        public bool CanCreateHorizontalGroup(Form document)
+        {
+            return FindDocumentGroupId(document) != null;
+        }
+
+        public bool CanCreateVerticalGroup(Form document)
+        {
+            return FindDocumentGroupId(document) != null;
+        }
+
+        public bool CreateNewHorizontalGroup(Form document)
+        {
+            return CreateNewGroup(document, DocumentGroupSplitOrientation.Horizontal);
+        }
+
+        public bool CreateNewVerticalGroup(Form document)
+        {
+            return CreateNewGroup(document, DocumentGroupSplitOrientation.Vertical);
+        }
+
+        public bool CanMoveDocumentToAdjacentGroup(Form document, bool next)
+        {
+            var groups = model.GetGroups();
+            var index = FindDocumentGroupIndex(groups, document);
+            return index >= 0 && (next ? index < groups.Count - 1 : index > 0);
+        }
+
+        public bool MoveDocumentToAdjacentGroup(Form document, bool next)
+        {
+            var groups = model.GetGroups();
+            var index = FindDocumentGroupIndex(groups, document);
+            var targetIndex = index + (next ? 1 : -1);
+            if (index < 0 || targetIndex < 0 || targetIndex >= groups.Count)
+                return false;
+
+            var moved = model.MoveDocument(document, groups[targetIndex].Id);
+            if (moved) SelectDocument(document);
+            return moved;
+        }
+
+        private bool CreateNewGroup(Form document, DocumentGroupSplitOrientation orientation)
+        {
+            var groupId = FindDocumentGroupId(document);
+            if (groupId == null) return false;
+
+            var newGroupId = model.CreateSplitGroup(groupId, orientation, true, 0.5);
+            var moved = model.MoveDocument(document, newGroupId);
+            if (moved) SelectDocument(document);
+            return moved;
+        }
+
+        private string FindDocumentGroupId(Form document)
+        {
+            if (document == null) return null;
+            foreach (var group in model.GetGroups())
+            {
+                if (group.Documents.Any(item => ReferenceEquals(item, document)))
+                    return group.Id;
+            }
+            return null;
+        }
+
+        private static int FindDocumentGroupIndex(IList<DocumentGroupSnapshot> groups, Form document)
+        {
+            if (document == null) return -1;
+            for (var i = 0; i < groups.Count; i++)
+            {
+                if (groups[i].Documents.Any(item => ReferenceEquals(item, document)))
+                    return i;
+            }
+            return -1;
+        }
+
+        private ContextMenuStrip CreateDocumentTabContextMenu()
+        {
+            var menu = new ContextMenuStrip();
+            contextCloseItem = new ToolStripMenuItem("Close");
+            contextMoveNextItem = new ToolStripMenuItem("Move Next");
+            contextMovePreviousItem = new ToolStripMenuItem("Move Previous");
+            contextNewHorizontalItem = new ToolStripMenuItem("New Horizontal Tab Group");
+            contextNewVerticalItem = new ToolStripMenuItem("New Vertical Tab Group");
+
+            contextCloseItem.Click += delegate
+            {
+                if (contextDocument != null) RequestDocumentClose(contextDocument);
+                contextDocument = null;
+            };
+            contextMoveNextItem.Click += delegate
+            {
+                if (contextDocument != null) MoveDocumentToAdjacentGroup(contextDocument, true);
+                contextDocument = null;
+            };
+            contextMovePreviousItem.Click += delegate
+            {
+                if (contextDocument != null) MoveDocumentToAdjacentGroup(contextDocument, false);
+                contextDocument = null;
+            };
+            contextNewHorizontalItem.Click += delegate
+            {
+                if (contextDocument != null) CreateNewHorizontalGroup(contextDocument);
+                contextDocument = null;
+            };
+            contextNewVerticalItem.Click += delegate
+            {
+                if (contextDocument != null) CreateNewVerticalGroup(contextDocument);
+                contextDocument = null;
+            };
+
+            menu.Items.AddRange(new ToolStripItem[]
+            {
+                contextCloseItem,
+                contextMoveNextItem,
+                contextMovePreviousItem,
+                contextNewHorizontalItem,
+                contextNewVerticalItem,
+                new ToolStripSeparator(),
+                new ToolStripMenuItem("Cancel")
+            });
+            menu.Opening += OnDocumentTabContextMenuOpening;
+            return menu;
+        }
+
+        private void OnDocumentTabContextMenuOpening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            var sourceTabs = documentTabContextMenu.SourceControl as NativeDocumentTabControl;
+            contextDocument = sourceTabs != null && sourceTabs.SelectedTab != null
+                ? sourceTabs.SelectedTab.Tag as Form
+                : ActiveDocument;
+            if (contextDocument != null && contextDocument.IsDisposed)
+                contextDocument = null;
+
+            contextCloseItem.Enabled = contextDocument != null;
+            contextMoveNextItem.Enabled = CanMoveDocumentToAdjacentGroup(contextDocument, true);
+            contextMovePreviousItem.Enabled = CanMoveDocumentToAdjacentGroup(contextDocument, false);
+            contextNewHorizontalItem.Enabled = CanCreateHorizontalGroup(contextDocument);
+            contextNewVerticalItem.Enabled = CanCreateVerticalGroup(contextDocument);
+            e.Cancel = contextDocument == null;
         }
 
         /// <summary>Requests a cancellable close. A canceled FormClosing leaves its tab and membership intact.</summary>
@@ -323,7 +470,8 @@ namespace DXS.PCE.Main.Docking
                     Tag = node.GroupId,
                     CloseButtonVisible = closeButtonVisible,
                     CloseOnMiddleButtonClick = closeOnMiddleButtonClick,
-                    CloseDocument = RequestDocumentClose
+                    CloseDocument = RequestDocumentClose,
+                    ContextMenuStrip = documentTabContextMenu
                 };
                 groupTabs.Add(node.GroupId, tabs);
                 tabs.SelectedIndexChanged += OnTabSelectionChanged;
@@ -549,6 +697,7 @@ namespace DXS.PCE.Main.Docking
                 model.ActiveDocumentChanged -= OnActiveStateChanged;
                 foreach (Form document in documents.Keys.ToArray())
                     DetachAndForgetDocument(document, true);
+                documentTabContextMenu.Dispose();
             }
             base.Dispose(disposing);
         }
