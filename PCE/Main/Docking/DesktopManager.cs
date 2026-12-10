@@ -602,7 +602,7 @@ namespace DXS.PCE.Main.Docking
                 if (shouldSave)
                     MainManager.SaveProject(true);
                 
-                RemovePage(page, /*dialogResult == DialogResult.Yes*/false);
+                RemovePage(page, /*dialogResult == DialogResult.Yes*/false, false);
 
                 if (undoable.UndoManager!=null)
                     undoable.UndoManager.ClearStack();
@@ -693,10 +693,10 @@ namespace DXS.PCE.Main.Docking
 
         public void SaveAndClosePage(Page page)
         {
-            RemovePage(page, true);
+            RemovePage(page, true, true);
         }
 
-        private void RemovePage(Page page, bool save)
+        private void RemovePage(Page page, bool save, bool closeHostedChild)
         {
             if (page == null)
                 return;
@@ -746,14 +746,20 @@ namespace DXS.PCE.Main.Docking
                 MainManager.WriteError(ee);
             }
 
-            try
+            // PageClosed is raised after the user close has already completed.
+            // Only explicit SaveAndClosePage requests should ask the host to close
+            // the form; repeating Form.Close from the post-close callback is redundant.
+            if (closeHostedChild)
             {
-                if (MainManager.WindowLayoutHost != null)
-                    MainManager.WindowLayoutHost.CloseMdiChild(page);
-            }
-            catch (Exception ee)
-            {
-                MainManager.WriteError(ee);
+                try
+                {
+                    if (MainManager.WindowLayoutHost != null)
+                        MainManager.WindowLayoutHost.CloseMdiChild(page);
+                }
+                catch (Exception ee)
+                {
+                    MainManager.WriteError(ee);
+                }
             }
 
             try
