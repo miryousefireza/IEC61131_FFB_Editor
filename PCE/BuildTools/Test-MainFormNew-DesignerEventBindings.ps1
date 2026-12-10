@@ -139,6 +139,33 @@ if ($bodyDetachIndex -lt 0 -or $cleanupIndex -le $bodyDetachIndex) {
     throw "CloseAll must clear BodyBase.Page before CleanUpEditor can clear the editor's Body reference."
 }
 
+# RemovePage is used after a successful FormClosing decision. It must tolerate
+# pages without an editor/UndoManager and release only links owned by this Page.
+$removePageStart = $desktopManager.IndexOf("private void RemovePage(Page page, bool save)")
+$removePageEnd = $desktopManager.IndexOf("private void SetEditorChangedListener", $removePageStart)
+if ($removePageStart -lt 0 -or $removePageEnd -le $removePageStart) {
+    throw "Could not isolate DesktopManager.RemovePage for lifecycle validation."
+}
+$removePage = $desktopManager.Substring($removePageStart, $removePageEnd - $removePageStart)
+$requiredRemovePagePatterns = @(
+    'if\\s*\\(page\\s*==\\s*null\\)',
+    'IEditor\\s+editor\\s*=\\s*page\\.Editor',
+    'IUndoable\\s+undoable\\s*=\\s*editor',
+    'undoable\\s*==\\s*null\\s*\\?\\s*null\\s*:\\s*undoable\\.UndoManager',
+    'undoManager\\s*!=\\s*null\\s*&&\\s*!undoManager\\.IsSaved\\(\\)',
+    'page\\.Closing\\s*-\\s*=\\s*PageClosing',
+    'page\\.Closed\\s*-\\s*=\\s*PageClosed',
+    'undoStacksToPages\\.Remove\\(undoManager\\)',
+    'editor\\.BodyBase\\.Page\\s*==\\s*page',
+    'Pages\\.Remove\\(page\\)',
+    'page\\.Dispose\\(\\)'
+)
+foreach ($pattern in $requiredRemovePagePatterns) {
+    if (-not [regex]::IsMatch($removePage, $pattern)) {
+        throw "DesktopManager.RemovePage is missing required cleanup guard: $pattern"
+    }
+}
+
 # EditorPageCollection.Remove must not strand a Page if editor cleanup throws.
 $editorPageCollectionPath = Join-Path $PSScriptRoot "..\\Main\\Docking\\EditorPageCollection.cs"
 $editorPageCollection = Get-Content -LiteralPath $editorPageCollectionPath -Raw
