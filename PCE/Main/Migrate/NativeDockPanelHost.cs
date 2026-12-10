@@ -1,0 +1,668 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using System.Windows.Forms;
+using System.Xml;
+
+namespace DXS.PCE.Main.Migrate
+{
+    internal sealed class NativeDockPaneDefinition
+    {
+        public NativeDockPaneDefinition(Control control, string title, bool bottomGroup, bool defaultVisible)
+        {
+            Control = control;
+            Title = title;
+            BottomGroup = bottomGroup;
+            DefaultVisible = defaultVisible;
+        }
+
+        public Control Control { get; private set; }
+        public string Title { get; private set; }
+        public bool BottomGroup { get; private set; }
+        public bool DefaultVisible { get; private set; }
+    }
+
+    /// <summary>
+    /// Native WinForms host for the legacy tool panes. Document MDI remains owned by MainFormNew.
+    /// The host reparents the existing controls; it never creates replacement editor/tool controls.
+    /// </summary>
+    internal sealed class NativeDockPanelHost
+    {
+        private sealed class Pane
+        {
+            public Control Control;
+            public string Title;
+            public bool BottomGroup;
+            public bool DefaultVisible;
+            public bool Visible;
+            public bool CanFloat = true;
+            public TabPage Page;
+            public Form FloatingForm;
+            public Rectangle FloatingBounds;
+        }
+
+        private readonly Form _owner;
+        private readonly MdiClient _mdiClient;
+        private readonly Rectangle _mdiClientBaseBounds;
+        private readonly TabControl _sideTabs;
+        private readonly TabControl _bottomTabs;
+        private readonly List<Pane> _panes = new List<Pane>();
+        private readonly ContextMenuStrip _paneMenu = new ContextMenuStrip();
+        private Pane _contextPane;
+        private bool _suppressNotifications;
+        private bool _disposed;
+        private const int SideWidth = 300;
+        private const int BottomHeight = 190;
+
+        public NativeDockPanelHost(Form owner, IEnumerable<NativeDockPaneDefinition> definitions)
+        {
+            if (owner == null) throw new ArgumentNullException("owner");
+            if (definitions == null) throw new ArgumentNullException("definitions");
+
+            _owner = owner;
+            _mdiClient = FindMdiClient(owner);
+            if (_mdiClient == null)
+                throw new InvalidOperationException("The main form does not contain an MDI client.");
+
+            _mdiClientBaseBounds = _mdiClient.Bounds;
+            _mdiClient.Dock = DockStyle.None;
+
+            _sideTabs = CreateTabControl();
+            _bottomTabs = CreateTabControl();
+            _sideTabs.Alignment = TabAlignment.Top;
+            _bottomTabs.Alignment = TabAlignment.Top;
+
+            BuildContextMenu();
+            _sideTabs.ContextMenuStrip = _paneMenu;
+            _bottomTabs.ContextMenuStrip = _paneMenu;
+            _sideTabs.MouseDoubleClick += TabControl_MouseDoubleClick;
+            _bottomTabs.MouseDoubleClick += TabControl_MouseDoubleClick;
+
+            foreach (NativeDockPaneDefinition definition in definitions)
+                AddPane(definition);
+
+            _owner.Controls.Add(_sideTabs);
+            _owner.Controls.Add(_bottomTabs);
+            _owner.Resize += Owner_Resize;
+            LayoutPanes();
+        }
+
+        private static MdiClient FindMdiClient(Control parent)
+        {
+            foreach (Control child in parent.Controls)
+            {
+                MdiClient mdiClient = child as MdiClient;
+                if (mdiClient != null) return mdiClient;
+            }
+            return null;
+        }
+
+        private static TabControl CreateTabControl()
+        {
+            return new TabControl
+            {
+                Dock = DockStyle.None,
+                Visible = false,
+                Multiline = false,
+                HotTrack = true
+            };
+        }
+
+        private void AddPane(NativeDockPaneDefinition definition)
+        {
+            if (definition == null || definition.Control == null)
+                throw new ArgumentException("Every native dock pane must have a control.", "definition");
+
+            Pane pane = new Pane
+            {
+                Control = definition.Control,
+                Title = definition.Title ?? definition.Control.Name,
+                BottomGroup = definition.BottomGroup,
+                DefaultVisible = definition.DefaultVisible,
+                Visible = definition.DefaultVisible,
+                Page = new TabPage(definition.Title ?? definition.Control.Name)
+            };
+
+            Control control = pane.Control;
+            if (control.Parent != null)
+                control.Parent.Controls.Remove(control);
+            control.Dock = DockStyle.Fill;
+            pane.Page.Controls.Add(control);
+            _panes.Add(pane);
+
+            if (pane.Visible)
+                AddPage(pane);
+        }
+
+        private void BuildContextMenu()
+        {
+            ToolStripMenuItem floatItem = new ToolStripMenuItem("Float");
+            ToolStripMenuItem dockItem = new ToolStripMenuItem("Dock");
+            ToolStripMenuItem hideItem = new ToolStripMenuItem("Hide");
+
+            floatItem.Click += delegate { if (_contextPane != null) FloatPane(_contextPane); };
+            dockItem.Click += delegate { if (_contextPane != null) DockPane(_contextPane, true); };
+            hideItem.Click += delegate { if (_contextPane != null) SetControlVisibility(_contextPane.Control, false); };
+
+            _paneMenu.Items.Add(floatItem);
+            _paneMenu.Items.Add(dockItem);
+            _paneMenu.Items.Add(new ToolStripSeparator());
+            _paneMenu.Items.Add(hideItem);
+            _paneMenu.Opening += delegate(object sender, System.ComponentModel.CancelEventArgs e)
+            {
+                _contextPane = GetSelectedPane();
+                bool hasPane = _contextPane != null;
+                floatItem.Enabled = hasPane && _contextPane.CanFloat && _contextPane.FloatingForm == null;
+                dockItem.Enabled = hasPane && _contextPane.FloatingForm != null;
+                hideItem.Enabled = hasPane;
+            };
+        }
+
+        private Pane GetSelectedPane()
+        {
+            TabPage page = _sideTabs.SelectedTab ?? _bottomTabs.SelectedTab;
+            if (page == null) return null;
+            foreach (Pane pane in _panes)
+                if (pane.Page == page) return pane;
+            return null;
+        }
+
+        private void TabControl_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            TabControl tabs = sender as TabControl;
+            if (tabs == null) return;
+            for (int i = 0; i < tabs.TabPages.Count; i++)
+            {
+                if (tabs.GetTabRect(i).Contains(e.Location))
+                {
+                    Pane pane = FindPane(tabs.TabPages[i]);
+                    if (pane != null) FloatPane(pane);
+                    return;
+                }
+            }
+        }
+
+        private Pane FindPane(TabPage page)
+        {
+            foreach (Pane pane in _panes)
+                if (pane.Page == page) return pane;
+            return null;
+        }
+
+        private TabControl GetTabControl(Pane pane)
+        {
+            return pane.BottomGroup ? _bottomTabs : _sideTabs;
+        }
+
+        private void AddPage(Pane pane)
+        {
+            TabControl tabs = GetTabControl(pane);
+            if (!tabs.TabPages.Contains(pane.Page))
+                tabs.TabPages.Add(pane.Page);
+            tabs.SelectedTab = pane.Page;
+            LayoutPanes();
+        }
+
+        private void RemovePage(Pane pane)
+        {
+            TabControl tabs = GetTabControl(pane);
+            if (tabs.TabPages.Contains(pane.Page))
+                tabs.TabPages.Remove(pane.Page);
+            LayoutPanes();
+        }
+
+        public void DisableDocking(Control control)
+        {
+            Pane pane = FindPane(control);
+            if (pane == null) return;
+            pane.CanFloat = false;
+            if (pane.FloatingForm != null)
+                DockPane(pane, pane.Visible);
+        }
+
+        public bool IsControlFloating(Control control)
+        {
+            Pane pane = FindPane(control);
+            return pane != null && pane.FloatingForm != null;
+        }
+
+        public bool GetControlVisibility(Control control)
+        {
+            Pane pane = FindPane(control);
+            return pane != null && pane.Visible;
+        }
+
+        public void SetControlVisibility(Control control, bool visible)
+        {
+            Pane pane = FindPane(control);
+            if (pane == null) return;
+            if (pane.Visible == visible)
+            {
+                if (visible && pane.FloatingForm != null)
+                {
+                    pane.FloatingForm.Show();
+                    pane.FloatingForm.Activate();
+                }
+                else if (visible)
+                {
+                    AddPage(pane);
+                }
+                return;
+            }
+
+            pane.Visible = visible;
+            if (pane.FloatingForm != null)
+            {
+                if (visible)
+                {
+                    pane.FloatingForm.Show();
+                    pane.FloatingForm.Activate();
+                }
+                else
+                {
+                    pane.FloatingForm.Hide();
+                }
+            }
+            else if (visible)
+            {
+                AddPage(pane);
+            }
+            else
+            {
+                RemovePage(pane);
+            }
+
+            NotifyLayoutChanged();
+        }
+
+        public void LockDockPanelsUpdate()
+        {
+            _owner.SuspendLayout();
+            if (_owner.IsHandleCreated)
+            {
+                try
+                {
+                    _owner.BeginInvoke((MethodInvoker)delegate { _owner.ResumeLayout(true); });
+                }
+                catch (InvalidOperationException)
+                {
+                    _owner.ResumeLayout(true);
+                }
+            }
+            else
+            {
+                _owner.ResumeLayout(true);
+            }
+        }
+
+        public void FloatAllDockControls()
+        {
+            foreach (Pane pane in _panes)
+                if (pane.Visible && pane.CanFloat)
+                    FloatPane(pane);
+        }
+
+        public void SaveDockLayout(string stateName)
+        {
+            if (String.IsNullOrEmpty(stateName)) return;
+            string path = stateName + ".native.xml";
+            string directory = Path.GetDirectoryName(Path.GetFullPath(path));
+            if (!Directory.Exists(directory)) Directory.CreateDirectory(directory);
+
+            XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
+            using (XmlWriter writer = XmlWriter.Create(path, settings))
+            {
+                writer.WriteStartDocument();
+                writer.WriteStartElement("DockLayout");
+                writer.WriteAttributeString("version", "1");
+                foreach (Pane pane in _panes)
+                {
+                    writer.WriteStartElement("Pane");
+                    writer.WriteAttributeString("name", pane.Control.Name ?? String.Empty);
+                    writer.WriteAttributeString("visible", pane.Visible.ToString());
+                    writer.WriteAttributeString("floating", (pane.FloatingForm != null).ToString());
+                    Rectangle bounds = pane.FloatingForm != null ? pane.FloatingForm.Bounds : pane.FloatingBounds;
+                    writer.WriteAttributeString("x", bounds.X.ToString());
+                    writer.WriteAttributeString("y", bounds.Y.ToString());
+                    writer.WriteAttributeString("width", bounds.Width.ToString());
+                    writer.WriteAttributeString("height", bounds.Height.ToString());
+                    writer.WriteEndElement();
+                }
+                writer.WriteEndElement();
+                writer.WriteEndDocument();
+            }
+        }
+
+        public void LoadDockLayout(string stateName)
+        {
+            if (String.IsNullOrEmpty(stateName)) return;
+            string path = stateName + ".native.xml";
+            if (!File.Exists(path))
+            {
+                NotifyLayoutLoaded();
+                return;
+            }
+
+            _suppressNotifications = true;
+            try
+            {
+                XmlDocument document = new XmlDocument();
+                document.Load(path);
+                XmlNodeList nodes = document.SelectNodes("/DockLayout/Pane");
+                foreach (XmlNode node in nodes)
+                {
+                    string name = GetAttribute(node, "name");
+                    Pane pane = FindPane(name);
+                    if (pane == null) continue;
+
+                    bool visible = ParseBoolean(GetAttribute(node, "visible"), pane.DefaultVisible);
+                    bool floating = ParseBoolean(GetAttribute(node, "floating"), false);
+                    pane.FloatingBounds = new Rectangle(
+                        ParseInteger(GetAttribute(node, "x"), 100),
+                        ParseInteger(GetAttribute(node, "y"), 100),
+                        Math.Max(240, ParseInteger(GetAttribute(node, "width"), 420)),
+                        Math.Max(160, ParseInteger(GetAttribute(node, "height"), 320)));
+
+                    if (pane.FloatingForm != null)
+                        DockPane(pane, false);
+                    pane.Visible = visible;
+                    if (floating && visible && pane.CanFloat)
+                        FloatPane(pane, false);
+                    else if (visible)
+                        AddPage(pane);
+                    else
+                        RemovePage(pane);
+                }
+            }
+            finally
+            {
+                _suppressNotifications = false;
+            }
+
+            LayoutPanes();
+            NotifyLayoutLoaded();
+        }
+
+        public void LoadDefaultDockLayout(string stateName)
+        {
+            _suppressNotifications = true;
+            try
+            {
+                foreach (Pane pane in _panes)
+                {
+                    if (pane.FloatingForm != null)
+                        DockPane(pane, false);
+                    pane.Visible = pane.DefaultVisible;
+                    if (pane.Visible)
+                        AddPage(pane);
+                    else
+                        RemovePage(pane);
+                }
+            }
+            finally
+            {
+                _suppressNotifications = false;
+            }
+            LayoutPanes();
+            NotifyLayoutLoaded();
+            NotifyLayoutChanged();
+        }
+
+        public void SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
+        {
+            Color backColor;
+            Color foreColor;
+            switch (theme)
+            {
+                case DockingHostOffice2007Theme.Blue:
+                    backColor = Color.FromArgb(221, 232, 247);
+                    foreColor = Color.FromArgb(30, 57, 91);
+                    break;
+                case DockingHostOffice2007Theme.Black:
+                    backColor = Color.FromArgb(55, 55, 55);
+                    foreColor = Color.WhiteSmoke;
+                    break;
+                default:
+                    backColor = Color.FromArgb(235, 235, 235);
+                    foreColor = Color.FromArgb(45, 45, 45);
+                    break;
+            }
+            ApplyColors(backColor, foreColor);
+        }
+
+        public void SetDockingVisualStyle(DockingHostVisualStyle style)
+        {
+            switch (style)
+            {
+                case DockingHostVisualStyle.Office2003:
+                    ApplyColors(Color.FromArgb(226, 232, 240), Color.FromArgb(35, 55, 80));
+                    break;
+                case DockingHostVisualStyle.Office2007:
+                    SetDockingOffice2007Theme(DockingHostOffice2007Theme.Silver);
+                    break;
+                default:
+                    ApplyColors(SystemColors.Control, SystemColors.ControlText);
+                    break;
+            }
+        }
+
+        private void ApplyColors(Color backColor, Color foreColor)
+        {
+            _sideTabs.BackColor = backColor;
+            _sideTabs.ForeColor = foreColor;
+            _bottomTabs.BackColor = backColor;
+            _bottomTabs.ForeColor = foreColor;
+            foreach (Pane pane in _panes)
+            {
+                pane.Page.BackColor = backColor;
+                pane.Page.ForeColor = foreColor;
+            }
+        }
+
+        private void FloatPane(Pane pane)
+        {
+            FloatPane(pane, true);
+        }
+
+        private void FloatPane(Pane pane, bool notify)
+        {
+            if (pane == null || !pane.CanFloat) return;
+            if (pane.FloatingForm != null)
+            {
+                pane.FloatingForm.Show();
+                pane.FloatingForm.Activate();
+                return;
+            }
+
+            pane.Visible = true;
+            RemovePage(pane);
+            pane.Page.Controls.Remove(pane.Control);
+
+            Form floating = new Form
+            {
+                Text = pane.Title,
+                FormBorderStyle = FormBorderStyle.SizableToolWindow,
+                StartPosition = FormStartPosition.Manual,
+                ShowInTaskbar = false,
+                MinimizeBox = false,
+                MaximizeBox = true,
+                Size = pane.FloatingBounds.IsEmpty ? new Size(420, 320) : pane.FloatingBounds.Size,
+                Location = pane.FloatingBounds.IsEmpty ? new Point(100, 100) : pane.FloatingBounds.Location
+            };
+            floating.Controls.Add(pane.Control);
+            pane.FloatingForm = floating;
+            floating.FormClosing += FloatingForm_FormClosing;
+            floating.FormClosed += FloatingForm_FormClosed;
+            floating.Move += FloatingForm_GeometryChanged;
+            floating.Resize += FloatingForm_GeometryChanged;
+            floating.Show(_owner);
+            if (notify) NotifyLayoutChanged();
+        }
+
+        private void FloatingForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Form form = sender as Form;
+            if (form == null || e.CloseReason != CloseReason.UserClosing) return;
+            Pane pane = FindPane(form);
+            if (pane == null) return;
+            e.Cancel = true;
+            DockPane(pane, false);
+            pane.Visible = false;
+            NotifyLayoutChanged();
+        }
+
+        private void FloatingForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Form form = sender as Form;
+            if (form == null) return;
+            Pane pane = FindPane(form);
+            if (pane != null)
+                pane.FloatingForm = null;
+        }
+
+        private void FloatingForm_GeometryChanged(object sender, EventArgs e)
+        {
+            Form form = sender as Form;
+            Pane pane = form == null ? null : FindPane(form);
+            if (pane == null || _suppressNotifications) return;
+            pane.FloatingBounds = form.Bounds;
+        }
+
+        private void DockPane(Pane pane, bool notify)
+        {
+            if (pane == null || pane.FloatingForm == null) return;
+            Form floating = pane.FloatingForm;
+            pane.FloatingBounds = floating.Bounds;
+            floating.FormClosing -= FloatingForm_FormClosing;
+            floating.FormClosed -= FloatingForm_FormClosed;
+            floating.Move -= FloatingForm_GeometryChanged;
+            floating.Resize -= FloatingForm_GeometryChanged;
+            floating.Controls.Remove(pane.Control);
+            pane.FloatingForm = null;
+            pane.Page.Controls.Add(pane.Control);
+            pane.Control.Dock = DockStyle.Fill;
+            floating.Close();
+            floating.Dispose();
+            if (pane.Visible)
+                AddPage(pane);
+            if (notify) NotifyLayoutChanged();
+        }
+
+        private Pane FindPane(Control control)
+        {
+            foreach (Pane pane in _panes)
+                if (pane.Control == control) return pane;
+            return null;
+        }
+
+        private Pane FindPane(Form form)
+        {
+            foreach (Pane pane in _panes)
+                if (pane.FloatingForm == form) return pane;
+            return null;
+        }
+
+        private Pane FindPane(string name)
+        {
+            foreach (Pane pane in _panes)
+                if (String.Equals(pane.Control.Name, name, StringComparison.OrdinalIgnoreCase))
+                    return pane;
+            return null;
+        }
+
+        private static string GetAttribute(XmlNode node, string name)
+        {
+            XmlAttribute attribute = node.Attributes == null ? null : node.Attributes[name];
+            return attribute == null ? String.Empty : attribute.Value;
+        }
+
+        private static bool ParseBoolean(string value, bool fallback)
+        {
+            bool result;
+            return Boolean.TryParse(value, out result) ? result : fallback;
+        }
+
+        private static int ParseInteger(string value, int fallback)
+        {
+            int result;
+            return Int32.TryParse(value, out result) ? result : fallback;
+        }
+
+        private void Owner_Resize(object sender, EventArgs e)
+        {
+            LayoutPanes();
+        }
+
+        private void LayoutPanes()
+        {
+            if (_disposed || _mdiClient.IsDisposed) return;
+
+            int rightMargin = Math.Max(0, _owner.ClientSize.Width - _mdiClientBaseBounds.Right);
+            int bottomMargin = Math.Max(0, _owner.ClientSize.Height - _mdiClientBaseBounds.Bottom);
+            int availableWidth = Math.Max(0, _owner.ClientSize.Width - _mdiClientBaseBounds.Left - rightMargin);
+            int availableHeight = Math.Max(0, _owner.ClientSize.Height - _mdiClientBaseBounds.Top - bottomMargin);
+
+            bool showSide = _sideTabs.TabPages.Count > 0;
+            bool showBottom = _bottomTabs.TabPages.Count > 0;
+            int sideWidth = showSide ? Math.Min(SideWidth, Math.Max(0, availableWidth / 2)) : 0;
+            int bottomHeight = showBottom ? Math.Min(BottomHeight, Math.Max(0, availableHeight / 2)) : 0;
+            int mainWidth = Math.Max(0, availableWidth - sideWidth);
+            int mainHeight = Math.Max(0, availableHeight - bottomHeight);
+
+            _mdiClient.Bounds = new Rectangle(_mdiClientBaseBounds.Left, _mdiClientBaseBounds.Top, mainWidth, mainHeight);
+            _sideTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left + mainWidth, _mdiClientBaseBounds.Top, sideWidth, mainHeight);
+            _bottomTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left, _mdiClientBaseBounds.Top + mainHeight, mainWidth, bottomHeight);
+            _sideTabs.Visible = showSide;
+            _bottomTabs.Visible = showBottom;
+
+            if (showSide) _sideTabs.BringToFront();
+            if (showBottom) _bottomTabs.BringToFront();
+        }
+
+        private void NotifyLayoutChanged()
+        {
+            if (_suppressNotifications || _disposed) return;
+            try
+            {
+                MainManager.Instance.OnDockLayoutChanged(this, EventArgs.Empty);
+            }
+            catch
+            {
+                // Layout persistence must not interrupt editor commands.
+            }
+        }
+
+        private void NotifyLayoutLoaded()
+        {
+            try
+            {
+                MainManager.Instance.OnDockLayoutLoaded(this, EventArgs.Empty);
+            }
+            catch
+            {
+                // A failed tab-group restore must not prevent the main window from opening.
+            }
+        }
+
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true;
+            _owner.Resize -= Owner_Resize;
+            foreach (Pane pane in _panes)
+            {
+                if (pane.FloatingForm != null)
+                {
+                    pane.FloatingForm.FormClosing -= FloatingForm_FormClosing;
+                    pane.FloatingForm.FormClosed -= FloatingForm_FormClosed;
+                    pane.FloatingForm.Dispose();
+                    pane.FloatingForm = null;
+                }
+            }
+            _paneMenu.Dispose();
+            _sideTabs.Dispose();
+            _bottomTabs.Dispose();
+        }
+    }
+}
