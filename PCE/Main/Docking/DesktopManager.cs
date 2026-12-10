@@ -252,10 +252,24 @@ namespace DXS.PCE.Main.Docking
             if (editor != null && editor.BodyBase != null && editor.BodyBase.Page == page)
                 editor.BodyBase.Page = null;
 
-            if (pages.Contains(page))
-                pages.Remove(page);
+            try
+            {
+                if (pages.Contains(page))
+                    pages.Remove(page);
+            }
+            catch (Exception e)
+            {
+                MainManager.WriteError(e);
+            }
 
-            page.Dispose();
+            try
+            {
+                page.Dispose();
+            }
+            catch (Exception e)
+            {
+                MainManager.WriteError(e);
+            }
         }
 
         private delegate void DoSetMdiPageDelegate(Page editorPage, Form mainPage);
