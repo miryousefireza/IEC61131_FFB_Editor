@@ -324,3 +324,32 @@ Commitهای این بخش:
 - این کنترل‌ها ترتیب کد منبع را محافظت می‌کنند و شبیه‌سازی WinForms یا اثبات پاک‌شدن تب در runtime نیستند.
 
 **اعتبارسنجی:** اسکریپت پس از Commit از شاخه بازخوانی شد و وجود assertionهای ترتیب تأیید شد؛ اجرای واقعی PowerShell همچنان منتظر CI ویندوزی است.
+
+
+## گام مرحلهٔ ۱ — نقشهٔ یکپارچه‌سازی میزبان سند بومی
+
+**مبنای بررسی:** Commit `ee9c652d0fc63f7013da93a3a3de3a22382fe950`  
+**وضعیت:** ممیزی اتصال‌های MDI تکمیل و مستند شد؛ پیاده‌سازی میزبان بومی هنوز انجام نشده است.
+
+### یافته‌های جدید
+
+- `MainManager.ActiveMdiChild` در سراسر فرمان‌های ویرایشگر، Property Grid، انتخاب، cursor و عملیات پروژه مصرف می‌شود؛ بنابراین میزبان بومی باید فعال‌بودن سند را به‌صورت یک رویداد و مقدار قابل اتکا منتشر کند.
+- `OnMdiChildActivate` وضعیت paneها، toolbar و منوی Window را به‌روزرسانی می‌کند و در نبود سند فعال، Variable Browser را پاک می‌کند.
+- میزبان فعلی رویداد `Form.MdiChildActivate` را subscribe می‌کند. میزبان تب بومی باید معادل آن را هنگام تغییر تب، گروه فعال و سند فعال تولید کند؛ بدون تغییر مسیر Undo که تابع فوکوس واقعی کنترل است.
+- `DesktopManager.ShowEditor` هم‌زمان از `TopLevel=false` و `MdiParent` استفاده می‌کند. در نتیجه یک `TabControl` بومی نمی‌تواند صرفاً کنار MDI موجود قرار گیرد؛ تغییر مسیر parentage و activation باید هماهنگ و یکپارچه انجام شود.
+- `PageClosing` رفتار ویژه‌ای برای `CloseReason.MdiFormClosing` دارد. میزبان تب بومی در shutdown خودبه‌خود این CloseReason را ایجاد نمی‌کند؛ باید حالت shutdown صریح و قابل آزمون داشته باشد تا سیاست بستن اسناد تغییر ناخواسته نکند.
+- `MainFormNew` هنوز از `TabbedMDIManager` برای گروه‌بندی افقی/عمودی، child enumeration، detach/attach، restore، context menu، dropdown، close button و middle-click close استفاده می‌کند.
+
+### مستند جدید
+
+- `PCE/docs/PHASE170_NATIVE_DOCUMENT_HOST_INTEGRATION_MAP.md`
+- این سند نقشهٔ مصرف‌کننده‌های MDI، تفاوت native tabs با native MDI، الزامات close transaction، activation، shutdown، گروه‌بندی، بازیابی دیرهنگام و توالی امن یکپارچه‌سازی را ثبت می‌کند.
+
+### اعتبارسنجی
+
+- **انجام‌شده:** فایل‌های `MainFormNew.cs`، Designer، `MainManager.cs` و `DesktopManager.cs` در Commit مبنا بازخوانی شدند؛ اتصال‌های ذکرشده از کد استخراج شدند.
+- **انجام‌شده:** مستند جدید در Commit `6c7378b3cd4896a8655cd8e477a0620fbff69332` ایجاد شد.
+- **تأییدنشده:** هیچ میزبان اجرایی جدیدی پیاده‌سازی نشده و PowerShell، Build یا تست runtime ویندوزی در این گام اجرا نشده است.
+- **باقی‌مانده:** پیاده‌سازی و تست مستقل مدل گروه‌ها، harness فرم‌های واقعی، اتصال parentage/activation/close، بازیابی پس از بازشدن پروژه و UX تب‌ها.
+
+**Gate:** مرحلهٔ ۱ باز می‌ماند. هیچ DLL یا ارجاع Syncfusion حذف نشده و مراحل ۲ تا ۴ آغاز نمی‌شوند.
