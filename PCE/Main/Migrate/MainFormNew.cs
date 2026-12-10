@@ -737,6 +737,19 @@ namespace DXS.PCE.Main.Migrate
             this.WindowState = state;
         }
 
+        bool IMdiWindowLayoutHost.IsNativeDocumentHostActive
+        {
+            get { return nativeDocumentHost != null; }
+        }
+
+        // NativeDocumentHost.ActiveDocumentChanged uses the same document refresh
+        // pipeline as WinForms MdiChildActivate, without pretending an embedded Form
+        // is an MDI child.
+        internal void NativeDocumentHost_ActiveDocumentChanged(object sender, EventArgs e)
+        {
+            MainManager.Instance.OnMdiChildActivate(sender, e);
+        }
+
         void IMdiWindowLayoutHost.SubscribeMdiChildActivate(EventHandler handler)
         {
             this.MdiChildActivate += handler;
