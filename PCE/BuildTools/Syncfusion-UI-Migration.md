@@ -870,3 +870,14 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Source changes were committed. Builds, Modern tests, PowerShell guards and Windows runtime validation remain **unverified**.
 
 **Gate:** The native event is not yet subscribed, the host is not instantiated or parented in the production form, and lifecycle integration is incomplete. Keep Syncfusion MDI/XPMenus and all related dependencies.
+
+
+## Increment 95 — Coordinate Close All for the native document host
+
+- Added `IMdiWindowLayoutHost.CloseAllMdiChildren` to the shell-neutral contract.
+- `MainFormNew` delegates to `NativeDocumentHost.CloseAllDocuments` when the native host exists; the legacy fallback snapshots `TabbedMDIManager.MdiChildren` and closes each original Form through `Close()`.
+- `MainManager.closeWindows` now avoids detaching/reattaching the legacy MDI manager when documents are hosted natively. This is required because native-hosted documents are no longer MDI children, and the host shutdown flag must remain visible to `PageClosing`.
+- Extended the source guard to require the native close-all route and legacy fallback.
+- Source changes were committed. Builds, Modern tests, PowerShell guards and Windows runtime validation remain **unverified**.
+
+**Gate:** The native close-all bridge is prepared but the native host is still not instantiated or connected. Attach/Detach, Tile/Cascade, Restore, theme parity and Window-menu synchronization remain. Do not remove Syncfusion dependencies yet.
