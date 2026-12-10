@@ -921,3 +921,14 @@ The test is registered in the Windows Forms harness but has not been executed in
 - گارد منبع برای مسیر تم Office 2007 و پیمایش اسناد از طریق میزبان فعال گسترش یافت.
 
 **اعتبارسنجی:** بررسی منبع؛ Build ویندوز و اجرای PowerShell هنوز تأیید نشده‌اند. وابستگی‌های Syncfusion حذف نشده‌اند.
+
+
+## Increment 100 — حذف وابستگی Syncfusion Edit.Windows از پروژه PCE
+
+- `BodyST` و `BodyIL` از قبل `NativeTextualEditorAdapter` را به‌عنوان ویرایشگر فعال می‌سازند؛ `CodeEditor` قدیمی در مسیر اجرایی داخل مخزن ارجاع مستقیمی ندارد (گارد مرز ارجاع آن را بررسی می‌کند).
+- ثبت کامپایل `CodeEditor.cs` و EmbeddedResource مربوط به `CodeEditor.resx` از `PCE_1.csproj` حذف شد.
+- Reference مربوط به `syncfusion.edit.windows` و Binding Redirect مربوط به `Syncfusion.Edit.Windows` نیز حذف شدند. فایل‌های قدیمی روی دیسک نگه داشته شده‌اند و DLL از پوشه‌ی `PCE_DLL` هنوز حذف نشده است.
+- Referenceهای `Syncfusion.Core`، `Shared` و `Tools` عمداً باقی ماندند، چون مصرف‌کننده‌های ابزار/MDI هنوز مهاجرت کامل نشده‌اند.
+- گارد `Test-LegacyCodeEditorReferenceBoundary.ps1` اکنون عدم ثبت CodeEditor قدیمی و نبود Edit.Windows reference/redirect را الزام می‌کند و حضور NativeTextualEditorAdapter را بررسی می‌کند.
+
+**اعتبارسنجی:** فقط تغییرات منبع ثبت شده‌اند؛ Buildهای .NET Framework 4.8 و اجرای PowerShell هنوز تأیید نشده‌اند. DLL فیزیکی هنوز حذف نشده است.
