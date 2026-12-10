@@ -502,3 +502,12 @@ Architecture decision still required: evaluate whether a native tab strip can be
 - The second close is accepted. The test verifies two `FormClosing` events, one `FormClosed` event, disposal of the document, and removal of the tab header only after `FormClosed`.
 - This confirms the native tab strip can follow the existing MDI Form lifecycle instead of reimplementing editor close semantics inside a hosted TabPage.
 - The Modern harness now contains 31 checks. Execution is still pending on Windows CI.
+
+
+## Increment 38 — Activate the remaining MDI document after tab close
+
+- Extended the native MDI tab-strip prototype to close the currently selected document.
+- The document's `FormClosed` event removes only its matching native tab header.
+- The test verifies that the remaining tab becomes selected and its corresponding MDI child becomes `ActiveMdiChild`.
+- This exercises the close-driven active-document fallback that a native tab strip must preserve, not just ordinary user-driven tab switching.
+- The Modern harness remains at 31 named checks; this adds assertions to the existing native MDI tab-strip test. CI execution is pending.
