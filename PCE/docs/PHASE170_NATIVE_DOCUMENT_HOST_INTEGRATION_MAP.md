@@ -141,3 +141,15 @@ The Modern test harness now registers 51 checks, including delayed registration,
 DesktopManager.TryGetDocumentLayoutKey(Page, out key) now defines the Legacy Page-to-layout-key boundary. It reads Page.Editor.BodyBase.Parent.UId, prefixes it with body-container:, and refuses Pages without an Editor, Body, or owning BodyContainer. It deliberately does not fall back to Page.Text, BodyName, or a POU-only GUID because captions/names can change and SFC Action/Transition bodies need their own owning container identity.
 
 The Legacy MDI lifecycle source guard now checks this identity contract. The helper is an adapter only: it is not yet called by OpenEditor, layout persistence, or a native tab host. The BodyContainer UID getter lazily creates a GUID if one is absent; the project-save/layout-save ordering must therefore ensure a newly-created body's UID is persisted before relying on crash-recovery layout restoration.
+
+
+## Post-close cleanup no longer repeats the host close request
+
+A lifecycle review traced the accepted user-close path end to end: WinForms invokes PageClosing, completes Form.Close, raises PageClosed, and PageClosed delegates cleanup to RemovePage. RemovePage previously called CloseMdiChild unconditionally; the legacy host then called Form.Close again for the same Page if it remained in the manager's child collection.
+
+- RemovePage now receives an explicit closeHostedChild flag.
+- PageClosed passes false because the user close has already completed; cleanup detaches callbacks, removes registries and disposes without starting a second close transaction.
+- SaveAndClosePage passes true and retains the explicit host-close behavior for that separate operation.
+- The source guard now verifies both branches and rejects any direct close request inside PageClosed.
+
+This change does not replace Syncfusion or alter the native host architecture. Internal ClosePage/CloseAll direct-disposal paths remain separate and unchanged. CI must still confirm compilation and guard execution.
