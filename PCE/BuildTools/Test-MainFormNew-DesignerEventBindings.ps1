@@ -139,6 +139,36 @@ if ($bodyDetachIndex -lt 0 -or $cleanupIndex -le $bodyDetachIndex) {
     throw "CloseAll must clear BodyBase.Page before CleanUpEditor can clear the editor's Body reference."
 }
 
+# EditorPageCollection.Remove must not strand a Page if editor cleanup throws.
+$editorPageCollectionPath = Join-Path $PSScriptRoot "..\\Main\\Docking\\EditorPageCollection.cs"
+$editorPageCollection = Get-Content -LiteralPath $editorPageCollectionPath -Raw
+$collectionRemoveStart = $editorPageCollection.IndexOf("public new void Remove(Page value)")
+if ($collectionRemoveStart -lt 0) {
+    throw "Could not isolate EditorPageCollection.Remove for disposal validation."
+}
+$collectionRemove = $editorPageCollection.Substring($collectionRemoveStart)
+$requiredCollectionRemovePatterns = @(
+    'if\s*\(\s*value\s*==\s*null\s*\)',
+    'value\.OnChange\s*-=\s*OnChangeValue',
+    'var\s+editor\s*=\s*value\.Editor',
+    'editor\.CleanUpEditor\(\)',
+    'editor\.Dispose\(\)',
+    'value\.SetEditorToNull\(\)',
+    'base\.Remove\(value\)'
+)
+foreach ($pattern in $requiredCollectionRemovePatterns) {
+    if (-not [regex]::IsMatch($collectionRemove, $pattern)) {
+        throw "EditorPageCollection.Remove is missing required cleanup: $pattern"
+    }
+}
+$collectionCleanIndex = $collectionRemove.IndexOf("editor.CleanUpEditor()")
+$collectionDisposeIndex = $collectionRemove.IndexOf("editor.Dispose()")
+$collectionRemoveIndex = $collectionRemove.IndexOf("base.Remove(value)")
+if ($collectionCleanIndex -lt 0 -or $collectionDisposeIndex -le $collectionCleanIndex -or
+    $collectionRemoveIndex -le $collectionDisposeIndex) {
+    throw "EditorPageCollection.Remove must attempt cleanup and disposal before removing the Page from the collection."
+}
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
