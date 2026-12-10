@@ -179,3 +179,28 @@ The source guard also validates the full SetMainManagerControls command-state br
 - The CodeEditor.resx currently contains only the standard empty RESX schema/headers; however, this alone does not prove that the legacy class can be removed.
 - Repository code-search results were incomplete/empty for constructor references. No deletion is justified until a complete repository-wide reference audit covers direct construction, reflection, serialization, designer/resource paths and any plugin/extension loading.
 - Therefore CodeEditor.cs, CodeEditor.resx and the six project Syncfusion references remain untouched in this step. This is a known Phase 1 blocker, not a completed migration.
+
+
+## Phase 1 — MDI consumer audit for NativeDocumentHost integration
+
+Source inspected on commit `07f9cdb38672f47f0f64d82df21ed4705b62d772`:
+
+- `DesktopManager.ShowEditor` is the production Page entry point. It sets `TopLevel=false`, assigns `MdiParent`, enumerates hosted children for duplicate-instance activation, and calls `Show/Activate` for a new Page.
+- `DesktopManager.PageClosing` contains dependent-change prompts and cancellation; `PageClosed` performs post-close cleanup and clears the document Undo stack. These are separate phases and must not be collapsed into direct disposal.
+- `MainManager.ActiveMdiChild` is already abstracted through `WindowLayoutHost.GetActiveMdiChild()`. Most legacy editor commands consume this property and can remain shell-neutral if the host returns the exact active Page Form.
+- `MainManager.OnMdiChildActivate` performs three additional responsibilities: updates the document-group model, calls `DoMdiChildActivated` to synchronize document-dependent panes/toolbars, and updates the Window menu selection. When no documents remain it clears the variable browser. Undo ownership is explicitly focus-based and must not be reassigned from MDI activation.
+- `MainManager.ApplyBarItemClick` dispatches Tile Vertical, Tile Horizontal and Cascade through `IMdiWindowLayoutHost.LayoutMdi`; Tabbed MDI dispatches `AttachToMdiContainer`. These commands need explicit native semantics before the old host is removed.
+- `MainManager.closeWindows` snapshots the child Forms, detaches the tab manager, requests cancellable `Form.Close()` for each live child and reattaches the manager in `finally`. Native shutdown must preserve stable-snapshot and cancellation behavior without relying on MDI detach.
+- `MainFormNew` still directly uses `TabbedMDIManager` for child enumeration, active child lookup, group creation, attach/detach, MDI layout, activation events, tab selection, and main-window shutdown. `DesktopManager.ShowEditor` still has a direct MDI fallback. The existing native host is therefore not yet the production document host.
+
+### Required native bridge contract
+
+1. Add/show and activate the exact `Page` instance; do not identify documents by caption.
+2. Expose active document and document enumeration to legacy command dispatch.
+3. Publish active-document changes so MainManager can update its panes, toolbars, Window menu and empty-document cleanup.
+4. Keep Undo/Redo ownership driven by actual editor focus events.
+5. Request close through `Form.Close()`; retain `PageClosing` cancellation and run `PageClosed` cleanup only after accepted close.
+6. Close a stable snapshot during shutdown and report/retain documents whose close is canceled.
+7. Define and test native equivalents for Tile Horizontal, Tile Vertical, Cascade, Tabbed MDI, group creation/move, and layout persistence.
+
+The lifecycle and command Guard scripts now cover selected parts of this contract. This audit is source-only; it does not prove runtime behavior or justify removing TabbedMDIManager.
