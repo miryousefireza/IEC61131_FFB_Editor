@@ -91,6 +91,8 @@ namespace DXS.PCE.Main.Docking
 
         public string CreateSplitGroup(string targetGroupId, DocumentGroupSplitOrientation orientation, bool insertAfter)
         {
+            if (!Enum.IsDefined(typeof(DocumentGroupSplitOrientation), orientation))
+                throw new ArgumentOutOfRangeException("orientation");
             GroupNode target;
             if (string.IsNullOrEmpty(targetGroupId) || !groups.TryGetValue(targetGroupId, out target))
                 throw new ArgumentException("The target group does not exist.", "targetGroupId");
