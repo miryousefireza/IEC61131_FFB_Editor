@@ -15,7 +15,6 @@ namespace DXS.PCE.Main.Toolbox
 {
     public class MainToolBoxManager
     {
-        protected MainFormNew MainPage { get; set; }
         protected ImageList ToolBarImages { get; set; }
 
         private static MainToolBoxManager instance;
@@ -24,13 +23,12 @@ namespace DXS.PCE.Main.Toolbox
             get
             {
                 if (instance == null)
-                    instance = new MainToolBoxManager(MainFormNew.Instance, MainManager.ToolBox, MainManager.Instance.ToolBarImages);
+                    instance = new MainToolBoxManager(MainManager.ToolBox, MainManager.Instance.ToolBarImages);
                 return instance;
             }
         }
-        public MainToolBoxManager(MainFormNew mainPage, PCEToolbox mainToolbox, ImageList ToolBarImages)
+        public MainToolBoxManager(PCEToolbox mainToolbox, ImageList ToolBarImages)
         {
-            MainPage = mainPage;
             pceToolBox = mainToolbox;
             this.ToolBarImages = ToolBarImages;
         }
@@ -60,7 +58,7 @@ namespace DXS.PCE.Main.Toolbox
 
         internal void CreateTabContorlFBDCatagory()
         {
-            MainPage.SuspendLayout();
+            MainManager.WindowLayoutHost.SuspendMainWindowLayout();
             ToolBox.TpFBDFunctionBlock.Controls.Clear();
             ToolBox.TpFBDFunction.Controls.Clear();
             ToolBox.TpFBDOther.Controls.Clear();
@@ -76,7 +74,7 @@ namespace DXS.PCE.Main.Toolbox
             {
                 AddCategoryToGroupView(ToolBox.TpFBDFunctionBlock, category);
             }
-            MainPage.ResumeLayout(false);
+            MainManager.WindowLayoutHost.ResumeMainWindowLayout(false);
         }
 
         private static void AddCategoryToGroupView(Control tabPageAdv, string category)
@@ -156,7 +154,7 @@ namespace DXS.PCE.Main.Toolbox
 
         internal void CreateTabContorlFFDCatagory()
         {
-            MainPage.SuspendLayout();
+            MainManager.WindowLayoutHost.SuspendMainWindowLayout();
             //            fffunctionblockTabConPan.Controls.Clear();
             ToolBox.TpFFFunctionBlock.Controls.Clear();
 
@@ -167,12 +165,12 @@ namespace DXS.PCE.Main.Toolbox
                 AddCategoryToGroupView(ToolBox.TpFFFunctionBlock, category);
                 //                AddCategoryToGroupView(fffunctionblockTabConPan, category);
             }
-            MainPage.ResumeLayout(false);
+            MainManager.WindowLayoutHost.ResumeMainWindowLayout(false);
         }
 
         public void FillTabControlFBD()
         {
-            MainPage.SuspendLayout();
+            MainManager.WindowLayoutHost.SuspendMainWindowLayout();
 
             if (BlockDepository.Instance.FunctionDepository.Functions.Count > 0)
             {
@@ -276,7 +274,7 @@ namespace DXS.PCE.Main.Toolbox
                 CreateFBDOthersGroupViewItems(othersGroupView);
 
             }
-            MainManager.MainPage.ResumeLayout(false);
+            MainManager.WindowLayoutHost.ResumeMainWindowLayout(false);
         }
 
         private void CreateFBDOthersGroupViewItems(GroupView othersGroupView)
@@ -338,7 +336,7 @@ namespace DXS.PCE.Main.Toolbox
 
         public void FillTabControlFFD()
         {
-            MainManager.MainPage.SuspendLayout();
+            MainManager.WindowLayoutHost.SuspendMainWindowLayout();
             if (BlockDepository.Instance.FunctionBlockDepository != null &&
                 BlockDepository.Instance.FunctionBlockDepository.FarinehFunctionBlocks != null &&
                 BlockDepository.Instance.FunctionBlockDepository.FarinehFunctionBlocks.Count > 0 &&
@@ -392,7 +390,7 @@ namespace DXS.PCE.Main.Toolbox
             othersGroupView.GroupViewItemSelected += toolboxButton_Click;
             InitializeGroupView(othersGroupView,ToolBarImages);
             CreateFFDOthersGroupViewItems(othersGroupView);
-            MainManager.MainPage.ResumeLayout(false);
+            MainManager.WindowLayoutHost.ResumeMainWindowLayout(false);
         }
 
         private void InitializeGroupView(GroupView view,ImageList toolboxImageList)
@@ -546,7 +544,7 @@ namespace DXS.PCE.Main.Toolbox
                     groupView.ButtonView = true;
                 }
 
-                var page = (Page)MainPage.ActiveMdiChild;
+                var page = (Page)MainManager.WindowLayoutHost.GetActiveMdiChild();
                 if (groupView != null)
                     viewItem = groupView.GroupViewItems[groupView.SelectedItem];
                 if (viewItem != null)
