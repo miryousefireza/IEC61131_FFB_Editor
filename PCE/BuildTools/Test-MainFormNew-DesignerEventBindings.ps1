@@ -20,6 +20,12 @@ $code = Get-Content -LiteralPath $CodePath -Raw
 $pattern = 'this\.(?<control>[A-Za-z_]\w*)\.(?<event>[A-Za-z_]\w*)\s*\+=\s*new\s+[A-Za-z_][\w\.<>]*\s*\(\s*this\.(?<handler>[A-Za-z_]\w*)\s*\)'
 $matches = [regex]::Matches($designer, $pattern)
 
+# The main Form can subscribe directly to its own events (for example,
+# this.MdiChildActivate += ...); those bindings do not match the control.event
+# pattern above, so audit them separately.
+$formEventPattern = 'this\.(?<event>[A-Za-z_]\w*)\s*\+=\s*new\s+[A-Za-z_][\w\.<>]*\s*\(\s*this\.(?<handler>[A-Za-z_]\w*)\s*\)'
+$formEventMatches = [regex]::Matches($designer, $formEventPattern)
+
 $missing = @()
 foreach ($match in $matches) {
     $handler = $match.Groups["handler"].Value
@@ -33,10 +39,22 @@ foreach ($match in $matches) {
     }
 }
 
+foreach ($match in $formEventMatches) {
+    $handler = $match.Groups["handler"].Value
+    $methodPattern = '(?m)\b' + [regex]::Escape($handler) + '\s*\('
+    if (-not [regex]::IsMatch($code, $methodPattern)) {
+        $missing += [pscustomobject]@{
+            Control = '$this'
+            Event   = $match.Groups["event"].Value
+            Handler = $handler
+        }
+    }
+}
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
-Write-Host "MainFormNew designer event bindings: $($matches.Count)"
+Write-Host "MainFormNew designer event bindings: $($matches.Count + $formEventMatches.Count)"
 Write-Host "XPMenus references in Designer: $xpMenusDesignerCount"
 Write-Host "XPMenus/type references in runtime code: $xpMenusRuntimeCount"
 
