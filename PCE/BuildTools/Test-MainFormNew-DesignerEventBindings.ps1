@@ -161,6 +161,12 @@ foreach ($pattern in $requiredCollectionRemovePatterns) {
         throw "EditorPageCollection.Remove is missing required cleanup: $pattern"
     }
 }
+if ($collectionRemove -notmatch '(?s)try\s*\{\s*editor\.CleanUpEditor\(\)\s*;\s*\}\s*catch\s*\(System\.Exception\s+e\)\s*\{\s*Main\.Migrate\.MainManager\.WriteError\(e\)\s*;\s*\}') {
+    throw "EditorPageCollection.Remove must catch and report editor cleanup failures before continuing."
+}
+if ($collectionRemove -notmatch '(?s)try\s*\{\s*editor\.Dispose\(\)\s*;\s*\}\s*catch\s*\(System\.Exception\s+e\)\s*\{\s*Main\.Migrate\.MainManager\.WriteError\(e\)\s*;\s*\}') {
+    throw "EditorPageCollection.Remove must catch and report editor disposal failures before removing the Page."
+}
 $collectionCleanIndex = $collectionRemove.IndexOf("editor.CleanUpEditor()")
 $collectionDisposeIndex = $collectionRemove.IndexOf("editor.Dispose()")
 $collectionRemoveIndex = $collectionRemove.IndexOf("base.Remove(value)")
