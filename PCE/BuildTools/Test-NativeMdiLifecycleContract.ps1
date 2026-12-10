@@ -3,12 +3,13 @@ param(
     [string]$DesktopManagerPath = (Join-Path $PSScriptRoot "..\Main\Docking\DesktopManager.cs"),
     [string]$MainFormPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs"),
     [string]$MainManagerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"),
-    [string]$DocumentLayoutStorePath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutStore.cs")
+    [string]$DocumentLayoutStorePath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutStore.cs"),
+    [string]$BodyContainerPath = (Join-Path $PSScriptRoot "..\Interfaces\BodyContainer.cs")
 )
 
 $ErrorActionPreference = "Stop"
 
-foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath, $DocumentLayoutStorePath)) {
+foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath, $DocumentLayoutStorePath, $BodyContainerPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required source file was not found: $path"
     }
@@ -18,6 +19,7 @@ $desktop = Get-Content -LiteralPath $DesktopManagerPath -Raw
 $mainForm = Get-Content -LiteralPath $MainFormPath -Raw
 $manager = Get-Content -LiteralPath $MainManagerPath -Raw
 $layoutStore = Get-Content -LiteralPath $DocumentLayoutStorePath -Raw
+$bodyContainer = Get-Content -LiteralPath $BodyContainerPath -Raw
 
 function Get-SourceSection {
     param([string]$Source, [string]$StartMarker, [string]$EndMarker, [string]$SectionName)
@@ -120,16 +122,35 @@ Assert-Pattern $registerPage 'pendingDocumentLayoutRestore\.IsComplete' "The pen
 Assert-Pattern $desktop 'documentLayout\.ActiveGroupChanged\s*\+=\s*OnDocumentLayoutChanged' "DesktopManager must persist active-group changes."
 Assert-Pattern $desktop 'documentLayout\.ActiveDocumentChanged\s*\+=\s*OnDocumentLayoutChanged' "DesktopManager must persist active-document changes."
 Assert-Pattern $desktop 'documentLayout\.DocumentMembershipChanged\s*\+=\s*OnDocumentLayoutChanged' "DesktopManager must persist document membership changes."
-Assert-Pattern $desktop 'DocumentGroupLayoutStore\.Save\(state\)' "DesktopManager must persist a captured group state."
+Assert-Pattern $desktop 'DocumentGroupLayoutStore\.Save\(MainManager\.CurrentProject\.PCEPath,\s*state\)' "DesktopManager must persist layout state under the active project directory."
 Assert-Pattern $desktop 'pendingDocumentLayoutRestore\s*!=\s*null' "Document persistence must wait for delayed restore registration to finish."
+$restorePages = Get-SourceSection -Source $desktop -StartMarker "internal void RestorePendingDocumentPages()" -EndMarker "private void OnDocumentLayoutChanged" -SectionName "DesktopManager automatic saved Page restoration"
+Assert-Pattern $restorePages 'BlockDepository\.Instance\.DefaultDevicePous' "Saved document keys must be resolved against the loaded project's POU model."
+Assert-Pattern $restorePages 'container\.ExistingUId' "Restore lookup must use already-persisted BodyContainer UIDs."
+Assert-Pattern $restorePages 'container\.Body\.GetPage\(\)' "Saved documents must be recreated as their actual Page Forms."
+Assert-Pattern $restorePages 'OpenEditor\(page,\s*String\.Empty,\s*null\)' "Restored Page Forms must use the existing DesktopManager lifecycle."
+Assert-Pattern $restorePages 'CompleteRestoreSkippingMissing' "Deleted or unavailable saved documents must be skipped without removing their groups."
+Assert-Pattern $restorePages 'SelectMdiChildTab\(activePage\)' "The saved active Page must be selected after restore."
 Assert-Pattern $layoutStore 'DtdProcessing\s*=\s*DtdProcessing\.Prohibit' "Layout persistence must reject DTD declarations."
 Assert-Pattern $layoutStore 'XmlResolver\s*=\s*null' "Layout persistence must disable external XML resolution."
 Assert-Pattern $layoutStore 'File\.Replace\(temporaryPath,\s*path,\s*null\)' "Layout persistence must replace files atomically."
 Assert-Pattern $layoutStore 'DocumentGroupLayoutNodeSnapshot' "Layout persistence must serialize and restore split topology."
+Assert-Pattern $layoutStore 'Path\.Combine\(Path\.GetFullPath\(projectDirectory\),\s*FileName\)' "Layout persistence must be scoped to the current project directory."
+Assert-Pattern $bodyContainer 'internal string ExistingUId' "Restore lookup must read an existing UID without generating new IDs."
 Assert-Pattern $layoutStore 'DocumentGroup|Document' "Layout persistence must include group and document records."
-$restoreGroups = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -EndMarker "void IDockPanelLayoutHost.SaveDockLayout" -SectionName "MainFormNew document layout restore"
-Assert-Pattern $restoreGroups 'DocumentGroupLayoutStore\.Load\(\)' "The startup host must load the persisted document layout."
-Assert-Pattern $restoreGroups 'BeginDocumentLayoutRestore\(state\)' "The startup host must initialize delayed restore before editor Pages are opened."
+$projectOpen = Get-SourceSection -Source $manager -StartMarker "public static bool OpenProject(string filePath)" -EndMarker "private static bool isLargeProject" -SectionName "MainManager project-scoped document layout restore"
+Assert-Pattern $projectOpen 'CurrentProject\.LoadProject\(filePath,\s*doc\)' "Document layout restore must wait until the current project identity is known."
+Assert-Pattern $projectOpen 'DocumentGroupLayoutStore\.Load\(CurrentProject\.PCEPath\)' "Project opening must load its own saved document layout."
+Assert-Pattern $projectOpen 'BeginDocumentLayoutRestore\(savedLayout\)' "Project opening must initialize delayed Page restore."
+Assert-Pattern $projectOpen 'ResetDocumentLayoutForProject\(\)' "Projects without saved layout must start with an empty document layout."
+$loadWorker = Get-SourceSection -Source $manager -StartMarker "private static void LoadPouUsingThread()" -EndMarker "public static void DoCancelLoad()" -SectionName "MainManager post-load Page restoration"
+Assert-Pattern $loadWorker 'CurrentProject\.LoadUnloadedPous\(\)' "Saved Page restoration must wait until unloaded project Pous have been loaded."
+Assert-Pattern $loadWorker 'BeginInvokeOnMainWindow\(' "Saved Page Forms must be created on the UI thread after project loading."
+Assert-Pattern $loadWorker 'RestorePendingDocumentPages' "The project load worker must invoke automatic saved Page restoration."
+$closeProject = Get-SourceSection -Source $manager -StartMarker "private static void CloseProjectResetIDE()" -EndMarker "private readonly PCEEventLogger" -SectionName "MainManager project close layout persistence"
+Assert-Pattern $closeProject 'SaveDocumentLayoutState\(\)' "The current project's document layout must be saved before project teardown."
+Assert-Pattern $closeProject 'SuspendDocumentLayoutPersistence\(\)' "Project teardown must not overwrite the saved layout while Pages are disposed."
+
 $shutdown = Get-SourceSection -Source $mainForm -StartMarker "private void DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
 Assert-Pattern $shutdown 'SuspendDocumentLayoutPersistence\(\)' "Shutdown must prevent child teardown events from overwriting the pre-close document layout snapshot."
 
