@@ -79,7 +79,8 @@ namespace DXS.PCE.Modern.Tests
         {
             var directory = Path.Combine(Path.GetTempPath(), "PceDocumentLayoutTests", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(directory);
-            var path = Path.Combine(directory, "PCEDocumentLayout.native.xml");
+            var projectFilePath = Path.Combine(directory, "TestProject.prj");
+            var path = Path.Combine(directory, "TestProject.document-layout.native.xml");
             var temporaryPath = path + ".tmp";
 
             try
@@ -101,8 +102,8 @@ namespace DXS.PCE.Modern.Tests
                     ReferenceEquals(document, first) ? "document-1" :
                     ReferenceEquals(document, second) ? "document-2" : "document-3");
 
-                DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Save(directory, state);
-                var loaded = DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load(directory);
+                DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Save(projectFilePath, state);
+                var loaded = DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load(projectFilePath);
                 Assert(loaded != null, "The saved document layout was not loaded.");
                 Assert(!loaded.Root.IsGroup &&
                     loaded.Root.Orientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal &&
