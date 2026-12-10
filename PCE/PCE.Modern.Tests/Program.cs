@@ -66,12 +66,82 @@ namespace DXS.PCE.Modern.Tests
             Run("Document layout can restore groups before Pages are opened", TestDocumentLayoutDelayedRestore, ref passed);
             Run("Delayed document restore honors saved active document when Pages open out of order", TestDocumentLayoutDelayedRestoreActiveDocument, ref passed);
             Run("A superseded pending restore cannot register documents into a newer layout", TestDocumentLayoutSupersededPendingRestore, ref passed);
+            Run("Document group layout XML store round-trips split tree and delayed document order", TestDocumentGroupLayoutStoreRoundTrip, ref passed);
             Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/51");
-            return passed == 51 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/52");
+            return passed == 52 ? 0 : 1;
         }
 
 
+
+        private static void TestDocumentGroupLayoutStoreRoundTrip()
+        {
+            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "PCEDocumentLayout.native.xml");
+            var temporaryPath = path + ".tmp";
+            if (File.Exists(path)) File.Delete(path);
+            if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+
+            try
+            {
+                var source = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+                var firstGroupId = source.ActiveGroupId;
+                var first = new object();
+                var second = new object();
+                source.AddDocument(first, firstGroupId);
+                source.AddDocument(second, firstGroupId);
+
+                var secondGroupId = source.CreateSplitGroup(firstGroupId,
+                    DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, 0.35);
+                var third = new object();
+                source.AddDocument(third, secondGroupId);
+                source.ActivateDocument(second);
+
+                var state = source.CaptureState(document =>
+                    ReferenceEquals(document, first) ? "document-1" :
+                    ReferenceEquals(document, second) ? "document-2" : "document-3");
+
+                DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Save(state);
+                var loaded = DXS.PCE.Main.Docking.DocumentGroupLayoutStore.Load();
+                Assert(loaded != null, "The saved document layout was not loaded.");
+                Assert(!loaded.Root.IsGroup &&
+                    loaded.Root.Orientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal &&
+                    Math.Abs(loaded.Root.Ratio.Value - 0.35) < 0.000001,
+                    "The persisted split orientation or ratio was not preserved.");
+                Assert(loaded.Root.First.GroupId == firstGroupId &&
+                    loaded.Root.Second.GroupId == secondGroupId,
+                    "The persisted nested group order was not preserved.");
+
+                var restored = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+                var pending = restored.BeginRestore(loaded);
+                var restoredFirst = new object();
+                var restoredSecond = new object();
+                var restoredThird = new object();
+                Assert(restored.TryRegisterRestoredDocument(pending, "document-2", restoredSecond),
+                    "The saved active document could not be registered.");
+                Assert(restored.TryRegisterRestoredDocument(pending, "document-3", restoredThird),
+                    "The document in the second group could not be registered.");
+                Assert(restored.TryRegisterRestoredDocument(pending, "document-1", restoredFirst),
+                    "The earlier document could not be registered after the active document.");
+                Assert(pending.IsComplete, "The delayed document restore did not complete.");
+
+                var firstGroup = restored.GetGroups().Single(group => group.Id == firstGroupId);
+                var secondGroup = restored.GetGroups().Single(group => group.Id == secondGroupId);
+                Assert(firstGroup.Documents.Count == 2 &&
+                    ReferenceEquals(firstGroup.Documents[0], restoredFirst) &&
+                    ReferenceEquals(firstGroup.Documents[1], restoredSecond),
+                    "The per-group document order was not restored.");
+                Assert(ReferenceEquals(firstGroup.ActiveDocument, restoredSecond),
+                    "The saved active document was not restored.");
+                Assert(secondGroup.Documents.Count == 1 &&
+                    ReferenceEquals(secondGroup.Documents[0], restoredThird),
+                    "The second group's document membership was not restored.");
+            }
+            finally
+            {
+                if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+                if (File.Exists(path)) File.Delete(path);
+            }
+        }
 
         private static void TestDocumentLayoutDelayedRestore()
         {
