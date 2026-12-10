@@ -140,3 +140,42 @@
 ### معیار پیاده‌سازی گام بعد
 
 قبل از تغییر Designer، باید هر ۴۷ handler و تمام کنترل‌هایی که در MainFormNew.cs یا MainManager به‌صورت مستقیم استفاده می‌شوند به یک نقشه تبدیل شوند. جایگزین باید از MenuStrip، ToolStrip، ToolStripMenuItem و کنترل‌های استاندارد WinForms استفاده کند و رفتار Enable/Disable، Checked، ترتیب منوها، Window list پویا، keyboard shortcuts و نوارهای ابزار را حفظ کند. هیچ handler یا قابلیت موجود صرفاً برای ساده‌سازی حذف نمی‌شود.
+
+
+## ثبت پیشرفت مرحله ۱ — ممیزی قرارداد منوها و نوار ابزار Legacy
+
+**وضعیت:** ممیزی تفصیلی انجام و guard منبعی اضافه شد؛ جایگزینی واقعی منوها هنوز انجام نشده است.
+
+### یافته‌های تأییدشده
+
+- Designer فرم اصلی دارای ۷۲ فیلد XPMenus و پنج نوع کنترل Syncfusion است.
+- هشت Bar تعریف شده‌اند: نوار منوی اصلی و هفت نوار ابزار (Zoom، File، Build، Edit، ViewToolBox، Help و Select).
+- ۴۷ اتصال Click در Designer وجود دارد و همه باید در مهاجرت حفظ شوند.
+- کنترل‌های منو و نوار ابزار بین خودشان آیتم‌های مشترک دارند؛ بنابراین مهاجرت فقط MenuStrip کافی نیست.
+- SetMainManagerControls در MainFormNew، callbackهای متعدد MainManager را به Enabled/Visible کنترل‌های منو متصل می‌کند.
+- منوی Window به شناسه‌های پایدار فرمان در MainManager متکی است. شناسه biCloseAllWindow با نام فیلد biCloseAllWindows تفاوت دارد؛ biSaveAs نیز به handler با نام biSaveAll_Click وصل است. این قراردادهای قدیمی نباید بدون بررسی تغییر کنند.
+- TabbedMDIManager هنوز مسئول رفتارهای تب MDI، بستن با کلیک وسط، منوی context، dropdown و گروه‌بندی تب‌هاست. NativeDockPanelHost فقط Docking پنجره‌های ابزار را جایگزین کرده و جایگزین MDI نیست.
+- پروژه PCE.Modern دارای MenuStrip/ToolStrip مستقل است، اما این فرم، میزبان واقعی Legacy نیست و فعلاً اتصال کامل به مدل/فرم‌های Legacy را ثابت نمی‌کند؛ بنابراین آن را جایگزین آماده MainFormNew محسوب نمی‌کنیم.
+
+### تغییرات ثبت‌شده
+
+- مستند ممیزی جدید: PCE/docs/PHASE168_LEGACY_MENU_TOOLBAR_MIGRATION_INVENTORY.md
+- در Test-MainFormNew-DesignerEventBindings.ps1 بررسی‌های جدید اضافه شد تا:
+  - شناسه‌های پایدار پنج فرمان Window در MainManager باقی بمانند.
+  - handlerهای فرم، هر فرمان را به ثابت شناسهٔ صحیح متصل کنند.
+  - انتخاب سند فعال همچنان وضعیت Checked آیتم‌های منوی Window را به‌روزرسانی کند.
+
+### اعتبارسنجی
+
+- فایل‌های منبع پیش از تغییر از شاخه خوانده شدند و پس از تغییر Guard دوباره دریافت شد.
+- Commitهای این گام:
+  - bacbac29ccd4f1be1be1ed1cdf06804be182578a — کنترل قرارداد فرمان‌های Window.
+  - 9053d9497c0f9dc36564a040db6af2560cf7c717 — ثبت ممیزی کامل منو و نوار ابزار.
+- اجرای محلی PowerShell و تست UI ویندوز انجام نشده است.
+- Workflowهای Legacy و Modern روی Commit قبلی 354e457 هنوز queued بودند؛ برای Commitهای جدید باید نتیجه Actions جداگانه بررسی شود.
+
+### گام بعدی
+
+پیش از تغییر Designer، باید طراحی و پیاده‌سازی یک لایهٔ command binding مستقل از Syncfusion برای کنترل‌های استاندارد WinForms انجام شود. این لایه باید تمام callbackهای state، ۴۷ handler، میانبرها، منوی پویا و toolbar itemهای مشترک را پوشش دهد. پس از آن مهاجرت کنترل‌ها در خود MainFormNew انجام می‌شود؛ نه در فرم Modern مستقل.
+
+**Gate:** مرحله ۱ همچنان باز است. هیچ DLL، پکیج یا فایل پیکربندی Syncfusion حذف نشده و مراحل ۲ تا ۴ آغاز نشده‌اند.
