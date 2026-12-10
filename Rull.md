@@ -1195,3 +1195,14 @@ Commitهای این بخش:
 - `MainFormNew.Designer.cs` هنوز تعداد زیادی XPMenus و `TabbedMDIManager` می‌سازد؛ جایگزین‌های native موجود هنوز به معنی حذف وابستگی تولیدی نیستند.
 
 **نتیجه:** هیچ DLL، Reference، Binding Redirect، License یا metadata در این گام حذف نشد. ابتدا باید مصرف‌کننده‌های واقعی و رفتارهای آن‌ها جایگزین و آزموده شوند؛ حذف فایل‌ها فقط پس از اثبات عدم استفاده مجاز است.
+
+## اصلاح Guard پل وضعیت Shutdown — حفظ ممنوعیت اتصال زودهنگام
+
+- بازبینی مجدد نشان داد `Test-NativeDocumentHostContract.ps1` دو فرض منسوخ داشت: getter فرم اصلی را فقط با پرچم Legacy تطبیق می‌داد و هر اشاره‌ای به `NativeDocumentHost` در `MainFormNew` را اتصال تولیدی فرض می‌کرد.
+- این فرض با پل آماده‌سازی‌شدهٔ قبلی ناسازگار بود و Guard را در وضعیت فعلی رد می‌کرد، با اینکه نمونه‌ای از NativeDocumentHost ساخته یا به فرم اصلی اختصاص داده نشده است.
+- Guard اصلاح شد: getter ترکیبی `closingDocumentsForMainWindowShutdown || (nativeDocumentHost != null && nativeDocumentHost.IsShuttingDown)` را می‌پذیرد؛ وجود فیلد خالی را مجاز می‌داند؛ اما `new NativeDocumentHost(...)` یا assignment به فیلد میزبان را تا عبور تست‌های چرخهٔ عمر ویندوزی ممنوع می‌کند.
+- Commit: `f52225256db3103cfcc50006a5d1a8700607ea5a`.
+- **تأییدشده در سطح منبع:** Guard اصلاح‌شده در شاخه ثبت شد. اجرای PowerShell Guard هنوز انجام نشده است.
+- **تأییدنشده:** Build Legacy/Modern و تست runtime ویندوزی هنوز انجام نشده‌اند.
+
+**Gate:** این اصلاح صرفاً Guard را با پل غیرفعال هم‌راستا می‌کند؛ NativeDocumentHost همچنان instantiate/connected نشده و TabbedMDIManager و وابستگی‌های Syncfusion باقی‌اند.
