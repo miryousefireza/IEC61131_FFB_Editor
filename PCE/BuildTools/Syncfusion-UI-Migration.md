@@ -238,3 +238,10 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - The active document-activation path remains registered through `IMdiWindowLayoutHost.SubscribeMdiChildActivate`, which MainManager uses to subscribe its own `OnMdiChildActivate` handler.
 - This removes a dead, never-subscribed callback without changing the active MDI activation notification path.
 - Build and runtime verification remain pending.
+## Increment 13 — Move last-document cleanup off Syncfusion tab events
+
+- Removed the `TabbedMDIManager.TabControlRemoved` subscription and the `MainManager.OnMdiTabRemoved` callback.
+- The existing WinForms `MdiChildActivate` subscription now performs the same variable-browser cleanup when there is no active MDI child and the host reports zero remaining MDI children.
+- This keeps the cleanup tied to document lifecycle rather than the creation/removal of Syncfusion tab-control groups, and removes one more Syncfusion event dependency from the shell.
+- The existing active-child behavior (activate the child and select its Window-menu entry) is unchanged.
+- Build and runtime verification remain pending, including closing the last document and switching between multiple tab groups.
