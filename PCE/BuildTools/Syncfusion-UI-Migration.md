@@ -903,3 +903,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - گارد منبع برای وجود مسیر تم بومی و ادامه‌ی اعمال تم به NativeDockPanelHost گسترش یافت.
 
 **اعتبارسنجی:** تغییرات منبع و گارد ثبت شده‌اند؛ Build ویندوز و اجرای PowerShell هنوز تأیید نشده‌اند. میزبان بومی هنوز در سازنده‌ی فرم اصلی متصل نشده و وابستگی‌های Syncfusion حذف نشده‌اند.
+
+
+## Increment 98 — Restore tab groups from the shared native model
+
+- `RestoreTabGroupStates` now checks whether the native document host is active. In native mode it rebuilds the native split/tab surface from `DocumentGroupLayoutModel`; otherwise it retains `TabbedMDIManager.LoadTabGroupStates` unchanged.
+- The PowerShell source guard requires both the native route and the legacy fallback.
+- No saved-state format or restore identity logic changed.
+
+**Validation:** source checks only; Windows build/runtime tests and PowerShell execution remain unverified. No Syncfusion references or binaries were removed.
