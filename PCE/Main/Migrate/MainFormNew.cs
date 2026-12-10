@@ -282,16 +282,13 @@ namespace DXS.PCE.Main.Migrate
             {
                 case DockingHostVisualStyle.Office2003:
                     nativeDockPanelHost.SetDockingVisualStyle(style);
-                    mainFrameBarManager1.Style = Syncfusion.Windows.Forms.VisualStyle.Office2003;
                     tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
                     break;
                 case DockingHostVisualStyle.Office2007:
                     nativeDockPanelHost.SetDockingVisualStyle(style);
-                    mainFrameBarManager1.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
                     break;
                 default:
                     nativeDockPanelHost.SetDockingVisualStyle(style);
-                    mainFrameBarManager1.Style = Syncfusion.Windows.Forms.VisualStyle.VS2005;
                     tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
                     break;
             }
