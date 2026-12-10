@@ -129,6 +129,7 @@ namespace DXS.PCE.Main.Docking
             set
             {
                 dropDownButtonVisible = value;
+                documentListButton.Visible = value;
                 documentListStrip.Visible = value;
             }
         }
@@ -244,7 +245,7 @@ namespace DXS.PCE.Main.Docking
         {
             if (disposing || rebuilding) return;
             UpdateActiveSelection();
-            RefreshDocumentList();
+            UpdateDocumentListChecks();
             EventHandler handler = ActiveDocumentChanged;
             if (handler != null) handler(this, EventArgs.Empty);
         }
@@ -458,7 +459,13 @@ namespace DXS.PCE.Main.Docking
 
         private void RefreshDocumentList()
         {
-            documentListButton.DropDownItems.Clear();
+            for (var i = documentListButton.DropDownItems.Count - 1; i >= 0; i--)
+            {
+                var oldItem = documentListButton.DropDownItems[i];
+                documentListButton.DropDownItems.RemoveAt(i);
+                oldItem.Dispose();
+            }
+
             foreach (var group in model.GetGroups())
             {
                 foreach (Form document in group.Documents.OfType<Form>())
@@ -475,6 +482,12 @@ namespace DXS.PCE.Main.Docking
             }
 
             documentListButton.Enabled = documentListButton.DropDownItems.Count > 0;
+        }
+
+        private void UpdateDocumentListChecks()
+        {
+            foreach (ToolStripMenuItem item in documentListButton.DropDownItems)
+                item.Checked = ReferenceEquals(item.Tag, ActiveDocument);
         }
 
         private void OnDocumentTextChanged(object sender, EventArgs e)
