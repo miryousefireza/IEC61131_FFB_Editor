@@ -332,3 +332,15 @@ Build and runtime verification on Windows/.NET Framework 4.8 are still required.
 - This confirms that a native tab-group host is technically plausible because pages are already `TopLevel = false`, but it is not a drop-in replacement: parent assignment, active-page resolution, close cancellation, MDI shutdown semantics, and group-aware activation must be migrated together.
 - No runtime code was changed. Before changing `ShowEditor`, build a small isolated WinForms prototype to verify hosting a `Page` form inside a group panel, close cancellation, disposal, focus routing, and editor mouse/keyboard behavior. Do not remove MDI manager calls until those checks pass.
 - Build/runtime verification remains pending.
+
+
+## Increment 24 — Add an isolated native tab-hosting lifecycle prototype
+
+- Extended the PCE.Modern.Tests executable with three STA-thread WinForms checks:
+  1. Detach an existing MDI child form (MdiParent = null) and host that same form inside a native TabPage.
+  2. Verify a canceled FormClosing keeps the editor form and its tab alive.
+  3. Verify an accepted close disposes the embedded form and removes its tab through FormClosed.
+- Added an explicit System.Windows.Forms reference to the test project. The test entry point is marked [STAThread] because the prototype exercises WinForms controls.
+- This is deliberately an isolated prototype in the Modern test harness; it does not alter the production legacy MDI shell or the existing editor lifecycle.
+- The prototype tests the most uncertain technical step: whether a live MDI child can be detached and reparented to a native tab without replacing the editor form. It does not yet test the legacy PageClosing dependency prompts, undo stack behavior, keyboard routing, graphical editor focus, or multi-group persistence.
+- GitHub Actions did not report a run for these commits, and no Windows/.NET Framework execution is available in this session. Treat the prototype as added but NOT YET EXECUTED; do not infer that MDI detachment or close semantics have passed.
