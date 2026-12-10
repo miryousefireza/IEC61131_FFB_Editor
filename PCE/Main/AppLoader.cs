@@ -23,7 +23,7 @@ namespace DXS.PCE.Main
             Configs.ValidatePersistedStateVersion(curVersion);
             Configs.StoreVersionInfo(curVersion);
 
-            var mainForm = (MainFormNew) MainManager.MainPage;
+            var mainForm = MainFormNew.Instance;
             Application.ThreadException += Application_TheardException;
 
             // TODO: Detect if currently the application is running by correcting below
