@@ -88,6 +88,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host exposes add, enumerate, membership, and select operations", TestNativeDocumentHostDocumentFacade, ref passed);
             Run("Native document host implements the shell-neutral Page hosting contract", TestNativeDocumentHostPageContract, ref passed);
             Run("Native document host follows shared document model membership without manual refresh", TestNativeDocumentHostTracksModelMembershipAutomatically, ref passed);
+            Run("Native document host publishes active document changes exactly once", TestNativeDocumentHostPublishesActiveDocumentChanges, ref passed);
             Run("Native document tabs preserve close button and middle-click close behavior", TestNativeDocumentTabCloseAffordances, ref passed);
             Run("Native document dropdown lists exact Forms and activates selected documents", TestNativeDocumentHostDropDownDocumentList, ref passed);
             Run("Native document tab context menu preserves group operations", TestNativeDocumentHostContextMenuAndGroupOperations, ref passed);
@@ -97,8 +98,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host closes a stable snapshot and exposes shutdown state", TestNativeDocumentHostShutdownSnapshot, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
             Run("Disposing native document host restores the original embedded parent and Form properties", TestNativeDocumentHostRestoresOriginalParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/81");
-            return passed == 81 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/82");
+            return passed == 82 ? 0 : 1;
         }
 
 
@@ -285,7 +286,31 @@ namespace DXS.PCE.Modern.Tests
         }
 
 
-                private static void TestNativeDocumentHostTracksModelMembershipAutomatically()
+                private static void TestNativeDocumentHostPublishesActiveDocumentChanges()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            using (var first = new Form { Text = "First active document" })
+            using (var second = new Form { Text = "Second active document" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                var changes = 0;
+                host.ActiveDocumentChanged += (_, __) => changes++;
+
+                host.AddDocument(first);
+                Assert(changes == 1 && ReferenceEquals(host.ActiveDocument, first),
+                    "Adding the first Page did not publish its active-document change exactly once.");
+
+                host.AddDocument(second);
+                Assert(changes == 2 && ReferenceEquals(host.ActiveDocument, second),
+                    "Adding a second Page did not publish its active-document change exactly once.");
+
+                Assert(host.SelectDocument(first) && changes == 3 &&
+                    ReferenceEquals(host.ActiveDocument, first),
+                    "Selecting another Page did not publish its active-document change exactly once.");
+            }
+        }
+
+        private static void TestNativeDocumentHostTracksModelMembershipAutomatically()
         {
             var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
             using (var document = new Form { Text = "Model-driven native Page" })
