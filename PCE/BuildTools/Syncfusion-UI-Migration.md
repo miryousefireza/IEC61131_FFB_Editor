@@ -152,25 +152,55 @@ Only after all active consumers are migrated:
 Do not switch production startup to `PCE.Modern`, delete `MainFormNew.Designer.cs`, remove Syncfusion references, or alter engineering command implementations until the relevant replacement phase passes its regression checklist.
 
 
-## Increment 09 — Cursor lifecycle and Window command decoupling
+## Increment 06 — Decouple Window commands from XPMenus sender objects
 
-Applied directly to branch `feacture/newGBT`.
+The five Window-menu handlers previously obtained their command identifier by
+casting `sender` to Syncfusion `BarItem` and reading its `ID`. This made the command
+dispatch path depend on the legacy menu control type, even though the downstream
+operation is `MainManager.Instance.DoOnBarClick(string)`.
 
-### Cursor lifecycle
-- `WaitCursor()` now captures the main form's previous cursor once, then applies
-  `Cursors.WaitCursor` to the main form and all MDI child forms.
-- Repeated wait requests do not overwrite the original cursor.
-- `PastCursor()` restores the saved cursor to the main form and MDI children.
-- `DefaultCursor()` resets both the main form and MDI children and clears the
-  pending saved cursor.
+The handlers now pass stable string identifiers directly:
 
-### Window command dispatch
-- The Tabbed MDI, Cascade, Tile Horizontal, Tile Vertical, and Close All handlers
-  now pass stable command IDs directly to `MainManager.Instance.DoOnBarClick`.
-- The IDs match the current Designer values, including the legacy spelling
-  `biWindowTileHorizental` and the existing `biCloseAllWindow` identifier.
-- The empty `TabControlAdded` handler and its event subscription were removed.
+| Native command | Identifier passed to `DoOnBarClick` | Legacy Designer ID |
+|---|---|---|
+| Tabbed MDI | `biTabbedMDI` | `biTabbedMDI` |
+| Cascade | `biWindowCascade` | `biWindowCascade` |
+| Tile Horizental | `biWindowTileHorizental` | `biWindowTileHorizental` |
+| Tile Vertical | `biWindowTileVertical` | `biWindowTileVertical` |
+| Close All Windows | `biCloseAllWindow` | `biCloseAllWindow` |
 
-No menu implementation or MDI tab manager was replaced in this increment. Syncfusion
-remains in active use by `TabbedMDIManager`, XPMenus, and theme integration.
+The constants deliberately preserve the exact identifiers from
+`MainFormNew.Designer.cs` (including the legacy spelling `Horizental` and the
+singular `Window` in `biCloseAllWindow`). No menu item, visual style, MDI behavior,
+or command implementation is changed in this increment. A future native
+`ToolStripMenuItem` can call the same dispatch method without constructing or
+spoofing a Syncfusion `BarItem`.
+
+Build and runtime verification on Windows/.NET Framework 4.8 are still required.
+
+
+## Increment 07 — Cumulative View-pane dispatch hardening
+
+This increment consolidates the Window-command decoupling from increment 06 with
+the cursor lifecycle correction from increment 04. The increment 06 source file
+was produced from the original upload rather than the cumulative patch chain, so
+applying it after increment 04 would otherwise restore the original cursor methods.
+The `MainFormNew.cs` included here contains both changes.
+
+The View pane commands already route through `MainManager.ShowControl` and the
+shell-neutral `IDockPanelLayoutHost`; this increment does not replace or duplicate
+their menu UI. It hardens the shared dispatch path instead:
+
+- `ShowControl` and `SetControlVisibility` now return when the control or either
+  shell host is unavailable (for example, during shutdown).
+- `ShowControlNoInvoke` checks the control and dock host before reading or changing
+  control bounds.
+- Existing pane visibility behavior and pane instances remain unchanged.
+
+Files included:
+- `PCE/Main/Migrate/MainFormNew.cs` — cumulative cursor fix plus increment 06
+  stable Window command identifiers.
+- `PCE/Main/Migrate/MainManager.cs` — null-safe View-pane dispatch.
+- `PCE/BuildTools/Syncfusion-UI-Migration.md` — this record.
+
 Build and runtime verification on Windows/.NET Framework 4.8 are still required.

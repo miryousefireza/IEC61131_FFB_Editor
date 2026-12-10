@@ -1,0 +1,50 @@
+[CmdletBinding()]
+param(
+    [string]$DesignerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.Designer.cs"),
+    [string]$CodePath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs")
+)
+
+$ErrorActionPreference = "Stop"
+
+foreach ($path in @($DesignerPath, $CodePath)) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+        throw "Required source file was not found: $path"
+    }
+}
+
+$designer = Get-Content -LiteralPath $DesignerPath -Raw
+$code = Get-Content -LiteralPath $CodePath -Raw
+
+# Match designer-generated event hookups such as:
+# this.biSaveProject.Click += new System.EventHandler(this.biSaveProject_Click);
+$pattern = 'this\.(?<control>[A-Za-z_]\w*)\.(?<event>[A-Za-z_]\w*)\s*\+=\s*new\s+[A-Za-z_][\w\.<>]*\s*\(\s*this\.(?<handler>[A-Za-z_]\w*)\s*\)'
+$matches = [regex]::Matches($designer, $pattern)
+
+$missing = @()
+foreach ($match in $matches) {
+    $handler = $match.Groups["handler"].Value
+    $methodPattern = '(?m)\b' + [regex]::Escape($handler) + '\s*\('
+    if (-not [regex]::IsMatch($code, $methodPattern)) {
+        $missing += [pscustomobject]@{
+            Control = $match.Groups["control"].Value
+            Event   = $match.Groups["event"].Value
+            Handler = $handler
+        }
+    }
+}
+
+$xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
+$xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
+
+Write-Host "MainFormNew designer event bindings: $($matches.Count)"
+Write-Host "XPMenus references in Designer: $xpMenusDesignerCount"
+Write-Host "XPMenus/type references in runtime code: $xpMenusRuntimeCount"
+
+if ($missing.Count -gt 0) {
+    Write-Error "Found $($missing.Count) designer event handler(s) with no matching method reference in MainFormNew.cs:"
+    $missing | Format-Table -AutoSize | Out-String | Write-Host
+    exit 1
+}
+
+Write-Host "All designer event handlers have matching method references."
+exit 0
