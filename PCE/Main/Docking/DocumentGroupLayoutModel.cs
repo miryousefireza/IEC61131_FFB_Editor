@@ -198,6 +198,7 @@ namespace DXS.PCE.Main.Docking
             {
                 var groupState = stateGroups[pair.Key];
                 object activeDocument = null;
+                var activeDocumentCount = 0;
                 foreach (var documentState in groupState.Documents)
                 {
                     if (documentState == null || string.IsNullOrEmpty(documentState.Key) ||
@@ -210,11 +211,13 @@ namespace DXS.PCE.Main.Docking
                     restoredDocuments.Add(document, pair.Key);
                     if (documentState.IsActive)
                     {
-                        if (activeDocument != null)
-                            throw new ArgumentException("A group cannot contain more than one active document.", "state");
+                        activeDocumentCount++;
                         activeDocument = document;
                     }
                 }
+                if ((pair.Value.Documents.Count == 0 && activeDocumentCount != 0) ||
+                    (pair.Value.Documents.Count != 0 && activeDocumentCount != 1))
+                    throw new ArgumentException("Every non-empty group must have exactly one active document.", "state");
                 pair.Value.ActiveDocument = activeDocument;
             }
 
