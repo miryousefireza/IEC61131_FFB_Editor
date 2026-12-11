@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows.Forms;
 using DXS.PCE.Main.Docking;
 using Syncfusion.Windows.Forms;
@@ -34,15 +35,15 @@ namespace DXS.PCE.Main.Migrate
 
         internal LegacySyncfusionMdiAdapter(
             Form owner,
-            TabbedMDIManager manager,
+            IContainer components,
             Func<string> getCurrentTheme)
         {
             if (owner == null) throw new ArgumentNullException("owner");
-            if (manager == null) throw new ArgumentNullException("manager");
+            if (components == null) throw new ArgumentNullException("components");
             if (getCurrentTheme == null) throw new ArgumentNullException("getCurrentTheme");
 
             this.owner = owner;
-            this.manager = manager;
+            this.manager = new TabbedMDIManager(components);
             this.getCurrentTheme = getCurrentTheme;
         }
 
