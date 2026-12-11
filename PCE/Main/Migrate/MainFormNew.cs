@@ -24,7 +24,7 @@ namespace DXS.PCE.Main.Migrate
         // The native document host exposes its shutdown window to the legacy PageClosing bridge.
         // It remains null until the production MDI host is migrated and runtime-tested.
         private NativeDocumentHost nativeDocumentHost;
-        private LegacySyncfusionMdiAdapter legacySyncfusionMdiAdapter;
+        private IMdiDocumentHostAdapter legacySyncfusionMdiAdapter;
         private MenuStrip nativeMainMenuStrip;
         private Dictionary<string, ToolStripMenuItem> nativeMainMenuItems;
         private Dictionary<string, ToolStripItem> nativeToolbarItems;
@@ -154,7 +154,6 @@ namespace DXS.PCE.Main.Migrate
                 Controls.Add(nativeToolbarPanel);
                 Controls.Add(nativeMainMenuStrip);
                 nativeMainMenuStrip.BringToFront();
-                legacySyncfusionMdiAdapter.HideLegacyBars();
 
                 // The designer still creates the legacy docking component for backward
                 // compatibility, but all nine tool panes are transferred to the native host.
