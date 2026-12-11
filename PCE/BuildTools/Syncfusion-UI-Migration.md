@@ -1268,3 +1268,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Updated lifecycle and native-menu guards to reject reintroduction of the old lock or XPMenus components.
 
 **Validation:** source/resource/guard changes committed. PowerShell, Legacy/Modern builds and runtime MDI behavior remain unverified.
+
+
+## Increment 141 — Move TabbedMDIManager construction out of Designer
+
+- `LegacySyncfusionMdiAdapter` now creates `TabbedMDIManager` using the existing form component container. Its initialization, popup event ownership and teardown remain in the adapter.
+- Removed the TabbedMDIManager field and constructor from `MainFormNew.Designer.cs`, plus any serialized manager resources. The Designer no longer contains any Syncfusion type.
+- Removed the Designer from the direct Syncfusion consumer allowlist and updated composition/native-menu guards.
+
+**Validation:** source/resource/guard changes committed; PowerShell and Windows build/runtime verification remain unverified.
