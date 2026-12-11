@@ -96,6 +96,7 @@ Assert-Pattern $testProject 'NativeDocumentHost\.cs' "The native document host s
 foreach ($testName in @(
     'TestNativeDocumentHostEmbedsOriginalForm',
     'TestNativeDocumentHostTheme',
+    'TestNativeDocumentHostRetainsThemeAcrossLayoutRebuild',
     'TestNativeDocumentHostCloseCancellation',
     'TestNativeDocumentHostRemovalPaths',
     'TestNativeDocumentHostNestedGroups',
@@ -120,11 +121,11 @@ foreach ($testName in @(
 }
 
 $registeredRunCount = [regex]::Matches($tests, '(?m)^\s*Run\(').Count
-if ($registeredRunCount -ne 87) {
-    throw "The Modern regression runner has $registeredRunCount registered tests; expected 87."
+if ($registeredRunCount -ne 88) {
+    throw "The Modern regression runner has $registeredRunCount registered tests; expected 88."
 }
-Assert-Pattern $tests 'return\s+passed\s*==\s*87\s*\?\s*0\s*:\s*1' "The Modern regression runner must fail unless all 87 registered tests pass."
-Assert-Pattern $tests 'Modern editor and POU tests passed:[\s\S]*?passed\s*\+\s*"/87"' "The Modern regression runner summary must report the same 87-test total."
+Assert-Pattern $tests 'return\s+passed\s*==\s*88\s*\?\s*0\s*:\s*1' "The Modern regression runner must fail unless all 88 registered tests pass."
+Assert-Pattern $tests 'Modern editor and POU tests passed:[\s\S]*?passed\s*\+\s*"/88"' "The Modern regression runner summary must report the same 88-test total."
 
 
 # Keep the first implementation isolated until the lifecycle tests run on Windows.
