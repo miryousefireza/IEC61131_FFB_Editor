@@ -424,7 +424,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 SetNativeCommandEnabled("biImportFromExcel", enabled);
             };
-            MainManager.SetIOPinsViewVisible = visible => pbiIOPinsView.Visible = visible;
+            MainManager.SetIOPinsViewVisible = visible => legacySyncfusionMdiAdapter.SetIOPinsViewVisible(visible);
             MainManager.OpenFileDialog = openFileDialog;
             MainManager.SaveFileDialog = saveFileDialog;
             MainManager.Instance.SetSaveEnabled = enabled =>
