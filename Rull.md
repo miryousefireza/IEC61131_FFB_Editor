@@ -26019,3 +26019,12 @@ Commitهای این بخش:
 - مرحله بعدی pipeline و مقایسه فهرست فایل‌ها بدون تغییر باقی ماند.
 
 **اعتبارسنجی:** خط نهایی از GitHub دوباره خوانده و بررسی شد؛ اجرای خود اسکریپت PowerShell در این محیط انجام نشده است.
+
+
+## Increment 145 — جلوگیری از انباشت اجرای CI روی یک شاخه
+
+- برای Workflowهای Modern و Legacy، کلید `concurrency` بر اساس نام Workflow و ref اضافه شد.
+- با `cancel-in-progress: true`، اجرای قدیمی همان Workflow/ref هنگام ورود revision جدید لغو می‌شود تا runnerها روی commitهای منسوخ مصرف نشوند.
+- Triggerها، ترتیب Guardها، دستورهای Restore/Build و تست‌های موجود تغییر نکردند.
+
+**اعتبارسنجی:** هر دو فایل Workflow از GitHub دوباره خوانده و تغییرات در شاخه `feacture/newGBT` ثبت شدند. اثر واقعی لغو صف و نتیجه Build باید از اجرای Actions پس از این Commitها تأیید شود.
