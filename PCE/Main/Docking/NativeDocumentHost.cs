@@ -107,6 +107,8 @@ namespace DXS.PCE.Main.Docking
         private bool closeButtonVisible = true;
         private bool closeOnMiddleButtonClick = true;
         private bool dropDownButtonVisible = true;
+        private Color documentBackColor = SystemColors.Control;
+        private Color documentForeColor = SystemColors.ControlText;
 
         public NativeDocumentHost(DocumentGroupLayoutModel layoutModel)
         {
@@ -231,6 +233,8 @@ namespace DXS.PCE.Main.Docking
 
         private void ApplyColors(Color backColor, Color foreColor)
         {
+            documentBackColor = backColor;
+            documentForeColor = foreColor;
             BackColor = backColor;
             ForeColor = foreColor;
             surface.BackColor = backColor;
@@ -562,6 +566,8 @@ namespace DXS.PCE.Main.Docking
                     CloseButtonVisible = closeButtonVisible,
                     CloseOnMiddleButtonClick = closeOnMiddleButtonClick,
                     CloseDocument = RequestDocumentClose,
+                    BackColor = documentBackColor,
+                    ForeColor = documentForeColor,
                     ContextMenuStrip = documentTabContextMenu
                 };
                 groupTabs.Add(node.GroupId, tabs);
