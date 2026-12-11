@@ -22,7 +22,7 @@ namespace DXS.PCE.Main.Migrate
         private Cursor pastCursor;
         private NativeDockPanelHost nativeDockPanelHost;
         // The native document host exposes its shutdown window to the legacy PageClosing bridge.
-        // It remains null until the production MDI host is migrated and runtime-tested.
+        // It is created during form initialization and owns all editor document Forms.
         private NativeDocumentHost nativeDocumentHost;
         private MenuStrip nativeMainMenuStrip;
         private Dictionary<string, ToolStripMenuItem> nativeMainMenuItems;
