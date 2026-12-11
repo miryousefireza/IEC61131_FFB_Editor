@@ -1222,3 +1222,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Added the composition file to the legacy project and the boundary allowlist. The Designer guard verifies the composition seam and its required legacy components.
 
 **Validation:** source, project and guards committed; PowerShell and Windows build/runtime verification remain unverified.
+
+
+## Increment 136 follow-up — Keep MDI composition in the existing partial class
+
+- Consolidated `CreateMdiDocumentHostAdapter()` into `MainFormNew.Designer.cs`, which already owns the manager fields. Removed the standalone helper compile entry and boundary allowlist item; no additional source file is required on the feature branch.
+- The composition method now passes only the retained TabbedMDIManager, MainFrameBarManager, I/O Pins placeholder and theme provider. The removed Bar array is no longer referenced.
+- The Designer guard reads the existing partial file for the composition method.
+
+**Validation:** branch references corrected and committed. The temporary helper was created on the default branch by the file-creation endpoint and was immediately deleted there in a separate revert commit; it is not part of this feature branch.
