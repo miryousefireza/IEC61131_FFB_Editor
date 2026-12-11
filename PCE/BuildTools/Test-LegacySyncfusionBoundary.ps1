@@ -4,7 +4,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$extensions = @('.cs', '.csproj', '.config', '.licx', '.xml', '.resx', '.settings', '.manifest', '.props', '.targets', '.json')
+$extensions = @('.cs', '.csproj', '.config', '.licx', '.xml', '.resx', '.settings', '.manifest', '.props', '.targets', '.json', '.yml', '.yaml', '.nuspec', '.runsettings')
 $pattern = '(?i)\bSyncfusion(?:\.[A-Za-z_][A-Za-z0-9_]*)*\b'
 $sourceRoot = Join-Path $RepositoryRoot 'PCE'
 $violations = New-Object System.Collections.Generic.List[object]
