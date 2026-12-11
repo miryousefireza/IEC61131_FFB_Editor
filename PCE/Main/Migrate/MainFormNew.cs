@@ -609,12 +609,12 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.DetachFromMdiContainer(bool preserveWindowState)
         {
-            tabbedMDIManager.DetachFromMdiContainer(this, preserveWindowState);
+            legacySyncfusionMdiAdapter.DetachFromMdiContainer(preserveWindowState);
         }
 
         void IMdiWindowLayoutHost.AttachToMdiContainer()
         {
-            tabbedMDIManager.AttachToMdiContainer(this);
+            legacySyncfusionMdiAdapter.AttachToMdiContainer();
         }
 
         void IMdiWindowLayoutHost.LayoutMdi(MdiLayout layout)
@@ -626,7 +626,7 @@ namespace DXS.PCE.Main.Migrate
         {
             return nativeDocumentHost != null
                 ? nativeDocumentHost.GetDocuments()
-                : tabbedMDIManager.MdiChildren;
+                : legacySyncfusionMdiAdapter.GetMdiChildren();
         }
 
         Form IMdiWindowLayoutHost.GetMainWindowForm()
