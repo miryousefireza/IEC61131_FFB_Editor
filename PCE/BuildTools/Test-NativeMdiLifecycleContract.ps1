@@ -46,7 +46,7 @@ function Assert-Pattern {
 # while the legacy main-form shutdown flag remains authoritative during shell teardown.
 Assert-Pattern $mainForm 'private NativeDocumentHost nativeDocumentHost\s*;' "MainFormNew must retain the native document-host shutdown bridge."
 $hostedFormLock = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.LockHostedFormForMdiChanges()" -EndMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -SectionName "MainFormNew hosted-form lock bridge"
-Assert-Pattern $hostedFormLock 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?return;[\s\S]*?legacySyncfusionMdiAdapter\.LockHostedFormForMdiChanges\(\)' "Native-hosted documents must not enter the legacy XPMenus hosted-form lock path."
+Assert-Pattern $hostedFormLock 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?return;[\s\S]*?mdiDocumentHostAdapter\.LockHostedFormForMdiChanges\(\)' "Native-hosted documents must not enter the legacy XPMenus hosted-form lock path."
 Assert-Pattern $legacyAdapter 'barManager\.LockHostedFormForMDIChanges\s*=\s*true' "The isolated legacy adapter must retain the XPMenus hosted-form lock for the legacy path."
 Assert-Pattern $mainForm 'closingDocumentsForMainWindowShutdown\s*\|\|[\s\S]*?nativeDocumentHost\s*!=\s*null\s*&&\s*nativeDocumentHost\.IsShuttingDown' "PageClosing must observe both legacy shell shutdown and native document-host shutdown."
 
@@ -118,9 +118,9 @@ Assert-Pattern $windowCommands 'case "biWindowTileHorizental"[\s\S]*?WindowLayou
 Assert-Pattern $windowCommands 'case "biWindowCascade"[\s\S]*?WindowLayoutHost\.LayoutMdi\(MdiLayout\.Cascade\)' "Cascade must remain routed through the shell-neutral window host."
 Assert-Pattern $windowCommands 'case "biTabbedMDI"[\s\S]*?WindowLayoutHost\?\.AttachToMdiContainer\(\)' "The tabbed-document command must remain represented in the host contract until its native behavior is defined."
 
-Assert-Pattern $mainForm 'return nativeDocumentHost != null[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?:\s*legacySyncfusionMdiAdapter\.GetMdiChildren\(\)' "The MDI host facade must retain the adapter as its legacy document source."
-Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.DetachFromMdiContainer\(bool preserveWindowState\)[\s\S]*?legacySyncfusionMdiAdapter\.DetachFromMdiContainer\(preserveWindowState\)' "The MDI host facade must delegate legacy detach to the adapter."
-Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.AttachToMdiContainer\(\)[\s\S]*?legacySyncfusionMdiAdapter\.AttachToMdiContainer\(\)' "The MDI host facade must delegate legacy attach to the adapter."
+Assert-Pattern $mainForm 'return nativeDocumentHost != null[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?:\s*mdiDocumentHostAdapter\.GetMdiChildren\(\)' "The MDI host facade must retain the adapter as its legacy document source."
+Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.DetachFromMdiContainer\(bool preserveWindowState\)[\s\S]*?mdiDocumentHostAdapter\.DetachFromMdiContainer\(preserveWindowState\)' "The MDI host facade must delegate legacy detach to the adapter."
+Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.AttachToMdiContainer\(\)[\s\S]*?mdiDocumentHostAdapter\.AttachToMdiContainer\(\)' "The MDI host facade must delegate legacy attach to the adapter."
 Assert-Pattern $legacyAdapter 'manager\.DetachFromMdiContainer\(owner, preserveWindowState\)[\s\S]*?manager\.AttachToMdiContainer\(owner\)[\s\S]*?manager\.MdiChildren' "The legacy adapter must retain manager attach, detach and document enumeration."
 
 # Shutdown snapshots the child list before detach, then closes the stable snapshot.
@@ -149,7 +149,7 @@ Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMd
 
 $nativeDocumentTheme = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.SetDockingVisualStyle(DockingHostVisualStyle style)" -EndMarker "void IDockPanelLayoutHost.SetDockingOffice2007Theme" -SectionName "MainFormNew native document theme bridge"
 Assert-Pattern $nativeDocumentTheme 'nativeDocumentHost\.SetDockingVisualStyle\(nativeStyle\)' "An active native document host must receive the selected docking visual style."
-Assert-Pattern $nativeDocumentTheme 'legacySyncfusionMdiAdapter\.SetDockingVisualStyle\(style\)' "The legacy document tab style must be delegated to the isolated adapter."
+Assert-Pattern $nativeDocumentTheme 'mdiDocumentHostAdapter\.SetDockingVisualStyle\(style\)' "The legacy document tab style must be delegated to the isolated adapter."
 Assert-Pattern $legacyAdapter 'manager\.TabStyle\s*=\s*typeof\(TabRendererWhidbey\)' "The adapter must preserve the legacy Office2003/VS2005 tab renderer."
 $nativeEventOwnership = Get-SourceSection -Source $mainForm -StartMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -EndMarker "void IMdiWindowLayoutHost.SubscribeMdiChildActivate" -SectionName "MainFormNew native host event ownership"
 Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.ActiveDocumentChanged\s*-=\s*NativeDocumentHost_ActiveDocumentChanged' "Replacing the native document host must detach the old event subscription."
@@ -165,7 +165,7 @@ Assert-Pattern $host 'DrawCloseGlyph\(e\.Graphics,\s*GetCloseButtonBounds\(e\.In
 
 $restoreBridge = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -EndMarker "void IDockPanelLayoutHost.SaveDockLayout" -SectionName "MainFormNew document group restore bridge"
 Assert-Pattern $restoreBridge 'nativeDocumentHost\.RefreshLayout\(\)' "Native document restore must rebuild from the shared document-group model."
-Assert-Pattern $restoreBridge 'legacySyncfusionMdiAdapter\.RestoreTabGroupStates\(\)' "Legacy tab-group restoration must remain behind the MDI adapter."
+Assert-Pattern $restoreBridge 'mdiDocumentHostAdapter\.RestoreTabGroupStates\(\)' "Legacy tab-group restoration must remain behind the MDI adapter."
 Assert-Pattern $legacyAdapter 'manager\.LoadTabGroupStates\(\)' "The MDI adapter must preserve the legacy tab-group restore implementation."
 $officeThemeBridge = Get-SourceSection -Source $mainForm -StartMarker "void IDockPanelLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)" -EndMarker "void IMdiWindowLayoutHost.SelectMdiChildMenuItem" -SectionName "MainFormNew Office 2007 theme bridge"
 Assert-Pattern $officeThemeBridge 'nativeDocumentHost\.SetDockingOffice2007Theme\(nativeTheme\)' "Office 2007 theme changes must reach the native document host."
