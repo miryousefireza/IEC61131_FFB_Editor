@@ -773,12 +773,11 @@ namespace DXS.PCE.Main.Docking
                 document.FormBorderStyle = entry.OriginalBorderStyle;
                 document.WindowState = entry.OriginalWindowState;
 
-                // WinForms requires the embedded Form to become top-level before its MDI
-                // parent is restored. Reapply the captured state after the MDI assignment,
-                // because the setter can otherwise retain the native-tab TopLevel=false state.
+                // WinForms requires a Form to be top-level before assigning an MDI parent.
+                // Assigning MdiParent then restores the native MDI-child state (TopLevel=false).
+                // Do not set TopLevel again after this assignment: that would contradict MDI ownership.
                 document.TopLevel = true;
                 document.MdiParent = entry.OriginalMdiParent;
-                document.TopLevel = entry.OriginalTopLevel;
             }
             else if (entry.OriginalParent != null && !entry.OriginalParent.IsDisposed)
             {

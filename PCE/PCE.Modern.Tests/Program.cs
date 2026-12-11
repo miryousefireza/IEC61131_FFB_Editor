@@ -844,6 +844,8 @@ private static void TestNativeDocumentTabCloseAffordances()
                 mdiParent.Show();
                 document.MdiParent = mdiParent;
                 document.Show();
+                var originalMdiParent = document.MdiParent;
+                var originalTopLevel = document.TopLevel;
                 var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
                 model.AddDocument(document, model.ActiveGroupId);
                 var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model);
@@ -852,10 +854,11 @@ private static void TestNativeDocumentTabCloseAffordances()
                 Assert(document.MdiParent == null && !document.TopLevel,
                     "The MDI document was not detached before native hosting.");
                 host.Dispose();
-                Assert(ReferenceEquals(document.MdiParent, mdiParent) && document.TopLevel,
-                    "Disposing the native host did not restore the original top-level MDI parent state. " +
-                    "MdiParent restored: " + ReferenceEquals(document.MdiParent, mdiParent) +
-                    "; TopLevel: " + document.TopLevel + "; OriginalTopLevel: true.");
+                Assert(ReferenceEquals(document.MdiParent, originalMdiParent) &&
+                    document.TopLevel == originalTopLevel,
+                    "Disposing the native host did not restore the original MDI parent state. " +
+                    "MdiParent restored: " + ReferenceEquals(document.MdiParent, originalMdiParent) +
+                    "; TopLevel: " + document.TopLevel + "; OriginalTopLevel: " + originalTopLevel + ".");
             }
         }
         private static void TestNativeDocumentHostRestoresOriginalParent()
@@ -1911,7 +1914,8 @@ private static void TestNativeDocumentTabCloseAffordances()
                 Assert(editor.Diagnostics.Count == 1, "The native editor did not retain the diagnostic snapshot.");
                 Assert(editor.NavigateToDiagnostic(0), "The native editor did not navigate to a valid diagnostic.");
                 Assert(editor.SelectionStart == 5 && editor.SelectionLength == 3,
-                    "The native editor did not select the diagnostic's exact source range.");
+                    "The native editor did not select the diagnostic's exact source range. " +
+                    "Actual start: " + editor.SelectionStart + "; actual length: " + editor.SelectionLength + ".");
                 Assert(!editor.NavigateToDiagnostic(1), "The native editor accepted an out-of-range diagnostic index.");
             }
         }
