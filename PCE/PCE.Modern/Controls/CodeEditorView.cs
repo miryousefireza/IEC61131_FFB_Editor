@@ -426,16 +426,16 @@ namespace DXS.PCE.Modern.Controls
             // RichEdit can normalize the document's line endings independently of
             // Environment.NewLine. Match/replace strings supplied by callers must use
             // the document's actual newline representation.
-            var lineEnding = source.IndexOf("\\r\\n", StringComparison.Ordinal) >= 0 ? "\\r\\n"
-                : source.IndexOf('\\n') >= 0 ? "\\n"
-                : source.IndexOf('\\r') >= 0 ? "\\r"
+            var lineEnding = source.IndexOf("\r\n", StringComparison.Ordinal) >= 0 ? "\r\n"
+                : source.IndexOf('\n') >= 0 ? "\n"
+                : source.IndexOf('\r') >= 0 ? "\r"
                 : Environment.NewLine;
             string NormalizeNewLines(string value)
             {
                 return (value ?? string.Empty)
-                    .Replace("\\r\\n", "\\n")
-                    .Replace('\\r', '\\n')
-                    .Replace("\\n", lineEnding);
+                    .Replace("\r\n", "\n")
+                    .Replace('\r', '\n')
+                    .Replace("\n", lineEnding);
             }
 
             search = NormalizeNewLines(search);
