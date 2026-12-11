@@ -1205,3 +1205,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - `MainFormNew` stores the interface rather than the concrete Syncfusion adapter type. The concrete implementation is still constructed at the composition boundary; no production MDI behavior changed.
 
 **Validation:** source and guard changes committed; PowerShell and Windows build/runtime verification remain unverified.
+
+
+## Increment 134 — Use a vendor-neutral MDI adapter field in MainFormNew
+
+- Renamed the MainFormNew field from `legacySyncfusionMdiAdapter` to `mdiDocumentHostAdapter`; its declared type remains `IMdiDocumentHostAdapter`.
+- Updated the Designer, MDI lifecycle, native document-host and native menu guards to use the neutral field name. The concrete Syncfusion adapter remains isolated at construction and in its own source file.
+
+**Validation:** source and guard references committed; PowerShell and Windows build/runtime verification remain unverified.
