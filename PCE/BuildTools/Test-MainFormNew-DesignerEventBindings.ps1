@@ -389,6 +389,7 @@ foreach ($pattern in $requiredNativeTextualFactoryPatterns) {
 
 $requiredLegacyAdapterPatterns = @(
     'new\s+LegacySyncfusionMdiAdapter\s*\(',
+    'private\s+IMdiDocumentHostAdapter\s+legacySyncfusionMdiAdapter\s*;',
     'legacySyncfusionMdiAdapter\.HideLegacyBars\(\)',
     'legacySyncfusionMdiAdapter\.Initialize\(\)',
     'legacySyncfusionMdiAdapter\.Dispose\(\)',
