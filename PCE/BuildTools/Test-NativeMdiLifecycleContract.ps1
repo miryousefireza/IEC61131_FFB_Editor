@@ -167,6 +167,8 @@ $restoreBridge = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWind
 Assert-Pattern $restoreBridge 'nativeDocumentHost\.RefreshLayout\(\)' "Native document restore must rebuild from the shared document-group model."
 Assert-Pattern $restoreBridge 'mdiDocumentHostAdapter\.RestoreTabGroupStates\(\)' "Legacy tab-group restoration must remain behind the MDI adapter."
 Assert-Pattern $legacyAdapter 'manager\.LoadTabGroupStates\(\)' "The MDI adapter must preserve the legacy tab-group restore implementation."
+Assert-Pattern $legacyAdapter 'manager\.ImageSize\s*=\s*new\s+Size\(16,\s*16\)[\s\S]*?manager\.NeedUpdateHostedForm\s*=\s*false[\s\S]*?manager\.ThemesEnabled\s*=\s*true' "The MDI adapter must preserve the legacy manager image size, hosted-form update setting and theme enablement."
+Assert-Pattern $legacyAdapter 'manager\.BeforeDropDownPopup\s*\+=\s*OnBeforeDropDownPopup' "The MDI adapter must own the legacy document-list popup event."
 $officeThemeBridge = Get-SourceSection -Source $mainForm -StartMarker "void IDockPanelLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)" -EndMarker "void IMdiWindowLayoutHost.SelectMdiChildMenuItem" -SectionName "MainFormNew Office 2007 theme bridge"
 Assert-Pattern $officeThemeBridge 'nativeDocumentHost\.SetDockingOffice2007Theme\(nativeTheme\)' "Office 2007 theme changes must reach the native document host."
 Assert-Pattern $mainForm 'foreach\s*\(Form mdiChild in \(\(IMdiWindowLayoutHost\)this\)\.GetMdiChildren\(\)\)' "Cursor propagation must enumerate the active document host rather than the legacy MDI manager."
