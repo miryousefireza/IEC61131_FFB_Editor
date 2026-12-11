@@ -47,12 +47,10 @@ namespace DXS.PCE.Main.Migrate
             this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.saveFileDialog = new System.Windows.Forms.SaveFileDialog();
             this.mainHelpProvider = new System.Windows.Forms.HelpProvider();
-            this.mainFrameBarManager1 = new Syncfusion.Windows.Forms.Tools.XPMenus.MainFrameBarManager(this);
             this.imageListHelp = new System.Windows.Forms.ImageList(this.components);
             this.tabbedMDIManager = new Syncfusion.Windows.Forms.Tools.TabbedMDIManager(this.components);
             this.pnlSearchResult.SuspendLayout();
             this.searchResultControl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.mainFrameBarManager1)).BeginInit();
             this.SuspendLayout();
             // 
             // imageListViewToolbars
@@ -227,208 +225,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             this.mainHelpProvider.HelpNamespace = "";
             // 
-            // mainFrameBarManager1
-            // 
-            this.mainFrameBarManager1.BarPositionInfo = ((System.IO.MemoryStream)(resources.GetObject("mainFrameBarManager1.BarPositionInfo")));
-            this.mainFrameBarManager1.Form = this;
-
-            // 
-            // pbiFile
-            // 
-            // 
-            // biNewProject
-            // 
-            // 
-            // biOpen
-            // 
-            // 
-            // biOpenLocalProject
-            // 
-            // 
-            // biCloseCurrentPage
-            // 
-            // 
-            // biCloseProject
-            // 
-            // 
-            // biCancelLoadProject
-            // 
-            // 
-            // biSaveProject
-            // 
-            // 
-            // biSaveAs
-            // 
-            // 
-            // biPrint
-            // 
-            // 
-            // biFileExit
-            // 
-            // 
-            // pbiEditMenu
-            // 
-            // 
-            // biUndo
-            // 
-            // 
-            // biRedo
-            // 
-            // 
-            // biCut
-            // 
-            // 
-            // biCopy
-            // 
-            // 
-            // biPaste
-            // 
-            // 
-            // biDelete
-            // 
-            // 
-            // biFind
-            // 
-            // 
-            // biFindNext
-            // 
-            // 
-            // biReplace
-            // 
-            // 
-            // pbiSelectTools
-            // 
-            // 
-            // biSelect
-            // 
-            // 
-            // biSelectArea
-            // 
-            // 
-            // biSelectPointer
-            // 
-            // 
-            // biSelectAll
-            // 
-            // 
-            // pbiViewMenu
-            // 
-            // 
-            // pbiWindowMenu
-            // 
-            // 
-            // biViewProjectExplorer
-            // 
-            // 
-            // biViewToolbox
-            // 
-            // 
-            // biViewPropertyGrid
-            // 
-            // 
-            // biViewVariableBrowser
-            // 
-            // 
-            // biViewErrorlist
-            // 
-            // 
-            // biViewOutput
-            // 
-            // 
-            // biViewSearchResults
-            // 
-            // 
-            // biVewOverview
-            // 
-            // 
-            // biResetLayout
-            // 
-            // 
-            // biZoomin
-            // 
-            // 
-            // biZoomout
-            // 
-            // 
-            // pbiBuild
-            // 
-            // 
-            // biCheckPage
-            // 
-            // 
-            // biBuildProject
-            // 
-            // 
-            // biRebuildProject
-            // 
-            // 
-            // pbiToolsMenu
-            // 
-            // 
-            // biAppearance
-            // 
-            //
-            //
-            // biExportToExcel
-            // 
-            // 
-            // biImportFromExcel
-            // 
-            // 
-            // pbiWindow
-            // 
-            // 
-            // biTabbedMDI
-            // 
-            // 
-            // biWindowCascade
-            // 
-            // 
-            // biWindowTileHorizental
-            // 
-            // 
-            // biWindowTileVertical
-            // 
-            // 
-            // biCloseAllWindows
-            // 
-            // 
-            // parentBarItem13
-            // 
-            // 
-            // biHelp
-            // 
-            // 
-            // imageListHelp
-            // 
-            this.imageListHelp.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageListHelp.ImageStream")));
-            this.imageListHelp.TransparentColor = System.Drawing.Color.Transparent;
-            this.imageListHelp.Images.SetKeyName(0, "Help.ico");
-            // 
-            // biHelpIndex
-            // 
-            // 
-            // biHelpSearch
-            // 
-            // 
-            // biAbout
-            // 
-            // 
-            // parentBarItem6
-            // 
-            // 
-            // pbiIOPinsView
-            // 
-            // 
-            // biIOPinsViewPinName
-            // 
-            // 
-            // pibIOPinsViewChannelTag
-            // 
-            // 
-            // barItem41
-            // 
-            // 
             // tabbedMDIManager
             // 
             // Native WinForms status strip and progress indicator
@@ -483,7 +279,6 @@ namespace DXS.PCE.Main.Migrate
             this.Load += new System.EventHandler(this.newMainForm_Load);
             this.pnlSearchResult.ResumeLayout(false);
             this.searchResultControl1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.mainFrameBarManager1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -506,7 +301,6 @@ namespace DXS.PCE.Main.Migrate
         private System.Windows.Forms.OpenFileDialog openFileDialog;
         private System.Windows.Forms.SaveFileDialog saveFileDialog;
         private System.Windows.Forms.HelpProvider mainHelpProvider;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.MainFrameBarManager mainFrameBarManager1;
         private System.Windows.Forms.ImageList imageListHelp;
         private Syncfusion.Windows.Forms.Tools.TabbedMDIManager tabbedMDIManager;
         private PCEToolbox pceToolbox1;
