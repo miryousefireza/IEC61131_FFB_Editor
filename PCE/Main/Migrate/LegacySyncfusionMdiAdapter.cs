@@ -32,7 +32,6 @@ namespace DXS.PCE.Main.Migrate
         private readonly Form owner;
         private readonly TabbedMDIManager manager;
         private readonly MainFrameBarManager barManager;
-        private readonly Bar[] legacyBars;
         private readonly ParentBarItem ioPinsView;
         private readonly Func<string> getCurrentTheme;
         private bool initialized;
@@ -42,7 +41,6 @@ namespace DXS.PCE.Main.Migrate
             Form owner,
             TabbedMDIManager manager,
             MainFrameBarManager barManager,
-            Bar[] legacyBars,
             ParentBarItem ioPinsView,
             Func<string> getCurrentTheme)
         {
@@ -54,7 +52,6 @@ namespace DXS.PCE.Main.Migrate
             this.owner = owner;
             this.manager = manager;
             this.barManager = barManager;
-            this.legacyBars = legacyBars == null ? new Bar[0] : (Bar[])legacyBars.Clone();
             this.ioPinsView = ioPinsView;
             this.getCurrentTheme = getCurrentTheme;
         }
@@ -64,7 +61,6 @@ namespace DXS.PCE.Main.Migrate
             ThrowIfDisposed();
             if (initialized) return;
 
-            HideLegacyBars();
             manager.AttachToMdiContainer(owner);
             manager.CloseOnMiddleButtonClick = true;
             manager.TabStyle = typeof(TabRendererOffice2007);
@@ -73,17 +69,6 @@ namespace DXS.PCE.Main.Migrate
             manager.DropDownButtonVisible = true;
             manager.CloseButtonVisible = true;
             initialized = true;
-        }
-
-        internal void HideLegacyBars()
-        {
-            ThrowIfDisposed();
-            var hiddenStyle = ~BarStyle.Visible;
-            foreach (Bar bar in legacyBars)
-            {
-                if (bar != null)
-                    bar.BarStyle &= hiddenStyle;
-            }
         }
 
         public void SetIOPinsViewVisible(bool visible)
