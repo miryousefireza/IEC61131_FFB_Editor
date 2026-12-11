@@ -14,8 +14,7 @@ foreach ($path in @($DesignerPath, $CodePath)) {
 
 $designer = Get-Content -LiteralPath $DesignerPath -Raw
 $code = Get-Content -LiteralPath $CodePath -Raw
-$legacyAdapterCompositionPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.LegacyAdapter.cs"
-$legacyAdapterComposition = Get-Content -LiteralPath $legacyAdapterCompositionPath -Raw
+$legacyAdapterComposition = $designer
 
 # Match designer-generated event hookups such as:
 # this.biSaveProject.Click += new System.EventHandler(this.biSaveProject_Click);
