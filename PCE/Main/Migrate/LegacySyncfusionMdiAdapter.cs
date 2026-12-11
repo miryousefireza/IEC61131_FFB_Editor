@@ -3,14 +3,12 @@ using System.Windows.Forms;
 using DXS.PCE.Main.Docking;
 using Syncfusion.Windows.Forms;
 using Syncfusion.Windows.Forms.Tools;
-using Syncfusion.Windows.Forms.Tools.XPMenus;
 
 namespace DXS.PCE.Main.Migrate
 {
     internal interface IMdiDocumentHostAdapter : IDisposable
     {
         void Initialize();
-        void LockHostedFormForMdiChanges();
         void RestoreTabGroupStates();
         void SetDockingVisualStyle(DockingHostVisualStyle style);
         bool CanCreateHorizontalGroup();
@@ -30,7 +28,6 @@ namespace DXS.PCE.Main.Migrate
     {
         private readonly Form owner;
         private readonly TabbedMDIManager manager;
-        private readonly MainFrameBarManager barManager;
         private readonly Func<string> getCurrentTheme;
         private bool initialized;
         private bool disposed;
@@ -38,17 +35,14 @@ namespace DXS.PCE.Main.Migrate
         internal LegacySyncfusionMdiAdapter(
             Form owner,
             TabbedMDIManager manager,
-            MainFrameBarManager barManager,
             Func<string> getCurrentTheme)
         {
             if (owner == null) throw new ArgumentNullException("owner");
             if (manager == null) throw new ArgumentNullException("manager");
-            if (barManager == null) throw new ArgumentNullException("barManager");
             if (getCurrentTheme == null) throw new ArgumentNullException("getCurrentTheme");
 
             this.owner = owner;
             this.manager = manager;
-            this.barManager = barManager;
             this.getCurrentTheme = getCurrentTheme;
         }
 
@@ -68,12 +62,6 @@ namespace DXS.PCE.Main.Migrate
             manager.DropDownButtonVisible = true;
             manager.CloseButtonVisible = true;
             initialized = true;
-        }
-
-        public void LockHostedFormForMdiChanges()
-        {
-            ThrowIfDisposed();
-            barManager.LockHostedFormForMDIChanges = true;
         }
 
         public void RestoreTabGroupStates()
