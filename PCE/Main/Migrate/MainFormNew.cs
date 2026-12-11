@@ -25,6 +25,7 @@ namespace DXS.PCE.Main.Migrate
         // The native document host exposes its shutdown window to the legacy PageClosing bridge.
         // It remains null until the production MDI host is migrated and runtime-tested.
         private NativeDocumentHost nativeDocumentHost;
+        private LegacySyncfusionMdiAdapter legacySyncfusionMdiAdapter;
         private MenuStrip nativeMainMenuStrip;
         private Dictionary<string, ToolStripMenuItem> nativeMainMenuItems;
         private Dictionary<string, ToolStripItem> nativeToolbarItems;
@@ -114,6 +115,13 @@ namespace DXS.PCE.Main.Migrate
                 mainPageInstance = this;
                 ShowStepMessage("MainPage InitializeComponent Enter");
                 InitializeComponent();
+                legacySyncfusionMdiAdapter = new LegacySyncfusionMdiAdapter(
+                    this,
+                    tabbedMDIManager,
+                    mainFrameBarManager1,
+                    new[] { bar1, barZoom, barFile, barBuild, barEdit, barViewToolboxes, barHelp, tbSelect },
+                    pbiIOPinsView,
+                    () => MainManager.CurrentTheme);
 
                 nativeMainMenuStrip = NativeMainMenuBuilder.Build(
                     ResolveNativeMenuHandler,
@@ -147,7 +155,7 @@ namespace DXS.PCE.Main.Migrate
                 Controls.Add(nativeToolbarPanel);
                 Controls.Add(nativeMainMenuStrip);
                 nativeMainMenuStrip.BringToFront();
-                HideLegacyXpmenuBars();
+                legacySyncfusionMdiAdapter.HideLegacyBars();
 
                 // The designer still creates the legacy docking component for backward
                 // compatibility, but all nine tool panes are transferred to the native host.
@@ -172,15 +180,7 @@ namespace DXS.PCE.Main.Migrate
                 
                 MainManager.ShowStepMessage("MainPage InitializeComponent Leave");
 
-                this.tabbedMDIManager.AttachToMdiContainer(this);
-                this.tabbedMDIManager.CloseOnMiddleButtonClick = true;
-                this.tabbedMDIManager.TabStyle = typeof(TabRendererOffice2007);
-                this.tabbedMDIManager.ContextMenuItem.BeforePopup +=
-                    new CancelEventHandler(tabbedMDIManager_ContextMenuItem_BeforePopup);
-                this.tabbedMDIManager.BeforeDropDownPopup +=
-                    new DropDownPopupEventHandler(tabbedMDIManager_BeforeDropDownPopup);
-                this.tabbedMDIManager.DropDownButtonVisible = true;
-                this.tabbedMDIManager.CloseButtonVisible = true;
+                legacySyncfusionMdiAdapter.Initialize();
               
                 Closing += MainForm_Closing;
                 Closed += MainPage_Closed;
@@ -390,19 +390,6 @@ namespace DXS.PCE.Main.Migrate
                 throw new InvalidOperationException("Native menu handler was not found: " + handlerName);
 
             return (EventHandler)Delegate.CreateDelegate(typeof(EventHandler), this, method);
-        }
-
-        private void HideLegacyXpmenuBars()
-        {
-            var hiddenStyle = ~Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.Visible;
-            bar1.BarStyle &= hiddenStyle;
-            barZoom.BarStyle &= hiddenStyle;
-            barFile.BarStyle &= hiddenStyle;
-            barBuild.BarStyle &= hiddenStyle;
-            barEdit.BarStyle &= hiddenStyle;
-            barViewToolboxes.BarStyle &= hiddenStyle;
-            barHelp.BarStyle &= hiddenStyle;
-            tbSelect.BarStyle &= hiddenStyle;
         }
 
         private void SetNativeCommandEnabled(string key, bool enabled)
@@ -861,40 +848,6 @@ namespace DXS.PCE.Main.Migrate
             child.Activate();
         }
 
-        private void tabbedMDIManager_BeforeDropDownPopup(object sender, DropDownPopupEventArgs e)
-        {
-            // Keep Syncfusion-specific popup styling inside the legacy shell adapter.
-            switch (MainManager.CurrentTheme)
-            {
-                case "VS2005":
-                    e.ParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.VS2005;
-                    break;
-                case "Office2003":
-                    e.ParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2003;
-                    break;
-                case "Office2007":
-                    e.ParentBarItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
-                    break;
-            }
-        }
-
-        private void tabbedMDIManager_ContextMenuItem_BeforePopup(object sender, CancelEventArgs e)
-        {
-            // Keep the Syncfusion context-menu style assignment at the shell boundary.
-            switch (MainManager.CurrentTheme)
-            {
-                case "VS2005":
-                    tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.VS2005;
-                    break;
-                case "Office2003":
-                    tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2003;
-                    break;
-                case "Office2007":
-                    tabbedMDIManager.ContextMenuItem.Style = Syncfusion.Windows.Forms.VisualStyle.Office2007;
-                    break;
-            }
-        }
-
         private void biOpenLocalProject_Click(object sender, EventArgs e)
         {
             MainManager.OpenProjectDialog();
@@ -1135,6 +1088,12 @@ namespace DXS.PCE.Main.Migrate
 
         private void MainFormNew_FormClosed(object sender, FormClosedEventArgs e)
         {
+            if (legacySyncfusionMdiAdapter != null)
+            {
+                legacySyncfusionMdiAdapter.Dispose();
+                legacySyncfusionMdiAdapter = null;
+            }
+
             if (nativeDocumentHost != null)
             {
                 NativeDocumentHost host = nativeDocumentHost;
