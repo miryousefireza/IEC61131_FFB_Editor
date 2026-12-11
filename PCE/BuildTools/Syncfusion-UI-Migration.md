@@ -1258,3 +1258,13 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Extended the MDI lifecycle guard to verify the retained configuration and adapter-owned popup event.
 
 **Validation:** source and guard committed; PowerShell and Windows build/runtime verification remain unverified.
+
+
+## Increment 140 — Remove MainFrameBarManager and the XPMenus hosted-form lock
+
+- Removed the now-empty `MainFrameBarManager` component, its Designer field/initialization and serialized BarPositionInfo resource. All XPMenus Bars and menu items had already been removed.
+- Removed the XPMenus hosted-form lock method from `IMdiWindowLayoutHost`, `MainFormNew`, `IMdiDocumentHostAdapter`, `LegacySyncfusionMdiAdapter` and the MainManager load call. With no legacy bars/items or merge targets, the lock had no remaining UI to protect.
+- The adapter now requires only `TabbedMDIManager` and the theme provider. The native menu/toolbar remains independent of XPMenus.
+- Updated lifecycle and native-menu guards to reject reintroduction of the old lock or XPMenus components.
+
+**Validation:** source/resource/guard changes committed. PowerShell, Legacy/Modern builds and runtime MDI behavior remain unverified.
