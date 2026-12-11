@@ -176,6 +176,7 @@ namespace DXS.PCE.Main.Migrate
                 pcePropertyGrid1.PropertyValueChanged += MainManager.propertyGrid_PropertyValueChanged;
                 SetNativeCommandEnabled("biExportToExcel", MainManager.CurrentProject != null);
                 SetNativeCommandEnabled("biImportFromExcel", MainManager.CurrentProject != null);
+                SetNativeCommandEnabled("biPrint", false);
                 
                 MainManager.ShowStepMessage("MainPage InitializeComponent Leave");
 
