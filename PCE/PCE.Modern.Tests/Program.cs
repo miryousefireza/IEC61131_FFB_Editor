@@ -727,17 +727,22 @@ private static void TestNativeDocumentTabCloseAffordances()
                 DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, false, 0.6);
 
             Assert(model.UpdateSplitRatio(firstGroup, secondGroup, 0.3),
-                "The split ratio between two direct child groups was not updated.");
-            Assert(Math.Abs(model.GetLayoutTree().Second.Ratio.Value - 0.3) < 0.000001,
-                "The updated split ratio was not reflected in the layout snapshot.");
-            Assert(model.UpdateSplitRatio(thirdGroup, firstGroup, 0.25),
-                "The split ratio between nested branches was not updated.");
-            Assert(Math.Abs(model.GetLayoutTree().Ratio.Value - 0.25) < 0.000001,
+                "The split ratio between two groups on opposite sides of the outer split was not updated.");
+            var tree = model.GetLayoutTree();
+            Assert(Math.Abs(tree.Ratio.Value - 0.3) < 0.000001,
                 "The outer split ratio was not updated by descendant group identity.");
+
+            Assert(model.UpdateSplitRatio(thirdGroup, firstGroup, 0.25),
+                "The split ratio between two descendant groups was not updated.");
+            tree = model.GetLayoutTree();
+            Assert(tree.First != null && Math.Abs(tree.First.Ratio.Value - 0.25) < 0.000001,
+                "The nested split ratio was not updated by descendant group identity.");
+
             Assert(model.UpdateSplitRatio(firstGroup, thirdGroup, 0.2),
-                "The reversed group order did not resolve the same split.");
-            Assert(Math.Abs(model.GetLayoutTree().Ratio.Value - 0.8) < 0.000001,
-                "Reversing group order did not invert the stored first-child ratio.");
+                "The reversed group order did not resolve the same nested split.");
+            tree = model.GetLayoutTree();
+            Assert(tree.First != null && Math.Abs(tree.First.Ratio.Value - 0.8) < 0.000001,
+                "Reversing group order did not invert the stored nested first-child ratio.");
             Expect<ArgumentOutOfRangeException>(() => model.UpdateSplitRatio(firstGroup, secondGroup, 1.0));
         }
 
