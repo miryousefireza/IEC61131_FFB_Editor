@@ -68,7 +68,34 @@ $expectedVendorArtifacts = @(
 )
 $actualVendorArtifacts = @(
     Get-ChildItem -LiteralPath $vendorArtifactRoot -Recurse -File |
-        Where-Object { $_.Name -match '(?i)^syncfusion.*\.(dll|xml)
+        Where-Object { $_.Name -match '(?i)^syncfusion.*\.(dll|xml)        ForEach-Object {
+            $_.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
+        } |
+        Sort-Object
+)
+$unexpectedVendorArtifacts = Compare-Object -ReferenceObject ($expectedVendorArtifacts | Sort-Object) -DifferenceObject $actualVendorArtifacts |
+    Where-Object { $_.SideIndicator -eq '=>' }
+if ($unexpectedVendorArtifacts) {
+    $unexpectedVendorArtifacts | ForEach-Object { Write-Host ("Unexpected vendor artifact: {0}" -f $_.InputObject) -ForegroundColor Red }
+    throw 'PCE_DLL contains untracked or orphaned Syncfusion binaries/documentation.'
+}
+
+$activeSourceConsumers = @($counts.Keys | Where-Object { $_.EndsWith('.cs', [StringComparison]::OrdinalIgnoreCase) })
+if ($activeSourceConsumers.Count -ne 1 -or $activeSourceConsumers[0] -ne 'PCE\Main\Migrate\LegacySyncfusionMdiAdapter.cs') {
+    throw "Expected LegacySyncfusionMdiAdapter.cs to be the only remaining Syncfusion C# consumer; found: $($activeSourceConsumers -join ', ')"
+}
+$adapterPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\LegacySyncfusionMdiAdapter.cs'
+$adapterSource = Get-Content -LiteralPath $adapterPath -Raw
+if ($adapterSource -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|MainFrameBarManager|BarItem') {
+    throw "The remaining Syncfusion adapter must not reintroduce XPMenus or MainFrameBarManager."
+}
+foreach ($requiredAdapterApi in @('TabbedMDIManager', 'TabRendererOffice2007', 'TabRendererWhidbey', 'BeforeDropDownPopup')) {
+    if ($adapterSource -notmatch [regex]::Escape($requiredAdapterApi)) {
+        throw "The remaining legacy MDI adapter is missing required compatibility API: $requiredAdapterApi"
+    }
+}
+
+Write-Host 'PASS: no new legacy Syncfusion consumers exist outside the tracked migration boundary.' -ForegroundColor Green
  } |
         ForEach-Object {
             $_.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
