@@ -179,7 +179,7 @@ if ($bodyDetachIndex -lt 0 -or $cleanupIndex -le $bodyDetachIndex) {
 
 # RemovePage is used after a successful FormClosing decision. It must tolerate
 # pages without an editor/UndoManager and release only links owned by this Page.
-$removePageStart = $desktopManager.IndexOf("private void RemovePage(Page page, bool save)")
+$removePageStart = $desktopManager.IndexOf("private void RemovePage(Page page, bool save, bool closeHostedChild)")
 $removePageEnd = $desktopManager.IndexOf("private void SetEditorChangedListener", $removePageStart)
 if ($removePageStart -lt 0 -or $removePageEnd -le $removePageStart) {
     throw "Could not isolate DesktopManager.RemovePage for lifecycle validation."
