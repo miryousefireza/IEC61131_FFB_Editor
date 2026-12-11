@@ -1593,3 +1593,12 @@ Do not mark Stage 1 complete or begin Stage 2 based on this source snapshot. Kee
 - فایل‌های باینری سایر Vendorها عمداً دست‌نخورده ماندند؛ حذف آن‌ها خارج از محدوده مهاجرت Syncfusion است.
 
 **اعتبارسنجی:** `MainManager.cs` پس از تغییر از شاخه دوباره خوانده و پنج الگوی قدیمی در آن بررسی می‌شود. اجرای Guard و Buildهای ویندوزی هنوز از طریق CI لازم است؛ حذف قطعات کامنت‌شده به‌تنهایی معیار تکمیل مرحله ۱ نیست.
+
+
+## Increment 179 — Remove the stale product-name comment from the native shell
+
+- Reworded the obsolete `TabbedMDIManager` comment in `MainFormNew.cs` to describe the former tab manager generically.
+- This is a comment-only cleanup. No executable code, document-host contract, or window behavior changed.
+- A fresh audit of the main shell, designer/resources, project, application config, license inputs, installer metadata, and `MainManager.cs` found no active Syncfusion references. Audit scripts and historical migration records remain intentionally retained.
+
+**Validation:** the comment-only change is recorded in commit `7d18dfd956a83b6c7da6f527d7f0e74318214e41`. Windows guard execution, builds, and runtime tests still require CI confirmation; Stage 1 remains open.
