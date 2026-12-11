@@ -1496,3 +1496,12 @@ Commitهای این بخش:
 - Guard هر دو سطح delegation و پیاده‌سازی legacy در Adapter را بررسی می‌کند.
 
 **اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 125: انتقال عملیات گروه‌بندی تب‌ها به Adapter
+
+- بررسی امکان ایجاد گروه افقی/عمودی و ایجاد هر دو گروه در `MainFormNew` به `LegacySyncfusionMdiAdapter` منتقل شد.
+- مسیر Native بدون تغییر باقی ماند و Adapter چهار فراخوانی اصلی TabbedMDIManager را دقیقاً حفظ می‌کند.
+- Guard قرارداد میزبان اکنون هر دو مسیر Native و Legacy را کنترل می‌کند.
+
+**اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ PowerShell، Build ویندوز و تست تعاملی گروه‌بندی تأیید نشده‌اند.
