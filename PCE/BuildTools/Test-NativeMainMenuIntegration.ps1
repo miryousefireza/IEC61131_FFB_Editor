@@ -25,7 +25,7 @@ $requiredMainPatterns = @(
     'NativeMainMenuBuilder\.Build\(',
     'MainMenuStrip\s*=\s*nativeMainMenuStrip\s*;',
     'Controls\.Add\(nativeMainMenuStrip\)\s*;',
-    'mdiDocumentHostAdapter\.HideLegacyBars\(\)',
+    'mdiDocumentHostAdapter\.Initialize\(\)',
     'ResolveNativeMenuHandler\(string handlerName\)',
     'nativeMainMenuItems\["pbiWindow"\]'
 )
@@ -44,6 +44,9 @@ if (-not [regex]::IsMatch($builder, 'new\s+ToolStripMenuItem')) {
 }
 if ($designer -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.Bar\s+\w+\s*;' -or $designer -match 'new\s+Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.Bar\s*\(') {
     $violations.Add('The legacy XPMenus Bar controls must not be constructed by MainFormNew Designer.')
+}
+if ($designer -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.(BarItem|ParentBarItem)\s+\w+\s*;' -or $designer -match 'new\s+Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.(BarItem|ParentBarItem)\s*\(') {
+    $violations.Add('The legacy XPMenus menu items must not be constructed by MainFormNew Designer.')
 }
 if (-not [regex]::IsMatch($main, 'SetNativeCommandEnabled\("biSaveProject",\s*enabled\)')) {
     $violations.Add('The Save enabled-state callback is not routed to the native menu.')
