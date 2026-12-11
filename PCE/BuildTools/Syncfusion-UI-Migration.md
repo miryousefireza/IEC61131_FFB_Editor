@@ -1372,3 +1372,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - پیام پایانی Guard نیز اصلاح شد تا وضعیت فعلی را درست بیان کند: میزبان تب‌های اسناد در مسیر تولید `NativeDocumentHost` است و این Guard دیگر ادعای باقی‌ماندن `TabbedMDIManager` ندارد.
 
 **اعتبارسنجی:** سورس Guard با MainFormNew فعلی تطبیق داده شد؛ اجرای PowerShell و نتیجهٔ Buildهای Windows هنوز باید توسط CI تأیید شود.
+
+
+## Increment 158 — Guard native document-layout restore against a missing host
+
+- Fixed `IMdiWindowLayoutHost.RestoreTabGroupStates`: the previous null check returned only when the host existed, then unconditionally dereferenced the host on the null path. The method now safely returns when the native host is unavailable and refreshes the layout only when an instance exists.
+- Extended `Test-NativeDocumentHostContract.ps1` to enforce the null-safe restore contract.
+
+**Validation:** source and contract guard were committed. PowerShell execution, WinForms runtime, and Windows CI results remain unverified.
