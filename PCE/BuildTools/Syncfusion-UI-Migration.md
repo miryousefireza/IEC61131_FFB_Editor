@@ -1494,3 +1494,14 @@ This snapshot supersedes the historical baseline statements above when describin
 - Added `PCE/docs/PHASE170_ISOLATE_DESIGNER_EVENT_MATCH_COLLECTION.md`.
 
 **Validation:** the updated script was re-fetched from the feature branch and all three references use the explicit collection name. PowerShell execution and Windows CI remain pending.
+
+
+## Increment 171 — Guard against reintroducing doubled PowerShell backslashes
+
+- Added a self-check to Test-MainFormNew-DesignerEventBindings.ps1 that reads its own source and rejects doubled consecutive backslash characters.
+- The checked token is assembled from character code 92, avoiding a literal doubled-backslash sequence in the guard itself.
+- This protects the PowerShell single-quoted regex literals and relative Join-Path strings from the over-escaping defect fixed in Increment 169.
+- Added PCE/docs/PHASE171_GUARD_POWERSHELL_BACKSLASH_ESCAPING.md.
+- No production C# code or runtime behavior changed.
+
+**Validation:** source inspection confirms the self-check is placed before the remaining assertions and the current script has no doubled-backslash sequence. Windows PowerShell execution and CI are still required.
