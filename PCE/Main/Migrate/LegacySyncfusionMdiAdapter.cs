@@ -1,5 +1,4 @@
 using System;
-using System.Drawing;
 using System.Windows.Forms;
 using DXS.PCE.Main.Docking;
 using Syncfusion.Windows.Forms;
@@ -31,12 +30,17 @@ namespace DXS.PCE.Main.Migrate
             ParentBarItem ioPinsView,
             Func<string> getCurrentTheme)
         {
-            this.owner = owner ?? throw new ArgumentNullException("owner");
-            this.manager = manager ?? throw new ArgumentNullException("manager");
-            this.barManager = barManager ?? throw new ArgumentNullException("barManager");
+            if (owner == null) throw new ArgumentNullException("owner");
+            if (manager == null) throw new ArgumentNullException("manager");
+            if (barManager == null) throw new ArgumentNullException("barManager");
+            if (getCurrentTheme == null) throw new ArgumentNullException("getCurrentTheme");
+
+            this.owner = owner;
+            this.manager = manager;
+            this.barManager = barManager;
             this.legacyBars = legacyBars == null ? new Bar[0] : (Bar[])legacyBars.Clone();
             this.ioPinsView = ioPinsView;
-            this.getCurrentTheme = getCurrentTheme ?? throw new ArgumentNullException("getCurrentTheme");
+            this.getCurrentTheme = getCurrentTheme;
         }
 
         internal void Initialize()
