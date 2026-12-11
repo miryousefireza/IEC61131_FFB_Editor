@@ -1601,3 +1601,11 @@ Commitهای این بخش:
 - Guard Designer اکنون همان partial موجود را برای متد composition بررسی می‌کند.
 
 **اصلاح شاخه:** فایل موقت helper به‌اشتباه روی شاخه پیش‌فرض ساخته شد و بلافاصله با commit جداگانه حذف شد؛ در شاخه feature وجود ندارد.
+
+
+## ثبت مرحله ۱ — Increment 137: هماهنگ‌سازی Guard منوی Native با Designer بدون Bar
+
+- `Test-NativeMainMenuIntegration.ps1` اکنون خود Designer را بررسی می‌کند و وجود field یا constructor از نوع XPMenus Bar را رد می‌کند.
+- وابستگی قدیمی Guard به پیاده‌سازی حذف‌شده مخفی‌سازی Bar از Adapter برداشته شد. کنترل MenuStrip بومی، ۴۷ handler، فعال‌سازی سند از Window menu و وضعیت غیرفعال Print حفظ شده است.
+
+**اعتبارسنجی:** سورس Guard Commit شده است؛ PowerShell و تست runtime منو در ویندوز تأیید نشده‌اند.
