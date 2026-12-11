@@ -1903,8 +1903,14 @@ private static void TestNativeDocumentTabCloseAffordances()
 
         private static void TestNativeEditorDiagnosticNavigation()
         {
+            using (var host = new Form())
             using (var editor = new CodeEditorView())
             {
+                editor.Dock = DockStyle.Fill;
+                host.Controls.Add(editor);
+                host.Show();
+                Application.DoEvents();
+
                 editor.SourceText = "abc" + Environment.NewLine + "def";
                 editor.SetDiagnostics(new[]
                 {
@@ -1913,10 +1919,12 @@ private static void TestNativeDocumentTabCloseAffordances()
 
                 Assert(editor.Diagnostics.Count == 1, "The native editor did not retain the diagnostic snapshot.");
                 Assert(editor.NavigateToDiagnostic(0), "The native editor did not navigate to a valid diagnostic.");
+                Application.DoEvents();
                 Assert(editor.SelectionStart == 5 && editor.SelectionLength == 3,
                     "The native editor did not select the diagnostic's exact source range. " +
                     "Actual start: " + editor.SelectionStart + "; actual length: " + editor.SelectionLength + ".");
                 Assert(!editor.NavigateToDiagnostic(1), "The native editor accepted an out-of-range diagnostic index.");
+                host.Close();
             }
         }
 

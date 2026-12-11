@@ -86,12 +86,19 @@ if ($closeAllStart -lt 0 -or $closeAllEnd -le $closeAllStart) {
 }
 $closeAll = $mainForm.Substring($closeAllStart, $closeAllEnd - $closeAllStart)
 $preflightIndex = $closeAll.IndexOf(".ToList()")
+$firstLoopIndex = $closeAll.IndexOf("foreach (var page in documents)")
+$secondLoopIndex = if ($firstLoopIndex -ge 0) {
+    $closeAll.IndexOf("foreach (var page in documents)", $firstLoopIndex + 1)
+}
+else {
+    -1
+}
 $firstPromptIndex = $closeAll.IndexOf("ConfirmDiscard(document)")
 $firstRemovalIndex = $closeAll.IndexOf("workspaceTabs.TabPages.Remove(page)")
-$secondRemovalIndex = $closeAll.LastIndexOf("workspaceTabs.TabPages.Remove(page)")
-if ($preflightIndex -lt 0 -or $firstPromptIndex -le $preflightIndex -or
-    $firstRemovalIndex -le $firstPromptIndex -or $secondRemovalIndex -le $firstRemovalIndex) {
-    throw "CloseAllDocumentTabs must preflight all dirty documents before removing any tabs."
+if ($preflightIndex -lt 0 -or $firstLoopIndex -le $preflightIndex -or
+    $firstPromptIndex -le $firstLoopIndex -or $secondLoopIndex -le $firstPromptIndex -or
+    $firstRemovalIndex -le $secondLoopIndex) {
+    throw "CloseAllDocumentTabs must preflight every dirty document in a first pass before its separate tab-removal pass."
 }
 
 $closeTabStart = $mainForm.IndexOf("private void CloseTabPage(TabPage? page)")
