@@ -283,7 +283,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            tabbedMDIManager.LoadTabGroupStates();
+            legacySyncfusionMdiAdapter.RestoreTabGroupStates();
         }
 
         void IDockPanelLayoutHost.SaveDockLayout(string stateName)
