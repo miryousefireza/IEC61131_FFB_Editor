@@ -1,5 +1,10 @@
 name: Modern .NET Framework 4.8 build
 
+# Keep only the newest validation run for each workflow/ref pair.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
