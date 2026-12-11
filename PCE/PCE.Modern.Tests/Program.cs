@@ -853,7 +853,9 @@ private static void TestNativeDocumentTabCloseAffordances()
                     "The MDI document was not detached before native hosting.");
                 host.Dispose();
                 Assert(ReferenceEquals(document.MdiParent, mdiParent) && document.TopLevel,
-                    "Disposing the native host did not restore the original top-level MDI parent state.");
+                    "Disposing the native host did not restore the original top-level MDI parent state. " +
+                    "MdiParent restored: " + ReferenceEquals(document.MdiParent, mdiParent) +
+                    "; TopLevel: " + document.TopLevel + "; OriginalTopLevel: true.");
             }
         }
         private static void TestNativeDocumentHostRestoresOriginalParent()

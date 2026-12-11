@@ -83,6 +83,7 @@ Assert-Pattern $nativeHostSource 'document\.FormBorderStyle\s*=\s*FormBorderStyl
 Assert-Pattern $nativeHostSource 'document\.TextChanged\s*\+=\s*OnDocumentTextChanged' "Document caption changes must update the native tab header."
 Assert-Pattern $nativeHostSource 'DetachAndForgetDocument\(document,\s*true\)' "Disposing the host must detach Forms and restore their original parentage."
 Assert-Pattern $nativeHostSource 'document\.TopLevel\s*=\s*true;\s*document\.MdiParent\s*=\s*entry\.OriginalMdiParent' "The original MDI parent must be restored only after the embedded Form becomes top-level again."
+Assert-Pattern $nativeHostSource 'document\.MdiParent\s*=\s*entry\.OriginalMdiParent;\s*document\.TopLevel\s*=\s*entry\.OriginalTopLevel' "The original Form TopLevel state must be restored after its MDI parent is reassigned."
 Assert-Pattern $nativeHostSource 'document\.WindowState\s*=\s*entry\.OriginalWindowState' "Host disposal must restore the document's original window state."
 Assert-Pattern $nativeHostSource 'else\s+if\s*\(!entry\.OriginalVisible\s+&&\s+document\.Visible\)\s+document\.Hide\(\)' "Host disposal must restore originally hidden Forms to their hidden state."
 Assert-Pattern $model 'public\s+bool\s+ActivateGroup\(string\s+groupId\)' "The group model must expose explicit group activation for native surfaces."

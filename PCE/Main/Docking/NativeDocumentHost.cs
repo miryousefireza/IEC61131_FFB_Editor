@@ -765,25 +765,37 @@ namespace DXS.PCE.Main.Docking
                 document.Parent.Controls.Remove(document);
             if (!restoreOriginalParent) return;
 
-            document.Dock = entry.OriginalDock;
-            document.FormBorderStyle = entry.OriginalBorderStyle;
             if (entry.OriginalMdiParent != null && !entry.OriginalMdiParent.IsDisposed)
             {
-                // A Form must be top-level before it can be assigned an MDI parent.
-                // It was made non-top-level while hosted inside the native TabPage.
+                if (document.Visible) document.Hide();
+                if (document.MdiParent != null) document.MdiParent = null;
+                document.Dock = entry.OriginalDock;
+                document.FormBorderStyle = entry.OriginalBorderStyle;
+                document.WindowState = entry.OriginalWindowState;
+
+                // WinForms requires the embedded Form to become top-level before its MDI
+                // parent is restored. Reapply the captured state after the MDI assignment,
+                // because the setter can otherwise retain the native-tab TopLevel=false state.
                 document.TopLevel = true;
                 document.MdiParent = entry.OriginalMdiParent;
+                document.TopLevel = entry.OriginalTopLevel;
             }
             else if (entry.OriginalParent != null && !entry.OriginalParent.IsDisposed)
             {
+                document.Dock = entry.OriginalDock;
+                document.FormBorderStyle = entry.OriginalBorderStyle;
+                document.WindowState = entry.OriginalWindowState;
                 document.TopLevel = false;
                 entry.OriginalParent.Controls.Add(document);
             }
             else
             {
+                document.Dock = entry.OriginalDock;
+                document.FormBorderStyle = entry.OriginalBorderStyle;
+                document.WindowState = entry.OriginalWindowState;
                 document.TopLevel = entry.OriginalTopLevel;
             }
-            document.WindowState = entry.OriginalWindowState;
+
             if (entry.OriginalVisible && !document.Visible)
                 document.Show();
             else if (!entry.OriginalVisible && document.Visible)

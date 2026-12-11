@@ -192,11 +192,17 @@ namespace DXS.PCE.Modern.Controls
         {
             if (diagnosticIndex < 0 || diagnosticIndex >= diagnostics.Count) return false;
             var diagnostic = diagnostics[diagnosticIndex];
-            var start = Math.Min(diagnostic.Start, editor.TextLength);
-            var length = Math.Min(diagnostic.Length, editor.TextLength - start);
-            editor.Select(start, length);
-            editor.ScrollToCaret();
+            var sourceLength = editor.Text.Length;
+            var start = Math.Min(diagnostic.Start, sourceLength);
+            var length = Math.Min(diagnostic.Length, sourceLength - start);
+
+            // Scroll before applying the non-empty selection. RichEdit can collapse or
+            // shift the current selection when scrolling after a document is activated.
             editor.Focus();
+            editor.Select(start, 0);
+            editor.ScrollToCaret();
+            editor.Select(start, length);
+
             diagnosticToolTip.Show(diagnostic.Message, editor,
                 editor.GetPositionFromCharIndex(start), 2500);
             return true;
