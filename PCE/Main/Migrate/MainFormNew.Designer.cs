@@ -283,14 +283,6 @@ namespace DXS.PCE.Main.Migrate
         }
         #endregion
 
-        private IMdiDocumentHostAdapter CreateMdiDocumentHostAdapter()
-        {
-            return new LegacySyncfusionMdiAdapter(
-                this,
-                components,
-                () => MainManager.CurrentTheme);
-        }
-
         private System.Windows.Forms.ImageList imageListFile;
         private System.Windows.Forms.ImageList imageListBuild;
         private System.Windows.Forms.ImageList imageListEdit;
