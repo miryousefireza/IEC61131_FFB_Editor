@@ -26061,3 +26061,12 @@ Commitهای این بخش:
 - این مرحله Native host را در Startup فعال نمی‌کند و هیچ Reference یا DLL مربوط به Syncfusion را حذف نمی‌کند.
 
 **اعتبارسنجی:** Guard منبعی مسیر جدید و fallback را کنترل می‌کند. آزمون runtime ویندوز، لغو بستن، فوکوس، shutdown و تداخل با Dock paneها باید در CI بررسی شوند.
+
+
+## Increment 150 — Native MDI attach/detach command ownership
+
+- هنگام فعال بودن NativeDocumentHost، عملیات Attach دیگر TabbedMDIManager را دوباره به فرم متصل نمی‌کند و فقط سطح Native را به جلو می‌آورد.
+- Detach نیز در حالت Native از تغییر والد/مالکیت اسناد توسط Syncfusion جلوگیری می‌کند؛ fallback قدیمی همچنان دقیقاً از Adapter استفاده می‌کند.
+- فرمان‌های Cascade/Tile عمداً در این گام تغییر نکردند و پیش از فعال‌سازی تولیدی باید سازگاری آن‌ها تعیین شود.
+
+**اعتبارسنجی:** Guard منبعی مالکیت Native و fallback را کنترل می‌کند؛ runtime ویندوز هنوز لازم است.
