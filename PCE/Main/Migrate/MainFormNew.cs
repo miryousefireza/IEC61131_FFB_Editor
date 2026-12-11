@@ -606,6 +606,21 @@ namespace DXS.PCE.Main.Migrate
                 : mdiDocumentHostAdapter.GetMdiChildren();
         }
 
+        void IMdiWindowLayoutHost.HostMdiChild(Form child)
+        {
+            if (child == null)
+                throw new ArgumentNullException("child");
+            if (nativeDocumentHost == null)
+                throw new InvalidOperationException("The native document host is not active.");
+            if (nativeDocumentHost.ContainsDocument(child))
+            {
+                nativeDocumentHost.SelectDocument(child);
+                return;
+            }
+
+            nativeDocumentHost.AddDocument(child);
+        }
+
         Form IMdiWindowLayoutHost.GetMainWindowForm()
         {
             return this;
