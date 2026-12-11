@@ -6,11 +6,12 @@ param(
     [string]$DocumentLayoutStorePath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutStore.cs"),
     [string]$BodyContainerPath = (Join-Path $PSScriptRoot "..\Interfaces\BodyContainer.cs"),
     [string]$ProjectImportPath = (Join-Path $PSScriptRoot "..\ProjectExplorer\XmlTreeNodeType\Project.cs"),
-    [string]$NativeDocumentHostPath = (Join-Path $PSScriptRoot "..\Main\Docking\NativeDocumentHost.cs"),
+    [string]$NativeDocumentHostPath = (Join-Path $PSScriptRoot "..\Main\Docking\NativeDocumentHost.cs")
 )
 
 $ErrorActionPreference = "Stop"
 
+foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath, $DocumentLayoutStorePath, $BodyContainerPath, $ProjectImportPath, $NativeDocumentHostPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required source file was not found: $path"
     }
@@ -22,6 +23,7 @@ $manager = Get-Content -LiteralPath $MainManagerPath -Raw
 $layoutStore = Get-Content -LiteralPath $DocumentLayoutStorePath -Raw
 $bodyContainer = Get-Content -LiteralPath $BodyContainerPath -Raw
 $projectImport = Get-Content -LiteralPath $ProjectImportPath -Raw
+$nativeDocumentHostSource = Get-Content -LiteralPath $NativeDocumentHostPath -Raw
 
 function Get-SourceSection {
     param([string]$Source, [string]$StartMarker, [string]$EndMarker, [string]$SectionName)
@@ -141,6 +143,7 @@ Assert-Pattern $activation 'WindowLayoutHost\?\.SelectMdiChildMenuItem\(ActiveMd
 
 $nativeDocumentTheme = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.SetDockingVisualStyle(DockingHostVisualStyle style)" -EndMarker "void IDockPanelLayoutHost.SetDockingOffice2007Theme" -SectionName "MainFormNew native document theme bridge"
 Assert-Pattern $nativeDocumentTheme 'nativeDocumentHost\.SetDockingVisualStyle\(nativeStyle\)' "An active native document host must receive the selected docking visual style."
+Assert-Pattern $mainForm 'SetNativeDocumentHost\(new NativeDocumentHost\(MainManager\.DesktopManager\.DocumentLayout\)\)' "MainFormNew must activate NativeDocumentHost using the shared document layout model."
 $nativeEventOwnership = Get-SourceSection -Source $mainForm -StartMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -EndMarker "void IMdiWindowLayoutHost.SubscribeMdiChildActivate" -SectionName "MainFormNew native host event ownership"
 Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.ActiveDocumentChanged\s*-=\s*NativeDocumentHost_ActiveDocumentChanged' "Replacing the native document host must detach the old event subscription."
 Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.ActiveDocumentChanged\s*\+=\s*NativeDocumentHost_ActiveDocumentChanged' "Assigning a native document host must subscribe its active-document event."
@@ -148,10 +151,10 @@ Assert-Pattern $mainForm 'SetNativeDocumentHost\(null\)[\s\S]*?host\.Dispose\(\)
 
 Assert-Pattern $nativeDocumentTheme 'nativeDockPanelHost\.SetDockingVisualStyle\(style\)' "The native dock panes must continue receiving the selected visual style."
 Assert-Pattern $nativeDocumentHostSource 'public void SetDockingVisualStyle\(NativeDocumentVisualStyle style\)' "NativeDocumentHost must implement native document tab styling."
-Assert-Pattern $host 'public void SetDockingOffice2007Theme\(NativeDocumentOffice2007Theme theme\)' "NativeDocumentHost must support the shared Office 2007 theme palette."
-Assert-Pattern $host 'ControlPaint\.Dark\(BackColor\)' "Native document tab borders must derive from the active native theme."
-Assert-Pattern $host 'ControlPaint\.Light\(BackColor\)' "Selected native document tabs must remain distinguishable in light and dark themes."
-Assert-Pattern $host 'DrawCloseGlyph\(e\.Graphics,\s*GetCloseButtonBounds\(e\.Index\),\s*ForeColor\)' "Native tab close glyphs must use the active theme foreground color."
+Assert-Pattern $nativeDocumentHostSource 'public void SetDockingOffice2007Theme\(NativeDocumentOffice2007Theme theme\)' "NativeDocumentHost must support the shared Office 2007 theme palette."
+Assert-Pattern $nativeDocumentHostSource 'ControlPaint\.Dark\(BackColor\)' "Native document tab borders must derive from the active native theme."
+Assert-Pattern $nativeDocumentHostSource 'ControlPaint\.Light\(BackColor\)' "Selected native document tabs must remain distinguishable in light and dark themes."
+Assert-Pattern $nativeDocumentHostSource 'DrawCloseGlyph\(e\.Graphics,\s*GetCloseButtonBounds\(e\.Index\),\s*ForeColor\)' "Native tab close glyphs must use the active theme foreground color."
 
 $restoreBridge = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -EndMarker "void IDockPanelLayoutHost.SaveDockLayout" -SectionName "MainFormNew document group restore bridge"
 Assert-Pattern $restoreBridge 'nativeDocumentHost\.RefreshLayout\(\)' "Native document restore must rebuild from the shared document-group model."
