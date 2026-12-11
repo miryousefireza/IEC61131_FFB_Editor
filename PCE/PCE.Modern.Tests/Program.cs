@@ -2573,15 +2573,20 @@ private static void TestNativeDocumentTabCloseAffordances()
 
         private static void Run(string name, Action test, ref int passed)
         {
+            Console.WriteLine("RUN: " + name);
+            Console.Out.Flush();
+
             try
             {
                 test();
                 passed++;
                 Console.WriteLine("PASS: " + name);
+                Console.Out.Flush();
             }
             catch (Exception exception)
             {
                 Console.Error.WriteLine("FAIL: " + name + " — " + exception);
+                Console.Error.Flush();
             }
         }
 

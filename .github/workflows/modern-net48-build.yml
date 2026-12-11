@@ -76,6 +76,7 @@ jobs:
         run: dotnet build "PCE/PCE.Modern.sln" --configuration Release --no-restore
 
       - name: Run POU persistence regression tests
+        timeout-minutes: 15
         shell: pwsh
         run: |
           $testExe = Join-Path $PWD "PCE/PCE.Modern.Tests/bin/Release/net48/DXS.PCE.Modern.Tests.exe"
