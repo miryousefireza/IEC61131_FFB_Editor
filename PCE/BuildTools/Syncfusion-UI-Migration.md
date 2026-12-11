@@ -1054,3 +1054,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The lifecycle guard now requires the single-document close path to use the facade.
 
 **Validation:** source and guard committed; PowerShell, Windows build and runtime close/cancel scenarios remain unverified. The Syncfusion adapter remains the active fallback and no dependency was removed.
+
+
+## Increment 117 — Isolate the XPMenus hosted-form lock from native documents
+
+- `IMdiWindowLayoutHost.LockHostedFormForMdiChanges` now returns immediately when `NativeDocumentHost` is active. Native-hosted Forms do not participate in XPMenus toolbar merging, so the legacy manager lock is not applied on that path.
+- The legacy shell continues to set `LockHostedFormForMDIChanges` exactly as before while the native host is absent.
+- Extended the lifecycle guard to require this separation and retain the legacy fallback.
+
+**Validation:** source and guard committed; Windows build/runtime validation and PowerShell execution remain unverified. The production native host remains disconnected.
