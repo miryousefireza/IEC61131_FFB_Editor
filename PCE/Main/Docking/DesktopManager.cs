@@ -509,8 +509,22 @@ namespace DXS.PCE.Main.Docking
                 if (editorPage.IsDisposed)
                 {
                 }
-                editorPage.TopLevel = false;
-                editorPage.MdiParent = mainPage;
+                var windowHost = MainManager.WindowLayoutHost;
+                if (windowHost != null && windowHost.IsNativeDocumentHostActive)
+                {
+                    if (editorPage.Visible)
+                    {
+                        windowHost.SelectMdiChildTab(editorPage);
+                    }
+                    else
+                    {
+                        windowHost.HostMdiChild(editorPage);
+                    }
+                }
+                else
+                {
+                    editorPage.TopLevel = false;
+                    editorPage.MdiParent = mainPage;
                 if (editorPage.Visible)
                 {
                     foreach (Form form in (MainManager.WindowLayoutHost?.GetMdiChildren() ?? mainPage.MdiChildren))
@@ -535,6 +549,7 @@ namespace DXS.PCE.Main.Docking
                     // editorPage.WindowState = FormWindowState.Maximized;
                     editorPage.Show();
                     editorPage.Activate();
+                    }
                 }
 
                 //  todo uncomment security
