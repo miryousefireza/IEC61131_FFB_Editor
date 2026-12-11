@@ -26051,3 +26051,13 @@ Commitهای این بخش:
 - شرح فنی در `PCE/docs/PHASE174_NATIVE_SPLIT_RATIO_RESIZE_REGRESSION.md` ثبت شد.
 
 **اعتبارسنجی:** سورس، تست و Guard در GitHub ثبت شدند؛ اجرای واقعی WinForms و Build ویندوز هنوز توسط CI تأیید نشده است.
+
+
+## Increment 149 — Native Page hosting bridge
+
+- افزوده‌شدن `HostMdiChild(Form)` به قرارداد مستقل میزبان اسناد و پیاده‌سازی آن در `MainFormNew`.
+- مسیر `DesktopManager.ShowEditor` اکنون در صورت فعال بودن میزبان Native، همان نمونهٔ `Page` را به NativeDocumentHost می‌سپارد؛ مسیر MDI قدیمی بدون تغییر به‌عنوان fallback باقی است.
+- سطح Native داخل MdiClient موجود قرار می‌گیرد تا محدودهٔ کاری اسناد جایگزین شود؛ مدل گروه‌بندی و ثبت شناسهٔ پایدار DesktopManager منبع حقیقت باقی می‌ماند.
+- این مرحله Native host را در Startup فعال نمی‌کند و هیچ Reference یا DLL مربوط به Syncfusion را حذف نمی‌کند.
+
+**اعتبارسنجی:** Guard منبعی مسیر جدید و fallback را کنترل می‌کند. آزمون runtime ویندوز، لغو بستن، فوکوس، shutdown و تداخل با Dock paneها باید در CI بررسی شوند.
