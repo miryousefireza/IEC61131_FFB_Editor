@@ -1450,3 +1450,12 @@ Commitهای این بخش:
 - این تغییر مکمل حذف ۲۱ مستندات در Increment 118 است و هیچ DLL یا Reference فعال را حذف نمی‌کند.
 
 **اعتبارسنجی:** سورس Guard Commit شده است؛ اجرای PowerShell و Build ویندوز هنوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 120: ایجاد Adapter مستقل برای MDI قدیمی
+
+- کلاس `LegacySyncfusionMdiAdapter` اضافه شد تا دسترسی‌های `TabbedMDIManager`، XPMenus، قفل Hosted Form، عملیات گروه‌بندی، تم و شمارش اسناد را در یک مرز مستقل نگه دارد.
+- فایل به `PCE_1.csproj` اضافه و در allowlist مرز Syncfusion ثبت شد.
+- در این گام Adapter هنوز به `MainFormNew` متصل نشده است؛ رفتار تولیدی فعلی تغییر نکرده و گام‌های بعدی call siteها را به این Adapter منتقل می‌کنند.
+
+**اعتبارسنجی:** سورس، پروژه و Guard ثبت شده‌اند؛ Build و اجرای PowerShell تأیید نشده‌اند. هیچ مصرف‌کننده یا Reference فعالی حذف نشده است.
