@@ -520,30 +520,30 @@ namespace DXS.PCE.Main.Docking
                 {
                     editorPage.TopLevel = false;
                     editorPage.MdiParent = mainPage;
-                if (editorPage.Visible)
-                {
-                    foreach (Form form in (MainManager.WindowLayoutHost?.GetMdiChildren() ?? mainPage.MdiChildren))
+                    if (editorPage.Visible)
                     {
-                        if (form == editorPage)
+                        foreach (Form form in (MainManager.WindowLayoutHost?.GetMdiChildren() ?? mainPage.MdiChildren))
                         {
-                            try
+                            if (form == editorPage)
                             {
-                                form.Activate();
-                                form.BringToFront();
-                                MainManager.WindowLayoutHost?.SelectMdiChildTab(form);
-                            }
-                            catch (Exception e)
-                            {
-                                MainManager.WriteError(e);
+                                try
+                                {
+                                    form.Activate();
+                                    form.BringToFront();
+                                    MainManager.WindowLayoutHost?.SelectMdiChildTab(form);
+                                }
+                                catch (Exception e)
+                                {
+                                    MainManager.WriteError(e);
+                                }
                             }
                         }
                     }
-                }
-                else
-                {
-                    // editorPage.WindowState = FormWindowState.Maximized;
-                    editorPage.Show();
-                    editorPage.Activate();
+                    else
+                    {
+                        // editorPage.WindowState = FormWindowState.Maximized;
+                        editorPage.Show();
+                        editorPage.Activate();
                     }
                 }
 
