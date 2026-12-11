@@ -1395,3 +1395,13 @@ Commitهای این بخش:
 ## ثبت Increment 113 — پاک‌سازی MainManager از مرجع Syncfusion
 
 - کامنت‌های قدیمی MainManager به اصطلاحات مستقل از vendor تغییر کردند و فایل از allowlist مصرف‌کنندگان Syncfusion خارج شد؛ کد اجرایی آن قبلاً هم Syncfusion API نداشت.
+
+
+## ثبت مرحله ۱ — Increment 114: انتقال پیمایش اسناد Import به قرارداد میزبان
+
+- دسترسی مستقیم مسیر Import پروژه به `MainManager.tabbedMDIManager.MdiChildren` حذف شد.
+- فهرست فرم‌های باز اکنون از `MainManager.WindowLayoutHost.GetMdiChildren()` گرفته می‌شود؛ snapshot پیش از بستن حفظ شده و هر فرم همچنان با `Close()` بسته می‌شود تا رویدادهای لغو بستن دور زده نشوند.
+- پیاده‌سازی فعلی میزبان همچنان TabbedMDIManager قدیمی است؛ بنابراین رفتار جاری عوض نشده، اما این مصرف‌کننده به قرارداد مستقل از Syncfusion منتقل شده است.
+- گارد `Test-NativeMdiLifecycleContract.ps1` وجود مسیر host و نبود دسترسی مستقیم به TabbedMDIManager در فایل Import را الزام می‌کند.
+
+**اعتبارسنجی:** تغییر منبع و گارد ثبت شده‌اند؛ اجرای PowerShell، Build ویندوز و تست runtime هنوز تأیید نشده‌اند. هیچ DLL یا Reference مربوط به Syncfusion در این گام حذف نشده است.
