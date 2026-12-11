@@ -1,4 +1,7 @@
-# Syncfusion dependency audit — verified against the current Library archive
+# Historical Syncfusion dependency audit (superseded)
+
+> **Historical snapshot — superseded for current branch status.** The reference counts and active-consumer list below describe an earlier archive, not the current `feacture/newGBT` source tree. Use `PCE/BuildTools/Syncfusion-UI-Migration.md` (Current audited snapshot, Increment 161, and subsequent increments) for current status. Historical findings are retained for traceability.
+
 
 ## Current verified state
 
