@@ -26116,3 +26116,13 @@ Commitهای این بخش:
 - Guard مرز Syncfusion به یک نسخه کامل و بدون بلوک تکراری تبدیل شد؛ بررسی منابع، metadata، artifactهای vendor، ارجاعات اسمبلی و اتصال میزبان Native حفظ شد.
 
 **اعتبارسنجی:** فایل ثبت شد؛ اجرای PowerShell و CI ویندوز برای تأیید اجرایی لازم است.
+
+
+
+## Increment 157 — اصلاح Guard منوی Native برای MDI بومی
+
+- وابستگی نادرست تست منوی Native به `mdiDocumentHostAdapter.Initialize()` حذف شد؛ این مسیر در سورس جاری وجود ندارد.
+- Guard اکنون فعال‌سازی `NativeDocumentHost` با `DesktopManager.DocumentLayout` و وضعیت `IsNativeDocumentHostActive` را بررسی می‌کند.
+- پیام خروجی Guard با معماری جاری هماهنگ شد و دیگر باقی‌ماندن `TabbedMDIManager` را اعلام نمی‌کند.
+
+**اعتبارسنجی:** تطبیق ایستا با فایل‌های جاری GitHub انجام شد؛ اجرای PowerShell و Build ویندوز هنوز تأیید نشده است.
