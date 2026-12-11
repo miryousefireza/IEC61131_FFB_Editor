@@ -10,7 +10,6 @@ namespace DXS.PCE.Main.Migrate
     internal interface IMdiDocumentHostAdapter : IDisposable
     {
         void Initialize();
-        void SetIOPinsViewVisible(bool visible);
         void LockHostedFormForMdiChanges();
         void RestoreTabGroupStates();
         void SetDockingVisualStyle(DockingHostVisualStyle style);
