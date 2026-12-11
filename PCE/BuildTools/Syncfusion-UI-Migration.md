@@ -1213,3 +1213,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Updated the Designer, MDI lifecycle, native document-host and native menu guards to use the neutral field name. The concrete Syncfusion adapter remains isolated at construction and in its own source file.
 
 **Validation:** source and guard references committed; PowerShell and Windows build/runtime verification remain unverified.
+
+
+## Increment 135 — Isolate legacy adapter construction from MainFormNew
+
+- Moved the concrete `LegacySyncfusionMdiAdapter` construction into a dedicated partial-class composition file, `MainFormNew.LegacyAdapter.cs`.
+- `MainFormNew` now calls `CreateMdiDocumentHostAdapter()` and stores only the `IMdiDocumentHostAdapter` interface; its main implementation no longer references the concrete Syncfusion adapter or Designer manager fields.
+- Added the composition file to the legacy project and the boundary allowlist. The Designer guard verifies the composition seam and its required legacy components.
+
+**Validation:** source, project and guards committed; PowerShell and Windows build/runtime verification remain unverified.
