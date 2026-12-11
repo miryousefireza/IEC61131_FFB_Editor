@@ -1427,3 +1427,13 @@ This snapshot supersedes the historical baseline statements above when describin
 - No command values or menu behavior were changed.
 
 **Validation:** source-only comment correction; Windows build/runtime validation remains pending.
+
+
+## Increment 164 — Remove stale Syncfusion shell metadata from MainFormNew resources
+
+- Audited the current MainFormNew.resx against its Designer and code-behind. The resource file still contained TrayLocation metadata for mainFrameBarManager1 and tabbedMDIManager, even though neither component is constructed or referenced by the current form.
+- Removed only those two orphaned metadata entries. The unrelated popupMenu1.TrayLocation entry was retained because its ownership was not established by this audit.
+- Extended Test-LegacySyncfusionBoundary.ps1 to reject reintroduction of either removed Syncfusion component's serialized tray metadata.
+- No active form behavior, resource payload, or unrelated component metadata was changed.
+
+**Validation:** source/resource comparison and post-edit Git reads are required; PowerShell execution and Windows CI remain pending. This increment does not establish successful build or runtime behavior.
