@@ -7,9 +7,9 @@ $ErrorActionPreference = 'Stop'
 $mainPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\MainFormNew.cs'
 $catalogPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\NativeMainMenuCommandCatalog.cs'
 $builderPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\NativeMainMenuBuilder.cs'
-$adapterPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\LegacySyncfusionMdiAdapter.cs'
+$designerPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\MainFormNew.Designer.cs'
 
-foreach ($path in @($mainPath, $catalogPath, $builderPath, $adapterPath)) {
+foreach ($path in @($mainPath, $catalogPath, $builderPath, $designerPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required native menu integration source was not found: $path"
     }
@@ -18,7 +18,7 @@ foreach ($path in @($mainPath, $catalogPath, $builderPath, $adapterPath)) {
 $main = Get-Content -LiteralPath $mainPath -Raw
 $catalog = Get-Content -LiteralPath $catalogPath -Raw
 $builder = Get-Content -LiteralPath $builderPath -Raw
-$adapter = Get-Content -LiteralPath $adapterPath -Raw
+$designer = Get-Content -LiteralPath $designerPath -Raw
 $violations = New-Object System.Collections.Generic.List[string]
 
 $requiredMainPatterns = @(
@@ -42,8 +42,8 @@ if (-not [regex]::IsMatch($builder, 'new\s+MenuStrip')) {
 if (-not [regex]::IsMatch($builder, 'new\s+ToolStripMenuItem')) {
     $violations.Add('The native menu builder does not create standard WinForms ToolStripMenuItem controls.')
 }
-if (-not [regex]::IsMatch($adapter, 'bar\.BarStyle\s*&=\s*hiddenStyle')) {
-    $violations.Add('The isolated legacy adapter does not hide the old XPMenus bars.')
+if ($designer -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.Bar\s+\w+\s*;' -or $designer -match 'new\s+Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.Bar\s*\(') {
+    $violations.Add('The legacy XPMenus Bar controls must not be constructed by MainFormNew Designer.')
 }
 if (-not [regex]::IsMatch($main, 'SetNativeCommandEnabled\("biSaveProject",\s*enabled\)')) {
     $violations.Add('The Save enabled-state callback is not routed to the native menu.')
