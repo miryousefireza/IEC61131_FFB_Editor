@@ -1231,3 +1231,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The Designer guard reads the existing partial file for the composition method.
 
 **Validation:** branch references corrected and committed. The temporary helper was created on the default branch by the file-creation endpoint and was immediately deleted there in a separate revert commit; it is not part of this feature branch.
+
+
+## Increment 137 — Align native menu validation with the Bar-free Designer
+
+- Updated `Test-NativeMainMenuIntegration.ps1` to validate the Designer directly and reject legacy XPMenus Bar fields/constructors.
+- Removed its obsolete dependency on the adapter's former Bar-hiding implementation. The guard still requires native MenuStrip construction, all 47 handler mappings, dynamic Window-menu document activation and the disabled Print state.
+
+**Validation:** guard source committed; PowerShell and Windows menu/runtime validation remain unverified.
