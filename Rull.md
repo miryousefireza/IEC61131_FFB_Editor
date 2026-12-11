@@ -26078,3 +26078,10 @@ Commitهای این بخش:
 - اسکن‌های قبلی برای کد، پروژه، config، license، XML و DLL/XMLهای Vendor حفظ شدند.
 
 **اعتبارسنجی:** Guard و مستندات در Git ثبت شدند؛ اجرای PowerShell و CI ویندوز همچنان برای تأیید نهایی لازم است.
+
+
+## ثبت مرحله ۱ — Increment 152: اسکن metadata بسته‌ها و CI
+
+- فایل‌های `.yml`، `.yaml`، `.nuspec` و `.runsettings` نیز به فهرست پسوندهای تحت اسکن Guard افزوده شدند تا metadata بسته و pipeline از کنترل حذف Syncfusion خارج نماند.
+
+**اعتبارسنجی:** تغییر Guard و ثبت مستندات انجام شد؛ اجرای PowerShell و CI ویندوز تأیید نشده است.
