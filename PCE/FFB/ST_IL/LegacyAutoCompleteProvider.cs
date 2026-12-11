@@ -11,13 +11,16 @@ namespace DXS.PCE.FFB.ST_IL
     public sealed class LegacyAutoCompleteProvider : IEditorCompletionProvider
     {
         private readonly AutoComplete autoComplete;
+        private readonly ITextualCompletionContext completionContext;
         private readonly Func<BodyContainer> bodyContainerFactory;
 
-        public LegacyAutoCompleteProvider(AutoComplete autoComplete, Func<BodyContainer> bodyContainerFactory)
+        public LegacyAutoCompleteProvider(AutoComplete autoComplete, ITextualCompletionContext completionContext, Func<BodyContainer> bodyContainerFactory)
         {
             if (autoComplete == null) throw new ArgumentNullException("autoComplete");
+            if (completionContext == null) throw new ArgumentNullException("completionContext");
             if (bodyContainerFactory == null) throw new ArgumentNullException("bodyContainerFactory");
             this.autoComplete = autoComplete;
+            this.completionContext = completionContext;
             this.bodyContainerFactory = bodyContainerFactory;
         }
 
@@ -29,7 +32,7 @@ namespace DXS.PCE.FFB.ST_IL
             // instance must be scoped to the same project document/session.
             autoComplete.Parse(bodyContainerFactory(), request.Line, request.Column, request.Prefix);
             var result = new List<EditorCompletionItem>();
-            foreach (ContextChoiceItem item in autoComplete.Buffer)
+            foreach (ContextChoiceItem item in completionContext.Buffer)
             {
                 if (item == null || string.IsNullOrEmpty(item.Itemtext)) continue;
                 result.Add(new EditorCompletionItem(item.Itemtext, item.Itemtext, item.Itemdesc, item.ImageKey));
