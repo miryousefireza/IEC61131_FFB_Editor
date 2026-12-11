@@ -147,8 +147,7 @@ namespace DXS.PCE.Main.Migrate
                 Controls.Add(nativeMainMenuStrip);
                 nativeMainMenuStrip.BringToFront();
 
-                // The designer still creates the legacy docking component for backward
-                // compatibility, but all nine tool panes are transferred to the native host.
+                // All nine tool panes are hosted by NativeDockPanelHost.
 
                 nativeDockPanelHost = new NativeDockPanelHost(this, new[]
                 {
