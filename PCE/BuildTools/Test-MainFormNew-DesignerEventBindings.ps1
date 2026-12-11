@@ -383,10 +383,15 @@ if ($managerControls -match '(?i)\bbi[A-Z]\w*\.(Enabled|Visible)\s*=') {
 # The retired Syncfusion CodeEditor is intentionally excluded from the PCE build.
 $legacyProjectPath = Join-Path $PSScriptRoot "..\PCE_1.csproj"
 $legacyProject = Get-Content -LiteralPath $legacyProjectPath -Raw
-if ($legacyProject -match '(?i)<Compile Include="FFB\ST_IL\Editor\CodeEditor\.cs"') {
+$windowsPathSeparatorPattern = [regex]::Escape([string][char]92)
+$legacyCodeEditorCompilePattern = '(?i)<Compile Include="FFB' + $windowsPathSeparatorPattern +
+    'ST_IL' + $windowsPathSeparatorPattern + 'Editor' + $windowsPathSeparatorPattern + 'CodeEditor\.cs"'
+$nativeTextualAdapterCompilePattern = '(?i)<Compile Include="FFB' + $windowsPathSeparatorPattern +
+    'ST_IL' + $windowsPathSeparatorPattern + 'Editor' + $windowsPathSeparatorPattern + 'NativeTextualEditorAdapter\.cs"'
+if ($legacyProject -match $legacyCodeEditorCompilePattern) {
     throw "The retired Syncfusion CodeEditor must not be compiled into PCE."
 }
-if ($legacyProject -notmatch '(?i)<Compile Include="FFB\ST_IL\Editor\NativeTextualEditorAdapter\.cs"') {
+if ($legacyProject -notmatch $nativeTextualAdapterCompilePattern) {
     throw "The native ST/IL editor adapter must remain compiled into PCE."
 }
 $bodyTextualPath = Join-Path $PSScriptRoot "..\FFB\ST_IL\BodyTextual.cs"
