@@ -750,12 +750,42 @@ namespace DXS.PCE.Main.Migrate
                 return;
 
             if (nativeDocumentHost != null)
+            {
                 nativeDocumentHost.ActiveDocumentChanged -= NativeDocumentHost_ActiveDocumentChanged;
+                if (nativeDocumentHost.Parent != null)
+                    nativeDocumentHost.Parent.Controls.Remove(nativeDocumentHost);
+            }
 
             nativeDocumentHost = host;
 
             if (nativeDocumentHost != null)
+            {
                 nativeDocumentHost.ActiveDocumentChanged += NativeDocumentHost_ActiveDocumentChanged;
+                nativeDocumentHost.Dock = DockStyle.Fill;
+
+                // Keep the native document surface inside the MDI client area so it
+                // occupies the same center workspace as the former MDI children.
+                Control documentSurface = null;
+                foreach (Control control in Controls)
+                {
+                    if (control is MdiClient)
+                    {
+                        documentSurface = control;
+                        break;
+                    }
+                }
+
+                if (documentSurface == null)
+                    documentSurface = this;
+
+                if (nativeDocumentHost.Parent != documentSurface)
+                    documentSurface.Controls.Add(nativeDocumentHost);
+                nativeDocumentHost.BringToFront();
+                if (nativeToolbarPanel != null)
+                    nativeToolbarPanel.BringToFront();
+                if (nativeMainMenuStrip != null)
+                    nativeMainMenuStrip.BringToFront();
+            }
         }
 
         void IMdiWindowLayoutHost.SubscribeMdiChildActivate(EventHandler handler)
