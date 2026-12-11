@@ -287,5 +287,12 @@ if ($saveIndex -lt 0 -or $previousCloseIndex -le $saveIndex -or $finalCloseIndex
     throw "Compatibility save must save the current Page before closing the previous Page, then close the final Page after iteration."
 }
 
+$showEditor = Get-SourceSection -Source $desktop -StartMarker "private static void ShowEditor(Page editorPage, Form mainPage)" -EndMarker "internal static void ShowEditor(Page editorPage)" -SectionName "DesktopManager native Page hosting bridge"
+Assert-Pattern $showEditor 'windowHost\.IsNativeDocumentHostActive[\s\S]*?windowHost\.HostMdiChild\(editorPage\)' "Native Page display must attach the original Page Form through the host contract."
+Assert-Pattern $showEditor 'else\s*\{[\s\S]*?editorPage\.MdiParent\s*=\s*mainPage' "Legacy MDI Page display must remain available as the fallback."
+Assert-Pattern $manager 'void\s+HostMdiChild\(Form\s+child\);' "The shell-neutral MDI contract must expose original-Form hosting."
+Assert-Pattern $mainForm 'void\s+IMdiWindowLayoutHost\.HostMdiChild\(Form\s+child\)[\s\S]*?nativeDocumentHost\.AddDocument\(child\)' "MainFormNew must attach the exact Page Form to NativeDocumentHost."
+Assert-Pattern $mainForm 'documentSurface\s+as\s+MdiClient|control\s+is\s+MdiClient' "Native documents must occupy the existing MDI client workspace."
+
 Write-Host "Native MDI lifecycle source contract checks passed."
 Write-Host "Validated: Page hosting, cancellable user close, internal disposal/eviction, compatibility-save cleanup, post-close cleanup, exact-child activation, and snapshot-based shutdown."
