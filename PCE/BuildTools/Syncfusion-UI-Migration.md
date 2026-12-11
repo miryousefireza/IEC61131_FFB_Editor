@@ -1320,3 +1320,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - بررسی فایل‌های C#، پروژه، config، license، XML و DLL/XMLهای پوشه Vendor بدون تغییر باقی ماند.
 
 **اعتبارسنجی:** تغییر Guard در شاخه ثبت شد؛ اجرای PowerShell و CI ویندوز برای تأیید نبودن موارد باقی‌مانده لازم است.
+
+
+## Increment 152 — پوشش metadata بسته‌ها و Workflowها در Guard
+
+- اسکن مرز Syncfusion اکنون فایل‌های YAML مربوط به CI، فایل‌های NuGet `.nuspec` و تنظیمات آزمون `.runsettings` را نیز پوشش می‌دهد.
+- این تکمیل، ارجاع‌های احتمالی باقی‌مانده در تعریف بسته و pipeline را بدون تغییر در منطق برنامه شناسایی می‌کند.
+
+**اعتبارسنجی:** Guard به‌روزرسانی و ثبت شد؛ اجرای PowerShell و CI هنوز باید نتیجه واقعی را تأیید کنند.
