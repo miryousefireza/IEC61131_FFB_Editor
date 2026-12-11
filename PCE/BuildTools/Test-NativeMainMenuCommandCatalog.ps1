@@ -1,13 +1,13 @@
 [CmdletBinding()]
 param(
-    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\\..")).Path
+    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 )
 
 $ErrorActionPreference = 'Stop'
-$designerPath = Join-Path $RepositoryRoot 'PCE\\Main\\Migrate\\MainFormNew.Designer.cs'
-$mainPath = Join-Path $RepositoryRoot 'PCE\\Main\\Migrate\\MainFormNew.cs'
-$catalogPath = Join-Path $RepositoryRoot 'PCE\\Main\\Migrate\\NativeMainMenuCommandCatalog.cs'
-$builderPath = Join-Path $RepositoryRoot 'PCE\\Main\\Migrate\\NativeMainMenuBuilder.cs'
+$designerPath = Join-Path $RepositoryRoot 'PCE/Main/Migrate/MainFormNew.Designer.cs'
+$mainPath = Join-Path $RepositoryRoot 'PCE/Main/Migrate/MainFormNew.cs'
+$catalogPath = Join-Path $RepositoryRoot 'PCE/Main/Migrate/NativeMainMenuCommandCatalog.cs'
+$builderPath = Join-Path $RepositoryRoot 'PCE/Main/Migrate/NativeMainMenuBuilder.cs'
 
 foreach ($path in @($designerPath, $mainPath, $catalogPath, $builderPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
@@ -23,16 +23,16 @@ $violations = New-Object System.Collections.Generic.List[string]
 
 # MainFormNew.Designer intentionally no longer owns legacy menu Click events.
 # NativeMainMenuBuilder wires the 47 command handlers from the catalog at runtime.
-if ($designer -match 'Syncfusion\\.Windows\\.Forms\\.Tools\\.XPMenus\\.|Syncfusion\\.') {
+if ($designer -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.|Syncfusion\.') {
     $violations.Add('MainFormNew Designer must not retain Syncfusion/XPMenus components.')
 }
-$designerClickPattern = 'this\\.(?<key>bi[A-Za-z0-9_]+)\\.Click\\s*\\+=\\s*new\\s+System\\.EventHandler'
+$designerClickPattern = 'this\.(?<key>bi[A-Za-z0-9_]+)\.Click\s*\+=\s*new\s+System\.EventHandler'
 $designerClickBindings = [regex]::Matches($designer, $designerClickPattern)
 if ($designerClickBindings.Count -gt 0) {
     $violations.Add('Legacy menu command Click bindings must be owned by NativeMainMenuBuilder, not the Designer.')
 }
 
-$catalogPattern = 'new\\s+NativeMainMenuCommandDefinition\\("(?<key>[^"]+)",\\s*"(?<group>[^"]+)",\\s*"(?<text>[^"]*)",\\s*"(?<handler>[^"]+)",\\s*(?<visible>true|false)\\s*\\)'
+$catalogPattern = 'new\s+NativeMainMenuCommandDefinition\("(?<key>[^"]+)",\s*"(?<group>[^"]+)",\s*"(?<text>[^"]*)",\s*"(?<handler>[^"]+)",\s*(?<visible>true|false)\s*\)'
 $catalogMatches = [regex]::Matches($catalog, $catalogPattern)
 $catalogBindings = @{}
 $expectedGroups = [ordered]@{
@@ -49,7 +49,7 @@ $actualGroups = @{}
 foreach ($match in $catalogMatches) {
     $key = $match.Groups['key'].Value
     $group = $match.Groups['group'].Value
-    $text = $match.Groups['text'].Value
+    $caption = $match.Groups['text'].Value
     $handler = $match.Groups['handler'].Value
 
     if ($catalogBindings.ContainsKey($key)) {
@@ -61,7 +61,7 @@ foreach ($match in $catalogMatches) {
     if (-not $expectedGroups.Contains($group)) {
         $violations.Add("Native catalog command '$key' uses unknown menu group '$group'.")
     }
-    if ([string]::IsNullOrWhiteSpace($text)) {
+    if ([string]::IsNullOrWhiteSpace($caption)) {
         $violations.Add("Native catalog command '$key' has no caption.")
     }
     if ([string]::IsNullOrWhiteSpace($handler)) {
@@ -71,7 +71,7 @@ foreach ($match in $catalogMatches) {
     if (-not $actualGroups.ContainsKey($group)) { $actualGroups[$group] = 0 }
     $actualGroups[$group]++
 
-    $handlerPattern = '(?m)private\\s+void\\s+' + [regex]::Escape($handler) + '\\s*\\('
+    $handlerPattern = '(?m)private\s+void\s+' + [regex]::Escape($handler) + '\s*\('
     if (-not [regex]::IsMatch($main, $handlerPattern)) {
         $violations.Add("MainFormNew does not define catalogued handler '$handler' for '$key'.")
     }
@@ -93,12 +93,12 @@ foreach ($group in $actualGroups.Keys) {
 }
 
 $requiredBuilderPatterns = @(
-    'foreach\\s*\\(\\s*var\\s+definition\\s+in\\s+NativeMainMenuCommandCatalog\\.All\\s*\\)',
-    'new\\s+ToolStripMenuItem\\(definition\\.Text\\)',
-    'resolveHandler\\(definition\\.HandlerName\\)',
-    'item\\.Click\\s*\\+=\\s*handler',
-    'destination\\.Add\\(item\\)',
-    'commandItems\\.Add\\(definition\\.Key,\\s*item\\)'
+    'foreach\s*\(\s*var\s+definition\s+in\s+NativeMainMenuCommandCatalog\.All\s*\)',
+    'new\s+ToolStripMenuItem\(definition\.Text\)',
+    'resolveHandler\(definition\.HandlerName\)',
+    'item\.Click\s*\+=\s*handler',
+    'destination\.Add\(item\)',
+    'commandItems\.Add\(definition\.Key,\s*item\)'
 )
 foreach ($pattern in $requiredBuilderPatterns) {
     if (-not [regex]::IsMatch($builder, $pattern)) {
