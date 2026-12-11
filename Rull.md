@@ -26145,3 +26145,11 @@ Commitهای این بخش:
 - این تغییر پیش‌نیاز نصب منسوخ را حذف می‌کند؛ ادعای پاک شدن تمام ردپاهای تاریخی در کل مخزن مطرح نیست.
 
 **اعتبارسنجی:** بررسی سورس و Manifest در Git؛ اجرای PowerShell و Build ویندوزی هنوز انجام/تأیید نشده است.
+
+
+## Increment 160 — اجرای Guard حذف Syncfusion در CI پروژه Legacy
+
+- اجرای `Test-LegacySyncfusionBoundary.ps1` به Workflow ساخت Legacy PCE اضافه شد تا پیش از MSBuild همان مرز حذف Syncfusion که در CI مدرن بررسی می‌شود، در CI پروژه Legacy نیز کنترل شود.
+- این Guard پیش‌نیاز نصب در Manifest را نیز بررسی می‌کند.
+
+**اعتبارسنجی:** فایل Workflow در Git بازبینی شد؛ اجرای Actions برای نسخه فعلی در صف است و موفقیت Build هنوز تأیید نشده است.
