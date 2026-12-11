@@ -119,8 +119,15 @@ Assert-Pattern $windowCommands 'case "biWindowCascade"[\s\S]*?WindowLayoutHost\.
 Assert-Pattern $windowCommands 'case "biTabbedMDI"[\s\S]*?WindowLayoutHost\?\.AttachToMdiContainer\(\)' "The tabbed-document command must remain represented in the host contract until its native behavior is defined."
 
 # Shutdown snapshots the child list before detach, then closes the stable snapshot.
-$shutdown = Get-SourceSection -Source $mainForm -StartMarker "private void DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
-Assert-Pattern $shutdown 'nativeDocumentHost\.CloseAllDocuments\(\)' "Shutdown must close all native documents through the cancellable Form.Close lifecycle."
+# A canceled child close must cancel the main window close and resume layout persistence.
+$mainFormClosing = Get-SourceSection -Source $mainForm -StartMarker "private void MainFormNew_FormClosing(object sender, FormClosingEventArgs e)" -EndMarker "private void MainFormNew_FormClosed" -SectionName "MainFormNew.FormClosing"
+Assert-Pattern $mainFormClosing 'if\s*\(!DoMainPageClosing\(\)\)\s*e\.Cancel\s*=\s*true' "A canceled native document close must cancel the main-window close."
+$shutdown = Get-SourceSection -Source $mainForm -StartMarker "private bool DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
+Assert-Pattern $shutdown 'nativeDocumentHost\s*!=\s*null\s*&&\s*!nativeDocumentHost\.CloseAllDocuments\(\)' "Shutdown must detect a canceled native document close."
+Assert-Pattern $shutdown 'return\s+true\s*;' "Shutdown must report success only after every native document has closed."
+Assert-Pattern $shutdown 'DesktopManager\.Instance\.ResumeDocumentLayoutPersistence\(\)' "A canceled or failed shutdown must resume document-layout persistence."
+Assert-Pattern $shutdown 'DesktopManager\.Instance\.SaveDocumentLayoutState\(\)' "A canceled or failed shutdown must persist the surviving document layout."
+Assert-Pattern $shutdown 'catch\s*\(Exception\s+e\)[\s\S]*?ResumeDocumentLayoutPersistence\(\)[\s\S]*?SaveDocumentLayoutState\(\)[\s\S]*?return\s+false' "A failed native document close must leave the main window open and restore persistence."
 if ($shutdown -match 'DetachFromMdiContainer') {
     throw "Native shutdown must not detach a legacy MDI manager."
 }
