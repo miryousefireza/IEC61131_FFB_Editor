@@ -1537,3 +1537,13 @@ This snapshot supersedes the historical baseline statements above when describin
 - Added PCE/docs/PHASE174_ALIGN_NATIVE_HOST_GUARD_WITH_SHUTDOWN.md.
 
 **Validation:** re-fetched MainFormNew and both lifecycle guards; confirmed the revised patterns match the current production shutdown block and boolean signature. PowerShell execution and CI remain pending.
+
+
+## Increment 175 — Verify persistence recovery on canceled child close
+
+- Tightened Test-NativeMdiLifecycleContract.ps1 to verify the complete canceled-child branch, rather than only checking that recovery calls occur somewhere in the shutdown method.
+- The guard now requires the failed CloseAllDocuments() condition to resume document-layout persistence, save the surviving layout, and return false before the parent close is canceled.
+- No production code or runtime behavior changed.
+- Added PCE/docs/PHASE175_GUARD_CANCELED_CLOSE_PERSISTENCE.md.
+
+**Validation:** the new regular expression was checked against the current DoMainPageClosing source block. Windows PowerShell execution and CI remain pending.
