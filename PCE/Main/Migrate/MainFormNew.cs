@@ -270,7 +270,7 @@ namespace DXS.PCE.Main.Migrate
             if (nativeDocumentHost != null)
                 return;
 
-            mainFrameBarManager1.LockHostedFormForMDIChanges = true;
+            legacySyncfusionMdiAdapter.LockHostedFormForMdiChanges();
         }
 
         void IMdiWindowLayoutHost.RestoreTabGroupStates()
