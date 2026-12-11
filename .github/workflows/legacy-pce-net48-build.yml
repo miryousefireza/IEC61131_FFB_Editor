@@ -22,7 +22,7 @@ jobs:
       - name: Install pinned .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 6.0.101
+          dotnet-version: 5.0.408
 
       - name: Guard complete legacy Syncfusion boundary
         shell: pwsh
