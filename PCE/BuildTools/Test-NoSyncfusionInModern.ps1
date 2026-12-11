@@ -74,7 +74,7 @@ Write-Host 'Legacy Syncfusion consumers are intentionally tracked separately unt
 
 # The standalone native shell must preflight a bulk close before removing tabs.
 # This keeps Cancel from leaving a partially closed workspace.
-$mainFormPath = Join-Path $RepositoryRoot 'PCE\\PCE.Modern\\Forms\\MainForm.cs'
+$mainFormPath = Join-Path $RepositoryRoot 'PCE\PCE.Modern\Forms\MainForm.cs'
 if (-not (Test-Path -LiteralPath $mainFormPath -PathType Leaf)) {
     throw "Required native workspace form was not found: $mainFormPath"
 }
