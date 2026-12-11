@@ -1045,3 +1045,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Updated the MDI lifecycle guard to assert both the shell-neutral shutdown route and the legacy fallback implementation. The guard still checks snapshot-before-detach-before-close ordering.
 
 **Validation:** source and guard changes committed; PowerShell, Windows build and runtime MDI shutdown tests remain unverified. No Syncfusion dependency or binary was removed.
+
+
+## Increment 116 — Route document close enumeration through the MDI facade
+
+- `IMdiWindowLayoutHost.CloseMdiChild` and the legacy fallback of `CloseAllMdiChildren` now enumerate Forms through `GetMdiChildren()` rather than reading `TabbedMDIManager.MdiChildren` at each call site.
+- Exact Form identity checks, normal cancellable `Form.Close()`, stable close-all snapshots and the native-host close-all path remain unchanged.
+- The lifecycle guard now requires the single-document close path to use the facade.
+
+**Validation:** source and guard committed; PowerShell, Windows build and runtime close/cancel scenarios remain unverified. The Syncfusion adapter remains the active fallback and no dependency was removed.
