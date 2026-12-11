@@ -1165,8 +1165,8 @@ namespace DXS.PCE.Main.Migrate
                 }
                 else
                 {
-                    Form[] mdiChildren = tabbedMDIManager.MdiChildren;
-                    tabbedMDIManager.DetachFromMdiContainer(this, false);
+                    Form[] mdiChildren = ((IMdiWindowLayoutHost)this).GetMdiChildren();
+                    ((IMdiWindowLayoutHost)this).DetachFromMdiContainer(false);
                     foreach (Form child in mdiChildren)
                     {
                         if (child != null && !child.IsDisposed)
