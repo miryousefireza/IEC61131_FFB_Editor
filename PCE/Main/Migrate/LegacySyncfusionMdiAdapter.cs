@@ -7,11 +7,27 @@ using Syncfusion.Windows.Forms.Tools.XPMenus;
 
 namespace DXS.PCE.Main.Migrate
 {
+    internal interface IMdiDocumentHostAdapter : IDisposable
+    {
+        void Initialize();
+        void SetIOPinsViewVisible(bool visible);
+        void LockHostedFormForMdiChanges();
+        void RestoreTabGroupStates();
+        void SetDockingVisualStyle(DockingHostVisualStyle style);
+        bool CanCreateHorizontalGroup();
+        void CreateHorizontalGroup();
+        bool CanCreateVerticalGroup();
+        void CreateVerticalGroup();
+        void DetachFromMdiContainer(bool preserveWindowState);
+        void AttachToMdiContainer();
+        Form[] GetMdiChildren();
+    }
+
     /// <summary>
     /// Isolates the remaining legacy Syncfusion MDI and XPMenus operations from
     /// MainFormNew. The adapter is retained only while the legacy shell is active.
     /// </summary>
-    internal sealed class LegacySyncfusionMdiAdapter : IDisposable
+    internal sealed class LegacySyncfusionMdiAdapter : IMdiDocumentHostAdapter
     {
         private readonly Form owner;
         private readonly TabbedMDIManager manager;
@@ -43,11 +59,12 @@ namespace DXS.PCE.Main.Migrate
             this.getCurrentTheme = getCurrentTheme;
         }
 
-        internal void Initialize()
+        public void Initialize()
         {
             ThrowIfDisposed();
             if (initialized) return;
 
+            HideLegacyBars();
             manager.AttachToMdiContainer(owner);
             manager.CloseOnMiddleButtonClick = true;
             manager.TabStyle = typeof(TabRendererOffice2007);
@@ -69,26 +86,26 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        internal void SetIOPinsViewVisible(bool visible)
+        public void SetIOPinsViewVisible(bool visible)
         {
             ThrowIfDisposed();
             if (ioPinsView != null)
                 ioPinsView.Visible = visible;
         }
 
-        internal void LockHostedFormForMdiChanges()
+        public void LockHostedFormForMdiChanges()
         {
             ThrowIfDisposed();
             barManager.LockHostedFormForMDIChanges = true;
         }
 
-        internal void RestoreTabGroupStates()
+        public void RestoreTabGroupStates()
         {
             ThrowIfDisposed();
             manager.LoadTabGroupStates();
         }
 
-        internal void SetDockingVisualStyle(DockingHostVisualStyle style)
+        public void SetDockingVisualStyle(DockingHostVisualStyle style)
         {
             ThrowIfDisposed();
             if (style == DockingHostVisualStyle.Office2003 ||
@@ -98,43 +115,43 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        internal bool CanCreateHorizontalGroup()
+        public bool CanCreateHorizontalGroup()
         {
             ThrowIfDisposed();
             return manager.CanCreateNewHorizontalGroup();
         }
 
-        internal void CreateHorizontalGroup()
+        public void CreateHorizontalGroup()
         {
             ThrowIfDisposed();
             manager.CreateNewHorizontalGroup();
         }
 
-        internal bool CanCreateVerticalGroup()
+        public bool CanCreateVerticalGroup()
         {
             ThrowIfDisposed();
             return manager.CanCreateNewVerticalGroup();
         }
 
-        internal void CreateVerticalGroup()
+        public void CreateVerticalGroup()
         {
             ThrowIfDisposed();
             manager.CreateNewVerticalGroup();
         }
 
-        internal void DetachFromMdiContainer(bool preserveWindowState)
+        public void DetachFromMdiContainer(bool preserveWindowState)
         {
             ThrowIfDisposed();
             manager.DetachFromMdiContainer(owner, preserveWindowState);
         }
 
-        internal void AttachToMdiContainer()
+        public void AttachToMdiContainer()
         {
             ThrowIfDisposed();
             manager.AttachToMdiContainer(owner);
         }
 
-        internal Form[] GetMdiChildren()
+        public Form[] GetMdiChildren()
         {
             ThrowIfDisposed();
             return manager.MdiChildren;
