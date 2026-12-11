@@ -1,4 +1,7 @@
-# Syncfusion remaining dependencies — refreshed
+# Historical Syncfusion dependency inventory (superseded)
+
+> **Historical snapshot — superseded for current branch status.** This inventory describes an earlier Library archive and must not be read as the present state of `feacture/newGBT`. For the current audited state, see `PCE/BuildTools/Syncfusion-UI-Migration.md` (Current audited snapshot, Increment 161, and subsequent increments). The historical findings below are retained for traceability.
+
 
 The current Library archive contains the `PCE_DLL` directory. A path-normalized scan of `PCE_1.csproj` found that all referenced `HintPath` files are present except the six Syncfusion DLLs below. This corrects the older audit that incorrectly reported the whole `PCE_DLL` directory missing.
 
