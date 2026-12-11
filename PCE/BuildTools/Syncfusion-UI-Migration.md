@@ -1249,3 +1249,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Updated Designer/native-menu guards to reject XPMenus menu-item construction.
 
 **Validation:** source and guards committed. PowerShell, Legacy/Modern builds and runtime MDI/menu behavior remain unverified.
+
+
+## Increment 139 — Move TabbedMDIManager setup and popup wiring into the adapter
+
+- Removed the remaining TabbedMDIManager property assignments and `BeforeDropDownPopup` event hookup from Designer. This also removes the Designer reference to the deleted `tabbedMDIManager_BeforeDropDownPopup` method.
+- Moved the existing image size, `NeedUpdateHostedForm`, theme enablement and popup event subscription into `LegacySyncfusionMdiAdapter.Initialize()`. Attach and tab renderer setup remain owned by the adapter.
+- Extended the MDI lifecycle guard to verify the retained configuration and adapter-owned popup event.
+
+**Validation:** source and guard committed; PowerShell and Windows build/runtime verification remain unverified.
