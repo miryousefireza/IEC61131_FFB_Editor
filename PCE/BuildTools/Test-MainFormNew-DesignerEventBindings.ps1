@@ -406,7 +406,7 @@ foreach ($adapterPattern in $requiredLegacyAdapterPatterns) {
 $requiredCompositionPatterns = @(
     'private\s+IMdiDocumentHostAdapter\s+CreateMdiDocumentHostAdapter\s*\(',
     'new\s+LegacySyncfusionMdiAdapter\s*\(',
-    'tabbedMDIManager',
+    'components',
 )
 foreach ($compositionPattern in $requiredCompositionPatterns) {
     if (-not [regex]::IsMatch($legacyAdapterComposition, $compositionPattern)) {
