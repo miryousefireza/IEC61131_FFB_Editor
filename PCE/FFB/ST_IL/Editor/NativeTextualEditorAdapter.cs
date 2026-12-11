@@ -16,6 +16,7 @@ using DXS.PCE.FFB.ST_IL;
 using DXS.PCE.FFB.ST_IL.Blocks;
 using DXS.PCE.Interfaces;
 using DXS.PCE.Main;
+using DXS.PCE.Main.Migrate;
 using DXS.PCE.Main.Property;
 using DXS.PCE.Modern.Controls;
 using DXS.PCE.Printing;
@@ -64,7 +65,7 @@ namespace DXS.PCE.FFB.ST_IL.Editor
             Enter += FocusEntered;
             Leave += FocusLeft;
             surface.SetDocumentLanguage(body.CompileLanguageType == CompileLanguageTypeEnum.ST ? "ST" : "IL");
-            surface.SetCompletionProvider(new LegacyAutoCompleteProvider(autoComplete, () => this.body.PouBase));
+            surface.SetCompletionProvider(new LegacyAutoCompleteProvider(autoComplete, this, () => this.body.PouBase));
             surface.SourceTextChanged += Surface_SourceTextChanged;
             surface.BreakpointsChanged += Surface_BreakpointsChanged;
             PrintManager = new EditorPrintManager(this);
