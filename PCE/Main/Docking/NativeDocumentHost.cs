@@ -444,13 +444,18 @@ namespace DXS.PCE.Main.Docking
         /// Closes a stable snapshot. Documents that cancel FormClosing remain hosted;
         /// callers can inspect the return value and IsShuttingDown during close handlers.
         /// </summary>
-        protected virtual void CloseDocument(Form document)
-        {
-            document.Close();
-        }
-
         public bool CloseAllDocuments()
         {
+            return CloseAllDocuments(document => document.Close());
+        }
+
+        // Internal overload keeps the shutdown state machine deterministic under
+        // tests without throwing from a WinForms message/event callback.
+        internal bool CloseAllDocuments(Action<Form> closeDocument)
+        {
+            if (closeDocument == null)
+                throw new ArgumentNullException("closeDocument");
+
             shuttingDown = true;
             try
             {
@@ -458,7 +463,7 @@ namespace DXS.PCE.Main.Docking
                 foreach (Form document in snapshot)
                 {
                     if (document != null && !document.IsDisposed)
-                        CloseDocument(document);
+                        closeDocument(document);
                 }
             }
             finally

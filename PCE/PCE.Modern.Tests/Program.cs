@@ -776,25 +776,17 @@ private static void TestNativeDocumentTabCloseAffordances()
         }
 
 
-        private sealed class ThrowingNativeDocumentHost : DXS.PCE.Main.Docking.NativeDocumentHost
-        {
-            public ThrowingNativeDocumentHost(DXS.PCE.Main.Docking.DocumentGroupLayoutModel model)
-                : base(model) { }
-
-            protected override void CloseDocument(Form document)
-            {
-                throw new InvalidOperationException("Synthetic close-operation failure.");
-            }
-        }
-
         private static void TestNativeDocumentHostShutdownResetsAfterException()
         {
             var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
             using (var document = new Form { Text = "Throw during shutdown" })
-            using (var host = new ThrowingNativeDocumentHost(model))
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
             {
                 host.AddDocument(document);
-                Expect<InvalidOperationException>(() => host.CloseAllDocuments());
+                Expect<InvalidOperationException>(() => host.CloseAllDocuments(_ =>
+                {
+                    throw new InvalidOperationException("Synthetic close-operation failure.");
+                }));
                 Assert(!host.IsShuttingDown,
                     "The host remained in shutdown mode after a document close operation threw.");
                 Assert(!document.IsDisposed && host.ContainsDocument(document) && host.DocumentCount == 1,
