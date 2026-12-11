@@ -114,13 +114,7 @@ namespace DXS.PCE.Main.Migrate
                 mainPageInstance = this;
                 ShowStepMessage("MainPage InitializeComponent Enter");
                 InitializeComponent();
-                mdiDocumentHostAdapter = new LegacySyncfusionMdiAdapter(
-                    this,
-                    tabbedMDIManager,
-                    mainFrameBarManager1,
-                    new[] { bar1, barZoom, barFile, barBuild, barEdit, barViewToolboxes, barHelp, tbSelect },
-                    pbiIOPinsView,
-                    () => MainManager.CurrentTheme);
+                mdiDocumentHostAdapter = CreateMdiDocumentHostAdapter();
 
                 nativeMainMenuStrip = NativeMainMenuBuilder.Build(
                     ResolveNativeMenuHandler,
