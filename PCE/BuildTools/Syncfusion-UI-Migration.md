@@ -1090,3 +1090,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The adapter is not yet wired into `MainFormNew`; current production behavior is unchanged. Subsequent increments will move call sites behind this adapter before removing the form's direct Syncfusion dependency.
 
 **Validation:** source/project/guard changes committed. Build and PowerShell execution remain unverified; no existing Syncfusion consumer or reference was removed.
+
+
+## Increment 121 — Route legacy MDI initialization and teardown through the adapter
+
+- `MainFormNew` now constructs `LegacySyncfusionMdiAdapter` after Designer initialization and passes the existing manager, eight legacy bars, I/O Pins parent item and theme provider.
+- Hiding legacy bars and configuring/attaching the TabbedMDIManager are delegated to the adapter; popup theme event handlers were moved out of MainFormNew and are now owned by the adapter.
+- FormClosed disposes the adapter to unsubscribe its event handlers. No manager, designer control or active behavior was removed.
+
+**Validation:** source and lifecycle guard committed. PowerShell, Legacy/Modern builds and runtime event behavior remain unverified.
