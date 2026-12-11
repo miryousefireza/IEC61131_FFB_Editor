@@ -1328,3 +1328,13 @@ The test is registered in the Windows Forms harness but has not been executed in
 - این تکمیل، ارجاع‌های احتمالی باقی‌مانده در تعریف بسته و pipeline را بدون تغییر در منطق برنامه شناسایی می‌کند.
 
 **اعتبارسنجی:** Guard به‌روزرسانی و ثبت شد؛ اجرای PowerShell و CI هنوز باید نتیجه واقعی را تأیید کنند.
+
+
+## Increment 153 — ثبت وضعیت واقعی اتصال NativeDocumentHost به مسیر تولید
+
+- بررسی سورس جاری نشان داد `MainFormNew` میزبان `NativeDocumentHost` را با همان `DesktopManager.DocumentLayout` می‌سازد و پس از ایجاد Handle، سطح آن را دوباره داخل MDI client قرار می‌دهد.
+- مسیر `DesktopManager.ShowEditor` نمونه اصلی `Page` را از طریق `IMdiWindowLayoutHost.HostMdiChild` به میزبان Native تحویل می‌دهد؛ بازسازی Form یا بازکردن مجدد سند انجام نمی‌شود.
+- Guard چرخه عمر این مسیر را بررسی می‌کند: ساخت میزبان، parenting پس از Handle، تحویل Page، بستن/لغو بستن و Dispose هنگام FormClosed.
+- بنابراین وضعیت فعلی دیگر صرفاً «bridge آماده ولی غیرفعال» نیست؛ مسیر Native در سورس production فعال است. این موضوع به‌تنهایی اثبات سلامت runtime نیست.
+
+**اعتبارسنجی:** قراردادهای منبعی در `Test-NativeDocumentHostContract.ps1` موجودند. اجرای واقعی Windows Forms، PowerShell Guardها و Legacy/Modern CI هنوز باید موفق شوند؛ حذف نهایی DLLها یا اعلام تکمیل مرحله ۱ تا آن زمان مجاز نیست.
