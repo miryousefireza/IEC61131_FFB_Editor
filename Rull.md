@@ -1523,3 +1523,12 @@ Commitهای این بخش:
 - Guard هر دو مسیر تم Native و fallback قدیمی را کنترل می‌کند.
 
 **اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ اجرای PowerShell و تست runtime تم‌ها تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 128: حذف وابستگی namespace مستقیم از MainFormNew
+
+- دستور `using Syncfusion.Windows.Forms.Tools` از `MainFormNew.cs` حذف شد؛ تمام عملیات باقیمانده MDI/XPMenus در این فرم از Adapter مستقل فراخوانی می‌شوند.
+- `MainFormNew.cs` از allowlist مصرف‌کنندگان مستقیم Syncfusion حذف شد. Designer و `LegacySyncfusionMdiAdapter.cs` همچنان به‌عنوان مصرف‌کنندگان واقعی ثبت هستند.
+- هیچ کنترل، manager، Reference پروژه یا رفتار runtime حذف نشده است.
+
+**اعتبارسنجی:** سورس و Guard مرز Commit شده‌اند؛ اجرای محلی Guard و Build/runtime ویندوز هنوز تأیید نشده‌اند.
