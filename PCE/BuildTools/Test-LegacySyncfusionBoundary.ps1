@@ -67,6 +67,14 @@ if ($syncfusionReferences.Count -gt 0) {
 
 $mainFormPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\MainFormNew.cs'
 $mainForm = Get-Content -LiteralPath $mainFormPath -Raw
+$mainFormCode = [regex]::Replace($mainForm, '/\*.*?\*/|//[^\r\n]*', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+$designerPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\MainFormNew.Designer.cs'
+$designer = Get-Content -LiteralPath $designerPath -Raw
+$designerCode = [regex]::Replace($designer, '/\*.*?\*/|//[^\r\n]*', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+$legacyShellPattern = '\b(?:TabbedMDIManager|DockingManager|XPMenus)\b'
+if ($mainFormCode -match $legacyShellPattern -or $designerCode -match $legacyShellPattern) {
+    throw 'MainFormNew or its designer still contains active legacy Syncfusion shell types.'
+}
 if ($mainForm -match 'IMdiDocumentHostAdapter|LegacySyncfusionMdiAdapter|mdiDocumentHostAdapter') {
     throw 'MainFormNew still depends on the legacy Syncfusion MDI adapter.'
 }
