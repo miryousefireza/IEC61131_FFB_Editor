@@ -1547,3 +1547,14 @@ This snapshot supersedes the historical baseline statements above when describin
 - Added PCE/docs/PHASE175_GUARD_CANCELED_CLOSE_PERSISTENCE.md.
 
 **Validation:** the new regular expression was checked against the current DoMainPageClosing source block. Windows PowerShell execution and CI remain pending.
+
+
+## Increment 176 — Repair the Syncfusion inventory helper
+
+- The audit helper used `$matches` as its result list while executing `-match`; PowerShell's automatic `$Matches` is case-insensitive and replaced that list with a hashtable. The collection is now named `$syncfusionMatches`.
+- Path trimming now passes an explicit `char[]` for backslash and slash rather than relying on string-to-character-array method binding.
+- `Test-LegacySyncfusionBoundary.ps1` now guards both conditions so the inventory helper remains executable and reliable.
+- Added `PCE/docs/PHASE176_REPAIR_SYNCFUSION_INVENTORY_HELPER.md`.
+- No production C# code or runtime behavior changed.
+
+**Validation:** source re-fetch and static checks confirm the renamed collection, explicit separator array, and corresponding guard assertions. Windows PowerShell execution and Windows CI remain pending.

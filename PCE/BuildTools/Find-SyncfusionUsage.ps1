@@ -6,7 +6,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $extensions = @('.cs', '.csproj', '.config', '.licx', '.props', '.targets')
-$matches = New-Object System.Collections.Generic.List[object]
+$syncfusionMatches = New-Object System.Collections.Generic.List[object]
 
 Get-ChildItem -LiteralPath $ProjectRoot -Recurse -File |
     Where-Object { $extensions -contains $_.Extension.ToLowerInvariant() } |
@@ -16,7 +16,7 @@ Get-ChildItem -LiteralPath $ProjectRoot -Recurse -File |
         Get-Content -LiteralPath $file.FullName | ForEach-Object {
             $lineNumber++
             if ($_ -match '(?i)syncfusion') {
-                $matches.Add([pscustomobject]@{
+                $syncfusionMatches.Add([pscustomobject]@{
                     File = $file.FullName.Substring($ProjectRoot.Length).TrimStart('\', '/')
                     Line = $lineNumber
                     Text = $_.Trim()
@@ -25,10 +25,10 @@ Get-ChildItem -LiteralPath $ProjectRoot -Recurse -File |
         }
     }
 
-$matches | Sort-Object File, Line | Format-Table -AutoSize -Wrap
+$syncfusionMatches | Sort-Object File, Line | Format-Table -AutoSize -Wrap
 if ($OutputPath) {
-    $matches | Sort-Object File, Line | Export-Csv -LiteralPath $OutputPath -NoTypeInformation -Encoding UTF8
-    Write-Host "Wrote $($matches.Count) matches to $OutputPath"
+    $syncfusionMatches | Sort-Object File, Line | Export-Csv -LiteralPath $OutputPath -NoTypeInformation -Encoding UTF8
+    Write-Host "Wrote $($syncfusionMatches.Count) matches to $OutputPath"
 }
-Write-Host "Total textual matches: $($matches.Count)"
+Write-Host "Total textual matches: $($syncfusionMatches.Count)"
 Write-Host "Note: inspect each match; comments and vendor-neutral contracts are not compile dependencies."

@@ -4,6 +4,18 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+$auditScriptPath = Join-Path $PSScriptRoot 'Find-SyncfusionUsage.ps1'
+$auditScript = Get-Content -LiteralPath $auditScriptPath -Raw
+if ($auditScript -match '(?i)\$matches\b') {
+    throw 'Find-SyncfusionUsage.ps1 must not reuse PowerShell automatic $Matches as its result collection.'
+}
+if ($auditScript -notmatch '\$syncfusionMatches\s*=\s*New-Object') {
+    throw 'Find-SyncfusionUsage.ps1 must retain an explicit Syncfusion result collection.'
+}
+if ($auditScript -notmatch 'TrimStart\(\[char\[\]\]@\(\[char\]92,\s*\[char\]47\)\)') {
+    throw 'Find-SyncfusionUsage.ps1 must trim path separators with an explicit char array.'
+}
 $extensions = @('.cs', '.csproj', '.config', '.licx', '.xml', '.resx', '.settings', '.manifest', '.props', '.targets', '.json', '.yml', '.yaml', '.nuspec', '.runsettings')
 $pattern = '(?i)\bSyncfusion(?:\.[A-Za-z_][A-Za-z0-9_]*)*\b'
 $sourceRoot = Join-Path $RepositoryRoot 'PCE'
