@@ -56,10 +56,12 @@ namespace DXS.PCE.Main.Docking
         {
             internal readonly string FirstGroupId;
             internal readonly string SecondGroupId;
-            internal SplitGroupPair(string firstGroupId, string secondGroupId)
+            internal double Ratio;
+            internal SplitGroupPair(string firstGroupId, string secondGroupId, double ratio)
             {
                 FirstGroupId = firstGroupId;
                 SecondGroupId = secondGroupId;
+                Ratio = ratio;
             }
         }
 
@@ -585,10 +587,11 @@ namespace DXS.PCE.Main.Docking
                 Panel1MinSize = 24,
                 Panel2MinSize = 24
             };
-            split.Tag = new SplitGroupPair(FindFirstGroupId(node.First), FindFirstGroupId(node.Second));
+            var pair = new SplitGroupPair(FindFirstGroupId(node.First), FindFirstGroupId(node.Second), node.Ratio.Value);
+            split.Tag = pair;
             split.Panel1.Controls.Add(BuildNode(node.First));
             split.Panel2.Controls.Add(BuildNode(node.Second));
-            split.SizeChanged += delegate { ApplySplitRatio(split, node.Ratio.Value); };
+            split.SizeChanged += delegate { ApplySplitRatio(split, pair.Ratio); };
             split.SplitterMoved += OnSplitterMoved;
             return split;
         }
@@ -611,7 +614,10 @@ namespace DXS.PCE.Main.Docking
             if (available <= 0) return;
             double ratio = (double)split.SplitterDistance / available;
             if (ratio > 0.0 && ratio < 1.0)
+            {
+                pair.Ratio = ratio;
                 model.UpdateSplitRatio(pair.FirstGroupId, pair.SecondGroupId, ratio);
+            }
         }
 
         private static void ApplySplitRatio(SplitContainer split, double ratio)
