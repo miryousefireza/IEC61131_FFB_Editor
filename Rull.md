@@ -1459,3 +1459,13 @@ Commitهای این بخش:
 - در این گام Adapter هنوز به `MainFormNew` متصل نشده است؛ رفتار تولیدی فعلی تغییر نکرده و گام‌های بعدی call siteها را به این Adapter منتقل می‌کنند.
 
 **اعتبارسنجی:** سورس، پروژه و Guard ثبت شده‌اند؛ Build و اجرای PowerShell تأیید نشده‌اند. هیچ مصرف‌کننده یا Reference فعالی حذف نشده است.
+
+
+## ثبت مرحله ۱ — Increment 121: انتقال پیکربندی و رویدادهای MDI به Adapter
+
+- `MainFormNew` پس از اجرای Designer، `LegacySyncfusionMdiAdapter` را با همان manager، هشت Bar قدیمی، آیتم I/O Pins و provider تم ایجاد می‌کند.
+- مخفی‌سازی Barهای قدیمی، پیکربندی و اتصال TabbedMDIManager و handlerهای تم popup به Adapter منتقل شدند.
+- در `FormClosed`، Adapter Dispose می‌شود تا اشتراک رویدادهای popup آزاد شود. هیچ کنترل Designer یا رفتار فعال حذف نشده است.
+- Guard رویدادهای Designer اکنون ساخت، Initialize، مخفی‌سازی و Dispose آداپتر را الزام می‌کند.
+
+**اعتبارسنجی:** سورس و Guard ثبت شده‌اند؛ PowerShell، Buildهای Legacy/Modern و تست runtime هنوز تأیید نشده‌اند.
