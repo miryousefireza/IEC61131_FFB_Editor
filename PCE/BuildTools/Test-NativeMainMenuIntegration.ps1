@@ -51,6 +51,9 @@ if ($designer -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.(BarItem|Paren
 if ($designer -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.') {
     $violations.Add('MainFormNew Designer must not retain any XPMenus components.')
 }
+if ($designer -match 'Syncfusion\.') {
+    $violations.Add('MainFormNew Designer must not retain any Syncfusion type after the MDI manager moved to its adapter.')
+}
 if (-not [regex]::IsMatch($main, 'SetNativeCommandEnabled\("biSaveProject",\s*enabled\)')) {
     $violations.Add('The Save enabled-state callback is not routed to the native menu.')
 }
