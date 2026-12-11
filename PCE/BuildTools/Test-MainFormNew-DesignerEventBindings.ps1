@@ -374,6 +374,11 @@ foreach ($pattern in $requiredNativeTextualFactoryPatterns) {
     }
 }
 
+Assert-Pattern $code 'new\s+LegacySyncfusionMdiAdapter\s*\(' "MainFormNew must construct the isolated legacy MDI adapter."
+Assert-Pattern $code 'legacySyncfusionMdiAdapter\.HideLegacyBars\(\)' "MainFormNew must hide legacy bars through the adapter."
+Assert-Pattern $code 'legacySyncfusionMdiAdapter\.Initialize\(\)' "MainFormNew must initialize the legacy MDI manager through the adapter."
+Assert-Pattern $code 'legacySyncfusionMdiAdapter\.Dispose\(\)' "MainFormNew must release legacy adapter event subscriptions during shutdown."
+
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
 
