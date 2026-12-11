@@ -1437,3 +1437,12 @@ This snapshot supersedes the historical baseline statements above when describin
 - No active form behavior, resource payload, or unrelated component metadata was changed.
 
 **Validation:** source/resource comparison and post-edit Git reads are required; PowerShell execution and Windows CI remain pending. This increment does not establish successful build or runtime behavior.
+
+
+## Increment 165 — Mark superseded dependency inventories as historical
+
+- Updated the titles and opening notices of SYNCFUSION_REMAINING_DEPENDENCIES.md and SYNCFUSION_REFERENCE_AUDIT.md to identify their old archive findings as historical, not current branch status.
+- Preserved the original findings for traceability and pointed readers to the current audited snapshot and subsequent increments in this migration tracker.
+- This is a documentation accuracy change only; no source, project references, or runtime behavior changed.
+
+**Validation:** both updated documents were written to the feature branch. Build and runtime verification remain pending.
