@@ -4724,13 +4724,8 @@ public static void DoCommandLineRun(string []args)
 
                 WindowLayoutHost?.SetMainWindowState(FormWindowState.Maximized);
                 WindowLayoutHost?.SubscribeMdiChildActivate(Instance.OnMdiChildActivate);
-                //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(this.mainToolBar, this.mainToolBar)).RowIndex = 0;
-                //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(this.bar2, this.bar2)).RowIndex = 0;
 
-                //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(codeEditorForm.bar2, codeEditorForm.bar2)).RowIndex = 1;
-                //this.mainFrameBarManager1.GetBarControl(this.mainFrameBarManager1.GetMergedEquivalent(codeEditorForm.bar4, codeEditorForm.bar4)).RowIndex = 1;
 
-                //ketmp mainPageDockingManager.CaptionButtons["CloseButton"].ImageIndex = 92;
                 //                signalViewer.Visible = true;
                 //var environmentPreferencesModel =
                 //PreferencesModel.Instance.GetPreferenceModel(PreferenceSet.Environment) as EnvironmentPreferencesModel;
