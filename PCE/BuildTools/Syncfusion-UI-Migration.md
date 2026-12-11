@@ -1063,3 +1063,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Extended the lifecycle guard to require this separation and retain the legacy fallback.
 
 **Validation:** source and guard committed; Windows build/runtime validation and PowerShell execution remain unverified. The production native host remains disconnected.
+
+
+## Increment 118 — Remove orphaned Syncfusion API documentation
+
+- Deleted 21 Syncfusion XML documentation files from `PCE_DLL` whose assemblies are not referenced by any project or build metadata in the supplied workspace.
+- Retained the four documentation files corresponding to the still-declared Shared and Tools references: `syncfusion.shared.base.xml`, `syncfusion.shared.windows.xml`, `syncfusion.tools.base.xml` and `syncfusion.tools.windows.xml`.
+- No DLL, project Reference, binding redirect, license entry or package metadata was changed in this cleanup.
+
+**Validation:** workspace-wide metadata search found no references to the 21 deleted documentation filenames. The active-reference documentation files were re-fetched from the branch and confirmed present. This is artifact cleanup only; Windows build and runtime tests remain unverified.
