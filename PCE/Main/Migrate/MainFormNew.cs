@@ -257,15 +257,6 @@ namespace DXS.PCE.Main.Migrate
             nativeDockPanelHost.LockDockPanelsUpdate();
         }
 
-        void IMdiWindowLayoutHost.LockHostedFormForMdiChanges()
-        {
-            // Native-hosted documents do not participate in XPMenus form merging.
-            if (nativeDocumentHost != null)
-                return;
-
-            mdiDocumentHostAdapter.LockHostedFormForMdiChanges();
-        }
-
         void IMdiWindowLayoutHost.RestoreTabGroupStates()
         {
             if (nativeDocumentHost != null)
