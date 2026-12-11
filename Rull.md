@@ -1414,3 +1414,12 @@ Commitهای این بخش:
 - گارد چرخه عمر MDI اکنون هم استفاده از قرارداد میزبان در Shutdown و هم fallback قدیمی را کنترل می‌کند.
 
 **اعتبارسنجی:** کد و گارد Commit شده‌اند؛ اجرای PowerShell، Build ویندوز و تست runtime بسته‌شدن MDI تأیید نشده‌اند. هیچ DLL یا Reference حذف نشده است.
+
+
+## ثبت مرحله ۱ — Increment 116: یکپارچه‌سازی مسیر شمارش اسناد هنگام بستن
+
+- مسیرهای `CloseMdiChild` و fallback مربوط به `CloseAllMdiChildren` اکنون اسناد را از `IMdiWindowLayoutHost.GetMdiChildren()` دریافت می‌کنند.
+- مقایسه هویت Form، فراخوانی قابل لغو `Close()` و snapshot ثابت برای بستن گروهی حفظ شده‌اند؛ مسیر میزبان NativeDocumentHost نیز بدون تغییر است.
+- گارد چرخه عمر برای الزام استفاده از facade در مسیر بستن یک سند به‌روزرسانی شد.
+
+**اعتبارسنجی:** کد و گارد Commit شده‌اند؛ اجرای PowerShell، Build ویندوز و تست runtime تأیید نشده‌اند. Syncfusion fallback همچنان فعال است و وابستگی‌ای حذف نشده است.
