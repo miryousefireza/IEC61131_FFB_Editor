@@ -1527,3 +1527,13 @@ This snapshot supersedes the historical baseline statements above when describin
 - Added PCE/docs/PHASE173_CANCEL_MAIN_WINDOW_ON_RETAINED_DOCUMENT.md.
 
 **Validation:** source-level checks confirm the updated boolean signature, e.Cancel propagation, cancellation/exception recovery, and existing ResumeDocumentLayoutPersistence implementation. The NativeDocumentHost regression harness already checks that canceled child closes remain hosted and CloseAllDocuments returns false. Windows PowerShell execution, the 90-test Modern executable, and both Windows CI builds remain pending.
+
+
+## Increment 174 — Align native-host contract guard with cancellable shell shutdown
+
+- After Increment 173 changed DoMainPageClosing from void to bool and made MainFormNew_FormClosing propagate a failed document close through e.Cancel, Test-NativeDocumentHostContract.ps1 still asserted the former void call pattern.
+- Updated the shutdown assertions to require the scoped shutdown flag, `if (!DoMainPageClosing()) e.Cancel = true`, the finally reset, and the boolean DoMainPageClosing signature.
+- No production code or test behavior changed; this removes a stale source-guard expectation that would reject the intended cancellation fix.
+- Added PCE/docs/PHASE174_ALIGN_NATIVE_HOST_GUARD_WITH_SHUTDOWN.md.
+
+**Validation:** re-fetched MainFormNew and both lifecycle guards; confirmed the revised patterns match the current production shutdown block and boolean signature. PowerShell execution and CI remain pending.
