@@ -79,11 +79,12 @@ namespace DXS.PCE.Modern.Controls
                 {
                     settingText = false;
                 }
-                // Loading/replacing a whole source snapshot is not a user edit.
-                // Keep subsequent Ctrl+Z limited to actual editor operations.
-                editor.ClearUndo();
                 HighlightDocument();
                 UpdateCaret();
+                // Loading/replacing a whole source snapshot is not a user edit.
+                // Clear after syntax formatting so the first Undo reverses the
+                // user's next edit rather than editor initialization/formatting.
+                editor.ClearUndo();
             }
         }
 
@@ -210,8 +211,9 @@ namespace DXS.PCE.Modern.Controls
             editor.Focus();
             editor.Select(start, 0);
             editor.ScrollToCaret();
-            diagnosticToolTip.Show(diagnostic.Message, editor,
-                editor.GetPositionFromCharIndex(start), 2500);
+            // Keep the diagnostic text associated with the editor without opening
+            // a transient native tooltip window during programmatic navigation.
+            diagnosticToolTip.SetToolTip(editor, diagnostic.Message);
             editor.Focus();
             editor.Select(start, length);
             return true;

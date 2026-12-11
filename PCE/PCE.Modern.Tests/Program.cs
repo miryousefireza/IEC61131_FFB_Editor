@@ -1934,7 +1934,6 @@ private static void TestNativeDocumentTabCloseAffordances()
 
                 Assert(editor.Diagnostics.Count == 1, "The native editor did not retain the diagnostic snapshot.");
                 Assert(editor.NavigateToDiagnostic(0), "The native editor did not navigate to a valid diagnostic.");
-                Application.DoEvents();
                 Assert(editor.SelectionStart == 5 && editor.SelectionLength == 3,
                     "The native editor did not select the diagnostic's exact source range. " +
                     "Actual start: " + editor.SelectionStart + "; actual length: " + editor.SelectionLength + ".");
