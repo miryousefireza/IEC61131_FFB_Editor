@@ -74,14 +74,22 @@ foreach ($match in $formEventMatches) {
     }
 }
 
-# MDI activation must refresh document-dependent UI. The selected document
-# and the focus-owned Undo target are separate state channels.
-$activationStart = $code.IndexOf("internal void OnMdiChildActivate")
-$activationEnd = $code.IndexOf("internal static void DoBindToServerClicked", $activationStart)
-if ($activationStart -lt 0 -or $activationEnd -le $activationStart) {
+# MDI activation and the focus-owned Undo target live in MainManager,
+# not in MainFormNew. Audit the method at its actual production source.
+$mainManagerPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"
+if (-not (Test-Path -LiteralPath $mainManagerPath -PathType Leaf)) {
+    throw "MainManager source was not found: $mainManagerPath"
+}
+$mainManager = Get-Content -LiteralPath $mainManagerPath -Raw
+$activationStart = $mainManager.IndexOf("internal void OnMdiChildActivate")
+if ($activationStart -lt 0) {
+    throw "Could not locate MainManager.OnMdiChildActivate for lifecycle validation."
+}
+$activationEnd = $mainManager.IndexOf("internal static void DoBindToServerClicked", $activationStart)
+if ($activationEnd -le $activationStart) {
     throw "Could not isolate MainManager.OnMdiChildActivate for lifecycle validation."
 }
-$activationHandler = $code.Substring($activationStart, $activationEnd - $activationStart)
+$activationHandler = $mainManager.Substring($activationStart, $activationEnd - $activationStart)
 $refreshIndex = $activationHandler.IndexOf("DoMdiChildActivated(ActiveMdiChild)")
 $menuIndex = $activationHandler.IndexOf("SelectMdiChildMenuItem")
 if ($refreshIndex -lt 0 -or ($menuIndex -ge 0 -and $refreshIndex -gt $menuIndex)) {
@@ -93,7 +101,7 @@ foreach ($eventName in @("MouseDown", "MouseUp", "MouseMove")) {
     $escapedEvent = [regex]::Escape($eventName)
     $handlerPattern = '(?s)' + $escapedEvent + '\s*-=\s*Instance\.ActiveMdiChild_' + $escapedEvent +
         '\s*;.*?' + $escapedEvent + '\s*\+=\s*Instance\.ActiveMdiChild_' + $escapedEvent + '\s*;'
-    if (-not [regex]::IsMatch($code, $handlerPattern)) {
+    if (-not [regex]::IsMatch($mainManager, $handlerPattern)) {
         throw "DoMdiChildActivated must remove then add the $eventName handler to keep activation idempotent."
     }
 }

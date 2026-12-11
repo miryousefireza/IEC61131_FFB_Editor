@@ -65,7 +65,7 @@ Assert-Pattern $nativeHostSource 'public\s+bool\s+MoveDocumentToAdjacentGroup\(F
 Assert-Pattern $nativeHostSource 'GetCloseButtonBounds\(int\s+tabIndex\)' "Native document tabs must expose the close glyph hit target."
 Assert-Pattern $nativeHostSource 'model\.GetLayoutTree\(\)' "The native host must render the model's recursive split tree."
 Assert-Pattern $nativeHostSource 'new\s+SplitContainer' "Nested document groups must use standard WinForms SplitContainer controls."
-Assert-Pattern $nativeHostSource 'new\s+TabControl' "Each document group must use a standard WinForms TabControl."
+Assert-Pattern $nativeHostSource 'new\s+NativeDocumentTabControl' "Each document group must use the native owner-drawn WinForms TabControl."
 Assert-Pattern $nativeHostSource 'new\s+TabPage\(document\.Text\)\s*\{\s*Tag\s*=\s*document\s*\}' "Tab identity must retain the exact Form instance, not its caption."
 Assert-Pattern $nativeHostSource 'document\.MdiParent\s*=\s*null' "Native hosting must detach a Form from its MDI parent before embedding it."
 Assert-Pattern $nativeHostSource 'document\.TopLevel\s*=\s*false' "The original Form must become embeddable without a proxy Form."
@@ -83,6 +83,9 @@ Assert-Pattern $nativeHostSource 'document\.FormBorderStyle\s*=\s*FormBorderStyl
 Assert-Pattern $nativeHostSource 'document\.TextChanged\s*\+=\s*OnDocumentTextChanged' "Document caption changes must update the native tab header."
 Assert-Pattern $nativeHostSource 'DetachAndForgetDocument\(document,\s*true\)' "Disposing the host must detach Forms and restore their original parentage."
 Assert-Pattern $nativeHostSource 'document\.TopLevel\s*=\s*true;\s*document\.MdiParent\s*=\s*entry\.OriginalMdiParent' "The original MDI parent must be restored only after the embedded Form becomes top-level again."
+if ($nativeHostSource -match 'document\.MdiParent\s*=\s*entry\.OriginalMdiParent;\s*document\.TopLevel\s*=') {
+    throw "WinForms must establish the MDI child TopLevel state when MdiParent is restored; do not override it afterward."
+}
 if ($nativeHostSource -match 'document\.MdiParent\s*=\s*entry\.OriginalMdiParent;\s*document\.TopLevel\s*=') {
     throw "Do not override TopLevel after restoring MdiParent; WinForms establishes the MDI child state."
 }
