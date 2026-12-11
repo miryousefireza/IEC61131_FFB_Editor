@@ -376,8 +376,12 @@ namespace DXS.PCE.ProjectExplorer.XmlTreeNodeType
                 var mustDeleteCses = new List<TreeNode>();
                 var comAction = new TreeCompositeUndoRedoAction();
                 var openForms = new List<Form>();
-                foreach (var openFrm in MainManager.tabbedMDIManager.MdiChildren)
-                    openForms.Add(openFrm);
+                Form[] mdiChildren = MainManager.WindowLayoutHost?.GetMdiChildren();
+                if (mdiChildren != null)
+                {
+                    foreach (var openFrm in mdiChildren)
+                        openForms.Add(openFrm);
+                }
                 foreach (var openFrm in openForms)
                 {
                     openFrm.Close();
