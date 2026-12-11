@@ -48,70 +48,7 @@ namespace DXS.PCE.Main.Migrate
             this.saveFileDialog = new System.Windows.Forms.SaveFileDialog();
             this.mainHelpProvider = new System.Windows.Forms.HelpProvider();
             this.mainFrameBarManager1 = new Syncfusion.Windows.Forms.Tools.XPMenus.MainFrameBarManager(this);
-            this.pbiFile = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biNewProject = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biOpen = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biOpenLocalProject = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biCloseCurrentPage = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biCloseProject = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biCancelLoadProject = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biSaveProject = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biSaveAs = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biPrint = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biFileExit = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.pbiEditMenu = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biUndo = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biRedo = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biCut = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biCopy = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biPaste = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biDelete = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biFind = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biFindNext = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biReplace = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.pbiSelectTools = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biSelect = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biSelectArea = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biSelectPointer = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biSelectAll = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.pbiViewMenu = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.pbiWindowMenu = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biViewProjectExplorer = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biViewToolbox = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biViewPropertyGrid = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biViewVariableBrowser = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biViewErrorlist = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biViewOutput = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biViewSearchResults = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biVewOverview = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biResetLayout = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biZoomin = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biZoomout = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.pbiBuild = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biCheckPage = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biBuildProject = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biRebuildProject = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-                        this.pbiToolsMenu = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biAppearance = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biExportToExcel = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biImportFromExcel = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.pbiWindow = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biTabbedMDI = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biWindowCascade = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biWindowTileHorizental = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biWindowTileVertical = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biCloseAllWindows = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.parentBarItem13 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biHelp = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
             this.imageListHelp = new System.Windows.Forms.ImageList(this.components);
-            this.biHelpIndex = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biHelpSearch = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.biAbout = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.parentBarItem6 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.pbiIOPinsView = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
-            this.biIOPinsViewPinName = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.pibIOPinsViewChannelTag = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.barItem41 = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
             this.tabbedMDIManager = new Syncfusion.Windows.Forms.Tools.TabbedMDIManager(this.components);
             this.pnlSearchResult.SuspendLayout();
             this.searchResultControl1.SuspendLayout();
@@ -292,654 +229,175 @@ namespace DXS.PCE.Main.Migrate
             // 
             // mainFrameBarManager1
             // 
-            this.mainFrameBarManager1.AutoLoadCustomData = true;
-            this.mainFrameBarManager1.AutoSaveCustomData = true;
             this.mainFrameBarManager1.BarPositionInfo = ((System.IO.MemoryStream)(resources.GetObject("mainFrameBarManager1.BarPositionInfo")));
-            this.mainFrameBarManager1.Categories.Add("&File");
-            this.mainFrameBarManager1.Categories.Add("&Edit");
-            this.mainFrameBarManager1.Categories.Add("&View");
-            this.mainFrameBarManager1.Categories.Add("&Project");
-            this.mainFrameBarManager1.Categories.Add("&Build");
-            this.mainFrameBarManager1.Categories.Add("SourceControl");
-            this.mainFrameBarManager1.Categories.Add("&Tools");
-            this.mainFrameBarManager1.Categories.Add("&Windows");
-            this.mainFrameBarManager1.Categories.Add("&Help");
-            this.mainFrameBarManager1.CurrentBaseFormType = "";
-            this.mainFrameBarManager1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.mainFrameBarManager1.Form = this;
-            this.mainFrameBarManager1.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.pbiViewMenu,
-            this.pbiWindowMenu,
-            this.biViewToolbox,
-            this.biViewPropertyGrid,
-            this.biViewVariableBrowser,
-            this.biViewProjectExplorer,
-            this.biViewOutput,
-            this.biViewErrorlist,
-            this.parentBarItem13,
-            this.biZoomin,
-            this.biZoomout,
-            this.biResetLayout,
-            this.parentBarItem6,
-            this.pbiIOPinsView,
-            this.biIOPinsViewPinName,
-            this.pibIOPinsViewChannelTag,
-            this.biViewSearchResults,
-            this.biHelp,
-            this.biHelpIndex,
-            this.biHelpSearch,
-            this.biAbout,
-            this.pbiEditMenu,
-            this.pbiFile,
-            this.biUndo,
-            this.biNewProject,
-            this.biRedo,
-            this.biOpen,
-            this.biCut,
-            this.biOpenLocalProject,
-            this.biCloseCurrentPage,
-            this.biCloseProject,
-            this.biCancelLoadProject,
-            this.biSaveProject,
-            this.biSaveAs,
-            this.biPrint,
-            this.biFileExit,
-            this.biCopy,
-            this.biPaste,
-            this.biDelete,
-            this.biFind,
-            this.biFindNext,
-            this.biReplace,
-            this.pbiSelectTools,
-            this.biSelectArea,
-            this.biSelectPointer,
-            this.biSelectAll,
-            this.biSelect,
-            this.pbiBuild,
-            this.biCheckPage,
-            this.biRebuildProject,
-            this.biBuildProject,
-            this.pbiWindow,
-            this.biWindowCascade,
-            this.biWindowTileHorizental,
-            this.biWindowTileVertical,
-            this.pbiToolsMenu,
-            this.biCloseAllWindows,
-            this.biAppearance,
-            this.biExportToExcel,
-            this.biImportFromExcel,
-            this.barItem41,
-            this.biTabbedMDI,
-            this.biVewOverview});
-            this.mainFrameBarManager1.ResetCustomization = false;
+
             // 
             // pbiFile
             // 
-            this.pbiFile.CategoryIndex = 0;
-            this.pbiFile.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiFile.ID = "File";
-            this.pbiFile.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biNewProject,
-            this.biOpen,
-            this.biCloseCurrentPage,
-            this.biCloseProject,
-            this.biCancelLoadProject,
-            this.biSaveProject,
-            this.biSaveAs,
-            this.biPrint,
-            this.biFileExit});
-            this.pbiFile.SeparatorIndices.AddRange(new int[] {
-            0,
-            2,
-            4,
-            6,
-            7});
-            this.pbiFile.Text = "&File";
             // 
             // biNewProject
             // 
-            this.biNewProject.CategoryIndex = 0;
-            this.biNewProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biNewProject.ID = "&New Project";
-            this.biNewProject.ImageIndex = 0;
-            this.biNewProject.ImageList = this.imageListFile;
-            this.biNewProject.Shortcut = System.Windows.Forms.Shortcut.CtrlN;
-            this.biNewProject.Text = "&New Project";
             // 
             // biOpen
             // 
-            this.biOpen.CategoryIndex = 0;
-            this.biOpen.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biOpen.ID = "&Open";
-            this.biOpen.ImageIndex = 1;
-            this.biOpen.ImageList = this.imageListFile;
-            this.biOpen.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biOpenLocalProject});
-            this.biOpen.Style = Syncfusion.Windows.Forms.VisualStyle.OfficeXP;
-            this.biOpen.Text = "&Open";
             // 
             // biOpenLocalProject
             // 
-            this.biOpenLocalProject.CategoryIndex = 0;
-            this.biOpenLocalProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biOpenLocalProject.ID = "biOpenLocalProject";
-            this.biOpenLocalProject.ImageIndex = 1;
-            this.biOpenLocalProject.ImageList = this.imageListFile;
-            this.biOpenLocalProject.Text = "Local Project";
-            
             // 
             // biCloseCurrentPage
             // 
-            this.biCloseCurrentPage.CategoryIndex = 0;
-            this.biCloseCurrentPage.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biCloseCurrentPage.ID = "biCloseCurrentPage";
-            this.biCloseCurrentPage.ImageList = this.imageListFile;
-            this.biCloseCurrentPage.Text = "&Close";
             // 
             // biCloseProject
             // 
-            this.biCloseProject.CategoryIndex = 0;
-            this.biCloseProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biCloseProject.ID = "Close Project";
-            this.biCloseProject.ImageIndex = 5;
-            this.biCloseProject.ImageList = this.imageListFile;
-            this.biCloseProject.Text = "Close Project";
             // 
             // biCancelLoadProject
             // 
-            this.biCancelLoadProject.CategoryIndex = 0;
-            this.biCancelLoadProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biCancelLoadProject.ID = "Cancel Load";
-            this.biCancelLoadProject.ImageIndex = 6;
-            this.biCancelLoadProject.ImageList = this.imageListFile;
-            this.biCancelLoadProject.Text = "Cancel Load";
             // 
             // biSaveProject
             // 
-            this.biSaveProject.CategoryIndex = 0;
-            this.biSaveProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biSaveProject.ID = "biSave";
-            this.biSaveProject.ImageIndex = 3;
-            this.biSaveProject.ImageList = this.imageListFile;
-            this.biSaveProject.Shortcut = System.Windows.Forms.Shortcut.CtrlS;
-            this.biSaveProject.Text = "&Save";
             // 
             // biSaveAs
             // 
-            this.biSaveAs.CategoryIndex = 0;
-            this.biSaveAs.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biSaveAs.ID = "biSaveAs";
-            this.biSaveAs.ImageIndex = 4;
-            this.biSaveAs.ImageList = this.imageListFile;
-            this.biSaveAs.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftS;
-            this.biSaveAs.Text = "Save As...";
             // 
             // biPrint
             // 
-            this.biPrint.CategoryIndex = 0;
-            this.biPrint.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biPrint.ID = "biPrint";
-            this.biPrint.ImageIndex = 4;
-            this.biPrint.ImageList = this.imageListFile;
-            this.biPrint.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftP;
-            this.biPrint.Text = "Print...";
-            
-            
-            
             // 
             // biFileExit
             // 
-            this.biFileExit.CategoryIndex = 0;
-            this.biFileExit.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biFileExit.ID = "biExit";
-            this.biFileExit.Shortcut = System.Windows.Forms.Shortcut.CtrlE;
-            this.biFileExit.Text = "Exit";
             // 
             // pbiEditMenu
             // 
-            this.pbiEditMenu.CategoryIndex = 1;
-            this.pbiEditMenu.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiEditMenu.ID = "biEditMenu";
-            this.pbiEditMenu.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biUndo,
-            this.biRedo,
-            this.biCut,
-            this.biCopy,
-            this.biPaste,
-            this.biDelete,
-            this.biFind,
-            this.biFindNext,
-            this.biReplace,
-            this.pbiSelectTools,
-            this.biSelectAll});
-            this.pbiEditMenu.SeparatorIndices.AddRange(new int[] {
-            2,
-            6,
-            9,
-            10});
-            this.pbiEditMenu.Text = "Edit";
             // 
             // biUndo
             // 
-            this.biUndo.CategoryIndex = 1;
-            this.biUndo.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biUndo.ID = "biUndo";
-            this.biUndo.ImageIndex = 5;
-            this.biUndo.ImageList = this.imageListEdit;
-            this.biUndo.Shortcut = System.Windows.Forms.Shortcut.CtrlZ;
-            this.biUndo.Text = "Undo";
             // 
             // biRedo
             // 
-            this.biRedo.CategoryIndex = 1;
-            this.biRedo.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biRedo.ID = "DoBiRedoClicked";
-            this.biRedo.ImageIndex = 3;
-            this.biRedo.ImageList = this.imageListEdit;
-            this.biRedo.Shortcut = System.Windows.Forms.Shortcut.CtrlY;
-            this.biRedo.Text = "Redo";
             // 
             // biCut
             // 
-            this.biCut.CategoryIndex = 1;
-            this.biCut.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biCut.ID = "biCut";
-            this.biCut.ImageIndex = 1;
-            this.biCut.ImageList = this.imageListEdit;
-            this.biCut.Shortcut = System.Windows.Forms.Shortcut.CtrlX;
-            this.biCut.Text = "Cut";
             // 
             // biCopy
             // 
-            this.biCopy.CategoryIndex = 1;
-            this.biCopy.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biCopy.ID = "biCopy";
-            this.biCopy.ImageIndex = 0;
-            this.biCopy.ImageList = this.imageListEdit;
-            this.biCopy.Shortcut = System.Windows.Forms.Shortcut.CtrlC;
-            this.biCopy.Text = "Copy";
             // 
             // biPaste
             // 
-            this.biPaste.CategoryIndex = 1;
-            this.biPaste.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biPaste.ID = "biPaste";
-            this.biPaste.ImageIndex = 2;
-            this.biPaste.ImageList = this.imageListEdit;
-            this.biPaste.Shortcut = System.Windows.Forms.Shortcut.CtrlV;
-            this.biPaste.Text = "Paste";
             // 
             // biDelete
             // 
-            this.biDelete.CategoryIndex = 1;
-            this.biDelete.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biDelete.ID = "biDelete";
-            this.biDelete.ImageIndex = 6;
-            this.biDelete.ImageList = this.imageListEdit;
-            this.biDelete.Shortcut = System.Windows.Forms.Shortcut.Del;
-            this.biDelete.Text = "Delete";
             // 
             // biFind
             // 
-            this.biFind.CategoryIndex = 1;
-            this.biFind.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biFind.ID = "biFind";
-            this.biFind.ImageIndex = 4;
-            this.biFind.ImageList = this.imageListEdit;
-            this.biFind.Shortcut = System.Windows.Forms.Shortcut.CtrlF;
-            this.biFind.Text = "FindDialog";
             // 
             // biFindNext
             // 
-            this.biFindNext.CategoryIndex = 1;
-            this.biFindNext.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biFindNext.ID = "biFindNext";
-            this.biFindNext.ImageList = this.imageListEdit;
-            this.biFindNext.Shortcut = System.Windows.Forms.Shortcut.F3;
-            this.biFindNext.Text = "FindDialog Next";
             // 
             // biReplace
             // 
-            this.biReplace.CategoryIndex = 1;
-            this.biReplace.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biReplace.ID = "biReplace";
-            this.biReplace.Shortcut = System.Windows.Forms.Shortcut.CtrlH;
-            this.biReplace.Text = "Replace";
             // 
             // pbiSelectTools
             // 
-            this.pbiSelectTools.CategoryIndex = 1;
-            this.pbiSelectTools.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiSelectTools.ID = "biSelectTools";
-            this.pbiSelectTools.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biSelect,
-            this.biSelectArea,
-            this.biSelectPointer});
-            this.pbiSelectTools.SeparatorIndices.AddRange(new int[] {
-            2});
-            this.pbiSelectTools.Style = Syncfusion.Windows.Forms.VisualStyle.OfficeXP;
-            this.pbiSelectTools.Text = "Select Tools";
             // 
             // biSelect
             // 
-            this.biSelect.CategoryIndex = 1;
-            this.biSelect.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biSelect.ID = "biSelect";
-            this.biSelect.ImageList = this.imageListEdit;
-            this.biSelect.Text = "Select";
             // 
             // biSelectArea
             // 
-            this.biSelectArea.CategoryIndex = 1;
-            this.biSelectArea.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biSelectArea.ID = "biSelectRegion";
-            this.biSelectArea.ImageIndex = 9;
-            this.biSelectArea.ImageList = this.imageListEdit;
-            this.biSelectArea.Text = "Select Area";
             // 
             // biSelectPointer
             // 
-            this.biSelectPointer.CategoryIndex = 1;
-            this.biSelectPointer.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biSelectPointer.ID = "biSelectPointer";
-            this.biSelectPointer.ImageIndex = 8;
-            this.biSelectPointer.ImageList = this.imageListEdit;
-            this.biSelectPointer.Text = "Pointer";
             // 
             // biSelectAll
             // 
-            this.biSelectAll.CategoryIndex = 1;
-            this.biSelectAll.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biSelectAll.ID = "biSelectAll";
-            this.biSelectAll.Shortcut = System.Windows.Forms.Shortcut.CtrlA;
-            this.biSelectAll.Text = "Select All";
             // 
             // pbiViewMenu
             // 
-            this.pbiViewMenu.CategoryIndex = 2;
-            this.pbiViewMenu.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiViewMenu.ID = "biView";
-            this.pbiViewMenu.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.pbiWindowMenu,
-            this.biZoomin,
-            this.biZoomout});
-            this.pbiViewMenu.SeparatorIndices.AddRange(new int[] {
-            1});
-            this.pbiViewMenu.Text = "View";
             // 
             // pbiWindowMenu
             // 
-            this.pbiWindowMenu.CategoryIndex = 2;
-            this.pbiWindowMenu.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiWindowMenu.ID = "biViewWindow";
-            this.pbiWindowMenu.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biViewProjectExplorer,
-            this.biViewToolbox,
-            this.biViewPropertyGrid,
-            this.biViewVariableBrowser,
-            this.biViewErrorlist,
-            this.biViewOutput,
-            this.biViewSearchResults,
-            this.biVewOverview,
-            this.biResetLayout});
-            this.pbiWindowMenu.SeparatorIndices.AddRange(new int[] {
-            15});
-            this.pbiWindowMenu.Style = Syncfusion.Windows.Forms.VisualStyle.OfficeXP;
-            this.pbiWindowMenu.Text = "Window";
             // 
             // biViewProjectExplorer
             // 
-            this.biViewProjectExplorer.CategoryIndex = 2;
-            this.biViewProjectExplorer.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biViewProjectExplorer.ID = "biViewProjectExplorer";
-            this.biViewProjectExplorer.ImageIndex = 5;
-            this.biViewProjectExplorer.ImageList = this.imageListViewToolbars;
-            this.biViewProjectExplorer.Text = "Project Explorer";
             // 
             // biViewToolbox
             // 
-            this.biViewToolbox.CategoryIndex = 2;
-            this.biViewToolbox.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biViewToolbox.ID = "biViewToolbox";
-            this.biViewToolbox.ImageIndex = 8;
-            this.biViewToolbox.ImageList = this.imageListViewToolbars;
-            this.biViewToolbox.Text = "Toolbox";
             // 
             // biViewPropertyGrid
             // 
-            this.biViewPropertyGrid.CategoryIndex = 2;
-            this.biViewPropertyGrid.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biViewPropertyGrid.ID = "biViewPropertyGrid";
-            this.biViewPropertyGrid.ImageIndex = 6;
-            this.biViewPropertyGrid.ImageList = this.imageListViewToolbars;
-            this.biViewPropertyGrid.Text = "Property Grid";
             // 
             // biViewVariableBrowser
             // 
-            this.biViewVariableBrowser.CategoryIndex = 2;
-            this.biViewVariableBrowser.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biViewVariableBrowser.ID = "biViewVariableBrowser";
-            this.biViewVariableBrowser.ImageList = this.imageListViewToolbars;
-            this.biViewVariableBrowser.Text = "Variable Browser";
             // 
             // biViewErrorlist
             // 
-            this.biViewErrorlist.CategoryIndex = 2;
-            this.biViewErrorlist.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biViewErrorlist.ID = "biViewErrorlist";
-            this.biViewErrorlist.ImageIndex = 3;
-            this.biViewErrorlist.ImageList = this.imageListViewToolbars;
-            this.biViewErrorlist.Text = "Error List";
             // 
             // biViewOutput
             // 
-            this.biViewOutput.CategoryIndex = 2;
-            this.biViewOutput.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biViewOutput.ID = "biViewOutput";
-            this.biViewOutput.ImageIndex = 4;
-            this.biViewOutput.ImageList = this.imageListViewToolbars;
-            this.biViewOutput.Text = "Output";
             // 
             // biViewSearchResults
             // 
-            this.biViewSearchResults.CategoryIndex = 2;
-            this.biViewSearchResults.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biViewSearchResults.ID = "biViewSearchResults";
-            this.biViewSearchResults.Text = "Search Results";
-           
             // 
             // biVewOverview
             // 
-            this.biVewOverview.CategoryIndex = 2;
-            this.biVewOverview.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biVewOverview.ID = "biViewOverview";
-            this.biVewOverview.Text = "Overview";
             // 
             // biResetLayout
             // 
-            this.biResetLayout.CategoryIndex = 2;
-            this.biResetLayout.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biResetLayout.ID = "biViewResetLayout";
-            this.biResetLayout.Text = "Reset Layout";
             // 
             // biZoomin
             // 
-            this.biZoomin.CategoryIndex = 2;
-            this.biZoomin.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biZoomin.ID = "biZoomIn";
-            this.biZoomin.ImageIndex = 1;
-            this.biZoomin.ImageList = this.imageListView;
-            this.biZoomin.Text = "Zoom In";
             // 
             // biZoomout
             // 
-            this.biZoomout.CategoryIndex = 2;
-            this.biZoomout.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biZoomout.ID = "biZoomOut";
-            this.biZoomout.ImageIndex = 0;
-            this.biZoomout.ImageList = this.imageListView;
-            this.biZoomout.Text = "Zoom Out";
             // 
             // pbiBuild
             // 
-            this.pbiBuild.CategoryIndex = 4;
-            this.pbiBuild.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiBuild.ID = "biBuildMenu";
-            this.pbiBuild.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biCheckPage,
-            this.biBuildProject,
-            this.biRebuildProject});
-            this.pbiBuild.SeparatorIndices.AddRange(new int[] {
-            2});
-            this.pbiBuild.Text = "Build";
             // 
             // biCheckPage
             // 
-            this.biCheckPage.CategoryIndex = 4;
-            this.biCheckPage.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biCheckPage.ID = "biCheckCurrentPage";
-            this.biCheckPage.ImageIndex = 1;
-            this.biCheckPage.ImageList = this.imageListBuild;
-            this.biCheckPage.Text = "Check Page";
-           
             // 
             // biBuildProject
             // 
-            this.biBuildProject.CategoryIndex = 4;
-            this.biBuildProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biBuildProject.ID = "biBuilldProject";
-            this.biBuildProject.ImageIndex = 0;
-            this.biBuildProject.ImageList = this.imageListBuild;
-            this.biBuildProject.Text = "Builld Project";
             // 
             // biRebuildProject
             // 
-            this.biRebuildProject.CategoryIndex = 4;
-            this.biRebuildProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biRebuildProject.ID = "biRebuildProject";
-            this.biRebuildProject.ImageIndex = 3;
-            this.biRebuildProject.ImageList = this.imageListBuild;
-            this.biRebuildProject.Text = "Rebuild Project";
-                       
             // 
             // pbiToolsMenu
             // 
-            this.pbiToolsMenu.CategoryIndex = 8;
-            this.pbiToolsMenu.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiToolsMenu.ID = "biToolsMenu";
-            this.pbiToolsMenu.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biAppearance,
-            this.biExportToExcel,
-            this.biImportFromExcel});
-            this.pbiToolsMenu.SeparatorIndices.AddRange(new int[] {
-            2,
-            5,
-            8,
-            9});
-            this.pbiToolsMenu.Text = "Tools";
-            
             // 
             // biAppearance
             // 
-            this.biAppearance.CategoryIndex = 8;
-            this.biAppearance.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biAppearance.ID = "biAppearance";
-            this.biAppearance.Text = "Appearance";
             //
             //
             // biExportToExcel
             // 
-            this.biExportToExcel.CategoryIndex = 8;
-            this.biExportToExcel.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biExportToExcel.ID = "biExportToExel";
-            this.biExportToExcel.Text = "Export To Excel";
             // 
             // biImportFromExcel
             // 
-            this.biImportFromExcel.CategoryIndex = 8;
-            this.biImportFromExcel.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biImportFromExcel.ID = "biImportFromExcel";
-            this.biImportFromExcel.Text = "Import From Excel";
-           
-            
-            
-           
-           
-            
             // 
             // pbiWindow
             // 
-            this.pbiWindow.CategoryIndex = 9;
-            this.pbiWindow.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiWindow.ID = "biWindowMenu";
-            this.pbiWindow.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biTabbedMDI,
-            this.biWindowCascade,
-            this.biWindowTileHorizental,
-            this.biWindowTileVertical,
-            this.biCloseAllWindows});
-            this.pbiWindow.SeparatorIndices.AddRange(new int[] {
-            2,
-            4});
-            this.pbiWindow.Text = "Window";
             // 
             // biTabbedMDI
             // 
-            this.biTabbedMDI.CategoryIndex = 9;
-            this.biTabbedMDI.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biTabbedMDI.ID = "biTabbedMDI";
-            this.biTabbedMDI.Text = "Tabbed MDI";
             // 
             // biWindowCascade
             // 
-            this.biWindowCascade.CategoryIndex = 9;
-            this.biWindowCascade.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biWindowCascade.ID = "biWindowCascade";
-            this.biWindowCascade.Text = "Cascade";
             // 
             // biWindowTileHorizental
             // 
-            this.biWindowTileHorizental.CategoryIndex = 9;
-            this.biWindowTileHorizental.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biWindowTileHorizental.ID = "biWindowTileHorizental";
-            this.biWindowTileHorizental.Text = "Tile Horizental";
             // 
             // biWindowTileVertical
             // 
-            this.biWindowTileVertical.CategoryIndex = 9;
-            this.biWindowTileVertical.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biWindowTileVertical.ID = "biWindowTileVertical";
-            this.biWindowTileVertical.Text = "Tile Vertical";
             // 
             // biCloseAllWindows
             // 
-            this.biCloseAllWindows.CategoryIndex = 9;
-            this.biCloseAllWindows.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biCloseAllWindows.ID = "biCloseAllWindow";
-            this.biCloseAllWindows.Text = "Close All Windows";
             // 
             // parentBarItem13
             // 
-            this.parentBarItem13.CategoryIndex = 10;
-            this.parentBarItem13.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.parentBarItem13.ID = "biHelpMenu";
-            this.parentBarItem13.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biHelp,
-            this.biHelpIndex,
-            this.biHelpSearch,
-            this.biAbout});
-            this.parentBarItem13.SeparatorIndices.AddRange(new int[] {
-            3});
-            this.parentBarItem13.Text = "Help";
             // 
             // biHelp
             // 
-            this.biHelp.CategoryIndex = 10;
-            this.biHelp.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biHelp.ID = "biHelp";
-            this.biHelp.ImageIndex = 0;
-            this.biHelp.ImageList = this.imageListHelp;
-            this.biHelp.Text = "Contents";
             // 
             // imageListHelp
             // 
@@ -949,62 +407,27 @@ namespace DXS.PCE.Main.Migrate
             // 
             // biHelpIndex
             // 
-            this.biHelpIndex.CategoryIndex = 10;
-            this.biHelpIndex.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biHelpIndex.ID = "biHelpIndex";
-            this.biHelpIndex.Text = "Index";
             // 
             // biHelpSearch
             // 
-            this.biHelpSearch.CategoryIndex = 10;
-            this.biHelpSearch.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biHelpSearch.ID = "biHelpSearch";
-            this.biHelpSearch.Text = "Search";
             // 
             // biAbout
             // 
-            this.biAbout.CategoryIndex = 10;
-            this.biAbout.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biAbout.ID = "biAbout";
-            this.biAbout.Text = "About";
             // 
             // parentBarItem6
             // 
-            this.parentBarItem6.CategoryIndex = 12;
-            this.parentBarItem6.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.parentBarItem6.ID = "Check in to Server";
-            this.parentBarItem6.Style = Syncfusion.Windows.Forms.VisualStyle.OfficeXP;
-            this.parentBarItem6.Text = "Check in to Server";
             // 
             // pbiIOPinsView
             // 
-            this.pbiIOPinsView.CategoryIndex = 2;
-            this.pbiIOPinsView.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pbiIOPinsView.ID = "pbiIOPinsView";
-            this.pbiIOPinsView.Text = "IOPinsView";
             // 
             // biIOPinsViewPinName
             // 
-            this.biIOPinsViewPinName.CategoryIndex = 2;
-            this.biIOPinsViewPinName.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biIOPinsViewPinName.ID = "pbiIOPinsViewPinName";
-            this.biIOPinsViewPinName.Text = "Pin Name";
             // 
             // pibIOPinsViewChannelTag
             // 
-            this.pibIOPinsViewChannelTag.CategoryIndex = 2;
-            this.pibIOPinsViewChannelTag.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.pibIOPinsViewChannelTag.ID = "pibIOPinsViewChannelTag";
-            this.pibIOPinsViewChannelTag.Text = "Channel Tag";
-            
-           
             // 
             // barItem41
             // 
-            this.barItem41.CategoryIndex = 5;
-            this.barItem41.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.barItem41.ID = "biSelectServer";
-            this.barItem41.Text = "Select Server";
             // 
             // tabbedMDIManager
             // 
@@ -1091,65 +514,8 @@ namespace DXS.PCE.Main.Migrate
         private System.Windows.Forms.SaveFileDialog saveFileDialog;
         private System.Windows.Forms.HelpProvider mainHelpProvider;
         private Syncfusion.Windows.Forms.Tools.XPMenus.MainFrameBarManager mainFrameBarManager1;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biNewProject;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiFile;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem biOpen;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biOpenLocalProject;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biCloseCurrentPage;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biCloseProject;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biCancelLoadProject;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biSaveProject;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biSaveAs;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biPrint;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biFileExit;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiEditMenu;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biCut;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biUndo;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biRedo;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biCopy;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biPaste;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biDelete;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biFind;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biFindNext;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biReplace;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiSelectTools;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biSelectArea;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biSelectPointer;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biSelectAll;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biSelect;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiViewMenu;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiWindowMenu;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biViewToolbox;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biViewPropertyGrid;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biViewVariableBrowser;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biViewProjectExplorer;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biViewOutput;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biViewErrorlist;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biZoomin;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biZoomout;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biResetLayout;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiBuild;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biCheckPage;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biRebuildProject;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biBuildProject;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiWindow;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biWindowCascade;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biWindowTileHorizental;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biWindowTileVertical;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiToolsMenu;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem parentBarItem13;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biAbout;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biCloseAllWindows;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biHelp;
         private System.Windows.Forms.ImageList imageListHelp;
         private Syncfusion.Windows.Forms.Tools.TabbedMDIManager tabbedMDIManager;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biAppearance;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biExportToExcel;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biImportFromExcel;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem barItem41;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiIOPinsView;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biIOPinsViewPinName;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem pibIOPinsViewChannelTag;
         private PCEToolbox pceToolbox1;
         private PCEPropertyGrid pcePropertyGrid1;
         private DXS.PCE.VariableBrowser.VariableBrowser variableBrowser1;
@@ -1168,14 +534,6 @@ namespace DXS.PCE.Main.Migrate
         private System.Windows.Forms.ToolStripStatusLabel statusBarAdvPanel3;
         private System.Windows.Forms.ToolStripStatusLabel statusBarAdvPanel4;
         private DXS.PCE.Debugging.DebuggingFbdInstanceWindow debuggingFbdInstanceWindow1;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biHelpSearch;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biHelpIndex;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biViewSearchResults;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem parentBarItem6;
-
-
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biTabbedMDI;
         private DXS.PCE.Main.Overview.OverviewUI overviewUI1;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biVewOverview;
     }
 }
