@@ -1583,3 +1583,13 @@ This snapshot supersedes the historical baseline statements above when describin
 ### Gate
 
 Do not mark Stage 1 complete or begin Stage 2 based on this source snapshot. Keep the migration in Stage 1 until the Windows workflows and the required UI regression scenarios have passed and their results are recorded in `Rull.md`.
+
+
+## Increment 178 — پاک‌سازی آخرین قطعات کامنت‌شده API پوسته قدیمی
+
+- ممیزی متن کامل `MainManager.cs` پنج خط کامنت‌شده از APIهای قدیمی `mainFrameBarManager1` و `mainPageDockingManager` را پیدا کرد. این خطوط دیگر در مسیر اجرایی استفاده نمی‌شدند و پس از مهاجرت منو/Toolbar و Docking صرفاً قطعه‌کد منسوخ باقی مانده بودند.
+- هر پنج خط حذف شدند؛ هیچ فراخوانی اجرایی، فرمان، event handler یا رفتار زمان اجرا تغییر نکرد.
+- در snapshot جاری درخت مخزن، هیچ فایل DLL/EXE/NuGet package یا فایل پروژه/تنظیمات/مجوزی با نام یا ارجاع Syncfusion پیدا نشد. ۲۰ مسیر باقی‌مانده‌ای که نام Syncfusion دارند، فقط ابزار ممیزی و مستندات تاریخی/مهاجرت هستند؛ این موارد وابستگی کامپایل یا زمان اجرا نیستند.
+- فایل‌های باینری سایر Vendorها عمداً دست‌نخورده ماندند؛ حذف آن‌ها خارج از محدوده مهاجرت Syncfusion است.
+
+**اعتبارسنجی:** `MainManager.cs` پس از تغییر از شاخه دوباره خوانده و پنج الگوی قدیمی در آن بررسی می‌شود. اجرای Guard و Buildهای ویندوزی هنوز از طریق CI لازم است؛ حذف قطعات کامنت‌شده به‌تنهایی معیار تکمیل مرحله ۱ نیست.
