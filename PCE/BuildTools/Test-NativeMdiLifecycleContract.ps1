@@ -112,10 +112,13 @@ Assert-Pattern $windowCommands 'case "biWindowTileHorizental"[\s\S]*?WindowLayou
 Assert-Pattern $windowCommands 'case "biWindowCascade"[\s\S]*?WindowLayoutHost\.LayoutMdi\(MdiLayout\.Cascade\)' "Cascade must remain routed through the shell-neutral window host."
 Assert-Pattern $windowCommands 'case "biTabbedMDI"[\s\S]*?WindowLayoutHost\?\.AttachToMdiContainer\(\)' "The tabbed-document command must remain represented in the host contract until its native behavior is defined."
 
+Assert-Pattern $mainForm 'return nativeDocumentHost != null[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?:\s*tabbedMDIManager\.MdiChildren' "The MDI host facade must retain the legacy manager as its fallback document source."
+Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.DetachFromMdiContainer\(bool preserveWindowState\)[\s\S]*?tabbedMDIManager\.DetachFromMdiContainer\(this, preserveWindowState\)' "The MDI host facade must preserve the legacy manager detach implementation."
+
 # Shutdown snapshots the child list before detach, then closes the stable snapshot.
 $shutdown = Get-SourceSection -Source $mainForm -StartMarker "private void DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
-$snapshotIndex = $shutdown.IndexOf("Form[] mdiChildren = tabbedMDIManager.MdiChildren", [StringComparison]::Ordinal)
-$detachIndex = $shutdown.IndexOf("tabbedMDIManager.DetachFromMdiContainer(this, false)", [StringComparison]::Ordinal)
+$snapshotIndex = $shutdown.IndexOf("Form[] mdiChildren = ((IMdiWindowLayoutHost)this).GetMdiChildren()", [StringComparison]::Ordinal)
+$detachIndex = $shutdown.IndexOf("((IMdiWindowLayoutHost)this).DetachFromMdiContainer(false)", [StringComparison]::Ordinal)
 $loopIndex = $shutdown.IndexOf("foreach (Form child in mdiChildren)", [StringComparison]::Ordinal)
 $closeIndex = $shutdown.IndexOf("child.Close()", [StringComparison]::Ordinal)
 if ($snapshotIndex -lt 0 -or $detachIndex -le $snapshotIndex -or $loopIndex -le $detachIndex -or $closeIndex -le $loopIndex) {
