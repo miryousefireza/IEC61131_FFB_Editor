@@ -48,7 +48,6 @@ namespace DXS.PCE.Main.Migrate
             this.saveFileDialog = new System.Windows.Forms.SaveFileDialog();
             this.mainHelpProvider = new System.Windows.Forms.HelpProvider();
             this.mainFrameBarManager1 = new Syncfusion.Windows.Forms.Tools.XPMenus.MainFrameBarManager(this);
-            this.bar1 = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "MainMenu");
             this.pbiFile = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
             this.biNewProject = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
             this.biOpen = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
@@ -108,13 +107,6 @@ namespace DXS.PCE.Main.Migrate
             this.biHelpIndex = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
             this.biHelpSearch = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
             this.biAbout = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
-            this.barZoom = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "tbZoom");
-            this.barFile = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "File");
-            this.barBuild = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "Build");
-            this.barEdit = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "Edit");
-            this.barViewToolboxes = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "ViewToolBox");
-            this.barHelp = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "Help");
-            this.tbSelect = new Syncfusion.Windows.Forms.Tools.XPMenus.Bar(this.mainFrameBarManager1, "Select");
             this.parentBarItem6 = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
             this.pbiIOPinsView = new Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem();
             this.biIOPinsViewPinName = new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem();
@@ -303,14 +295,6 @@ namespace DXS.PCE.Main.Migrate
             this.mainFrameBarManager1.AutoLoadCustomData = true;
             this.mainFrameBarManager1.AutoSaveCustomData = true;
             this.mainFrameBarManager1.BarPositionInfo = ((System.IO.MemoryStream)(resources.GetObject("mainFrameBarManager1.BarPositionInfo")));
-            this.mainFrameBarManager1.Bars.Add(this.bar1);
-            this.mainFrameBarManager1.Bars.Add(this.barZoom);
-            this.mainFrameBarManager1.Bars.Add(this.barFile);
-            this.mainFrameBarManager1.Bars.Add(this.barBuild);
-            this.mainFrameBarManager1.Bars.Add(this.barEdit);
-            this.mainFrameBarManager1.Bars.Add(this.barViewToolboxes);
-            this.mainFrameBarManager1.Bars.Add(this.barHelp);
-            this.mainFrameBarManager1.Bars.Add(this.tbSelect);
             this.mainFrameBarManager1.Categories.Add("&File");
             this.mainFrameBarManager1.Categories.Add("&Edit");
             this.mainFrameBarManager1.Categories.Add("&View");
@@ -388,23 +372,6 @@ namespace DXS.PCE.Main.Migrate
             this.biTabbedMDI,
             this.biVewOverview});
             this.mainFrameBarManager1.ResetCustomization = false;
-            // 
-            // bar1
-            // 
-            this.bar1.BarName = "MainMenu";
-            this.bar1.BarStyle = ((Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle)((((Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.AllowQuickCustomizing | Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.IsMainMenu) 
-            | Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.Visible) 
-            | Syncfusion.Windows.Forms.Tools.XPMenus.BarStyle.DrawDragBorder)));
-            this.bar1.Caption = "MainMenu";
-            this.bar1.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.pbiFile,
-            this.pbiEditMenu,
-            this.pbiViewMenu,
-            this.pbiBuild,
-            this.pbiToolsMenu,
-            this.pbiWindow,
-            this.parentBarItem13});
-            this.bar1.Manager = this.mainFrameBarManager1;
             // 
             // pbiFile
             // 
@@ -1001,80 +968,6 @@ namespace DXS.PCE.Main.Migrate
             this.biAbout.ID = "biAbout";
             this.biAbout.Text = "About";
             // 
-            // barZoom
-            // 
-            this.barZoom.BarName = "tbZoom";
-            this.barZoom.Caption = "Zoom";
-            this.barZoom.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biZoomin,
-            this.biZoomout});
-            this.barZoom.Manager = this.mainFrameBarManager1;
-            // 
-            // barFile
-            // 
-            this.barFile.BarName = "File";
-            this.barFile.Caption = "File";
-            this.barFile.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biNewProject,
-            this.biOpen,
-            this.biSaveProject});
-            this.barFile.Manager = this.mainFrameBarManager1;
-            // 
-            // barBuild
-            // 
-            this.barBuild.BarName = "Build";
-            this.barBuild.Caption = "Build";
-            this.barBuild.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biCheckPage,
-            this.biBuildProject,
-            this.biRebuildProject});
-            this.barBuild.Manager = this.mainFrameBarManager1;
-            // 
-            // barEdit
-            // 
-            this.barEdit.BarName = "Edit";
-            this.barEdit.Caption = "Edit";
-            this.barEdit.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biCut,
-            this.biCopy,
-            this.biPaste,
-            this.biDelete,
-            this.biFind,
-            this.biUndo,
-            this.biRedo});
-            this.barEdit.Manager = this.mainFrameBarManager1;
-            // 
-            // barViewToolboxes
-            // 
-            this.barViewToolboxes.BarName = "ViewToolBox";
-            this.barViewToolboxes.Caption = "ViewToolBox";
-            this.barViewToolboxes.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biViewToolbox,
-            this.biViewPropertyGrid,
-            this.biViewProjectExplorer,
-            this.biViewOutput,
-            this.biViewErrorlist});
-            this.barViewToolboxes.Manager = this.mainFrameBarManager1;
-            // 
-            // barHelp
-            // 
-            this.barHelp.BarName = "Help";
-            this.barHelp.Caption = "Help";
-            this.barHelp.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biHelp});
-            this.barHelp.Manager = this.mainFrameBarManager1;
-           
-            // 
-            // tbSelect
-            // 
-            this.tbSelect.BarName = "Select";
-            this.tbSelect.Caption = "Select";
-            this.tbSelect.Items.AddRange(new Syncfusion.Windows.Forms.Tools.XPMenus.BarItem[] {
-            this.biSelectPointer,
-            this.biSelectArea});
-            this.tbSelect.Manager = this.mainFrameBarManager1;
-            
-            // 
             // parentBarItem6
             // 
             this.parentBarItem6.CategoryIndex = 12;
@@ -1188,7 +1081,6 @@ namespace DXS.PCE.Main.Migrate
         private System.Windows.Forms.SaveFileDialog saveFileDialog;
         private System.Windows.Forms.HelpProvider mainHelpProvider;
         private Syncfusion.Windows.Forms.Tools.XPMenus.MainFrameBarManager mainFrameBarManager1;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.Bar bar1;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biNewProject;
         private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiFile;
         private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem biOpen;
@@ -1238,12 +1130,6 @@ namespace DXS.PCE.Main.Migrate
         private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem parentBarItem13;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biAbout;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biCloseAllWindows;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.Bar barZoom;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.Bar barFile;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.Bar barBuild;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.Bar barEdit;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.Bar barViewToolboxes;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.Bar barHelp;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biHelp;
         private System.Windows.Forms.ImageList imageListHelp;
         private Syncfusion.Windows.Forms.Tools.TabbedMDIManager tabbedMDIManager;
@@ -1251,7 +1137,6 @@ namespace DXS.PCE.Main.Migrate
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biExportToExcel;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biImportFromExcel;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem barItem41;
-        private Syncfusion.Windows.Forms.Tools.XPMenus.Bar tbSelect;
         private Syncfusion.Windows.Forms.Tools.XPMenus.ParentBarItem pbiIOPinsView;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem biIOPinsViewPinName;
         private Syncfusion.Windows.Forms.Tools.XPMenus.BarItem pibIOPinsViewChannelTag;
