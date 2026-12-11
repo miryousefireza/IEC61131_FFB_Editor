@@ -25,7 +25,7 @@ $files = Get-ChildItem -LiteralPath $sourceRoot -Recurse -File |
     Where-Object { $extensions -contains $_.Extension.ToLowerInvariant() }
 
 foreach ($file in $files) {
-    $relative = $file.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
+    $relative = $file.FullName.Substring($RepositoryRoot.Length).TrimStart([char[]]@([char]92, [char]47)) -replace '/', '\'
     $source = Get-Content -LiteralPath $file.FullName -Raw
 
     if ($file.Extension -eq '.cs') {
@@ -51,7 +51,7 @@ $vendorArtifacts = @(
 )
 if ($vendorArtifacts.Count -gt 0) {
     foreach ($artifact in $vendorArtifacts) {
-        $relative = $artifact.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
+        $relative = $artifact.FullName.Substring($RepositoryRoot.Length).TrimStart([char[]]@([char]92, [char]47)) -replace '/', '\'
         $violations.Add([pscustomobject]@{ File = $relative; References = 1 })
     }
 }

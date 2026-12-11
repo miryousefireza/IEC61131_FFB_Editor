@@ -17,7 +17,7 @@ Get-ChildItem -LiteralPath $ProjectRoot -Recurse -File |
             $lineNumber++
             if ($_ -match '(?i)syncfusion') {
                 $syncfusionMatches.Add([pscustomobject]@{
-                    File = $file.FullName.Substring($ProjectRoot.Length).TrimStart('\', '/')
+                    File = $file.FullName.Substring($ProjectRoot.Length).TrimStart([char[]]@([char]92, [char]47))
                     Line = $lineNumber
                     Text = $_.Trim()
                 })
