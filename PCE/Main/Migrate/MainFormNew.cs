@@ -24,7 +24,7 @@ namespace DXS.PCE.Main.Migrate
         // The native document host exposes its shutdown window to the legacy PageClosing bridge.
         // It remains null until the production MDI host is migrated and runtime-tested.
         private NativeDocumentHost nativeDocumentHost;
-        private IMdiDocumentHostAdapter legacySyncfusionMdiAdapter;
+        private IMdiDocumentHostAdapter mdiDocumentHostAdapter;
         private MenuStrip nativeMainMenuStrip;
         private Dictionary<string, ToolStripMenuItem> nativeMainMenuItems;
         private Dictionary<string, ToolStripItem> nativeToolbarItems;
@@ -114,7 +114,7 @@ namespace DXS.PCE.Main.Migrate
                 mainPageInstance = this;
                 ShowStepMessage("MainPage InitializeComponent Enter");
                 InitializeComponent();
-                legacySyncfusionMdiAdapter = new LegacySyncfusionMdiAdapter(
+                mdiDocumentHostAdapter = new LegacySyncfusionMdiAdapter(
                     this,
                     tabbedMDIManager,
                     mainFrameBarManager1,
@@ -179,7 +179,7 @@ namespace DXS.PCE.Main.Migrate
                 
                 MainManager.ShowStepMessage("MainPage InitializeComponent Leave");
 
-                legacySyncfusionMdiAdapter.Initialize();
+                mdiDocumentHostAdapter.Initialize();
               
                 Closing += MainForm_Closing;
                 Closed += MainPage_Closed;
@@ -269,7 +269,7 @@ namespace DXS.PCE.Main.Migrate
             if (nativeDocumentHost != null)
                 return;
 
-            legacySyncfusionMdiAdapter.LockHostedFormForMdiChanges();
+            mdiDocumentHostAdapter.LockHostedFormForMdiChanges();
         }
 
         void IMdiWindowLayoutHost.RestoreTabGroupStates()
@@ -282,7 +282,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            legacySyncfusionMdiAdapter.RestoreTabGroupStates();
+            mdiDocumentHostAdapter.RestoreTabGroupStates();
         }
 
         void IDockPanelLayoutHost.SaveDockLayout(string stateName)
@@ -309,7 +309,7 @@ namespace DXS.PCE.Main.Migrate
             }
             else
             {
-                legacySyncfusionMdiAdapter.SetDockingVisualStyle(style);
+                mdiDocumentHostAdapter.SetDockingVisualStyle(style);
             }
         }
 
@@ -417,7 +417,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 SetNativeCommandEnabled("biImportFromExcel", enabled);
             };
-            MainManager.SetIOPinsViewVisible = visible => legacySyncfusionMdiAdapter.SetIOPinsViewVisible(visible);
+            MainManager.SetIOPinsViewVisible = visible => mdiDocumentHostAdapter.SetIOPinsViewVisible(visible);
             MainManager.OpenFileDialog = openFileDialog;
             MainManager.SaveFileDialog = saveFileDialog;
             MainManager.Instance.SetSaveEnabled = enabled =>
@@ -560,7 +560,7 @@ namespace DXS.PCE.Main.Migrate
                 return activeDocument != null && nativeDocumentHost.CanCreateHorizontalGroup(activeDocument);
             }
 
-            return legacySyncfusionMdiAdapter.CanCreateHorizontalGroup();
+            return mdiDocumentHostAdapter.CanCreateHorizontalGroup();
         }
 
         void IMdiWindowLayoutHost.CreateHorizontalTabGroup()
@@ -573,7 +573,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            legacySyncfusionMdiAdapter.CreateHorizontalGroup();
+            mdiDocumentHostAdapter.CreateHorizontalGroup();
         }
 
         bool IMdiWindowLayoutHost.CanCreateVerticalTabGroup()
@@ -584,7 +584,7 @@ namespace DXS.PCE.Main.Migrate
                 return activeDocument != null && nativeDocumentHost.CanCreateVerticalGroup(activeDocument);
             }
 
-            return legacySyncfusionMdiAdapter.CanCreateVerticalGroup();
+            return mdiDocumentHostAdapter.CanCreateVerticalGroup();
         }
 
         void IMdiWindowLayoutHost.CreateVerticalTabGroup()
@@ -597,17 +597,17 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            legacySyncfusionMdiAdapter.CreateVerticalGroup();
+            mdiDocumentHostAdapter.CreateVerticalGroup();
         }
 
         void IMdiWindowLayoutHost.DetachFromMdiContainer(bool preserveWindowState)
         {
-            legacySyncfusionMdiAdapter.DetachFromMdiContainer(preserveWindowState);
+            mdiDocumentHostAdapter.DetachFromMdiContainer(preserveWindowState);
         }
 
         void IMdiWindowLayoutHost.AttachToMdiContainer()
         {
-            legacySyncfusionMdiAdapter.AttachToMdiContainer();
+            mdiDocumentHostAdapter.AttachToMdiContainer();
         }
 
         void IMdiWindowLayoutHost.LayoutMdi(MdiLayout layout)
@@ -619,7 +619,7 @@ namespace DXS.PCE.Main.Migrate
         {
             return nativeDocumentHost != null
                 ? nativeDocumentHost.GetDocuments()
-                : legacySyncfusionMdiAdapter.GetMdiChildren();
+                : mdiDocumentHostAdapter.GetMdiChildren();
         }
 
         Form IMdiWindowLayoutHost.GetMainWindowForm()
@@ -1081,10 +1081,10 @@ namespace DXS.PCE.Main.Migrate
 
         private void MainFormNew_FormClosed(object sender, FormClosedEventArgs e)
         {
-            if (legacySyncfusionMdiAdapter != null)
+            if (mdiDocumentHostAdapter != null)
             {
-                legacySyncfusionMdiAdapter.Dispose();
-                legacySyncfusionMdiAdapter = null;
+                mdiDocumentHostAdapter.Dispose();
+                mdiDocumentHostAdapter = null;
             }
 
             if (nativeDocumentHost != null)
