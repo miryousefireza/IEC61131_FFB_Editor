@@ -162,7 +162,6 @@ namespace DXS.PCE.Main.Migrate
 
 
 
-        void LockHostedFormForMdiChanges();
 
         void RestoreTabGroupStates();
 
@@ -4720,7 +4719,6 @@ public static void DoCommandLineRun(string []args)
                 ShowStepMessage("MainPage Load Enter");
                 //MainManager.Instance.ChangeTheme("Default", DockingHostVisualStyle.Vs2005);
 
-                WindowLayoutHost?.LockHostedFormForMdiChanges();
 
 
                 WindowLayoutHost?.SetMainWindowState(FormWindowState.Maximized);
