@@ -121,10 +121,10 @@ foreach ($pattern in $requiredClosePagePatterns) {
     }
 }
 
-if ($closePage -notmatch '(?s)try\\s*\\{\\s*if\\s*\\(pages\\.Contains\\(page\\)\\)\\s*pages\\.Remove\\(page\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+e\\)\\s*\\{\\s*MainManager\\.WriteError\\(e\\)\\s*;\\s*\\}') {
+if ($closePage -notmatch '(?s)try\s*\{\s*if\s*\(pages\.Contains\(page\)\)\s*pages\.Remove\(page\)\s*;\s*\}\s*catch\s*\(Exception\s+e\)\s*\{\s*MainManager\.WriteError\(e\)\s*;\s*\}') {
     throw "ClosePage must isolate and report registry-removal failures."
 }
-if ($closePage -notmatch '(?s)try\\s*\\{\\s*page\\.Dispose\\(\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+e\\)\\s*\\{\\s*MainManager\\.WriteError\\(e\\)\\s*;\\s*\\}') {
+if ($closePage -notmatch '(?s)try\s*\{\s*page\.Dispose\(\)\s*;\s*\}\s*catch\s*\(Exception\s+e\)\s*\{\s*MainManager\.WriteError\(e\)\s*;\s*\}') {
     throw "ClosePage must attempt Page disposal even when registry removal fails."
 }
 
@@ -157,10 +157,10 @@ foreach ($pattern in $requiredCloseAllPatterns) {
         throw "DesktopManager.CloseAll is missing required cleanup guard: $pattern"
     }
 }
-if ($closeAll -notmatch '(?s)try\\s*\\{\\s*editor\\.CleanUpEditor\\(\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+e\\)\\s*\\{\\s*MainManager\\.WriteError\\(e\\)\\s*;\\s*\\}') {
+if ($closeAll -notmatch '(?s)try\s*\{\s*editor\.CleanUpEditor\(\)\s*;\s*\}\s*catch\s*\(Exception\s+e\)\s*\{\s*MainManager\.WriteError\(e\)\s*;\s*\}') {
     throw "CloseAll must report cleanup failures and continue closing the remaining pages."
 }
-if ($closeAll -notmatch '(?s)try\\s*\\{\\s*editor\\.Dispose\\(\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+e\\)\\s*\\{\\s*MainManager\\.WriteError\\(e\\)\\s*;\\s*\\}') {
+if ($closeAll -notmatch '(?s)try\s*\{\s*editor\.Dispose\(\)\s*;\s*\}\s*catch\s*\(Exception\s+e\)\s*\{\s*MainManager\.WriteError\(e\)\s*;\s*\}') {
     throw "CloseAll must attempt editor disposal even when cleanup fails."
 }
 $editorDisposeIndex = $closeAll.IndexOf("editor.Dispose()")
@@ -168,7 +168,7 @@ $pageNullIndex = $closeAll.IndexOf("page.SetEditorToNull()")
 if ($editorDisposeIndex -lt 0 -or $pageNullIndex -le $editorDisposeIndex) {
     throw "CloseAll must dispose the captured editor before clearing the Page editor reference."
 }
-if ($closeAll -notmatch '(?s)try\\s*\\{\\s*page\\.Dispose\\(\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+e\\)\\s*\\{\\s*MainManager\\.WriteError\\(e\\)\\s*;\\s*\\}') {
+if ($closeAll -notmatch '(?s)try\s*\{\s*page\.Dispose\(\)\s*;\s*\}\s*catch\s*\(Exception\s+e\)\s*\{\s*MainManager\.WriteError\(e\)\s*;\s*\}') {
     throw "CloseAll must report Page disposal failures and continue closing the remaining pages."
 }
 $bodyDetachIndex = $closeAll.IndexOf("editor.BodyBase.Page = null")
@@ -186,17 +186,17 @@ if ($removePageStart -lt 0 -or $removePageEnd -le $removePageStart) {
 }
 $removePage = $desktopManager.Substring($removePageStart, $removePageEnd - $removePageStart)
 $requiredRemovePagePatterns = @(
-    'if\\s*\\(page\\s*==\\s*null\\)',
-    'IEditor\\s+editor\\s*=\\s*page\\.Editor',
-    'IUndoable\\s+undoable\\s*=\\s*editor',
-    'undoable\\s*==\\s*null\\s*\\?\\s*null\\s*:\\s*undoable\\.UndoManager',
-    'undoManager\\s*!=\\s*null\\s*&&\\s*!undoManager\\.IsSaved\\(\\)',
-    'page\\.Closing\\s*-\\s*=\\s*PageClosing',
-    'page\\.Closed\\s*-\\s*=\\s*PageClosed',
-    'undoStacksToPages\\.Remove\\(undoManager\\)',
-    'editor\\.BodyBase\\.Page\\s*==\\s*page',
-    'Pages\\.Remove\\(page\\)',
-    'page\\.Dispose\\(\\)'
+    'if\s*\(page\s*==\s*null\)',
+    'IEditor\s+editor\s*=\s*page\.Editor',
+    'IUndoable\s+undoable\s*=\s*editor',
+    'undoable\s*==\s*null\s*\?\s*null\s*:\s*undoable\.UndoManager',
+    'undoManager\s*!=\s*null\s*&&\s*!undoManager\.IsSaved\(\)',
+    'page\.Closing\s*-\s*=\s*PageClosing',
+    'page\.Closed\s*-\s*=\s*PageClosed',
+    'undoStacksToPages\.Remove\(undoManager\)',
+    'editor\.BodyBase\.Page\s*==\s*page',
+    'Pages\.Remove\(page\)',
+    'page\.Dispose\(\)'
 )
 foreach ($pattern in $requiredRemovePagePatterns) {
     if (-not [regex]::IsMatch($removePage, $pattern)) {
@@ -204,24 +204,24 @@ foreach ($pattern in $requiredRemovePagePatterns) {
     }
 }
 
-if ($removePage -notmatch '(?s)try\\s*\\{\\s*if\\s*\\(Pages\\.Contains\\(page\\)\\)\\s*Pages\\.Remove\\(page\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+ee\\)\\s*\\{\\s*MainManager\\.WriteError\\(ee\\)\\s*;\\s*\\}') {
+if ($removePage -notmatch '(?s)try\s*\{\s*if\s*\(Pages\.Contains\(page\)\)\s*Pages\.Remove\(page\)\s*;\s*\}\s*catch\s*\(Exception\s+ee\)\s*\{\s*MainManager\.WriteError\(ee\)\s*;\s*\}') {
     throw "RemovePage must isolate and report collection-removal failures."
 }
-if ($removePage -notmatch '(?s)try\\s*\\{\\s*if\\s*\\(MainManager\\.WindowLayoutHost\\s*!=\\s*null\\)\\s*MainManager\\.WindowLayoutHost\\.CloseMdiChild\\(page\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+ee\\)\\s*\\{\\s*MainManager\\.WriteError\\(ee\\)\\s*;\\s*\\}') {
+if ($removePage -notmatch '(?s)try\s*\{\s*if\s*\(MainManager\.WindowLayoutHost\s*!=\s*null\)\s*MainManager\.WindowLayoutHost\.CloseMdiChild\(page\)\s*;\s*\}\s*catch\s*\(Exception\s+ee\)\s*\{\s*MainManager\.WriteError\(ee\)\s*;\s*\}') {
     throw "RemovePage must isolate and report MDI-host close failures."
 }
-if ($removePage -notmatch '(?s)try\\s*\\{\\s*page\\.Dispose\\(\\)\\s*;\\s*\\}\\s*catch\\s*\\(Exception\\s+ee\\)\\s*\\{\\s*MainManager\\.WriteError\\(ee\\)\\s*;\\s*\\}') {
+if ($removePage -notmatch '(?s)try\s*\{\s*page\.Dispose\(\)\s*;\s*\}\s*catch\s*\(Exception\s+ee\)\s*\{\s*MainManager\.WriteError\(ee\)\s*;\s*\}') {
     throw "RemovePage must still attempt Page disposal after earlier teardown failures."
 }
 # EditorPageCollection.Remove must not strand a Page if editor cleanup throws.
-$editorPageCollectionPath = Join-Path $PSScriptRoot "..\\Main\\Docking\\EditorPageCollection.cs"
+$editorPageCollectionPath = Join-Path $PSScriptRoot "..\Main\Docking\EditorPageCollection.cs"
 $editorPageCollection = Get-Content -LiteralPath $editorPageCollectionPath -Raw
 $collectionRemoveStart = $editorPageCollection.IndexOf("public new void Remove(Page value)")
 if ($collectionRemoveStart -lt 0) {
     throw "Could not isolate EditorPageCollection.Remove for disposal validation."
 }
 $collectionRemove = $editorPageCollection.Substring($collectionRemoveStart)
-if ($collectionRemove -notmatch 'if\\s*\\(\\s*value\\s*==\\s*null\\s*\\|\\|\\s*!Items\\.Contains\\(value\\)\\s*\\)') {
+if ($collectionRemove -notmatch 'if\s*\(\s*value\s*==\s*null\s*\|\|\s*!Items\.Contains\(value\)\s*\)') {
     throw "EditorPageCollection.Remove must preserve normal collection semantics for pages that are not members."
 }
 $requiredCollectionRemovePatterns = @(
@@ -370,10 +370,10 @@ if ($managerControls -match '(?i)\bbi[A-Z]\w*\.(Enabled|Visible)\s*=') {
 # The retired Syncfusion CodeEditor is intentionally excluded from the PCE build.
 $legacyProjectPath = Join-Path $PSScriptRoot "..\PCE_1.csproj"
 $legacyProject = Get-Content -LiteralPath $legacyProjectPath -Raw
-if ($legacyProject -match '(?i)<Compile Include="FFB\\ST_IL\\Editor\\CodeEditor\.cs"') {
+if ($legacyProject -match '(?i)<Compile Include="FFB\ST_IL\Editor\CodeEditor\.cs"') {
     throw "The retired Syncfusion CodeEditor must not be compiled into PCE."
 }
-if ($legacyProject -notmatch '(?i)<Compile Include="FFB\\ST_IL\\Editor\\NativeTextualEditorAdapter\.cs"') {
+if ($legacyProject -notmatch '(?i)<Compile Include="FFB\ST_IL\Editor\NativeTextualEditorAdapter\.cs"') {
     throw "The native ST/IL editor adapter must remain compiled into PCE."
 }
 $bodyTextualPath = Join-Path $PSScriptRoot "..\FFB\ST_IL\BodyTextual.cs"
