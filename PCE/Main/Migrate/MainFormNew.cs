@@ -806,7 +806,7 @@ namespace DXS.PCE.Main.Migrate
                 return true;
             }
 
-            foreach (Form mdiChild in tabbedMDIManager.MdiChildren)
+            foreach (Form mdiChild in ((IMdiWindowLayoutHost)this).GetMdiChildren())
             {
                 if (mdiChild == child)
                 {
@@ -826,7 +826,7 @@ namespace DXS.PCE.Main.Migrate
             if (nativeDocumentHost != null)
                 return nativeDocumentHost.CloseAllDocuments();
 
-            Form[] mdiChildren = tabbedMDIManager.MdiChildren;
+            Form[] mdiChildren = ((IMdiWindowLayoutHost)this).GetMdiChildren();
             foreach (Form child in mdiChildren)
             {
                 if (child != null && !child.IsDisposed)
