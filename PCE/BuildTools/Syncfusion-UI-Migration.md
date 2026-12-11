@@ -1171,3 +1171,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Extended the Designer guard to reject any Click subscription on a Syncfusion XPMenus field while continuing to validate remaining WinForms event bindings.
 
 **Validation:** Designer and guard source committed. PowerShell, Windows build and native menu interaction tests remain unverified.
+
+
+## Increment 130 — Keep the legacy adapter compatible with the PCE language baseline
+
+- Replaced C# throw expressions in `LegacySyncfusionMdiAdapter` with conventional constructor null checks and removed an unused `System.Drawing` import.
+- No API, lifecycle, MDI behavior or Syncfusion dependency changed.
+
+**Validation:** source committed; compiler version and Windows build remain unverified in this environment.
