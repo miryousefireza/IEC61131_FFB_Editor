@@ -1026,3 +1026,13 @@ The test is registered in the Windows Forms harness but has not been executed in
 
 - سه کامنت قدیمی در `MainManager.cs` که نام Syncfusion را ذکر می‌کردند به توضیح‌های vendor-neutral تبدیل شدند؛ کد اجرایی این فایل از قبل هیچ API مربوط به Syncfusion مصرف نمی‌کرد.
 - `MainManager.cs` از allowlist مصرف‌کنندگان فعال در گارد مرز Syncfusion حذف شد.
+
+
+## Increment 114 — Route project import through the MDI host contract
+
+- Replaced the direct `MainManager.tabbedMDIManager.MdiChildren` access in the Excel project-import cleanup path with `MainManager.WindowLayoutHost.GetMdiChildren()`.
+- The operation still snapshots the open document Forms before closing them and still uses each Form's normal `Close()` lifecycle, so cancellable close behavior is preserved.
+- The host facade keeps the legacy TabbedMDIManager as the current implementation while allowing the same caller to work with the future native document host.
+- Extended `Test-NativeMdiLifecycleContract.ps1` to require host-based enumeration and reject direct TabbedMDIManager access from project import.
+
+**Validation:** source change and guard assertions were committed. PowerShell execution, Windows Forms runtime validation and both .NET Framework 4.8 CI builds remain unverified. No Syncfusion reference or binary was removed.
