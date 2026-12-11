@@ -270,26 +270,27 @@ foreach ($pattern in $requiredNativeTextualFocusPatterns) {
     }
 }
 
-# Preserve the legacy Window command contract while its Syncfusion menu is migrated.
-# The menu handlers translate UI events into stable command IDs consumed by MainManager.
+# The native Window menu uses stable command identifiers and the shared document host.
 $mainManagerPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"
 $mainManager = Get-Content -LiteralPath $mainManagerPath -Raw
 $windowCommandStart = $mainManager.IndexOf("private void ApplyBarItemClick(string barItemID)")
 $windowCommandEnd = $mainManager.IndexOf("private void closeWindows()", $windowCommandStart)
 if ($windowCommandStart -lt 0 -or $windowCommandEnd -le $windowCommandStart) {
-    throw "Could not isolate MainManager.ApplyBarItemClick for Window command validation."
+    throw "Could not isolate MainManager.ApplyBarItemClick for native Window command validation."
 }
 $windowCommandHandler = $mainManager.Substring($windowCommandStart, $windowCommandEnd - $windowCommandStart)
 $requiredWindowCommandIds = @(
-    'case "biTabbedMDI":',
-    'case "biWindowCascade":',
-    'case "biWindowTileHorizental":',
+    'case "NewHorizontalTabGroup":',
+    'case "NewVerticalTabGroup":',
     'case "biWindowTileVertical":',
+    'case "biWindowTileHorizental":',
+    'case "biWindowCascade":',
+    'case "biTabbedMDI":',
     'case "biCloseAllWindow":'
 )
 foreach ($commandId in $requiredWindowCommandIds) {
     if (-not $windowCommandHandler.Contains($commandId)) {
-        throw "MainManager.ApplyBarItemClick is missing Window command mapping: $commandId"
+        throw "MainManager.ApplyBarItemClick is missing native Window command mapping: $commandId"
     }
 }
 $requiredWindowHandlerRoutes = @(
@@ -301,14 +302,19 @@ $requiredWindowHandlerRoutes = @(
 )
 foreach ($pattern in $requiredWindowHandlerRoutes) {
     if (-not [regex]::IsMatch($code, $pattern)) {
-        throw "MainFormNew is missing a stable Window command route: $pattern"
+        throw "MainFormNew is missing a native Window command route: $pattern"
     }
 }
-if ($code -notmatch '(?s)void\s+IMdiWindowLayoutHost\.SelectMdiChildMenuItem\(string\s+childText\).*?foreach\s*\(Form\s+mdiChild\s+in\s+tabbedMDIManager\.MdiChildren\).*?nativeWindowMenu\.DropDownItems\.Add\(documentItem\)') {
-    throw "The active MDI child must remain synchronized with the native Window menu."
+$windowMenuStart = $code.IndexOf("void IMdiWindowLayoutHost.SelectMdiChildMenuItem(Form activeChild)")
+$windowMenuEnd = $code.IndexOf("void IDockPanelLayoutHost.LoadDefaultDockLayout", $windowMenuStart)
+if ($windowMenuStart -lt 0 -or $windowMenuEnd -le $windowMenuStart) {
+    throw "Could not isolate the native Window menu document synchronization method."
 }
-if ($code -match 'foreach\s*\(BarItem\s+item\s+in\s+pbiWindow\.Items\)') {
-    throw "The native Window menu must not mirror checked state into hidden Syncfusion BarItems."
+$windowMenuSelection = $code.Substring($windowMenuStart, $windowMenuEnd - $windowMenuStart)
+if ($windowMenuSelection -notmatch 'GetMdiChildren\(\)' -or
+    $windowMenuSelection -notmatch 'ReferenceEquals\(document,\s*activeChild\)' -or
+    $windowMenuSelection -notmatch 'nativeWindowMenu\.DropDownItems\.Add\(documentItem\)') {
+    throw "The native Window menu must enumerate hosted documents and mark the active Form by identity."
 }
 
 # Native docking owns the visible theme. Do not keep styling the hidden Syncfusion bar manager.
@@ -334,7 +340,6 @@ $managerControls = $code.Substring($managerControlsStart, $managerControlsEnd - 
 $requiredMenuStateBindings = @(
     'SetExportToExcelEnabled\s*=\s*enabled\s*=>\s*\{[\s\S]*?SetNativeCommandEnabled\("biExportToExcel",\s*enabled\)',
     'SetImportFromExcelEnabled\s*=\s*enabled\s*=>\s*\{[\s\S]*?SetNativeCommandEnabled\("biImportFromExcel",\s*enabled\)',
-    'SetIOPinsViewVisible\s*=\s*visible\s*=>\s*pbiIOPinsView\.Visible\s*=\s*visible',
     'SetSaveEnabled\s*=\s*enabled\s*=>\s*\{[\s\S]*?SetNativeCommandEnabled\("biSaveProject",\s*enabled\)',
     'SetSaveAsEnabled\s*=\s*enabled\s*=>\s*\{[\s\S]*?SetNativeCommandEnabled\("biSaveAs",\s*enabled\)',
     'SetPrintEnabled\s*=\s*enabled\s*=>\s*\{[\s\S]*?SetNativeCommandEnabled\("biPrint",\s*enabled\)',
@@ -358,7 +363,7 @@ foreach ($pattern in $requiredMenuStateBindings) {
 }
 
 if ($managerControls -match '(?i)\bbi[A-Z]\w*\.(Enabled|Visible)\s*=') {
-    throw "MainManager command state must not be written to legacy Syncfusion BarItem fields."
+    throw "MainManager command state must be routed through native ToolStrip controls."
 }
 
 # The current BodyTextual page factory creates the native ST/IL adapter.
@@ -391,34 +396,34 @@ foreach ($pattern in $requiredNativeTextualFactoryPatterns) {
     }
 }
 
-$requiredLegacyAdapterPatterns = @(
-    'mdiDocumentHostAdapter\s*=\s*CreateMdiDocumentHostAdapter\(\)',
-    'private\s+IMdiDocumentHostAdapter\s+mdiDocumentHostAdapter\s*;',
-    'mdiDocumentHostAdapter\.Initialize\(\)',
-    'mdiDocumentHostAdapter\.Dispose\(\)',
+$requiredNativeDocumentHostPatterns = @(
+    'SetNativeDocumentHost\(new\s+NativeDocumentHost\(MainManager\.DesktopManager\.DocumentLayout\)\)',
+    'private\s+NativeDocumentHost\s+nativeDocumentHost\s*;',
+    'bool\s+IMdiWindowLayoutHost\.IsNativeDocumentHostActive[\s\S]*?return\s+nativeDocumentHost\s*!=\s*null',
+    'nativeDocumentHost\.ActiveDocumentChanged\s*\+=\s*NativeDocumentHost_ActiveDocumentChanged',
+    'nativeDocumentHost\.ActiveDocumentChanged\s*-=\s*NativeDocumentHost_ActiveDocumentChanged',
+    'void\s+IMdiWindowLayoutHost\.HostMdiChild\(Form\s+child\)[\s\S]*?nativeDocumentHost\.AddDocument\(child\)',
+    'Form\[\]\s+IMdiWindowLayoutHost\.GetMdiChildren\(\)[\s\S]*?nativeDocumentHost\.GetDocuments\(\)',
+    'Form\s+IMdiWindowLayoutHost\.GetActiveMdiChild\(\)[\s\S]*?nativeDocumentHost\.ActiveDocument',
+    'bool\s+IMdiWindowLayoutHost\.CloseMdiChild\(Form\s+child\)[\s\S]*?nativeDocumentHost\.RequestDocumentClose\(child\)',
+    'bool\s+IMdiWindowLayoutHost\.CloseAllMdiChildren\(\)[\s\S]*?nativeDocumentHost\.CloseAllDocuments\(\)',
+    'SetNativeDocumentHost\(null\)[\s\S]*?host\.Dispose\(\)'
 )
-foreach ($adapterPattern in $requiredLegacyAdapterPatterns) {
-    if (-not [regex]::IsMatch($code, $adapterPattern)) {
-        throw "MainFormNew is missing a required legacy MDI adapter lifecycle operation: $adapterPattern"
+foreach ($pattern in $requiredNativeDocumentHostPatterns) {
+    if (-not [regex]::IsMatch($code, $pattern)) {
+        throw "MainFormNew is missing required native document-host lifecycle behavior: $pattern"
     }
 }
-
-$requiredCompositionPatterns = @(
-    'private\s+IMdiDocumentHostAdapter\s+CreateMdiDocumentHostAdapter\s*\(',
-    'new\s+LegacySyncfusionMdiAdapter\s*\(',
-    'components',
-)
-foreach ($compositionPattern in $requiredCompositionPatterns) {
-    if (-not [regex]::IsMatch($legacyAdapterComposition, $compositionPattern)) {
-        throw "The legacy MDI adapter composition seam is missing required wiring: $compositionPattern"
-    }
+$mainFormCode = [regex]::Replace($code, '/\*.*?\*/|//[^\r\n]*', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+$designerCode = [regex]::Replace($designer, '/\*.*?\*/|//[^\r\n]*', '', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+if ($mainFormCode -match '(?i)Syncfusion\.|\b(?:BarItem|ParentBarItem|MainFrameBarManager|TabbedMDIManager|DockingManager)\b') {
+    throw "MainFormNew runtime code must remain independent of Syncfusion shell types."
 }
-if ($code -match 'new\s+LegacySyncfusionMdiAdapter') {
-    throw "MainFormNew must not construct the concrete Syncfusion MDI adapter directly."
+if ($designerCode -match '(?i)Syncfusion\.|\b(?:BarItem|ParentBarItem|MainFrameBarManager|TabbedMDIManager|DockingManager)\b') {
+    throw "MainFormNew Designer must remain independent of Syncfusion shell types."
 }
-
-$xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
-$xpMenusRuntimeCount = ([regex]::Matches($code, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|\b(BarItem|ParentBarItem|MainFrameBarManager)\b')).Count
+$xpMenusDesignerCount = ([regex]::Matches($designerCode, 'XPMenus')).Count
+$xpMenusRuntimeCount = ([regex]::Matches($mainFormCode, 'XPMenus')).Count
 
 Write-Host "MainFormNew designer event bindings: $($matches.Count + $formEventMatches.Count)"
 Write-Host "XPMenus references in Designer: $xpMenusDesignerCount"
@@ -430,5 +435,5 @@ if ($missing.Count -gt 0) {
     exit 1
 }
 
-Write-Host "All designer event handlers and MDI activation lifecycle guards passed."
+Write-Host "All designer event handlers, native menu bindings, and document-host lifecycle guards passed."
 exit 0
