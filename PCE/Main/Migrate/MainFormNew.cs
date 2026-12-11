@@ -24,7 +24,6 @@ namespace DXS.PCE.Main.Migrate
         // The native document host exposes its shutdown window to the legacy PageClosing bridge.
         // It remains null until the production MDI host is migrated and runtime-tested.
         private NativeDocumentHost nativeDocumentHost;
-        private IMdiDocumentHostAdapter mdiDocumentHostAdapter;
         private MenuStrip nativeMainMenuStrip;
         private Dictionary<string, ToolStripMenuItem> nativeMainMenuItems;
         private Dictionary<string, ToolStripItem> nativeToolbarItems;
@@ -114,7 +113,6 @@ namespace DXS.PCE.Main.Migrate
                 mainPageInstance = this;
                 ShowStepMessage("MainPage InitializeComponent Enter");
                 InitializeComponent();
-                mdiDocumentHostAdapter = CreateMdiDocumentHostAdapter();
 
                 nativeMainMenuStrip = NativeMainMenuBuilder.Build(
                     ResolveNativeMenuHandler,
@@ -173,7 +171,7 @@ namespace DXS.PCE.Main.Migrate
                 
                 MainManager.ShowStepMessage("MainPage InitializeComponent Leave");
 
-                mdiDocumentHostAdapter.Initialize();
+                SetNativeDocumentHost(new NativeDocumentHost(MainManager.DesktopManager.DocumentLayout));
               
                 Closing += MainForm_Closing;
                 Closed += MainPage_Closed;
@@ -267,7 +265,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            mdiDocumentHostAdapter.RestoreTabGroupStates();
+            nativeDocumentHost.RefreshLayout();
         }
 
         void IDockPanelLayoutHost.SaveDockLayout(string stateName)
@@ -292,10 +290,7 @@ namespace DXS.PCE.Main.Migrate
                         : NativeDocumentVisualStyle.Vs2005;
                 nativeDocumentHost.SetDockingVisualStyle(nativeStyle);
             }
-            else
-            {
-                mdiDocumentHostAdapter.SetDockingVisualStyle(style);
-            }
+
         }
 
         void IDockPanelLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)
@@ -544,7 +539,7 @@ namespace DXS.PCE.Main.Migrate
                 return activeDocument != null && nativeDocumentHost.CanCreateHorizontalGroup(activeDocument);
             }
 
-            return mdiDocumentHostAdapter.CanCreateHorizontalGroup();
+            return false;
         }
 
         void IMdiWindowLayoutHost.CreateHorizontalTabGroup()
@@ -557,7 +552,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            mdiDocumentHostAdapter.CreateHorizontalGroup();
+
         }
 
         bool IMdiWindowLayoutHost.CanCreateVerticalTabGroup()
@@ -568,7 +563,7 @@ namespace DXS.PCE.Main.Migrate
                 return activeDocument != null && nativeDocumentHost.CanCreateVerticalGroup(activeDocument);
             }
 
-            return mdiDocumentHostAdapter.CanCreateVerticalGroup();
+            return false;
         }
 
         void IMdiWindowLayoutHost.CreateVerticalTabGroup()
@@ -581,7 +576,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            mdiDocumentHostAdapter.CreateVerticalGroup();
+
         }
 
         void IMdiWindowLayoutHost.DetachFromMdiContainer(bool preserveWindowState)
@@ -591,7 +586,7 @@ namespace DXS.PCE.Main.Migrate
             if (nativeDocumentHost != null)
                 return;
 
-            mdiDocumentHostAdapter.DetachFromMdiContainer(preserveWindowState);
+
         }
 
         void IMdiWindowLayoutHost.AttachToMdiContainer()
@@ -602,7 +597,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            mdiDocumentHostAdapter.AttachToMdiContainer();
+
         }
 
         void IMdiWindowLayoutHost.LayoutMdi(MdiLayout layout)
@@ -612,9 +607,7 @@ namespace DXS.PCE.Main.Migrate
 
         Form[] IMdiWindowLayoutHost.GetMdiChildren()
         {
-            return nativeDocumentHost != null
-                ? nativeDocumentHost.GetDocuments()
-                : mdiDocumentHostAdapter.GetMdiChildren();
+            return nativeDocumentHost != null ? nativeDocumentHost.GetDocuments() : new Form[0];
         }
 
         void IMdiWindowLayoutHost.HostMdiChild(Form child)
@@ -1121,12 +1114,6 @@ namespace DXS.PCE.Main.Migrate
 
         private void MainFormNew_FormClosed(object sender, FormClosedEventArgs e)
         {
-            if (mdiDocumentHostAdapter != null)
-            {
-                mdiDocumentHostAdapter.Dispose();
-                mdiDocumentHostAdapter = null;
-            }
-
             if (nativeDocumentHost != null)
             {
                 NativeDocumentHost host = nativeDocumentHost;
@@ -1156,19 +1143,7 @@ namespace DXS.PCE.Main.Migrate
                 // Detach can change the manager's internal child collection, so shutdown
                 // must close a stable snapshot of the original document Forms.
                 if (nativeDocumentHost != null)
-                {
                     nativeDocumentHost.CloseAllDocuments();
-                }
-                else
-                {
-                    Form[] mdiChildren = ((IMdiWindowLayoutHost)this).GetMdiChildren();
-                    ((IMdiWindowLayoutHost)this).DetachFromMdiContainer(false);
-                    foreach (Form child in mdiChildren)
-                    {
-                        if (child != null && !child.IsDisposed)
-                            child.Close();
-                    }
-                }
             }
             catch (Exception e)
             {
