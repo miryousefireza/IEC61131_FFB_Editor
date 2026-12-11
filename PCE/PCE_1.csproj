@@ -3048,6 +3048,7 @@
     <Compile Include="Main\Migrate\NativeMainMenuBuilder.cs" />
     <Compile Include="Main\Migrate\NativeToolbarCommandCatalog.cs" />
     <Compile Include="Main\Migrate\NativeToolbarBuilder.cs" />
+    <Compile Include="Main\Migrate\LegacySyncfusionMdiAdapter.cs" />
     <Compile Include="Main\Migrate\MainFormNew.cs">
       <SubType>Form</SubType>
     </Compile>
