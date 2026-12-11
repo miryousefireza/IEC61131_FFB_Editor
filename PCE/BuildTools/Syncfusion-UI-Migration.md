@@ -1304,3 +1304,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - This is a validation-guard repair, not evidence that the Windows build or PowerShell suite has passed.
 
 **Validation:** source inspection confirms the corrected expression; PowerShell execution and Windows CI remain unverified.
+
+
+## Increment 144 follow-up — Verify the complete PowerShell filter line
+
+- Replaced the entire malformed pipeline line rather than performing a partial text substitution. The artifact filter now has a closed regex string, closing parenthesis and pipeline separator on one line.
+- The next pipeline stage remains the existing path projection and expected-vs-actual comparison.
+
+**Validation:** verified the fetched source line and pipeline sequence; the PowerShell script itself has not been executed in this environment.
