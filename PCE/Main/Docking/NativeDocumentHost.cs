@@ -843,6 +843,32 @@ namespace DXS.PCE.Main.Docking
     {
         private bool closeButtonVisible = true;
         private bool closeOnMiddleButtonClick = true;
+        private Color? requestedBackColor;
+        private Color? requestedForeColor;
+
+        // Native TabControl can substitute system colors even in owner-draw mode.
+        // Retain the requested palette explicitly for the renderer and callers.
+        public override Color BackColor
+        {
+            get { return requestedBackColor ?? base.BackColor; }
+            set
+            {
+                requestedBackColor = value;
+                base.BackColor = value;
+                Invalidate();
+            }
+        }
+
+        public override Color ForeColor
+        {
+            get { return requestedForeColor ?? base.ForeColor; }
+            set
+            {
+                requestedForeColor = value;
+                base.ForeColor = value;
+                Invalidate();
+            }
+        }
 
         public NativeDocumentTabControl()
         {

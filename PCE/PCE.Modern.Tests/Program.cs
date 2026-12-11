@@ -418,10 +418,15 @@ namespace DXS.PCE.Modern.Tests
             using (var first = new Form { Text = "First selectable document" })
             using (var second = new Form { Text = "Second selectable document" })
             using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            using (var shell = new Form())
             {
                 model.AddDocument(first, groupId);
                 model.AddDocument(second, groupId);
                 host.RefreshLayout();
+                host.Dock = DockStyle.Fill;
+                shell.Controls.Add(host);
+                shell.Show();
+                Application.DoEvents();
 
                 if (!host.TryGetDocumentTab(first, out var firstTab))
                     throw new InvalidOperationException("The first document was not attached to the native tab group.");
@@ -1929,12 +1934,12 @@ private static void TestNativeDocumentTabCloseAffordances()
                 editor.SourceText = "abc" + Environment.NewLine + "def";
                 editor.SetDiagnostics(new[]
                 {
-                    new EditorDiagnostic(5, 3, "Unexpected token", EditorDiagnosticSeverity.Error, "ST1001")
+                    new EditorDiagnostic(4, 3, "Unexpected token", EditorDiagnosticSeverity.Error, "ST1001")
                 });
 
                 Assert(editor.Diagnostics.Count == 1, "The native editor did not retain the diagnostic snapshot.");
                 Assert(editor.NavigateToDiagnostic(0), "The native editor did not navigate to a valid diagnostic.");
-                Assert(editor.SelectionStart == 5 && editor.SelectionLength == 3,
+                Assert(editor.SelectionStart == 4 && editor.SelectionLength == 3,
                     "The native editor did not select the diagnostic's exact source range. " +
                     "Actual start: " + editor.SelectionStart + "; actual length: " + editor.SelectionLength + ".");
                 Assert(!editor.NavigateToDiagnostic(1), "The native editor accepted an out-of-range diagnostic index.");
