@@ -1566,3 +1566,12 @@ Commitهای این بخش:
 - Guardهای Designer و منوی Native اکنون انتساب وضعیت روی XPMenus قدیمی را رد و وضعیت Print را الزام می‌کنند.
 
 **اعتبارسنجی:** سورس و Guardها Commit شده‌اند؛ اجرای PowerShell و تست runtime منو در ویندوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 133: تعریف قرارداد مستقل Adapter برای MDI
+
+- قرارداد `IMdiDocumentHostAdapter` برای Initialize، نمایش I/O Pins، قفل Hosted Form، Restore، تم، گروه‌بندی، Attach/Detach و Enumeration اضافه شد.
+- `LegacySyncfusionMdiAdapter` این قرارداد را پیاده‌سازی می‌کند و مخفی‌سازی Barهای قدیمی اکنون داخل Initialize انجام می‌شود.
+- نوع فیلد در `MainFormNew` از کلاس concrete به interface تغییر کرد؛ ساخت concrete هنوز فقط در مرز composition انجام می‌شود و رفتار MDI تولیدی تغییر نکرده است.
+
+**اعتبارسنجی:** سورس و Guardها Commit شده‌اند؛ اجرای PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
