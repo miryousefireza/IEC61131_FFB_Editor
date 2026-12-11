@@ -1036,3 +1036,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Extended `Test-NativeMdiLifecycleContract.ps1` to require host-based enumeration and reject direct TabbedMDIManager access from project import.
 
 **Validation:** source change and guard assertions were committed. PowerShell execution, Windows Forms runtime validation and both .NET Framework 4.8 CI builds remain unverified. No Syncfusion reference or binary was removed.
+
+
+## Increment 115 — Route legacy shell shutdown through the MDI host contract
+
+- The legacy branch of `DoMainPageClosing` now captures its document snapshot through `IMdiWindowLayoutHost.GetMdiChildren()` and detaches through `IMdiWindowLayoutHost.DetachFromMdiContainer(false)`.
+- The current facade implementation still delegates to `TabbedMDIManager`, so the active legacy shell keeps the same detach and close sequence. The native-host branch continues to use `NativeDocumentHost.CloseAllDocuments()`.
+- Updated the MDI lifecycle guard to assert both the shell-neutral shutdown route and the legacy fallback implementation. The guard still checks snapshot-before-detach-before-close ordering.
+
+**Validation:** source and guard changes committed; PowerShell, Windows build and runtime MDI shutdown tests remain unverified. No Syncfusion dependency or binary was removed.
