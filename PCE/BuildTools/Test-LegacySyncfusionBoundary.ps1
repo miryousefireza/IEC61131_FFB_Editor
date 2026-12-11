@@ -50,6 +50,14 @@ if ($violations.Count -gt 0) {
     throw 'The native WinForms migration must not retain Syncfusion source, project, config, license, or vendor artifacts.'
 }
 
+$installerPackagePath = Join-Path $RepositoryRoot 'PCE_DLL\PkgsDef.xml'
+if (Test-Path -LiteralPath $installerPackagePath) {
+    $installerPackage = Get-Content -LiteralPath $installerPackagePath -Raw
+    if ($installerPackage -match '(?i)Syncfusion') {
+        throw 'PCE_DLL package metadata still declares the obsolete Syncfusion installer prerequisite.'
+    }
+}
+
 $projectPath = Join-Path $RepositoryRoot 'PCE\PCE_1.csproj'
 [xml]$project = Get-Content -LiteralPath $projectPath -Raw
 $syncfusionReferences = @($project.Project.ItemGroup.Reference | Where-Object { $_.Include -match '(?i)^syncfusion\.' })
