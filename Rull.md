@@ -26268,3 +26268,14 @@ Commitهای این بخش:
 - هیچ کد C# اجرایی، تستی یا رفتار زمان اجرا تغییر نکرد.
 
 **اعتبارسنجی:** Regex اصلاح‌شده با تعریف فعلی INativeDocumentPageHost و اعضای عملیات گروه تطبیق داده شد؛ Regexهای ارجاع پروژه Legacy و Toolbar نیز با PCE_1.csproj فعلی منطبق‌اند؛ ۹۰ فراخوانی Run و پیام‌های شمارش کنترل شدند. اسکریپت‌های PowerShell از نظر Regexهای whitespace با بک‌اسلش دوگانه بررسی شدند و موارد باقی‌مانده فقط escapeهای عمدی مسیر literal هستند. اجرای Windows PowerShell و CI ویندوز هنوز لازم است.
+
+
+## ثبت مرحله ۱ — Increment 173: لغو بستن پنجره اصلی در صورت باقی‌ماندن سند Native
+
+- MainFormNew_FormClosing نتیجه NativeDocumentHost.CloseAllDocuments() را نادیده می‌گرفت؛ در نتیجه اگر یک Page رویداد FormClosing را لغو می‌کرد، سند در میزبان باقی می‌ماند اما پنجره اصلی همچنان بسته می‌شد و میزبان Dispose می‌شد.
+- DoMainPageClosing اکنون bool برمی‌گرداند و MainFormNew_FormClosing در صورت باقی‌ماندن هر سند، e.Cancel را فعال می‌کند.
+- در مسیر لغو یا بروز Exception، ذخیره‌سازی Layout دوباره فعال می‌شود و Layout اسناد باقی‌مانده ذخیره می‌شود؛ در shutdown موفق، تعلیق فعلی حفظ می‌شود تا رویدادهای teardown snapshot پیش از بستن را بازنویسی نکنند.
+- Guard چرخه عمر Native MDI برای بررسی انتقال نتیجه لغو به FormClosing و بازیابی persistence گسترش یافت.
+- مستند فنی: PCE/docs/PHASE173_CANCEL_MAIN_WINDOW_ON_RETAINED_DOCUMENT.md.
+
+**اعتبارسنجی:** امضای bool، انتقال نتیجه به e.Cancel، مسیرهای بازیابی در لغو/Exception و پیاده‌سازی موجود ResumeDocumentLayoutPersistence از سورس تطبیق داده شدند. تست‌های NativeDocumentHost از قبل باقی‌ماندن سند لغوشده و false بودن نتیجه CloseAllDocuments را پوشش می‌دهند. اجرای Windows PowerShell، اجرای ۹۰ تست Modern و هر دو Build ویندوزی هنوز لازم است و موفقیت آن‌ها ادعا نمی‌شود.
