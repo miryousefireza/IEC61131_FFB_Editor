@@ -567,7 +567,7 @@ namespace DXS.PCE.Main.Migrate
                 return activeDocument != null && nativeDocumentHost.CanCreateHorizontalGroup(activeDocument);
             }
 
-            return tabbedMDIManager.CanCreateNewHorizontalGroup();
+            return legacySyncfusionMdiAdapter.CanCreateHorizontalGroup();
         }
 
         void IMdiWindowLayoutHost.CreateHorizontalTabGroup()
@@ -580,7 +580,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            tabbedMDIManager.CreateNewHorizontalGroup();
+            legacySyncfusionMdiAdapter.CreateHorizontalGroup();
         }
 
         bool IMdiWindowLayoutHost.CanCreateVerticalTabGroup()
@@ -591,7 +591,7 @@ namespace DXS.PCE.Main.Migrate
                 return activeDocument != null && nativeDocumentHost.CanCreateVerticalGroup(activeDocument);
             }
 
-            return tabbedMDIManager.CanCreateNewVerticalGroup();
+            return legacySyncfusionMdiAdapter.CanCreateVerticalGroup();
         }
 
         void IMdiWindowLayoutHost.CreateVerticalTabGroup()
@@ -604,7 +604,7 @@ namespace DXS.PCE.Main.Migrate
                 return;
             }
 
-            tabbedMDIManager.CreateNewVerticalGroup();
+            legacySyncfusionMdiAdapter.CreateVerticalGroup();
         }
 
         void IMdiWindowLayoutHost.DetachFromMdiContainer(bool preserveWindowState)
