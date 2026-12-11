@@ -2596,7 +2596,7 @@ private static void TestNativeDocumentTabCloseAffordances()
                 Console.Error.WriteLine("TIMEOUT: " + name + " exceeded the 90-second per-test limit.");
                 Console.Error.Flush();
                 Environment.Exit(124);
-            }, null, TimeSpan.FromSeconds(90), Timeout.InfiniteTimeSpan))
+            }, null, 90 * 1000, System.Threading.Timeout.Infinite))
             {
                 try
                 {
