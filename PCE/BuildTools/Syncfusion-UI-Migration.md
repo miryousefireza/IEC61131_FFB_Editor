@@ -1346,3 +1346,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - فایل‌های `dll`، `xml`، `nupkg` و `pdb` با نام Syncfusion بررسی می‌شوند؛ مسیرهای vendor فقط در صورت وجود پیمایش می‌شوند تا Guard در نبود پوشه اختیاری خطای کاذب ندهد.
 
 **اعتبارسنجی:** منطق Guard و ثبت مستندات به‌روزرسانی شد؛ اجرای PowerShell و CI ویندوز همچنان مرجع نتیجه است.
+
+
+## Increment 155 — اصلاح نهایی بلوک اسکن artifactها
+
+- بلوک اسکن vendor پس از بازبینی متن ذخیره‌شده بازنویسی شد تا مرزهای بخش و ساختار PowerShell سالم و یکتا باشند.
+- جست‌وجوی artifactهای Syncfusion در `PCE` و `PCE_DLL` با پسوندهای DLL/XML/NuGet/PDB حفظ شد.
+
+**اعتبارسنجی:** متن اسکریپت پس از ثبت دوباره دریافت و بررسی می‌شود؛ اجرای PowerShell و CI ویندوز همچنان لازم است.
