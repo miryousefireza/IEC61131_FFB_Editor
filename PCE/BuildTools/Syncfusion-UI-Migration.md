@@ -1099,3 +1099,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - FormClosed disposes the adapter to unsubscribe its event handlers. No manager, designer control or active behavior was removed.
 
 **Validation:** source and lifecycle guard committed. PowerShell, Legacy/Modern builds and runtime event behavior remain unverified.
+
+
+## Increment 122 — Route I/O Pins visibility through the legacy adapter
+
+- Replaced the direct `pbiIOPinsView.Visible` assignment in `MainFormNew` with `LegacySyncfusionMdiAdapter.SetIOPinsViewVisible`.
+- The adapter owns the remaining legacy ParentBarItem visibility operation; the existing MainManager callback and FBD-page visibility decision are unchanged.
+- Extended the Designer/event guard to require the adapter route.
+
+**Validation:** source and guard committed; PowerShell and Windows build/runtime validation remain unverified.
