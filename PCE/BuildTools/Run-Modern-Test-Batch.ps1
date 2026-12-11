@@ -48,8 +48,10 @@ try {
         $guardPath = Join-Path $PSScriptRoot $guard
         Invoke-ValidationStep "Guard: $guard" {
             if (-not (Test-Path -LiteralPath $guardPath)) { throw "Guard not found: $guardPath" }
-            & $guardPath
-            if ($LASTEXITCODE -ne 0) { throw "Guard exit code: $LASTEXITCODE" }
+            $guardOutput = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $guardPath 2>&1
+            $guardExitCode = $LASTEXITCODE
+            $guardOutput | ForEach-Object { Write-Host $_ }
+            if ($guardExitCode -ne 0) { throw "Guard process exit code: $guardExitCode" }
         }
     }
 
