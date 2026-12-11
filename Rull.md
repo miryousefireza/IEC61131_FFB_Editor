@@ -1469,3 +1469,12 @@ Commitهای این بخش:
 - Guard رویدادهای Designer اکنون ساخت، Initialize، مخفی‌سازی و Dispose آداپتر را الزام می‌کند.
 
 **اعتبارسنجی:** سورس و Guard ثبت شده‌اند؛ PowerShell، Buildهای Legacy/Modern و تست runtime هنوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 122: انتقال Visible آیتم I/O Pins به Adapter
+
+- انتساب مستقیم `pbiIOPinsView.Visible` در `MainFormNew` با فراخوانی `LegacySyncfusionMdiAdapter.SetIOPinsViewVisible` جایگزین شد.
+- عملیات ParentBarItem قدیمی در Adapter محصور شد؛ callback مربوط به MainManager و تصمیم نمایش برای صفحات FBD تغییری نکرد.
+- Guard مسیر جدید را الزام می‌کند.
+
+**اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ اجرای PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
