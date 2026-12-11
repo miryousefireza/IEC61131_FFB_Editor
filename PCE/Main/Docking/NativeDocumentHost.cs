@@ -47,8 +47,8 @@ namespace DXS.PCE.Main.Docking
     /// A native WinForms document surface for the existing document Forms.
     /// The host owns only their visual parentage; DocumentGroupLayoutModel remains
     /// the source of truth for group topology, membership and active selection.
-    /// This control is intentionally not wired into MainFormNew until its lifecycle
-    /// contract has been exercised by the Windows Forms test harness.
+    /// MainFormNew hosts this control inside its MDI client workspace; the shared
+    /// DocumentGroupLayoutModel remains the source of truth for document topology.
     /// </summary>
     public sealed class NativeDocumentHost : UserControl, INativeDocumentPageHost
     {
