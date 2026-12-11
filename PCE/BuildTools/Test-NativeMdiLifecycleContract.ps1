@@ -45,9 +45,9 @@ function Assert-Pattern {
 # A native-host shutdown must be visible to the existing PageClosing bypass,
 # while the legacy main-form shutdown flag remains authoritative during shell teardown.
 Assert-Pattern $mainForm 'private NativeDocumentHost nativeDocumentHost\s*;' "MainFormNew must retain the native document-host shutdown bridge."
-$hostedFormLock = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.LockHostedFormForMdiChanges()" -EndMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -SectionName "MainFormNew hosted-form lock bridge"
-Assert-Pattern $hostedFormLock 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?return;[\s\S]*?mdiDocumentHostAdapter\.LockHostedFormForMdiChanges\(\)' "Native-hosted documents must not enter the legacy XPMenus hosted-form lock path."
-Assert-Pattern $legacyAdapter 'barManager\.LockHostedFormForMDIChanges\s*=\s*true' "The isolated legacy adapter must retain the XPMenus hosted-form lock for the legacy path."
+if ($mainForm -match 'LockHostedFormForMdiChanges' -or $mainManager -match 'LockHostedFormForMdiChanges' -or $legacyAdapter -match 'MainFrameBarManager|LockHostedFormForMDIChanges') {
+    throw "The obsolete XPMenus hosted-form lock must not remain after removal of all legacy bars and menu items."
+}
 Assert-Pattern $mainForm 'closingDocumentsForMainWindowShutdown\s*\|\|[\s\S]*?nativeDocumentHost\s*!=\s*null\s*&&\s*nativeDocumentHost\.IsShuttingDown' "PageClosing must observe both legacy shell shutdown and native document-host shutdown."
 
 # The real Page form is hosted, not replaced by a proxy document.
