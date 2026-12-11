@@ -1487,3 +1487,12 @@ Commitهای این بخش:
 - گارد چرخه عمر اکنون سورس Adapter را نیز می‌خواند و هر دو مسیر bypass و fallback را بررسی می‌کند.
 
 **اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ اجرای PowerShell، Build و runtime تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 124: انتقال Restore گروه تب‌ها به Adapter
+
+- مسیر fallback در `MainFormNew.RestoreTabGroupStates` اکنون `LegacySyncfusionMdiAdapter.RestoreTabGroupStates()` را فراخوانی می‌کند.
+- فراخوانی دقیق `TabbedMDIManager.LoadTabGroupStates()` داخل Adapter حفظ شده است؛ مسیر Native همچنان `NativeDocumentHost.RefreshLayout()` را اجرا می‌کند.
+- Guard هر دو سطح delegation و پیاده‌سازی legacy در Adapter را بررسی می‌کند.
+
+**اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
