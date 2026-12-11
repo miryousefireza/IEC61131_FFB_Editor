@@ -1592,3 +1592,12 @@ Commitهای این بخش:
 - فایل composition به پروژه Legacy و allowlist مرز Syncfusion اضافه شد؛ Guard ساخت Adapter و اجزای لازم را بررسی می‌کند.
 
 **اعتبارسنجی:** سورس، پروژه و Guardها Commit شده‌اند؛ PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
+
+
+## ثبت تکمیلی مرحله ۱ — Increment 136: تثبیت محل ساخت Adapter در partial موجود
+
+- متد `CreateMdiDocumentHostAdapter()` به `MainFormNew.Designer.cs` منتقل شد؛ فایل helper مستقل از ورودی Compile و allowlist حذف شد.
+- متد فقط TabbedMDIManager، MainFrameBarManager، placeholder I/O Pins و provider تم را به Adapter می‌دهد؛ آرایه Bar حذف‌شده دیگر ارجاع ندارد.
+- Guard Designer اکنون همان partial موجود را برای متد composition بررسی می‌کند.
+
+**اصلاح شاخه:** فایل موقت helper به‌اشتباه روی شاخه پیش‌فرض ساخته شد و بلافاصله با commit جداگانه حذف شد؛ در شاخه feature وجود ندارد.
