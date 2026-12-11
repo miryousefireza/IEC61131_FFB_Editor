@@ -6,6 +6,12 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+$guardSource = Get-Content -LiteralPath $PSCommandPath -Raw
+$doubleBackslash = ([string]([char]92)) + [char]92
+if ($guardSource.Contains($doubleBackslash)) {
+    throw "PowerShell guard source must not contain doubled backslashes in regex or path literals."
+}
+
 foreach ($path in @($DesignerPath, $CodePath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required source file was not found: $path"
