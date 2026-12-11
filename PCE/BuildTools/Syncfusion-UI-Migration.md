@@ -1286,3 +1286,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Existing project/config/license and deployment-artifact checks remain in place.
 
 **Validation:** guard source committed; PowerShell execution and Windows build remain unverified.
+
+
+## Increment 143 — Align lifecycle tests with the isolated MDI adapter
+
+- Updated the native document-host contract guard to expect legacy enumeration and detach through `mdiDocumentHostAdapter`, not direct `TabbedMDIManager` access from MainFormNew.
+- Added a boundary assertion that MainFormNew remains vendor-neutral and all legacy MDI APIs stay inside `LegacySyncfusionMdiAdapter`.
+- Retained the explicit gate that prohibits production construction/assignment of `NativeDocumentHost` outside the controlled injection seam until Windows lifecycle tests pass.
+
+**Validation:** guard source committed. The branch now has 30 migration increments since Increment 114; PowerShell, Windows build and runtime MDI tests remain unverified.
