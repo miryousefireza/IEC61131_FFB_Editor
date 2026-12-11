@@ -25,7 +25,8 @@ $requiredMainPatterns = @(
     'NativeMainMenuBuilder\.Build\(',
     'MainMenuStrip\s*=\s*nativeMainMenuStrip\s*;',
     'Controls\.Add\(nativeMainMenuStrip\)\s*;',
-    'mdiDocumentHostAdapter\.Initialize\(\)',
+    'SetNativeDocumentHost\(new\s+NativeDocumentHost\(MainManager\.DesktopManager\.DocumentLayout\)\)',
+    'bool\s+IMdiWindowLayoutHost\.IsNativeDocumentHostActive[\s\S]*?return\s+nativeDocumentHost\s*!=\s*null',
     'ResolveNativeMenuHandler\(string handlerName\)',
     'nativeMainMenuItems\["pbiWindow"\]'
 )
@@ -89,4 +90,4 @@ if ($violations.Count -gt 0) {
 }
 
 Write-Host 'PASS: MainFormNew hosts the native MenuStrip, routes all 47 legacy handlers, preserves key state callbacks, and rebuilds the MDI Window list.' -ForegroundColor Green
-Write-Host 'NOTE: XPMenus toolbar bars and TabbedMDIManager remain in use; this guard does not claim complete Syncfusion removal.' -ForegroundColor Yellow
+Write-Host 'PASS: the production document-tab host is NativeDocumentHost; no Syncfusion MDI manager is required by MainFormNew.' -ForegroundColor Green
