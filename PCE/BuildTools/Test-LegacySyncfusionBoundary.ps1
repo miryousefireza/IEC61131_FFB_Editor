@@ -1,9 +1,13 @@
 [CmdletBinding()]
 param(
-    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+    [string]$RepositoryRoot
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RepositoryRoot)) {
+    $scriptDirectory = Split-Path -Parent $PSCommandPath
+    $RepositoryRoot = (Resolve-Path (Join-Path $scriptDirectory '..\..')).Path
+}
 
 $auditScriptPath = Join-Path $PSScriptRoot 'Find-SyncfusionUsage.ps1'
 $auditScript = Get-Content -LiteralPath $auditScriptPath -Raw

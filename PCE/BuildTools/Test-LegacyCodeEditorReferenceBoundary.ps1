@@ -1,9 +1,13 @@
 [CmdletBinding()]
 param(
-    [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+    [string]$RepositoryRoot
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RepositoryRoot)) {
+    $scriptDirectory = Split-Path -Parent $PSCommandPath
+    $RepositoryRoot = (Resolve-Path (Join-Path $scriptDirectory '..\..')).Path
+}
 $knownLegacyFiles = @()
 
 $projectFile = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'PCE\PCE_1.csproj') -Raw
