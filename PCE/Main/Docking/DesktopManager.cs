@@ -29,8 +29,8 @@ namespace DXS.PCE.Main.Docking
         private EditorPageCollection pages = new EditorPageCollection();
         private static DesktopManager instance;
         private readonly Hashtable undoStacksToPages = new Hashtable();
-        // Keep document membership synchronized with the real legacy Page lifecycle.
-        // The native host will consume this model; the current Syncfusion UI remains active until then.
+        // Keep document membership synchronized with the real Page lifecycle.
+        // NativeDocumentHost consumes this shared model for group topology and selection.
         private readonly DocumentGroupLayoutModel documentLayout = new DocumentGroupLayoutModel();
         private PendingDocumentGroupLayoutRestore pendingDocumentLayoutRestore;
         private bool suppressDocumentLayoutPersistence;
