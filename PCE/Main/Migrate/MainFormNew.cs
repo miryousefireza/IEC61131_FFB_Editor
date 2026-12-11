@@ -310,13 +310,7 @@ namespace DXS.PCE.Main.Migrate
             }
             else
             {
-                switch (style)
-                {
-                    case DockingHostVisualStyle.Office2003:
-                    case DockingHostVisualStyle.Vs2005:
-                        tabbedMDIManager.TabStyle = typeof(TabRendererWhidbey);
-                        break;
-                }
+                legacySyncfusionMdiAdapter.SetDockingVisualStyle(style);
             }
         }
 
