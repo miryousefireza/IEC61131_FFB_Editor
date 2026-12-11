@@ -2587,17 +2587,31 @@ private static void TestNativeDocumentTabCloseAffordances()
             Console.WriteLine("RUN: " + name);
             Console.Out.Flush();
 
-            try
+            var completed = 0;
+            using (var watchdog = new System.Threading.Timer(_ =>
             {
-                test();
-                passed++;
-                Console.WriteLine("PASS: " + name);
-                Console.Out.Flush();
-            }
-            catch (Exception exception)
-            {
-                Console.Error.WriteLine("FAIL: " + name + " — " + exception);
+                if (System.Threading.Interlocked.Exchange(ref completed, 1) != 0)
+                    return;
+
+                Console.Error.WriteLine("TIMEOUT: " + name + " exceeded the 90-second per-test limit.");
                 Console.Error.Flush();
+                Environment.Exit(124);
+            }, null, TimeSpan.FromSeconds(90), Timeout.InfiniteTimeSpan))
+            {
+                try
+                {
+                    test();
+                    System.Threading.Interlocked.Exchange(ref completed, 1);
+                    passed++;
+                    Console.WriteLine("PASS: " + name);
+                    Console.Out.Flush();
+                }
+                catch (Exception exception)
+                {
+                    System.Threading.Interlocked.Exchange(ref completed, 1);
+                    Console.Error.WriteLine("FAIL: " + name + " — " + exception);
+                    Console.Error.Flush();
+                }
             }
         }
 
