@@ -1516,3 +1516,14 @@ This snapshot supersedes the historical baseline statements above when describin
 - No production C# code, test cases, or runtime behavior changed.
 
 **Validation:** source inspection confirmed the interface regex matches the current native-host source, project-path regexes match the current project file, the regression runner has 90 registered tests, and all relevant diagnostics agree on 90. The PCE PowerShell guards were scanned for doubled-backslash whitespace regexes; remaining doubled escapes are intentional literal-path regexes. Windows PowerShell execution and CI remain pending.
+
+
+## Increment 173 — Cancel main-window shutdown when a native document remains open
+
+- MainFormNew_FormClosing previously ignored the result of NativeDocumentHost.CloseAllDocuments(). A child Page could cancel FormClosing and remain hosted while the main window still proceeded to close and dispose the host.
+- DoMainPageClosing now returns bool; MainFormNew_FormClosing cancels the parent close when the native host reports that any document remains.
+- If a child close is canceled or a close handler throws, document-layout persistence is resumed and the surviving layout is saved before returning failure. Successful shutdown keeps the existing persistence suspension to preserve the pre-close layout snapshot.
+- Extended Test-NativeMdiLifecycleContract.ps1 to verify the parent-close cancellation bridge and persistence recovery paths.
+- Added PCE/docs/PHASE173_CANCEL_MAIN_WINDOW_ON_RETAINED_DOCUMENT.md.
+
+**Validation:** source-level checks confirm the updated boolean signature, e.Cancel propagation, cancellation/exception recovery, and existing ResumeDocumentLayoutPersistence implementation. The NativeDocumentHost regression harness already checks that canceled child closes remain hosted and CloseAllDocuments returns false. Windows PowerShell execution, the 90-test Modern executable, and both Windows CI builds remain pending.
