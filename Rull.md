@@ -1441,3 +1441,12 @@ Commitهای این بخش:
 - هیچ DLL، Reference پروژه، Binding Redirect، ورودی License یا metadata نصب در این گام تغییر نکرد.
 
 **اعتبارسنجی:** جست‌وجوی metadata در Workspace هیچ ارجاعی به نام ۲۱ فایل حذف‌شده پیدا نکرد؛ چهار فایل مربوط به Referenceهای فعال نیز از شاخه دوباره دریافت و وجودشان تأیید شد. این پاک‌سازی به‌تنهایی Build یا تست runtime را اثبات نمی‌کند.
+
+
+## ثبت مرحله ۱ — Increment 119: کنترل مرز فایل‌های Vendor در PCE_DLL
+
+- گارد `Test-LegacySyncfusionBoundary.ps1` اکنون فایل‌های DLL/XML با نام Syncfusion را در `PCE_DLL` نیز بررسی می‌کند.
+- فقط DLL فعال `syncfusion.tools.windows.dll` و چهار فایل مستندات متناظر با Referenceهای Shared/Tools مجاز هستند؛ بازگشت فایل vendor یتیم باعث شکست Guard می‌شود.
+- این تغییر مکمل حذف ۲۱ مستندات در Increment 118 است و هیچ DLL یا Reference فعال را حذف نمی‌کند.
+
+**اعتبارسنجی:** سورس Guard Commit شده است؛ اجرای PowerShell و Build ویندوز هنوز تأیید نشده‌اند.
