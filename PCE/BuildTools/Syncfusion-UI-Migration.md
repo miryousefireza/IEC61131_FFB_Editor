@@ -1179,3 +1179,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - No API, lifecycle, MDI behavior or Syncfusion dependency changed.
 
 **Validation:** source committed; compiler version and Windows build remain unverified in this environment.
+
+
+## Increment 131 — Align the native menu guard with the adapter boundary
+
+- Updated `Test-NativeMainMenuIntegration.ps1` to require `MainFormNew` to hide legacy bars through `LegacySyncfusionMdiAdapter`, rather than expecting direct BarStyle manipulation in the form.
+- The guard now reads the adapter and verifies that the legacy bars are still hidden there. The 47 native command handler checks remain unchanged.
+
+**Validation:** guard source committed; PowerShell execution and Windows menu interaction tests remain unverified.
