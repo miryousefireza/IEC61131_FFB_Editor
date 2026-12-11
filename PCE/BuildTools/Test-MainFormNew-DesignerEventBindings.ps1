@@ -32,6 +32,9 @@ foreach ($legacyField in $legacyXpmenuFields) {
         throw "Hidden legacy XPMenus field still has an initial Enabled/Visible assignment: $legacyField"
     }
 }
+if ($designer -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.') {
+    throw "MainFormNew Designer must not retain any XPMenus component."
+}
 
 
 # The main Form can subscribe directly to its own events (for example,
@@ -404,7 +407,6 @@ $requiredCompositionPatterns = @(
     'private\s+IMdiDocumentHostAdapter\s+CreateMdiDocumentHostAdapter\s*\(',
     'new\s+LegacySyncfusionMdiAdapter\s*\(',
     'tabbedMDIManager',
-    'mainFrameBarManager1'
 )
 foreach ($compositionPattern in $requiredCompositionPatterns) {
     if (-not [regex]::IsMatch($legacyAdapterComposition, $compositionPattern)) {
