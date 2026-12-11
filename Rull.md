@@ -3230,3 +3230,12 @@ Commitهای این بخش:
 - Guardهای Designer و منوی Native اکنون ساخت آیتم‌های XPMenus را رد می‌کنند.
 
 **اعتبارسنجی:** سورس و Guardها Commit شده‌اند؛ PowerShell، Buildهای Legacy/Modern و رفتار runtime MDI/منو تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 139: انتقال پیکربندی TabbedMDIManager به Adapter
+
+- تنظیمات باقیمانده TabbedMDIManager و اتصال رویداد `BeforeDropDownPopup` از Designer حذف شدند؛ ارجاع Designer به handler حذف‌شده `tabbedMDIManager_BeforeDropDownPopup` نیز از بین رفت.
+- اندازه تصویر، `NeedUpdateHostedForm`، فعال‌بودن تم و اشتراک رویداد popup به `LegacySyncfusionMdiAdapter.Initialize()` منتقل شدند. Attach و انتخاب TabRenderer نیز در Adapter باقی می‌مانند.
+- Guard چرخه عمر MDI اکنون حفظ تنظیمات و مالکیت رویداد popup توسط Adapter را بررسی می‌کند.
+
+**اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
