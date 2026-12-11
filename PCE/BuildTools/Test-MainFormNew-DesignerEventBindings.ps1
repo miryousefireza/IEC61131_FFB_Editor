@@ -14,6 +14,8 @@ foreach ($path in @($DesignerPath, $CodePath)) {
 
 $designer = Get-Content -LiteralPath $DesignerPath -Raw
 $code = Get-Content -LiteralPath $CodePath -Raw
+$legacyAdapterCompositionPath = Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.LegacyAdapter.cs"
+$legacyAdapterComposition = Get-Content -LiteralPath $legacyAdapterCompositionPath -Raw
 
 # Match designer-generated event hookups such as:
 # this.biSaveProject.Click += new System.EventHandler(this.biSaveProject_Click);
@@ -388,9 +390,8 @@ foreach ($pattern in $requiredNativeTextualFactoryPatterns) {
 }
 
 $requiredLegacyAdapterPatterns = @(
-    'new\s+LegacySyncfusionMdiAdapter\s*\(',
+    'mdiDocumentHostAdapter\s*=\s*CreateMdiDocumentHostAdapter\(\)',
     'private\s+IMdiDocumentHostAdapter\s+mdiDocumentHostAdapter\s*;',
-    'mdiDocumentHostAdapter\.HideLegacyBars\(\)',
     'mdiDocumentHostAdapter\.Initialize\(\)',
     'mdiDocumentHostAdapter\.Dispose\(\)',
     'mdiDocumentHostAdapter\.SetIOPinsViewVisible\(visible\)'
@@ -399,6 +400,21 @@ foreach ($adapterPattern in $requiredLegacyAdapterPatterns) {
     if (-not [regex]::IsMatch($code, $adapterPattern)) {
         throw "MainFormNew is missing a required legacy MDI adapter lifecycle operation: $adapterPattern"
     }
+}
+
+$requiredCompositionPatterns = @(
+    'private\s+IMdiDocumentHostAdapter\s+CreateMdiDocumentHostAdapter\s*\(',
+    'new\s+LegacySyncfusionMdiAdapter\s*\(',
+    'tabbedMDIManager',
+    'mainFrameBarManager1'
+)
+foreach ($compositionPattern in $requiredCompositionPatterns) {
+    if (-not [regex]::IsMatch($legacyAdapterComposition, $compositionPattern)) {
+        throw "The legacy MDI adapter composition seam is missing required wiring: $compositionPattern"
+    }
+}
+if ($code -match 'new\s+LegacySyncfusionMdiAdapter') {
+    throw "MainFormNew must not construct the concrete Syncfusion MDI adapter directly."
 }
 
 $xpMenusDesignerCount = ([regex]::Matches($designer, 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus')).Count
