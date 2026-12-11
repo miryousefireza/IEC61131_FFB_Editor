@@ -1410,3 +1410,12 @@ This snapshot supersedes the historical baseline statements above when describin
 - `Test-LegacySyncfusionBoundary.ps1` scans PCE source/project/config/license/metadata, Syncfusion-named vendor artifacts under PCE and PCE_DLL, the installer manifest, project references, and NativeDocumentHost activation. Both Legacy and Modern CI workflows invoke the guard.
 - Remaining repository occurrences in migration notes, historical phase documents, and guard scripts are retained intentionally as audit history/tooling; they are not evidence of a runtime dependency by themselves.
 - CI for commit `b43744eb85a9846354a587aab6e03d212785d90a` was queued at the time of this audit. No successful Windows build or runtime smoke test is claimed by this snapshot.
+
+
+## Increment 162 — Guard active MainFormNew designer and shell types
+
+- Extended the legacy Syncfusion boundary guard to strip C# comments and explicitly reject active `TabbedMDIManager`, `DockingManager`, or `XPMenus` type references in `MainFormNew.cs` and `MainFormNew.Designer.cs`.
+- The check is intentionally scoped to the production shell files and active code, so explanatory migration comments and similarly named native command identifiers do not trigger false positives.
+- A source audit found only historical comments in `MainFormNew.cs`; the designer has no remaining legacy manager declarations or initialization.
+
+**Validation:** guard logic and current shell source reviewed in Git; Windows PowerShell execution and CI are pending.
