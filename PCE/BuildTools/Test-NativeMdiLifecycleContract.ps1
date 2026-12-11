@@ -294,5 +294,10 @@ Assert-Pattern $manager 'void\s+HostMdiChild\(Form\s+child\);' "The shell-neutra
 Assert-Pattern $mainForm 'void\s+IMdiWindowLayoutHost\.HostMdiChild\(Form\s+child\)[\s\S]*?nativeDocumentHost\.AddDocument\(child\)' "MainFormNew must attach the exact Page Form to NativeDocumentHost."
 Assert-Pattern $mainForm 'documentSurface\s+as\s+MdiClient|control\s+is\s+MdiClient' "Native documents must occupy the existing MDI client workspace."
 
+$nativeEventOwnership = Get-SourceSection -Source $mainForm -StartMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -EndMarker "void IMdiWindowLayoutHost.SubscribeMdiChildActivate" -SectionName "MainFormNew native host control ownership"
+Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Dock\s*=\s*DockStyle\.Fill' "The native document host must fill the document workspace."
+Assert-Pattern $nativeEventOwnership 'control\s+is\s+MdiClient[\s\S]*?documentSurface\.Controls\.Add\(nativeDocumentHost\)' "The native document host must be parented inside the existing MDI client workspace."
+Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Parent\.Controls\.Remove\(nativeDocumentHost\)' "Replacing the native document host must detach its previous control parent."
+
 Write-Host "Native MDI lifecycle source contract checks passed."
 Write-Host "Validated: Page hosting, cancellable user close, internal disposal/eviction, compatibility-save cleanup, post-close cleanup, exact-child activation, and snapshot-based shutdown."
