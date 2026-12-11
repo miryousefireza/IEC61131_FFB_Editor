@@ -26289,3 +26289,13 @@ Commitهای این بخش:
 - مستند فنی: PCE/docs/PHASE174_ALIGN_NATIVE_HOST_GUARD_WITH_SHUTDOWN.md.
 
 **اعتبارسنجی:** MainFormNew و هر دو Guard چرخه عمر از شاخه مجدداً دریافت شدند و Regexهای جدید با بلوک shutdown فعلی تطبیق داده شدند. اجرای PowerShell و CI همچنان در انتظار است.
+
+
+## ثبت مرحله ۱ — Increment 175: کنترل دقیق بازیابی Layout هنگام لغو بستن سند
+
+- Guard چرخه عمر Native MDI دقیق‌تر شد تا فقط وجود Resume/Save در هر نقطه از متد را کافی نداند.
+- اکنون شرط ناموفق CloseAllDocuments باید مستقیماً باعث ResumeDocumentLayoutPersistence، ذخیره Layout اسناد باقی‌مانده و return false شود؛ سپس بستن پنجره اصلی لغو می‌شود.
+- هیچ کد اجرایی یا رفتار زمان اجرا تغییر نکرد.
+- مستند فنی: PCE/docs/PHASE175_GUARD_CANCELED_CLOSE_PERSISTENCE.md.
+
+**اعتبارسنجی:** Regex جدید با بلوک فعلی DoMainPageClosing تطبیق داده شد. اجرای Windows PowerShell و CI هنوز لازم است.
