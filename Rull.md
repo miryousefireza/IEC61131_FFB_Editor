@@ -26126,3 +26126,12 @@ Commitهای این بخش:
 - پیام خروجی Guard با معماری جاری هماهنگ شد و دیگر باقی‌ماندن `TabbedMDIManager` را اعلام نمی‌کند.
 
 **اعتبارسنجی:** تطبیق ایستا با فایل‌های جاری GitHub انجام شد؛ اجرای PowerShell و Build ویندوز هنوز تأیید نشده است.
+
+
+## Increment 158 — اصلاح مسیر بازیابی Layout میزبان اسناد Native
+
+- در `IMdiWindowLayoutHost.RestoreTabGroupStates` شرط null معکوس بود: مسیر نبودن میزبان پس از شرط، همچنان `RefreshLayout` را روی مرجع null اجرا می‌کرد.
+- متد اکنون در نبود میزبان بدون دسترسی به مرجع null بازمی‌گردد و فقط میزبان موجود را Refresh می‌کند.
+- Guard قرارداد NativeDocumentHost نیز برای الزام این رفتار اصلاح شد.
+
+**اعتبارسنجی:** تغییرات سورس و Guard در Git ثبت شدند؛ اجرای PowerShell، Runtime WinForms و نتیجه Buildهای Windows هنوز تأیید نشده‌اند.
