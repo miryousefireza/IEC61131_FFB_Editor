@@ -57,9 +57,16 @@ jobs:
       - name: Restore legacy solution packages and SDK project assets
         shell: pwsh
         run: |
-          nuget restore PCE/PCE_1.sln -NonInteractive -Verbosity minimal
+          nuget restore PCE/PCE_1.sln -NonInteractive
+          if ($LASTEXITCODE -ne 0) {
+            throw "NuGet restore of PCE_1.sln failed with exit code $LASTEXITCODE."
+          }
+          dotnet restore PCE/PCE.NativeEditor/PCE.NativeEditor.csproj --verbosity minimal
+          if ($LASTEXITCODE -ne 0) {
+            throw "dotnet restore of PCE.NativeEditor failed with exit code $LASTEXITCODE."
+          }
           if (!(Test-Path 'PCE/PCE.NativeEditor/obj/project.assets.json')) {
-            throw 'NuGet restore did not create PCE.NativeEditor/obj/project.assets.json.'
+            throw 'dotnet restore did not create PCE.NativeEditor/obj/project.assets.json.'
           }
 
       - name: Build legacy PCE solution and project references
