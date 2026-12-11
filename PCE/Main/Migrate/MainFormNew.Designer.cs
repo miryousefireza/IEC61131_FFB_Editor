@@ -438,7 +438,6 @@ namespace DXS.PCE.Main.Migrate
             this.biNewProject.ImageList = this.imageListFile;
             this.biNewProject.Shortcut = System.Windows.Forms.Shortcut.CtrlN;
             this.biNewProject.Text = "&New Project";
-            this.biNewProject.Click += new System.EventHandler(this.biNewProject_Click);
             // 
             // biOpen
             // 
@@ -460,7 +459,6 @@ namespace DXS.PCE.Main.Migrate
             this.biOpenLocalProject.ImageIndex = 1;
             this.biOpenLocalProject.ImageList = this.imageListFile;
             this.biOpenLocalProject.Text = "Local Project";
-            this.biOpenLocalProject.Click += new System.EventHandler(this.biOpenLocalProject_Click);
             
             // 
             // biCloseCurrentPage
@@ -470,7 +468,6 @@ namespace DXS.PCE.Main.Migrate
             this.biCloseCurrentPage.ID = "biCloseCurrentPage";
             this.biCloseCurrentPage.ImageList = this.imageListFile;
             this.biCloseCurrentPage.Text = "&Close";
-            this.biCloseCurrentPage.Click += new System.EventHandler(this.biCloseCurrentPage_Click);
             // 
             // biCloseProject
             // 
@@ -480,7 +477,6 @@ namespace DXS.PCE.Main.Migrate
             this.biCloseProject.ImageIndex = 5;
             this.biCloseProject.ImageList = this.imageListFile;
             this.biCloseProject.Text = "Close Project";
-            this.biCloseProject.Click += new System.EventHandler(this.biCloseProject_Click);
             // 
             // biCancelLoadProject
             // 
@@ -490,7 +486,6 @@ namespace DXS.PCE.Main.Migrate
             this.biCancelLoadProject.ImageIndex = 6;
             this.biCancelLoadProject.ImageList = this.imageListFile;
             this.biCancelLoadProject.Text = "Cancel Load";
-            this.biCancelLoadProject.Click += new System.EventHandler(this.biCancelLoadProject_Click);
             // 
             // biSaveProject
             // 
@@ -502,7 +497,6 @@ namespace DXS.PCE.Main.Migrate
             this.biSaveProject.ImageList = this.imageListFile;
             this.biSaveProject.Shortcut = System.Windows.Forms.Shortcut.CtrlS;
             this.biSaveProject.Text = "&Save";
-            this.biSaveProject.Click += new System.EventHandler(this.biSaveProject_Click);
             // 
             // biSaveAs
             // 
@@ -514,7 +508,6 @@ namespace DXS.PCE.Main.Migrate
             this.biSaveAs.ImageList = this.imageListFile;
             this.biSaveAs.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftS;
             this.biSaveAs.Text = "Save As...";
-            this.biSaveAs.Click += new System.EventHandler(this.biSaveAll_Click);
             // 
             // biPrint
             // 
@@ -526,7 +519,6 @@ namespace DXS.PCE.Main.Migrate
             this.biPrint.ImageList = this.imageListFile;
             this.biPrint.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftP;
             this.biPrint.Text = "Print...";
-            this.biPrint.Click += new System.EventHandler(this.biPrint_Click);
             
             
             
@@ -538,7 +530,6 @@ namespace DXS.PCE.Main.Migrate
             this.biFileExit.ID = "biExit";
             this.biFileExit.Shortcut = System.Windows.Forms.Shortcut.CtrlE;
             this.biFileExit.Text = "Exit";
-            this.biFileExit.Click += new System.EventHandler(this.biFileExit_Click);
             // 
             // pbiEditMenu
             // 
@@ -573,7 +564,6 @@ namespace DXS.PCE.Main.Migrate
             this.biUndo.ImageList = this.imageListEdit;
             this.biUndo.Shortcut = System.Windows.Forms.Shortcut.CtrlZ;
             this.biUndo.Text = "Undo";
-            this.biUndo.Click += new System.EventHandler(this.biUndo_Click);
             // 
             // biRedo
             // 
@@ -584,7 +574,6 @@ namespace DXS.PCE.Main.Migrate
             this.biRedo.ImageList = this.imageListEdit;
             this.biRedo.Shortcut = System.Windows.Forms.Shortcut.CtrlY;
             this.biRedo.Text = "Redo";
-            this.biRedo.Click += new System.EventHandler(this.biRedo_Click);
             // 
             // biCut
             // 
@@ -595,7 +584,6 @@ namespace DXS.PCE.Main.Migrate
             this.biCut.ImageList = this.imageListEdit;
             this.biCut.Shortcut = System.Windows.Forms.Shortcut.CtrlX;
             this.biCut.Text = "Cut";
-            this.biCut.Click += new System.EventHandler(this.biCut_Click);
             // 
             // biCopy
             // 
@@ -606,7 +594,6 @@ namespace DXS.PCE.Main.Migrate
             this.biCopy.ImageList = this.imageListEdit;
             this.biCopy.Shortcut = System.Windows.Forms.Shortcut.CtrlC;
             this.biCopy.Text = "Copy";
-            this.biCopy.Click += new System.EventHandler(this.biCopy_Click);
             // 
             // biPaste
             // 
@@ -617,7 +604,6 @@ namespace DXS.PCE.Main.Migrate
             this.biPaste.ImageList = this.imageListEdit;
             this.biPaste.Shortcut = System.Windows.Forms.Shortcut.CtrlV;
             this.biPaste.Text = "Paste";
-            this.biPaste.Click += new System.EventHandler(this.biPaste_Click);
             // 
             // biDelete
             // 
@@ -628,7 +614,6 @@ namespace DXS.PCE.Main.Migrate
             this.biDelete.ImageList = this.imageListEdit;
             this.biDelete.Shortcut = System.Windows.Forms.Shortcut.Del;
             this.biDelete.Text = "Delete";
-            this.biDelete.Click += new System.EventHandler(this.biDelete_Click);
             // 
             // biFind
             // 
@@ -639,7 +624,6 @@ namespace DXS.PCE.Main.Migrate
             this.biFind.ImageList = this.imageListEdit;
             this.biFind.Shortcut = System.Windows.Forms.Shortcut.CtrlF;
             this.biFind.Text = "FindDialog";
-            this.biFind.Click += new System.EventHandler(this.biFind_Click);
             // 
             // biFindNext
             // 
@@ -649,7 +633,6 @@ namespace DXS.PCE.Main.Migrate
             this.biFindNext.ImageList = this.imageListEdit;
             this.biFindNext.Shortcut = System.Windows.Forms.Shortcut.F3;
             this.biFindNext.Text = "FindDialog Next";
-            this.biFindNext.Click += new System.EventHandler(this.biFindNext_Click);
             // 
             // biReplace
             // 
@@ -659,7 +642,6 @@ namespace DXS.PCE.Main.Migrate
             this.biReplace.Shortcut = System.Windows.Forms.Shortcut.CtrlH;
             this.biReplace.Text = "Replace";
             this.biReplace.Visible = false;
-            this.biReplace.Click += new System.EventHandler(this.biReplace_Click);
             // 
             // pbiSelectTools
             // 
@@ -682,7 +664,6 @@ namespace DXS.PCE.Main.Migrate
             this.biSelect.ID = "biSelect";
             this.biSelect.ImageList = this.imageListEdit;
             this.biSelect.Text = "Select";
-            this.biSelect.Click += new System.EventHandler(this.biSelect_Click);
             // 
             // biSelectArea
             // 
@@ -692,7 +673,6 @@ namespace DXS.PCE.Main.Migrate
             this.biSelectArea.ImageIndex = 9;
             this.biSelectArea.ImageList = this.imageListEdit;
             this.biSelectArea.Text = "Select Area";
-            this.biSelectArea.Click += new System.EventHandler(this.biSelectArea_Click);
             // 
             // biSelectPointer
             // 
@@ -702,7 +682,6 @@ namespace DXS.PCE.Main.Migrate
             this.biSelectPointer.ImageIndex = 8;
             this.biSelectPointer.ImageList = this.imageListEdit;
             this.biSelectPointer.Text = "Pointer";
-            this.biSelectPointer.Click += new System.EventHandler(this.biSelectPointer_Click);
             // 
             // biSelectAll
             // 
@@ -711,7 +690,6 @@ namespace DXS.PCE.Main.Migrate
             this.biSelectAll.ID = "biSelectAll";
             this.biSelectAll.Shortcut = System.Windows.Forms.Shortcut.CtrlA;
             this.biSelectAll.Text = "Select All";
-            this.biSelectAll.Click += new System.EventHandler(this.biSelectAll_Click);
             // 
             // pbiViewMenu
             // 
@@ -754,7 +732,6 @@ namespace DXS.PCE.Main.Migrate
             this.biViewProjectExplorer.ImageIndex = 5;
             this.biViewProjectExplorer.ImageList = this.imageListViewToolbars;
             this.biViewProjectExplorer.Text = "Project Explorer";
-            this.biViewProjectExplorer.Click += new System.EventHandler(this.biViewProjectExplorer_Click);
             // 
             // biViewToolbox
             // 
@@ -764,7 +741,6 @@ namespace DXS.PCE.Main.Migrate
             this.biViewToolbox.ImageIndex = 8;
             this.biViewToolbox.ImageList = this.imageListViewToolbars;
             this.biViewToolbox.Text = "Toolbox";
-            this.biViewToolbox.Click += new System.EventHandler(this.biViewToolbox_Click);
             // 
             // biViewPropertyGrid
             // 
@@ -774,7 +750,6 @@ namespace DXS.PCE.Main.Migrate
             this.biViewPropertyGrid.ImageIndex = 6;
             this.biViewPropertyGrid.ImageList = this.imageListViewToolbars;
             this.biViewPropertyGrid.Text = "Property Grid";
-            this.biViewPropertyGrid.Click += new System.EventHandler(this.biViewPropertyGrid_Click);
             // 
             // biViewVariableBrowser
             // 
@@ -783,7 +758,6 @@ namespace DXS.PCE.Main.Migrate
             this.biViewVariableBrowser.ID = "biViewVariableBrowser";
             this.biViewVariableBrowser.ImageList = this.imageListViewToolbars;
             this.biViewVariableBrowser.Text = "Variable Browser";
-            this.biViewVariableBrowser.Click += new System.EventHandler(this.biViewVariableBrowser_Click);
             // 
             // biViewErrorlist
             // 
@@ -793,7 +767,6 @@ namespace DXS.PCE.Main.Migrate
             this.biViewErrorlist.ImageIndex = 3;
             this.biViewErrorlist.ImageList = this.imageListViewToolbars;
             this.biViewErrorlist.Text = "Error List";
-            this.biViewErrorlist.Click += new System.EventHandler(this.biViewErrorlist_Click);
             // 
             // biViewOutput
             // 
@@ -803,7 +776,6 @@ namespace DXS.PCE.Main.Migrate
             this.biViewOutput.ImageIndex = 4;
             this.biViewOutput.ImageList = this.imageListViewToolbars;
             this.biViewOutput.Text = "Output";
-            this.biViewOutput.Click += new System.EventHandler(this.biViewOutput_Click);
             // 
             // biViewSearchResults
             // 
@@ -811,7 +783,6 @@ namespace DXS.PCE.Main.Migrate
             this.biViewSearchResults.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biViewSearchResults.ID = "biViewSearchResults";
             this.biViewSearchResults.Text = "Search Results";
-            this.biViewSearchResults.Click += new System.EventHandler(this.biViewSearchResults_Click);
            
             // 
             // biVewOverview
@@ -820,7 +791,6 @@ namespace DXS.PCE.Main.Migrate
             this.biVewOverview.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biVewOverview.ID = "biViewOverview";
             this.biVewOverview.Text = "Overview";
-            this.biVewOverview.Click += new System.EventHandler(this.biVewOverview_Click);
             // 
             // biResetLayout
             // 
@@ -828,7 +798,6 @@ namespace DXS.PCE.Main.Migrate
             this.biResetLayout.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biResetLayout.ID = "biViewResetLayout";
             this.biResetLayout.Text = "Reset Layout";
-            this.biResetLayout.Click += new System.EventHandler(this.biResetLayout_Click);
             // 
             // biZoomin
             // 
@@ -838,7 +807,6 @@ namespace DXS.PCE.Main.Migrate
             this.biZoomin.ImageIndex = 1;
             this.biZoomin.ImageList = this.imageListView;
             this.biZoomin.Text = "Zoom In";
-            this.biZoomin.Click += new System.EventHandler(this.biZoomin_Click);
             // 
             // biZoomout
             // 
@@ -848,7 +816,6 @@ namespace DXS.PCE.Main.Migrate
             this.biZoomout.ImageIndex = 0;
             this.biZoomout.ImageList = this.imageListView;
             this.biZoomout.Text = "Zoom Out";
-            this.biZoomout.Click += new System.EventHandler(this.biZoomout_Click);
             // 
             // pbiBuild
             // 
@@ -872,7 +839,6 @@ namespace DXS.PCE.Main.Migrate
             this.biCheckPage.ImageIndex = 1;
             this.biCheckPage.ImageList = this.imageListBuild;
             this.biCheckPage.Text = "Check Page";
-            this.biCheckPage.Click += new System.EventHandler(this.biCheckPage_Click);
            
             // 
             // biBuildProject
@@ -884,7 +850,6 @@ namespace DXS.PCE.Main.Migrate
             this.biBuildProject.ImageIndex = 0;
             this.biBuildProject.ImageList = this.imageListBuild;
             this.biBuildProject.Text = "Builld Project";
-            this.biBuildProject.Click += new System.EventHandler(this.biBuildProject_Click);
             // 
             // biRebuildProject
             // 
@@ -895,7 +860,6 @@ namespace DXS.PCE.Main.Migrate
             this.biRebuildProject.ImageIndex = 3;
             this.biRebuildProject.ImageList = this.imageListBuild;
             this.biRebuildProject.Text = "Rebuild Project";
-            this.biRebuildProject.Click += new System.EventHandler(this.biRebuildProject_Click);
                        
             // 
             // pbiToolsMenu
@@ -930,7 +894,6 @@ namespace DXS.PCE.Main.Migrate
             this.biExportToExcel.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biExportToExcel.ID = "biExportToExel";
             this.biExportToExcel.Text = "Export To Excel";
-            this.biExportToExcel.Click += new System.EventHandler(this.biExportToExcel_Click);
             // 
             // biImportFromExcel
             // 
@@ -938,7 +901,6 @@ namespace DXS.PCE.Main.Migrate
             this.biImportFromExcel.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biImportFromExcel.ID = "biImportFromExcel";
             this.biImportFromExcel.Text = "Import From Excel";
-            this.biImportFromExcel.Click += new System.EventHandler(this.biImportFromExcel_Click);
            
             
             
@@ -968,7 +930,6 @@ namespace DXS.PCE.Main.Migrate
             this.biTabbedMDI.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biTabbedMDI.ID = "biTabbedMDI";
             this.biTabbedMDI.Text = "Tabbed MDI";
-            this.biTabbedMDI.Click += new System.EventHandler(this.biTabbedMDI_Click);
             // 
             // biWindowCascade
             // 
@@ -976,7 +937,6 @@ namespace DXS.PCE.Main.Migrate
             this.biWindowCascade.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biWindowCascade.ID = "biWindowCascade";
             this.biWindowCascade.Text = "Cascade";
-            this.biWindowCascade.Click += new System.EventHandler(this.biWindowCascade_Click);
             // 
             // biWindowTileHorizental
             // 
@@ -984,7 +944,6 @@ namespace DXS.PCE.Main.Migrate
             this.biWindowTileHorizental.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biWindowTileHorizental.ID = "biWindowTileHorizental";
             this.biWindowTileHorizental.Text = "Tile Horizental";
-            this.biWindowTileHorizental.Click += new System.EventHandler(this.biWindowTileHorizental_Click);
             // 
             // biWindowTileVertical
             // 
@@ -992,7 +951,6 @@ namespace DXS.PCE.Main.Migrate
             this.biWindowTileVertical.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biWindowTileVertical.ID = "biWindowTileVertical";
             this.biWindowTileVertical.Text = "Tile Vertical";
-            this.biWindowTileVertical.Click += new System.EventHandler(this.biWindowTileVertical_Click);
             // 
             // biCloseAllWindows
             // 
@@ -1000,7 +958,6 @@ namespace DXS.PCE.Main.Migrate
             this.biCloseAllWindows.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biCloseAllWindows.ID = "biCloseAllWindow";
             this.biCloseAllWindows.Text = "Close All Windows";
-            this.biCloseAllWindows.Click += new System.EventHandler(this.biCloseAllWindows_Click);
             // 
             // parentBarItem13
             // 
@@ -1024,7 +981,6 @@ namespace DXS.PCE.Main.Migrate
             this.biHelp.ImageIndex = 0;
             this.biHelp.ImageList = this.imageListHelp;
             this.biHelp.Text = "Contents";
-            this.biHelp.Click += new System.EventHandler(this.biHelp_Click);
             // 
             // imageListHelp
             // 
@@ -1038,7 +994,6 @@ namespace DXS.PCE.Main.Migrate
             this.biHelpIndex.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biHelpIndex.ID = "biHelpIndex";
             this.biHelpIndex.Text = "Index";
-            this.biHelpIndex.Click += new System.EventHandler(this.biHelpIndex_Click);
             // 
             // biHelpSearch
             // 
@@ -1046,7 +1001,6 @@ namespace DXS.PCE.Main.Migrate
             this.biHelpSearch.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biHelpSearch.ID = "biHelpSearch";
             this.biHelpSearch.Text = "Search";
-            this.biHelpSearch.Click += new System.EventHandler(this.biHelpSearch_Click);
             // 
             // biAbout
             // 
@@ -1054,7 +1008,6 @@ namespace DXS.PCE.Main.Migrate
             this.biAbout.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biAbout.ID = "biAbout";
             this.biAbout.Text = "About";
-            this.biAbout.Click += new System.EventHandler(this.biAbout_Click);
             // 
             // barZoom
             // 
