@@ -121,6 +121,9 @@ Assert-Pattern $windowCommands 'case "biTabbedMDI"[\s\S]*?WindowLayoutHost\?\.At
 Assert-Pattern $mainForm 'return nativeDocumentHost != null[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?:\s*mdiDocumentHostAdapter\.GetMdiChildren\(\)' "The MDI host facade must retain the adapter as its legacy document source."
 Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.DetachFromMdiContainer\(bool preserveWindowState\)[\s\S]*?mdiDocumentHostAdapter\.DetachFromMdiContainer\(preserveWindowState\)' "The MDI host facade must delegate legacy detach to the adapter."
 Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.AttachToMdiContainer\(\)[\s\S]*?mdiDocumentHostAdapter\.AttachToMdiContainer\(\)' "The MDI host facade must delegate legacy attach to the adapter."
+$nativeAttachBridge = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.DetachFromMdiContainer(bool preserveWindowState)" -EndMarker "void IMdiWindowLayoutHost.LayoutMdi" -SectionName "MainFormNew native MDI attach ownership"
+Assert-Pattern $nativeAttachBridge 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?return;[\s\S]*?mdiDocumentHostAdapter\.DetachFromMdiContainer\(preserveWindowState\)' "Native document ownership must bypass legacy MDI detach while preserving the fallback."
+Assert-Pattern $nativeAttachBridge 'nativeDocumentHost\.BringToFront\(\)[\s\S]*?mdiDocumentHostAdapter\.AttachToMdiContainer\(\)' "Native document ownership must keep its workspace visible without reattaching Syncfusion MDI."
 Assert-Pattern $legacyAdapter 'manager\.DetachFromMdiContainer\(owner, preserveWindowState\)[\s\S]*?manager\.AttachToMdiContainer\(owner\)[\s\S]*?manager\.MdiChildren' "The legacy adapter must retain manager attach, detach and document enumeration."
 
 # Shutdown snapshots the child list before detach, then closes the stable snapshot.
