@@ -1277,3 +1277,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Removed the Designer from the direct Syncfusion consumer allowlist and updated composition/native-menu guards.
 
 **Validation:** source/resource/guard changes committed; PowerShell and Windows build/runtime verification remain unverified.
+
+
+## Increment 142 — Enforce the single-consumer Syncfusion boundary
+
+- Extended `Test-LegacySyncfusionBoundary.ps1` to require `LegacySyncfusionMdiAdapter.cs` to be the only remaining C# source file with Syncfusion API references.
+- The guard also rejects reintroduction of XPMenus/MainFrameBarManager APIs inside the adapter and verifies the remaining TabbedMDIManager compatibility surface.
+- Existing project/config/license and deployment-artifact checks remain in place.
+
+**Validation:** guard source committed; PowerShell execution and Windows build remain unverified.
