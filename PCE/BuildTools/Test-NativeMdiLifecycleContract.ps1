@@ -92,6 +92,7 @@ Assert-Pattern $removePage 'page\.Closed\s*-\s*=\s*PageClosed' "RemovePage must 
 # The host close operation must use Form.Close(), not Dispose().
 $closeMdiChild = Get-SourceSection -Source $mainForm -StartMarker "bool IMdiWindowLayoutHost.CloseMdiChild(Form child)" -EndMarker "void IMdiWindowLayoutHost.SelectMdiChildTab(Form child)" -SectionName "MainFormNew.CloseMdiChild"
 Assert-Pattern $closeMdiChild 'if\s*\(child\s*==\s*null\)' "CloseMdiChild must tolerate a null form."
+Assert-Pattern $closeMdiChild 'GetMdiChildren\(\)' "CloseMdiChild must enumerate documents through the host facade."
 Assert-Pattern $closeMdiChild 'mdiChild\s*==\s*child' "CloseMdiChild must identify the exact form instance."
 Assert-Pattern $closeMdiChild 'mdiChild\.Close\(\)' "CloseMdiChild must use the normal cancellable Form.Close lifecycle."
 if ($closeMdiChild -match '\.Dispose\s*\(') { throw "CloseMdiChild must not bypass FormClosing by disposing the child directly." }
