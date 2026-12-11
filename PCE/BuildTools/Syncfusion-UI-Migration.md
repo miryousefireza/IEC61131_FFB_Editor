@@ -1398,3 +1398,15 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The guard also checks the installer manifest, preventing the removed Syncfusion prerequisite from returning unnoticed.
 
 **Validation:** workflow YAML/source reviewed in Git. The current Legacy and Modern Actions runs are queued; no successful build is claimed.
+
+
+## Current audited snapshot — 2026-12-11 (Increment 161)
+
+This snapshot supersedes the historical baseline statements above when describing the current branch state. Earlier sections are retained as migration history, not as claims about the present implementation.
+
+- `MainFormNew` is still the production shell, but its nine tool panes are hosted by `NativeDockPanelHost` and its document tabs use the active `NativeDocumentHost` wired to `DesktopManager.DocumentLayout`. The old designer no longer constructs a Syncfusion docking component; stale comments implying otherwise have been corrected.
+- `PCE/PCE_1.csproj` has no Syncfusion assembly references; `PCE/app.config` has no Syncfusion binding redirects; the PCE license inputs are Janus-only.
+- `PCE_DLL/PkgsDef.xml` no longer declares the Syncfusion Essential Suite prerequisite or links it to Engineer/Operator packages.
+- `Test-LegacySyncfusionBoundary.ps1` scans PCE source/project/config/license/metadata, Syncfusion-named vendor artifacts under PCE and PCE_DLL, the installer manifest, project references, and NativeDocumentHost activation. Both Legacy and Modern CI workflows invoke the guard.
+- Remaining repository occurrences in migration notes, historical phase documents, and guard scripts are retained intentionally as audit history/tooling; they are not evidence of a runtime dependency by themselves.
+- CI for commit `b43744eb85a9846354a587aab6e03d212785d90a` was queued at the time of this audit. No successful Windows build or runtime smoke test is claimed by this snapshot.
