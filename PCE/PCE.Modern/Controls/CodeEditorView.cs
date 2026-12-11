@@ -70,9 +70,18 @@ namespace DXS.PCE.Modern.Controls
                 currentExecutionLine = null;
                 if (hadBreakpoints) BreakpointsChanged?.Invoke(this, EventArgs.Empty);
                 settingText = true;
-                editor.Text = value ?? string.Empty;
-                previousSourceText = editor.Text;
-                settingText = false;
+                try
+                {
+                    editor.Text = value ?? string.Empty;
+                    previousSourceText = editor.Text;
+                }
+                finally
+                {
+                    settingText = false;
+                }
+                // Loading/replacing a whole source snapshot is not a user edit.
+                // Keep subsequent Ctrl+Z limited to actual editor operations.
+                editor.ClearUndo();
                 HighlightDocument();
                 UpdateCaret();
             }
@@ -324,7 +333,7 @@ namespace DXS.PCE.Modern.Controls
             editor.TextChanged += (_, _) =>
             {
                 gutter.Invalidate();
-                if (!settingText)
+                if (!settingText && !highlighting)
                 {
                     diagnostics = Array.Empty<EditorDiagnostic>();
                     UpdateDiagnosticStatus();
@@ -413,6 +422,24 @@ namespace DXS.PCE.Modern.Controls
             if (string.IsNullOrEmpty(search)) return 0;
             var comparison = matchCase ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
             var source = editor.Text;
+
+            // RichEdit can normalize the document's line endings independently of
+            // Environment.NewLine. Match/replace strings supplied by callers must use
+            // the document's actual newline representation.
+            var lineEnding = source.IndexOf("\\r\\n", StringComparison.Ordinal) >= 0 ? "\\r\\n"
+                : source.IndexOf('\\n') >= 0 ? "\\n"
+                : source.IndexOf('\\r') >= 0 ? "\\r"
+                : Environment.NewLine;
+            string NormalizeNewLines(string value)
+            {
+                return (value ?? string.Empty)
+                    .Replace("\\r\\n", "\\n")
+                    .Replace('\\r', '\\n')
+                    .Replace("\\n", lineEnding);
+            }
+
+            search = NormalizeNewLines(search);
+            replacement = NormalizeNewLines(replacement);
             var matches = new List<int>();
             var cursor = 0;
             while (cursor <= source.Length - search.Length)
@@ -429,7 +456,7 @@ namespace DXS.PCE.Modern.Controls
                 for (var i = matches.Count - 1; i >= 0; i--)
                 {
                     editor.Select(matches[i], search.Length);
-                    editor.SelectedText = replacement ?? string.Empty;
+                    editor.SelectedText = replacement;
                 }
             }
             finally { editor.ResumeLayout(); }

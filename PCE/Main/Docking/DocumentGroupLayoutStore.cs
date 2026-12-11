@@ -55,6 +55,18 @@ namespace DXS.PCE.Main.Docking
                 throw new InvalidDataException("The saved document layout has an unsupported format.");
 
             string activeGroupId = RequiredAttribute(root, "activeGroupId");
+            var rootChildren = ElementChildren(root);
+            bool hasTree = false;
+            bool hasGroups = false;
+            foreach (XmlElement child in rootChildren)
+            {
+                if (child.Name == "Tree" && !hasTree) hasTree = true;
+                else if (child.Name == "Groups" && !hasGroups) hasGroups = true;
+                else throw new InvalidDataException("The saved document layout contains an unexpected element.");
+            }
+            if (!hasTree || !hasGroups || rootChildren.Count != 2)
+                throw new InvalidDataException("The saved document layout must contain one Tree and one Groups element.");
+
             XmlElement treeElement = SingleChild(root, "Tree");
             XmlElement groupsElement = SingleChild(root, "Groups");
             var treeNodes = ElementChildren(treeElement);
@@ -213,8 +225,10 @@ namespace DXS.PCE.Main.Docking
             XmlElement result = null;
             foreach (XmlElement child in ElementChildren(parent))
             {
-                if (child.Name != name || result != null)
-                    throw new InvalidDataException("The saved document layout contains an unexpected element.");
+                if (child.Name != name)
+                    continue;
+                if (result != null)
+                    throw new InvalidDataException("The saved document layout contains a duplicate " + name + " element.");
                 result = child;
             }
             if (result == null)

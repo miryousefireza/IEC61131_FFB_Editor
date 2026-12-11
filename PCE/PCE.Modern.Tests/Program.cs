@@ -199,7 +199,8 @@ namespace DXS.PCE.Modern.Tests
                 host.SetDockingVisualStyle(DXS.PCE.Main.Docking.NativeDocumentVisualStyle.Office2003);
                 Assert(tabs.BackColor == System.Drawing.Color.FromArgb(226, 232, 240) &&
                     tabs.ForeColor == System.Drawing.Color.FromArgb(35, 55, 80),
-                    "Office 2003 colors were not applied to the native document tabs.");
+                    "Office 2003 colors were not applied to the native document tabs. Actual BackColor: " +
+                    tabs.BackColor.ToArgb() + "; actual ForeColor: " + tabs.ForeColor.ToArgb() + ".");
 
                 host.SetDockingOffice2007Theme(DXS.PCE.Main.Docking.NativeDocumentOffice2007Theme.Blue);
                 Assert(tabs.BackColor == System.Drawing.Color.FromArgb(221, 232, 247) &&
@@ -233,7 +234,8 @@ namespace DXS.PCE.Modern.Tests
                     "The rebuilt layout did not create the new document group's tab control.");
                 Assert(tabs.BackColor == System.Drawing.Color.FromArgb(221, 232, 247) &&
                     tabs.ForeColor == System.Drawing.Color.FromArgb(30, 57, 91),
-                    "A newly created group did not retain the selected Office 2007 Blue palette.");
+                    "A newly created group did not retain the selected Office 2007 Blue palette. Actual BackColor: " +
+                    tabs.BackColor.ToArgb() + "; actual ForeColor: " + tabs.ForeColor.ToArgb() + ".");
 
                 host.SetDockingVisualStyle(
                     DXS.PCE.Main.Docking.NativeDocumentVisualStyle.Office2003);
@@ -774,19 +776,29 @@ private static void TestNativeDocumentTabCloseAffordances()
         }
 
 
+        private sealed class ThrowingNativeDocumentHost : DXS.PCE.Main.Docking.NativeDocumentHost
+        {
+            public ThrowingNativeDocumentHost(DXS.PCE.Main.Docking.DocumentGroupLayoutModel model)
+                : base(model) { }
+
+            protected override void CloseDocument(Form document)
+            {
+                throw new InvalidOperationException("Synthetic close-operation failure.");
+            }
+        }
+
         private static void TestNativeDocumentHostShutdownResetsAfterException()
         {
             var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
             using (var document = new Form { Text = "Throw during shutdown" })
-            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            using (var host = new ThrowingNativeDocumentHost(model))
             {
                 host.AddDocument(document);
-                document.FormClosing += (_, _) => { throw new InvalidOperationException("Synthetic close-handler failure."); };
                 Expect<InvalidOperationException>(() => host.CloseAllDocuments());
                 Assert(!host.IsShuttingDown,
-                    "The host remained in shutdown mode after a FormClosing handler threw.");
+                    "The host remained in shutdown mode after a document close operation threw.");
                 Assert(!document.IsDisposed && host.ContainsDocument(document) && host.DocumentCount == 1,
-                    "A failed close request unexpectedly disposed or detached the document.");
+                    "A failed close operation unexpectedly disposed or detached the document.");
             }
         }
 

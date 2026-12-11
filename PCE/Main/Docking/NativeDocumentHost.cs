@@ -444,6 +444,11 @@ namespace DXS.PCE.Main.Docking
         /// Closes a stable snapshot. Documents that cancel FormClosing remain hosted;
         /// callers can inspect the return value and IsShuttingDown during close handlers.
         /// </summary>
+        protected virtual void CloseDocument(Form document)
+        {
+            document.Close();
+        }
+
         public bool CloseAllDocuments()
         {
             shuttingDown = true;
@@ -453,7 +458,7 @@ namespace DXS.PCE.Main.Docking
                 foreach (Form document in snapshot)
                 {
                     if (document != null && !document.IsDisposed)
-                        document.Close();
+                        CloseDocument(document);
                 }
             }
             finally
@@ -679,18 +684,22 @@ namespace DXS.PCE.Main.Docking
 
         private void UpdateActiveSelection()
         {
-            Form active = model.ActiveDocument as Form;
-            if (active == null) return;
-            foreach (var pair in groupTabs)
+            // Each group owns an active document even when that group is not the
+            // globally active group. Rebuilds must restore every tab selection, not
+            // just the single document exposed by model.ActiveDocument.
+            foreach (var group in model.GetGroups())
             {
-                TabControl tabs = pair.Value;
+                var active = group.ActiveDocument as Form;
+                if (active == null) continue;
+
+                TabControl tabs;
+                if (!groupTabs.TryGetValue(group.Id, out tabs)) continue;
                 foreach (TabPage tab in tabs.TabPages)
                 {
-                    if (ReferenceEquals(tab.Tag, active))
-                    {
-                        if (!ReferenceEquals(tabs.SelectedTab, tab)) tabs.SelectedTab = tab;
-                        return;
-                    }
+                    if (!ReferenceEquals(tab.Tag, active)) continue;
+                    if (!ReferenceEquals(tabs.SelectedTab, tab))
+                        tabs.SelectedTab = tab;
+                    break;
                 }
             }
         }
