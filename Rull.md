@@ -26224,3 +26224,15 @@ Commitهای این بخش:
 - هیچ کد اجرایی یا رفتار مهندسی تغییر نکرد.
 
 **اعتبارسنجی:** assertionهای سورس با فایل‌های اجرایی دریافت‌شده از شاخه تطبیق داده شدند؛ اجرای PowerShell و هر دو Build ویندوزی هنوز در انتظار نتیجه CI هستند.
+
+
+## ثبت مرحله ۱ — Increment 169: اصلاح Regexهای Guard چرخه عمر فرم اصلی
+
+- ممیزی سورس Guard نشان داد بخشی از رشته‌های Regex در PowerShell بیش از حد escape شده بودند؛ چون رشته‌های تک‌نقل‌قولی PowerShell بک‌اسلش را عیناً نگه می‌دارند، الگوهای دوگانه به‌جای whitespace و گروه‌بندی Regex به‌دنبال بک‌اسلش literal می‌گشتند. همین مشکل در چند مسیر Join-Path نیز وجود داشت.
+- بک‌اسلش‌های دوگانه در Guard به یک بک‌اسلش تبدیل شدند تا Regexها و مسیرهای نسبی مطابق قصد واقعی تفسیر شوند.
+- مرز استخراج RemovePage با امضای واقعی فعلی هماهنگ شد: RemovePage(Page page, bool save, bool closeHostedChild).
+- assertionهای پاک‌سازی Undo اختیاری، جداسازی event/listenerها، قطع ارتباط Body/Page، حذف از collection، بستن کنترل‌شده hosted child و Dispose حفظ شدند.
+- مستند فنی: PCE/docs/PHASE169_REPAIR_MAINFORM_LIFECYCLE_GUARD_REGEX.md.
+- هیچ کد C# اجرایی یا رفتار زمان اجرا تغییر نکرد.
+
+**اعتبارسنجی:** Guard به‌روزشده از Git دوباره خوانده شد و هیچ بک‌اسلش دوگانه‌ای در آن باقی نماند؛ امضای RemovePage و مسیر پاک‌سازی در DesktopManager.cs و EditorPageCollection.cs با سورس فعلی تطبیق داده شد. اجرای Windows PowerShell و نتیجه هر دو Workflow ویندوزی هنوز تأیید نشده است؛ بررسی متنی به‌تنهایی تست موفق محسوب نمی‌شود.
