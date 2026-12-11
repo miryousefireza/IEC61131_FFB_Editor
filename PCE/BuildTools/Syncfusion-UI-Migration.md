@@ -1362,3 +1362,13 @@ The test is registered in the Windows Forms harness but has not been executed in
 - اسکن متنی فایل‌های کد/پروژه/config/metadata، artifactهای Syncfusion در `PCE` و `PCE_DLL`، ارجاعات اسمبلی پروژه و اتصال NativeDocumentHost را در یک مسیر منسجم بررسی می‌کند.
 
 **اعتبارسنجی:** متن اسکریپت ثبت شد؛ تا اجرای PowerShell و CI ویندوز، نتیجه اجرایی تأییدشده محسوب نمی‌شود.
+
+
+
+## Increment 157 — همگام‌سازی Guard منوی Native با میزبان اسناد فعال
+
+- Guard منوی Native دیگر به فراخوانی حذف‌شدهٔ `mdiDocumentHostAdapter.Initialize()` وابسته نیست.
+- قرارداد مورد انتظار اکنون ساخت `NativeDocumentHost` با مدل مشترک `DesktopManager.DocumentLayout` و گزارش فعال‌بودن آن از طریق `IMdiWindowLayoutHost.IsNativeDocumentHostActive` است.
+- پیام پایانی Guard نیز اصلاح شد تا وضعیت فعلی را درست بیان کند: میزبان تب‌های اسناد در مسیر تولید `NativeDocumentHost` است و این Guard دیگر ادعای باقی‌ماندن `TabbedMDIManager` ندارد.
+
+**اعتبارسنجی:** سورس Guard با MainFormNew فعلی تطبیق داده شد؛ اجرای PowerShell و نتیجهٔ Buildهای Windows هنوز باید توسط CI تأیید شود.
