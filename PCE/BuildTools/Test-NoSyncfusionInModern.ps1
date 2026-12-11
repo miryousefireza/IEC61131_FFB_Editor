@@ -80,7 +80,7 @@ if (-not (Test-Path -LiteralPath $mainFormPath -PathType Leaf)) {
 }
 $mainForm = Get-Content -LiteralPath $mainFormPath -Raw
 $closeAllStart = $mainForm.IndexOf("private void CloseAllDocumentTabs()")
-$closeAllEnd = $mainForm.IndexOf("private void CloseCurrentDocument()", $closeAllStart)
+$closeAllEnd = $mainForm.IndexOf("private bool ConfirmDiscard", $closeAllStart)
 if ($closeAllStart -lt 0 -or $closeAllEnd -le $closeAllStart) {
     throw "Could not isolate MainForm.CloseAllDocumentTabs."
 }
