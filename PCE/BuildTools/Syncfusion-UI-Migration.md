@@ -1108,3 +1108,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Extended the Designer/event guard to require the adapter route.
 
 **Validation:** source and guard committed; PowerShell and Windows build/runtime validation remain unverified.
+
+
+## Increment 123 — Move the hosted-form lock behind the adapter
+
+- `MainFormNew.IMdiWindowLayoutHost.LockHostedFormForMdiChanges` now delegates to `LegacySyncfusionMdiAdapter` after the existing native-host early return.
+- The adapter owns the actual `MainFrameBarManager.LockHostedFormForMDIChanges` assignment. Native-hosted documents continue to bypass the XPMenus lock.
+- The lifecycle guard now reads the adapter source and checks both the native bypass and the legacy assignment.
+
+**Validation:** source and guard committed; PowerShell/build/runtime checks remain unverified.
