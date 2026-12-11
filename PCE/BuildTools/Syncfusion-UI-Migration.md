@@ -1126,3 +1126,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The lifecycle guard now verifies both the shell-level delegation and the adapter's legacy implementation.
 
 **Validation:** source and guard committed; PowerShell and Windows build/runtime verification remain unverified.
+
+
+## Increment 125 — Route tab-group operations through the legacy adapter
+
+- Horizontal/vertical group eligibility and creation in `MainFormNew` now delegate to `LegacySyncfusionMdiAdapter` for the legacy fallback.
+- Native-host delegation remains unchanged. The adapter retains the exact four TabbedMDIManager operations.
+- Updated the native document-host contract guard to verify both paths.
+
+**Validation:** source and guard committed; PowerShell, Windows build and group interaction tests remain unverified.
