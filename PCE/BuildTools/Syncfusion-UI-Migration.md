@@ -1473,3 +1473,14 @@ This snapshot supersedes the historical baseline statements above when describin
 - No production runtime code or engineering behavior changed.
 
 **Validation:** source-level assertions were compared against freshly fetched production files; Windows PowerShell execution and both Windows CI builds remain pending.
+
+
+## Increment 169 — Repair MainFormNew lifecycle guard regexes
+
+- Corrected over-escaped backslashes in PowerShell regex literals and Join-Path arguments. PowerShell single-quoted strings preserve backslashes, so the previous doubled forms did not express the intended regex whitespace/grouping tokens or clean relative paths.
+- Updated the lifecycle guard's DesktopManager.RemovePage boundary to the actual current signature: RemovePage(Page page, bool save, bool closeHostedChild).
+- Kept the cleanup requirements intact, including optional UndoManager handling, event/listener detachment, Body/Page unlinking, collection removal, hosted-child close isolation, and Page disposal.
+- Added PCE/docs/PHASE169_REPAIR_MAINFORM_LIFECYCLE_GUARD_REGEX.md.
+- No production C# code or runtime behavior changed.
+
+**Validation:** the updated guard was re-fetched with no doubled-backslash sequences; DesktopManager.cs and EditorPageCollection.cs were re-fetched to confirm the guarded signatures and cleanup paths. Windows PowerShell execution and both Windows CI workflows remain unverified; source inspection alone is not a passing test.
