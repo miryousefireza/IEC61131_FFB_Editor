@@ -184,7 +184,7 @@ namespace DXS.PCE.Main.Toolbox
             this.gvSFC.SelectedItem = 0;
             this.gvSFC.SelectedItemColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(111)))));
             this.gvSFC.ShowFlowViewItemText = true;
-            this.gvSFC.ShowToolTips = true;
+            this.gvSFC.ShowItemToolTips = true;
             this.gvSFC.Size = new System.Drawing.Size(78, 77);
             this.gvSFC.SmallImageList = this.smallSFCImages;
             this.gvSFC.SmallImageView = true;
