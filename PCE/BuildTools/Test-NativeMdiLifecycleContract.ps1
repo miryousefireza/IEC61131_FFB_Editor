@@ -118,8 +118,10 @@ Assert-Pattern $windowCommands 'case "biWindowTileHorizental"[\s\S]*?WindowLayou
 Assert-Pattern $windowCommands 'case "biWindowCascade"[\s\S]*?WindowLayoutHost\.LayoutMdi\(MdiLayout\.Cascade\)' "Cascade must remain routed through the shell-neutral window host."
 Assert-Pattern $windowCommands 'case "biTabbedMDI"[\s\S]*?WindowLayoutHost\?\.AttachToMdiContainer\(\)' "The tabbed-document command must remain represented in the host contract until its native behavior is defined."
 
-Assert-Pattern $mainForm 'return nativeDocumentHost != null[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?:\s*tabbedMDIManager\.MdiChildren' "The MDI host facade must retain the legacy manager as its fallback document source."
-Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.DetachFromMdiContainer\(bool preserveWindowState\)[\s\S]*?tabbedMDIManager\.DetachFromMdiContainer\(this, preserveWindowState\)' "The MDI host facade must preserve the legacy manager detach implementation."
+Assert-Pattern $mainForm 'return nativeDocumentHost != null[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?:\s*legacySyncfusionMdiAdapter\.GetMdiChildren\(\)' "The MDI host facade must retain the adapter as its legacy document source."
+Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.DetachFromMdiContainer\(bool preserveWindowState\)[\s\S]*?legacySyncfusionMdiAdapter\.DetachFromMdiContainer\(preserveWindowState\)' "The MDI host facade must delegate legacy detach to the adapter."
+Assert-Pattern $mainForm 'void IMdiWindowLayoutHost\.AttachToMdiContainer\(\)[\s\S]*?legacySyncfusionMdiAdapter\.AttachToMdiContainer\(\)' "The MDI host facade must delegate legacy attach to the adapter."
+Assert-Pattern $legacyAdapter 'manager\.DetachFromMdiContainer\(owner, preserveWindowState\)[\s\S]*?manager\.AttachToMdiContainer\(owner\)[\s\S]*?manager\.MdiChildren' "The legacy adapter must retain manager attach, detach and document enumeration."
 
 # Shutdown snapshots the child list before detach, then closes the stable snapshot.
 $shutdown = Get-SourceSection -Source $mainForm -StartMarker "private void DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
