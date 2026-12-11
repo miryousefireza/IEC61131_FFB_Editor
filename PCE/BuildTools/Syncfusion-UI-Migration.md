@@ -1081,3 +1081,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - This guard complements Increment 118; it does not remove or alter any active binary, project reference, license or binding redirect.
 
 **Validation:** guard source committed. PowerShell execution and Windows build remain unverified.
+
+
+## Increment 120 — Introduce an isolated legacy Syncfusion MDI adapter
+
+- Added `LegacySyncfusionMdiAdapter` to contain the current `TabbedMDIManager`, XPMenus bar visibility, hosted-form lock, tab-group operations, theme styling and MDI enumeration calls.
+- Added the source to the legacy PCE project and tracked it explicitly in the Syncfusion boundary allowlist.
+- The adapter is not yet wired into `MainFormNew`; current production behavior is unchanged. Subsequent increments will move call sites behind this adapter before removing the form's direct Syncfusion dependency.
+
+**Validation:** source/project/guard changes committed. Build and PowerShell execution remain unverified; no existing Syncfusion consumer or reference was removed.
