@@ -25993,3 +25993,12 @@ Commitهای این بخش:
 - کنترل‌های موجود برای Referenceهای پروژه، config، license و فایل‌های استقرار حفظ شدند.
 
 **اعتبارسنجی:** سورس Guard Commit شده است؛ اجرای PowerShell و Build ویندوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 143: هماهنگ‌سازی تست چرخه عمر با Adapter مستقل
+
+- Guard قرارداد میزبان سند Native اکنون انتظار دارد enumeration و detach در حالت Legacy از طریق `mdiDocumentHostAdapter` انجام شوند، نه دسترسی مستقیم MainFormNew به TabbedMDIManager.
+- کنترل مرز اضافه شد تا MainFormNew vendor-neutral بماند و تمام APIهای MDI قدیمی فقط در `LegacySyncfusionMdiAdapter` قرار گیرند.
+- قفل تستی حفظ شد که ساخت/انتساب تولیدی `NativeDocumentHost` را خارج از injection seam کنترل‌شده تا زمان موفقیت تست‌های lifecycle ویندوز ممنوع می‌کند.
+
+**اعتبارسنجی:** Guard Commit شده است. ۳۰ مرحله مهاجرت از Increment 114 تکمیل شد؛ اجرای PowerShell، Build ویندوز و تست runtime MDI هنوز تأیید نشده‌اند.
