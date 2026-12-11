@@ -270,25 +270,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\PCE_DLL\StringTemplate.dll</HintPath>
     </Reference>
-    <Reference Include="syncfusion.core, Version=6.102.0.34, Culture=neutral, PublicKeyToken=632609b4d040f6b4, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.core.dll</HintPath>
-    </Reference>
-    <Reference Include="syncfusion.shared.base, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.shared.base.dll</HintPath>
-    </Reference>
-    <Reference Include="syncfusion.shared.windows, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.shared.windows.dll</HintPath>
-    </Reference>
-    <Reference Include="syncfusion.tools.base, Version=6.102.0.34, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.tools.base.dll</HintPath>
-    </Reference>
-    <Reference Include="syncfusion.tools.windows">
-      <HintPath>C:\Program Files\Syncfusion\Essential Studio\6.1.0.34\precompiledassemblies\6.1.0.34\2.0\syncfusion.tools.windows.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core">
@@ -3048,7 +3029,6 @@
     <Compile Include="Main\Migrate\NativeMainMenuBuilder.cs" />
     <Compile Include="Main\Migrate\NativeToolbarCommandCatalog.cs" />
     <Compile Include="Main\Migrate\NativeToolbarBuilder.cs" />
-    <Compile Include="Main\Migrate\LegacySyncfusionMdiAdapter.cs" />
     <Compile Include="Main\Migrate\MainFormNew.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3619,7 +3599,6 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="licenses.licx" />
   </ItemGroup>
   <ItemGroup>
     <COMReference Include="VBIDE">
