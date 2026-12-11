@@ -1575,3 +1575,11 @@ Commitهای این بخش:
 - نوع فیلد در `MainFormNew` از کلاس concrete به interface تغییر کرد؛ ساخت concrete هنوز فقط در مرز composition انجام می‌شود و رفتار MDI تولیدی تغییر نکرده است.
 
 **اعتبارسنجی:** سورس و Guardها Commit شده‌اند؛ اجرای PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 134: نام‌گذاری مستقل فیلد Adapter در MainFormNew
+
+- نام فیلد در MainFormNew از `legacySyncfusionMdiAdapter` به `mdiDocumentHostAdapter` تغییر کرد؛ نوع آن همچنان `IMdiDocumentHostAdapter` است.
+- Guardهای Designer، چرخه عمر MDI، میزبان سند Native و منوی Native با نام مستقل هماهنگ شدند. ساخت concrete Syncfusion همچنان در نقطه composition و فایل اختصاصی Adapter محصور است.
+
+**اعتبارسنجی:** سورس و ارجاعات Guard Commit شده‌اند؛ PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
