@@ -224,7 +224,7 @@ namespace DXS.PCE.Main.Migrate
             // 
             this.mainHelpProvider.HelpNamespace = "";
             // 
-            // tabbedMDIManager
+            // Native document tabs are hosted by NativeDocumentHost.
             // 
             // Native WinForms status strip and progress indicator
             this.statusBarAdv1 = new System.Windows.Forms.StatusStrip();
