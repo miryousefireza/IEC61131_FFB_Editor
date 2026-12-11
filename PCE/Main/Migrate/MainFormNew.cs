@@ -1104,7 +1104,8 @@ namespace DXS.PCE.Main.Migrate
             closingDocumentsForMainWindowShutdown = true;
             try
             {
-                DoMainPageClosing();
+                if (!DoMainPageClosing())
+                    e.Cancel = true;
             }
             finally
             {
@@ -1133,7 +1134,7 @@ namespace DXS.PCE.Main.Migrate
                 MainManager.WindowLayoutHost = null;
         }
 
-        private void DoMainPageClosing()
+        private bool DoMainPageClosing()
         {
             MainManager.DoSaveEventLogger();
             DesktopManager.Instance.SuspendDocumentLayoutPersistence();
@@ -1142,14 +1143,22 @@ namespace DXS.PCE.Main.Migrate
                 // Capture the application documents before detaching the tab manager.
                 // Detach can change the manager's internal child collection, so shutdown
                 // must close a stable snapshot of the original document Forms.
-                if (nativeDocumentHost != null)
-                    nativeDocumentHost.CloseAllDocuments();
+                if (nativeDocumentHost != null && !nativeDocumentHost.CloseAllDocuments())
+                {
+                    DesktopManager.Instance.ResumeDocumentLayoutPersistence();
+                    DesktopManager.Instance.SaveDocumentLayoutState();
+                    return false;
+                }
+
+                return true;
             }
             catch (Exception e)
             {
                 MainManager.WriteError(e);
+                DesktopManager.Instance.ResumeDocumentLayoutPersistence();
+                DesktopManager.Instance.SaveDocumentLayoutState();
+                return false;
             }
-
         }
 
         private void biFileExit_Click(object sender, EventArgs e)
