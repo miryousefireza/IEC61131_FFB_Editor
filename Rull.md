@@ -26135,3 +26135,13 @@ Commitهای این بخش:
 - Guard قرارداد NativeDocumentHost نیز برای الزام این رفتار اصلاح شد.
 
 **اعتبارسنجی:** تغییرات سورس و Guard در Git ثبت شدند؛ اجرای PowerShell، Runtime WinForms و نتیجه Buildهای Windows هنوز تأیید نشده‌اند.
+
+
+## Increment 159 — حذف پیش‌نیاز نصب قدیمی Syncfusion
+
+- پیش‌نیاز Syncfusion Essential Suite و اتصال آن به بسته‌های Engineer و Operator از `PCE_DLL/PkgsDef.xml` حذف شد.
+- بررسی سورس نشان داد `PCE/PCE_1.csproj` ارجاع اسمبلی Syncfusion ندارد، `PCE/app.config` ریدایرکت Syncfusion ندارد و فایل‌های License باقی‌مانده مربوط به Janus هستند.
+- Guard مرزی گسترش یافت تا بازگشت پیش‌نیاز Syncfusion در Manifest نصب را رد کند.
+- این تغییر پیش‌نیاز نصب منسوخ را حذف می‌کند؛ ادعای پاک شدن تمام ردپاهای تاریخی در کل مخزن مطرح نیست.
+
+**اعتبارسنجی:** بررسی سورس و Manifest در Git؛ اجرای PowerShell و Build ویندوزی هنوز انجام/تأیید نشده است.
