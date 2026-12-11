@@ -1405,3 +1405,12 @@ Commitهای این بخش:
 - گارد `Test-NativeMdiLifecycleContract.ps1` وجود مسیر host و نبود دسترسی مستقیم به TabbedMDIManager در فایل Import را الزام می‌کند.
 
 **اعتبارسنجی:** تغییر منبع و گارد ثبت شده‌اند؛ اجرای PowerShell، Build ویندوز و تست runtime هنوز تأیید نشده‌اند. هیچ DLL یا Reference مربوط به Syncfusion در این گام حذف نشده است.
+
+
+## ثبت مرحله ۱ — Increment 115: انتقال Shutdown به قرارداد میزبان MDI
+
+- مسیر legacy در `DoMainPageClosing` دیگر مستقیماً `tabbedMDIManager.MdiChildren` و `DetachFromMdiContainer` را فراخوانی نمی‌کند؛ snapshot و detach از طریق `IMdiWindowLayoutHost` انجام می‌شود.
+- پیاده‌سازی فعلی قرارداد همچنان به TabbedMDIManager متصل است و ترتیب snapshot، detach و بستن Formها حفظ شده است. مسیر NativeDocumentHost نیز بدون تغییر باقی مانده است.
+- گارد چرخه عمر MDI اکنون هم استفاده از قرارداد میزبان در Shutdown و هم fallback قدیمی را کنترل می‌کند.
+
+**اعتبارسنجی:** کد و گارد Commit شده‌اند؛ اجرای PowerShell، Build ویندوز و تست runtime بسته‌شدن MDI تأیید نشده‌اند. هیچ DLL یا Reference حذف نشده است.
