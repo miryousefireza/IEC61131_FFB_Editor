@@ -129,6 +129,7 @@ namespace DXS.PCE.Main.Migrate
         void AttachToMdiContainer();
         void LayoutMdi(MdiLayout layout);
         Form[] GetMdiChildren();
+        void HostMdiChild(Form child);
         Form GetMainWindowForm();
         Form GetActiveMdiChild();
         Cursor GetCursor();
