@@ -1135,3 +1135,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Updated the native document-host contract guard to verify both paths.
 
 **Validation:** source and guard committed; PowerShell, Windows build and group interaction tests remain unverified.
+
+
+## Increment 126 — Move legacy MDI attach, detach and enumeration behind the adapter
+
+- `IMdiWindowLayoutHost` attach/detach and document enumeration now delegate to `LegacySyncfusionMdiAdapter` in the legacy mode.
+- NativeDocumentHost continues to provide document enumeration when active. The adapter retains the exact TabbedMDIManager attach/detach and MdiChildren operations.
+- Updated the MDI lifecycle guard to verify the adapter boundary. The native document-host guard already checks the shell-neutral enumeration path.
+
+**Validation:** source and lifecycle guard committed; PowerShell and Windows build/runtime verification remain unverified.
