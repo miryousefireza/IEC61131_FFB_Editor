@@ -25,7 +25,7 @@ $requiredMainPatterns = @(
     'NativeMainMenuBuilder\.Build\(',
     'MainMenuStrip\s*=\s*nativeMainMenuStrip\s*;',
     'Controls\.Add\(nativeMainMenuStrip\)\s*;',
-    'legacySyncfusionMdiAdapter\.HideLegacyBars\(\)',
+    'mdiDocumentHostAdapter\.HideLegacyBars\(\)',
     'ResolveNativeMenuHandler\(string handlerName\)',
     'nativeMainMenuItems\["pbiWindow"\]'
 )
