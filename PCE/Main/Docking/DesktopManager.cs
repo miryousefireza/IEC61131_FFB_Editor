@@ -512,14 +512,9 @@ namespace DXS.PCE.Main.Docking
                 var windowHost = MainManager.WindowLayoutHost;
                 if (windowHost != null && windowHost.IsNativeDocumentHostActive)
                 {
-                    if (editorPage.Visible)
-                    {
-                        windowHost.SelectMdiChildTab(editorPage);
-                    }
-                    else
-                    {
-                        windowHost.HostMdiChild(editorPage);
-                    }
+                    // HostMdiChild is idempotent for an already hosted Page and also
+                    // migrates a visible legacy MDI child into the native tab surface.
+                    windowHost.HostMdiChild(editorPage);
                 }
                 else
                 {
