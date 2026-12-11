@@ -411,7 +411,6 @@ namespace DXS.PCE.Main.Migrate
             {
                 SetNativeCommandEnabled("biImportFromExcel", enabled);
             };
-            MainManager.SetIOPinsViewVisible = visible => mdiDocumentHostAdapter.SetIOPinsViewVisible(visible);
             MainManager.OpenFileDialog = openFileDialog;
             MainManager.SaveFileDialog = saveFileDialog;
             MainManager.Instance.SetSaveEnabled = enabled =>
