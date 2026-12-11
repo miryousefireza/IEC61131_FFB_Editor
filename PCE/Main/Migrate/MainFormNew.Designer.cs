@@ -501,7 +501,6 @@ namespace DXS.PCE.Main.Migrate
                 this,
                 tabbedMDIManager,
                 mainFrameBarManager1,
-                pbiIOPinsView,
                 () => MainManager.CurrentTheme);
         }
 
