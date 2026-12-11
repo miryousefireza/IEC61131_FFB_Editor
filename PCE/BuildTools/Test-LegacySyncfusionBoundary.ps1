@@ -75,6 +75,14 @@ $legacyShellPattern = '\b(?:TabbedMDIManager|DockingManager|XPMenus)\b'
 if ($mainFormCode -match $legacyShellPattern -or $designerCode -match $legacyShellPattern) {
     throw 'MainFormNew or its designer still contains active legacy Syncfusion shell types.'
 }
+$mainFormResourcePath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\MainFormNew.resx'
+if (Test-Path -LiteralPath $mainFormResourcePath) {
+    $mainFormResources = Get-Content -LiteralPath $mainFormResourcePath -Raw
+    if ($mainFormResources -match '(?i)<metadata\s+name="(?:mainFrameBarManager1|tabbedMDIManager)\.TrayLocation"') {
+        throw 'MainFormNew.resx still contains tray metadata for removed Syncfusion shell components.'
+    }
+}
+
 if ($mainForm -match 'IMdiDocumentHostAdapter|LegacySyncfusionMdiAdapter|mdiDocumentHostAdapter') {
     throw 'MainFormNew still depends on the legacy Syncfusion MDI adapter.'
 }
