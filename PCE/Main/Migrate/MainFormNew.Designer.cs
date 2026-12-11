@@ -48,7 +48,6 @@ namespace DXS.PCE.Main.Migrate
             this.saveFileDialog = new System.Windows.Forms.SaveFileDialog();
             this.mainHelpProvider = new System.Windows.Forms.HelpProvider();
             this.imageListHelp = new System.Windows.Forms.ImageList(this.components);
-            this.tabbedMDIManager = new Syncfusion.Windows.Forms.Tools.TabbedMDIManager(this.components);
             this.pnlSearchResult.SuspendLayout();
             this.searchResultControl1.SuspendLayout();
             this.SuspendLayout();
@@ -301,7 +300,6 @@ namespace DXS.PCE.Main.Migrate
         private System.Windows.Forms.SaveFileDialog saveFileDialog;
         private System.Windows.Forms.HelpProvider mainHelpProvider;
         private System.Windows.Forms.ImageList imageListHelp;
-        private Syncfusion.Windows.Forms.Tools.TabbedMDIManager tabbedMDIManager;
         private PCEToolbox pceToolbox1;
         private PCEPropertyGrid pcePropertyGrid1;
         private DXS.PCE.VariableBrowser.VariableBrowser variableBrowser1;
