@@ -1583,3 +1583,12 @@ Commitهای این بخش:
 - Guardهای Designer، چرخه عمر MDI، میزبان سند Native و منوی Native با نام مستقل هماهنگ شدند. ساخت concrete Syncfusion همچنان در نقطه composition و فایل اختصاصی Adapter محصور است.
 
 **اعتبارسنجی:** سورس و ارجاعات Guard Commit شده‌اند؛ PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 135: جداسازی ساخت Adapter از MainFormNew
+
+- ساخت concrete `LegacySyncfusionMdiAdapter` به فایل partial مستقل `MainFormNew.LegacyAdapter.cs` منتقل شد.
+- `MainFormNew` اکنون فقط `CreateMdiDocumentHostAdapter()` را فراخوانی می‌کند و فیلد آن از نوع `IMdiDocumentHostAdapter` است؛ پیاده‌سازی اصلی فرم دیگر مستقیماً به کلاس concrete یا فیلدهای manager در Designer وابسته نیست.
+- فایل composition به پروژه Legacy و allowlist مرز Syncfusion اضافه شد؛ Guard ساخت Adapter و اجزای لازم را بررسی می‌کند.
+
+**اعتبارسنجی:** سورس، پروژه و Guardها Commit شده‌اند؛ PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
