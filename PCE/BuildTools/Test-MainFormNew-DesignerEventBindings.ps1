@@ -378,7 +378,8 @@ $requiredLegacyAdapterPatterns = @(
     'new\s+LegacySyncfusionMdiAdapter\s*\(',
     'legacySyncfusionMdiAdapter\.HideLegacyBars\(\)',
     'legacySyncfusionMdiAdapter\.Initialize\(\)',
-    'legacySyncfusionMdiAdapter\.Dispose\(\)'
+    'legacySyncfusionMdiAdapter\.Dispose\(\)',
+    'legacySyncfusionMdiAdapter\.SetIOPinsViewVisible\(visible\)'
 )
 foreach ($adapterPattern in $requiredLegacyAdapterPatterns) {
     if (-not [regex]::IsMatch($code, $adapterPattern)) {
