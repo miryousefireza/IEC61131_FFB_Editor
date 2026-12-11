@@ -431,12 +431,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             // tabbedMDIManager
             // 
-            this.tabbedMDIManager.AttachedTo = this;
-            this.tabbedMDIManager.ImageSize = new System.Drawing.Size(16, 16);
-            this.tabbedMDIManager.NeedUpdateHostedForm = false;
-            this.tabbedMDIManager.TabStyle = typeof(Syncfusion.Windows.Forms.Tools.TabRendererDockingWhidbeyBeta);
-            this.tabbedMDIManager.ThemesEnabled = true;
-            this.tabbedMDIManager.BeforeDropDownPopup += new Syncfusion.Windows.Forms.Tools.DropDownPopupEventHandler(this.tabbedMDIManager_BeforeDropDownPopup);
             // Native WinForms status strip and progress indicator
             this.statusBarAdv1 = new System.Windows.Forms.StatusStrip();
             this.statusBarAdvPanel1 = new System.Windows.Forms.ToolStripStatusLabel();
