@@ -1390,3 +1390,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - This removes an obsolete installer prerequisite only; it does not claim all historical/vendor traces across the repository have been deleted.
 
 **Validation:** Git source/manifest review only. Windows builds and PowerShell execution remain pending.
+
+
+## Increment 160 — Run the Syncfusion boundary guard in legacy CI
+
+- Added `Test-LegacySyncfusionBoundary.ps1` to the Legacy PCE .NET Framework 4.8 workflow before MSBuild configuration/build. The legacy build now enforces the same no-Syncfusion source/project/config/license/package/vendor-artifact boundary already checked by the modern workflow.
+- The guard also checks the installer manifest, preventing the removed Syncfusion prerequisite from returning unnoticed.
+
+**Validation:** workflow YAML/source reviewed in Git. The current Legacy and Modern Actions runs are queued; no successful build is claimed.
