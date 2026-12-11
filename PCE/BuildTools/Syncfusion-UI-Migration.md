@@ -1144,3 +1144,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Updated the MDI lifecycle guard to verify the adapter boundary. The native document-host guard already checks the shell-neutral enumeration path.
 
 **Validation:** source and lifecycle guard committed; PowerShell and Windows build/runtime verification remain unverified.
+
+
+## Increment 127 — Move legacy MDI tab styling behind the adapter
+
+- `MainFormNew.SetDockingVisualStyle` now delegates the legacy fallback to `LegacySyncfusionMdiAdapter.SetDockingVisualStyle`.
+- The adapter preserves the existing Office2003/VS2005 `TabRendererWhidbey` selection; the native host styling path and Office2007 theme handling remain unchanged.
+- The lifecycle guard now verifies both native styling and the legacy adapter fallback.
+
+**Validation:** source and guard committed; PowerShell and Windows theme/runtime checks remain unverified.
