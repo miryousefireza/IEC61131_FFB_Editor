@@ -663,6 +663,10 @@ namespace DXS.PCE.Main.Docking
 
         private void OnGroupSurfaceEnter(object sender, EventArgs e)
         {
+            // Rebuilding the split/tab tree can raise Enter while embedded Forms are
+            // reattached. That is not a user activation and must not overwrite the
+            // active group/document restored from the shared layout model.
+            if (rebuilding || disposing) return;
             var tabs = sender as TabControl;
             if (tabs == null) return;
             model.ActivateGroup(tabs.Tag as string);

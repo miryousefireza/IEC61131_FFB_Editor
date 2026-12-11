@@ -403,7 +403,9 @@ namespace DXS.PCE.Modern.Tests
                 second.Text = "Renamed document";
                 Assert(secondTab.Text == "Renamed document", "A document caption change was not reflected in its tab.");
                 Assert(ReferenceEquals(host.ActiveDocument, third),
-                    "The last group activation did not become the active document.");
+                    "The last group activation did not become the active document. " +
+                    "Actual active document: " + (host.ActiveDocument == null ? "<null>" : host.ActiveDocument.Text) +
+                    "; model active group: " + model.ActiveGroupId + ".");
             }
         }
 
@@ -1207,18 +1209,22 @@ private static void TestNativeDocumentTabCloseAffordances()
             restored.RestoreState(state, key =>
                 key == "first" ? first : key == "second" ? second : key == "third" ? third : null);
 
+            var sourceGroups = source.GetGroups();
             var groups = restored.GetGroups();
-            Assert(groups.Count == 2 && groups[0].Id == side && groups[1].Id == root,
-                "Restoring the saved state did not preserve the nested group order and identities.");
-            Assert(groups[0].ParentSplitOrientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical &&
-                groups[0].ParentSplitRatio == 0.40,
+            Assert(groups.Count == sourceGroups.Count &&
+                groups.Select(group => group.Id).SequenceEqual(sourceGroups.Select(group => group.Id)),
+                "Restoring the saved state did not preserve the saved nested group order and identities.");
+            Assert(groups[0].Id == root && groups[1].Id == side,
+                "The restored group order no longer matches the source model's first/second split-child order.");
+            Assert(groups[1].ParentSplitOrientation == DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical &&
+                groups[1].ParentSplitRatio == 0.40,
                 "Restoring the saved state did not preserve the split orientation and ratio.");
-            Assert(groups[1].Documents.Count == 2 && ReferenceEquals(groups[1].Documents[0], first) &&
-                ReferenceEquals(groups[1].Documents[1], second),
+            Assert(groups[0].Documents.Count == 2 && ReferenceEquals(groups[0].Documents[0], first) &&
+                ReferenceEquals(groups[0].Documents[1], second),
                 "Restoring the saved state did not preserve document order and identity.");
             Assert(ReferenceEquals(restored.ActiveDocument, second) && restored.ActiveGroupId == root,
                 "Restoring the saved state did not preserve the active group and document.");
-            Assert(ReferenceEquals(groups[0].ActiveDocument, third),
+            Assert(ReferenceEquals(groups[1].ActiveDocument, third),
                 "Restoring the saved state did not preserve the active document of an inactive group.");
         }
 
