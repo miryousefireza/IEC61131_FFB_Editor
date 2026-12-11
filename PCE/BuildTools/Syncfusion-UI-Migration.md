@@ -1196,3 +1196,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Extended Designer and native-menu guards to reject old XPMenus state assignments and require the native Print state.
 
 **Validation:** source and guards committed; PowerShell and Windows menu runtime tests remain unverified.
+
+
+## Increment 133 — Introduce a shell-neutral MDI adapter contract
+
+- Added `IMdiDocumentHostAdapter` for initialization, I/O Pins visibility, hosted-form lock, restore, visual style, group operations, attach/detach and document enumeration.
+- `LegacySyncfusionMdiAdapter` now implements that contract. Its legacy-bar hiding is performed internally during initialization.
+- `MainFormNew` stores the interface rather than the concrete Syncfusion adapter type. The concrete implementation is still constructed at the composition boundary; no production MDI behavior changed.
+
+**Validation:** source and guard changes committed; PowerShell and Windows build/runtime verification remain unverified.
