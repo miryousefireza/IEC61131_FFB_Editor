@@ -1295,3 +1295,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Retained the explicit gate that prohibits production construction/assignment of `NativeDocumentHost` outside the controlled injection seam until Windows lifecycle tests pass.
 
 **Validation:** guard source committed. The branch now has 30 migration increments since Increment 114; PowerShell, Windows build and runtime MDI tests remain unverified.
+
+
+## Increment 144 — Repair the Syncfusion artifact boundary guard
+
+- Corrected the PCE_DLL inventory filename filter in Test-LegacySyncfusionBoundary.ps1. The previous pattern accidentally contained a line break inside the quoted regular expression, so the intended DLL/XML filename match was not reliably applied.
+- The filter is now anchored to complete filenames ending in .dll or .xml, case-insensitively. The existing expected-artifact comparison remains unchanged; no vendor binary or project reference was removed.
+- This is a validation-guard repair, not evidence that the Windows build or PowerShell suite has passed.
+
+**Validation:** source inspection confirms the corrected expression; PowerShell execution and Windows CI remain unverified.
