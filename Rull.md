@@ -1557,3 +1557,12 @@ Commitهای این بخش:
 - Guard سورس Adapter را نیز می‌خواند و حفظ مخفی‌سازی XPMenus را کنترل می‌کند. کنترل ۴۷ handler منوی بومی بدون تغییر باقی ماند.
 
 **اعتبارسنجی:** سورس Guard Commit شده است؛ اجرای PowerShell و تست تعاملی منو در ویندوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 132: انتقال وضعیت اولیه فرمان‌ها به منوی Native
+
+- هشت انتساب قدیمی `Enabled`/`Visible` از آیتم‌های XPMenus مخفی در Designer حذف شد.
+- تنها وضعیت غیراستاندارد فرمان موجود در Catalog حفظ شد: `biPrint` در منوی Native با `SetNativeCommandEnabled("biPrint", false)` غیرفعال می‌شود. آیتم Replace همچنان در Catalog با `Visible=false` باقی است و Appearance مخفی که در Catalog وجود ندارد، به منوی Native افزوده نشده است.
+- Guardهای Designer و منوی Native اکنون انتساب وضعیت روی XPMenus قدیمی را رد و وضعیت Print را الزام می‌کنند.
+
+**اعتبارسنجی:** سورس و Guardها Commit شده‌اند؛ اجرای PowerShell و تست runtime منو در ویندوز تأیید نشده‌اند.
