@@ -1432,3 +1432,12 @@ Commitهای این بخش:
 - گارد چرخه عمر برای الزام این جداسازی و حفظ fallback قدیمی گسترش یافت.
 
 **اعتبارسنجی:** کد و گارد Commit شده‌اند؛ Build و runtime ویندوز و اجرای PowerShell هنوز تأیید نشده‌اند. میزبان Native در تولید متصل نشده است.
+
+
+## ثبت مرحله ۱ — Increment 118: حذف مستندات API یتیم Syncfusion
+
+- تعداد ۲۱ فایل XML مستندات Syncfusion از `PCE_DLL` حذف شد؛ اسمبلی‌های متناظر در هیچ Reference یا metadata ساخت موجود در Workspace ثبت نشده بودند.
+- چهار فایل مستندات مربوط به Referenceهای فعال Shared و Tools حفظ شدند: `syncfusion.shared.base.xml`، `syncfusion.shared.windows.xml`، `syncfusion.tools.base.xml` و `syncfusion.tools.windows.xml`.
+- هیچ DLL، Reference پروژه، Binding Redirect، ورودی License یا metadata نصب در این گام تغییر نکرد.
+
+**اعتبارسنجی:** جست‌وجوی metadata در Workspace هیچ ارجاعی به نام ۲۱ فایل حذف‌شده پیدا نکرد؛ چهار فایل مربوط به Referenceهای فعال نیز از شاخه دوباره دریافت و وجودشان تأیید شد. این پاک‌سازی به‌تنهایی Build یا تست runtime را اثبات نمی‌کند.
