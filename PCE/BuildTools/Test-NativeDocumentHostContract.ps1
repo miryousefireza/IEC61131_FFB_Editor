@@ -156,9 +156,12 @@ Assert-Pattern $mainForm 'CreateHorizontalTabGroup\(\)[\s\S]*?nativeDocumentHost
 Assert-Pattern $mainForm 'CanCreateVerticalTabGroup\(\)[\s\S]*?nativeDocumentHost\.CanCreateVerticalGroup\(activeDocument\)[\s\S]*?mdiDocumentHostAdapter\.CanCreateVerticalGroup\(\)' "Vertical-group eligibility must delegate to the native host when present and retain the legacy fallback."
 Assert-Pattern $mainForm 'CreateVerticalTabGroup\(\)[\s\S]*?nativeDocumentHost\.CreateNewVerticalGroup\(activeDocument\)[\s\S]*?mdiDocumentHostAdapter\.CreateVerticalGroup\(\)' "Vertical-group creation must delegate to the native host when present and retain the legacy fallback."
 Assert-Pattern $legacyAdapter 'manager\.CanCreateNewHorizontalGroup\(\)[\s\S]*?manager\.CreateNewHorizontalGroup\(\)[\s\S]*?manager\.CanCreateNewVerticalGroup\(\)[\s\S]*?manager\.CreateNewVerticalGroup\(\)' "The legacy adapter must preserve all four TabbedMDIManager group operations."
-Assert-Pattern $mainForm 'GetMdiChildren\(\)[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?tabbedMDIManager\.MdiChildren' "Document enumeration must use the native host when present and preserve the legacy fallback."
+if ($mainForm -match 'Syncfusion\.' -or $mainForm -match 'tabbedMDIManager' -or $legacyAdapter -match 'MainFrameBarManager|XPMenus') {
+    throw "MainFormNew must remain vendor-neutral; all legacy MDI API access must stay inside the adapter."
+}
+Assert-Pattern $mainForm 'GetMdiChildren\(\)[\s\S]*?nativeDocumentHost\.GetDocuments\(\)[\s\S]*?mdiDocumentHostAdapter\.GetMdiChildren\(\)' "Document enumeration must use the native host when present and preserve the legacy fallback."
 Assert-Pattern $mainForm 'GetActiveMdiChild\(\)[\s\S]*?nativeDocumentHost\.ActiveDocument[\s\S]*?this\.ActiveMdiChild' "Active-document lookup must use the native host when present and preserve the legacy fallback."
-Assert-Pattern $mainForm 'CloseMdiChild\(Form child\)[\s\S]*?nativeDocumentHost\.ContainsDocument\(child\)[\s\S]*?nativeDocumentHost\.RequestDocumentClose\(child\)[\s\S]*?tabbedMDIManager\.MdiChildren' "Close requests must route through the native host when present and retain legacy Form.Close behavior."
+Assert-Pattern $mainForm 'CloseMdiChild\(Form child\)[\s\S]*?nativeDocumentHost\.ContainsDocument\(child\)[\s\S]*?nativeDocumentHost\.RequestDocumentClose\(child\)[\s\S]*?mdiDocumentHostAdapter\.GetMdiChildren\(\)' "Close requests must route through the native host when present and retain legacy Form.Close behavior."
 Assert-Pattern $mainForm 'SelectMdiChildTab\(Form child\)[\s\S]*?nativeDocumentHost\.SelectDocument\(child\)[\s\S]*?child\.Activate\(\)' "Document selection must route through the native host when present and retain the legacy fallback."
 Assert-Pattern $mainManager 'bool\s+IsNativeDocumentHostActive\s*\{\s*get;\s*\}' "The MDI host contract must expose whether document activation is native-hosted."
 Assert-Pattern $mainForm 'bool\s+IMdiWindowLayoutHost\.IsNativeDocumentHostActive[\s\S]*?return\s+nativeDocumentHost\s*!=\s*null' "MainFormNew must report native document-host activation from the actual host instance."
@@ -168,6 +171,6 @@ Assert-Pattern $mainManager 'private\s+void\s+closeWindows\(\)[\s\S]*?if\s*\(Win
 Assert-Pattern $mainManager 'bool\s+CloseAllMdiChildren\(\);' "The MDI host contract must expose coordinated close-all."
 Assert-Pattern $mainForm 'bool\s+IMdiWindowLayoutHost\.CloseAllMdiChildren\(\)[\s\S]*?nativeDocumentHost\.CloseAllDocuments\(\)[\s\S]*?GetMdiChildren\(\)' "MainFormNew must route close-all to the native host when present and enumerate legacy documents through the host facade.";
 
-Assert-Pattern $mainForm 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?nativeDocumentHost\.CloseAllDocuments\(\)[\s\S]*?tabbedMDIManager\.DetachFromMdiContainer\(this,\s*false\)' "Shutdown must close native-host documents through its stable snapshot and retain the legacy detach path."
+Assert-Pattern $mainForm 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?nativeDocumentHost\.CloseAllDocuments\(\)[\s\S]*?mdiDocumentHostAdapter\.DetachFromMdiContainer\(false\)' "Shutdown must close native-host documents through its stable snapshot and retain the legacy detach path."
 
 Write-Host "Native document-host source contract passed. Runtime behavior still requires the Windows .NET Framework test harness."
