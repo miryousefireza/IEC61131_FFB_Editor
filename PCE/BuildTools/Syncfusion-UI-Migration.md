@@ -1446,3 +1446,30 @@ This snapshot supersedes the historical baseline statements above when describin
 - This is a documentation accuracy change only; no source, project references, or runtime behavior changed.
 
 **Validation:** both updated documents were written to the feature branch. Build and runtime verification remain pending.
+
+## Increment 166 — Audit current Syncfusion boundary before shell changes
+
+- Re-fetched the legacy WinForms shell, manager, project references, editor factories, Designer, and resources to establish the current dependency boundary.
+- Recorded that the manager's host contract is a migration seam, while the actual shell/editor and project dependency inventory must be independently verified before removing any assembly or licensing inputs.
+- No production code, project reference, editor path, or runtime behavior was changed in this audit.
+
+**Validation:** source inventory was re-fetched from the feature branch; no build or runtime success is claimed.
+
+
+## Increment 167 — Remove unused Syncfusion menu bindings from MainManager
+
+- Removed the XPMenus namespace import and manager properties that existed only to retain Syncfusion `BarItem` and `ParentBarItem` references.
+- Removed the corresponding one-time assignments from `MainFormNew.SetMainManagerControls()` after confirming the properties had no other repository consumers.
+- Existing command methods and click forwarding remain in place; this source audit does not establish compatibility with unknown external binaries compiled against the former public properties.
+
+**Validation:** re-fetched both changed files and confirmed the removed property declarations, assignments, and XPMenus import are absent. No build or runtime smoke test is claimed.
+
+
+## Increment 168 — Align MainFormNew lifecycle guard with the native shell
+
+- Replaced stale assertions that expected a removed Syncfusion MDI adapter, XPMenus fields, and legacy tabbed-MDI child enumeration.
+- The guard now checks the current NativeDocumentHost production path, active-document event ownership, exact Form identity in the Window menu, document enumeration and selection, cancellable close requests, coordinated Close All, and host disposal.
+- Removed the obsolete IO-pins callback assertion while retaining the current native command-state and ST/IL factory checks.
+- No production runtime code or engineering behavior changed.
+
+**Validation:** source-level assertions were compared against freshly fetched production files; Windows PowerShell execution and both Windows CI builds remain pending.
