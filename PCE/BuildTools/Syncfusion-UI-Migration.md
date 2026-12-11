@@ -1354,3 +1354,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - جست‌وجوی artifactهای Syncfusion در `PCE` و `PCE_DLL` با پسوندهای DLL/XML/NuGet/PDB حفظ شد.
 
 **اعتبارسنجی:** متن اسکریپت پس از ثبت دوباره دریافت و بررسی می‌شود؛ اجرای PowerShell و CI ویندوز همچنان لازم است.
+
+
+## Increment 156 — یکپارچه‌سازی کامل Guard مرز Syncfusion
+
+- اسکریپت `Test-LegacySyncfusionBoundary.ps1` به‌صورت کامل و بدون بلوک تکراری بازنویسی شد.
+- اسکن متنی فایل‌های کد/پروژه/config/metadata، artifactهای Syncfusion در `PCE` و `PCE_DLL`، ارجاعات اسمبلی پروژه و اتصال NativeDocumentHost را در یک مسیر منسجم بررسی می‌کند.
+
+**اعتبارسنجی:** متن اسکریپت ثبت شد؛ تا اجرای PowerShell و CI ویندوز، نتیجه اجرایی تأییدشده محسوب نمی‌شود.
