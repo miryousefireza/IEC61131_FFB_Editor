@@ -266,6 +266,10 @@ namespace DXS.PCE.Main.Migrate
 
         void IMdiWindowLayoutHost.LockHostedFormForMdiChanges()
         {
+            // Native-hosted documents do not participate in XPMenus form merging.
+            if (nativeDocumentHost != null)
+                return;
+
             mainFrameBarManager1.LockHostedFormForMDIChanges = true;
         }
 
