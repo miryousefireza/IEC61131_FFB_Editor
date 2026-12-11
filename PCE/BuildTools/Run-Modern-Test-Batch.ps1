@@ -46,9 +46,50 @@ try {
 
     foreach ($guard in $guards) {
         $guardPath = Join-Path $PSScriptRoot $guard
+        $guardArguments = @()
+
+        # PowerShell evaluates param-block default expressions before the script
+        # body establishes PSScriptRoot on some Windows PowerShell 5.1 hosts.
+        # Supply path parameters explicitly so guards are independent of that
+        # initialization detail.
+        switch ($guard) {
+            'Test-NoSyncfusionInModern.ps1' {
+                $guardArguments = @('-RepositoryRoot', $repoRoot)
+            }
+            'Test-MainFormNew-DesignerEventBindings.ps1' {
+                $guardArguments = @(
+                    '-DesignerPath', (Join-Path $repoRoot 'PCE\Main\Migrate\MainFormNew.Designer.cs'),
+                    '-CodePath', (Join-Path $repoRoot 'PCE\Main\Migrate\MainFormNew.cs')
+                )
+            }
+            { $_ -in 'Test-NativeMainMenuCommandCatalog.ps1', 'Test-NativeMainMenuIntegration.ps1' } {
+                $guardArguments = @('-RepositoryRoot', $repoRoot)
+            }
+            'Test-NativeMdiLifecycleContract.ps1' {
+                $guardArguments = @(
+                    '-DesktopManagerPath', (Join-Path $repoRoot 'PCE\Main\Docking\DesktopManager.cs'),
+                    '-MainFormPath', (Join-Path $repoRoot 'PCE\Main\Migrate\MainFormNew.cs'),
+                    '-MainManagerPath', (Join-Path $repoRoot 'PCE\Main\Migrate\MainManager.cs'),
+                    '-DocumentLayoutStorePath', (Join-Path $repoRoot 'PCE\Main\Docking\DocumentGroupLayoutStore.cs'),
+                    '-BodyContainerPath', (Join-Path $repoRoot 'PCE\Interfaces\BodyContainer.cs'),
+                    '-ProjectImportPath', (Join-Path $repoRoot 'PCE\ProjectExplorer\XmlTreeNodeType\Project.cs'),
+                    '-NativeDocumentHostPath', (Join-Path $repoRoot 'PCE\Main\Docking\NativeDocumentHost.cs')
+                )
+            }
+            'Test-NativeDocumentHostContract.ps1' {
+                $guardArguments = @(
+                    '-HostPath', (Join-Path $repoRoot 'PCE\Main\Docking\NativeDocumentHost.cs'),
+                    '-ModelPath', (Join-Path $repoRoot 'PCE\Main\Docking\DocumentGroupLayoutModel.cs'),
+                    '-LegacyProjectPath', (Join-Path $repoRoot 'PCE\PCE_1.csproj'),
+                    '-TestProjectPath', (Join-Path $repoRoot 'PCE\PCE.Modern.Tests\PCE.Modern.Tests.csproj'),
+                    '-TestProgramPath', (Join-Path $repoRoot 'PCE\PCE.Modern.Tests\Program.cs')
+                )
+            }
+        }
+
         Invoke-ValidationStep "Guard: $guard" {
             if (-not (Test-Path -LiteralPath $guardPath)) { throw "Guard not found: $guardPath" }
-            $guardOutput = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $guardPath 2>&1
+            $guardOutput = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $guardPath @guardArguments 2>&1
             $guardExitCode = $LASTEXITCODE
             $guardOutput | ForEach-Object { Write-Host $_ }
             if ($guardExitCode -ne 0) { throw "Guard process exit code: $guardExitCode" }
