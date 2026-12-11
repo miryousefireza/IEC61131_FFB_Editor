@@ -4,18 +4,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$knownConsumers = @(
-    'PCE\Main\Migrate\LegacySyncfusionMdiAdapter.cs',
-    'PCE\PCE_1.csproj',
-    'PCE\app.config',
-    'PCE\licenses.licx'
-)
 $extensions = @('.cs', '.csproj', '.config', '.licx', '.xml')
 $pattern = '(?i)\bSyncfusion(?:\.[A-Za-z_][A-Za-z0-9_]*)*\b'
-$violations = New-Object System.Collections.Generic.List[object]
-$counts = @{}
-
 $sourceRoot = Join-Path $RepositoryRoot 'PCE'
+$violations = New-Object System.Collections.Generic.List[object]
+
 $files = Get-ChildItem -LiteralPath $sourceRoot -Recurse -File |
     Where-Object { $extensions -contains $_.Extension.ToLowerInvariant() }
 
@@ -31,44 +24,41 @@ foreach ($file in $files) {
     }
 
     $matches = [regex]::Matches($source, $pattern)
-    if ($matches.Count -eq 0) { continue }
-
-    if ($knownConsumers -notcontains $relative) {
+    if ($matches.Count -gt 0) {
         $violations.Add([pscustomobject]@{ File = $relative; References = $matches.Count })
     }
-    else {
-        $counts[$relative] = $matches.Count
+}
+
+$vendorRoot = Join-Path $RepositoryRoot 'PCE_DLL'
+$vendorArtifacts = @(Get-ChildItem -LiteralPath $vendorRoot -Recurse -File |
+    Where-Object { $_.Name -match '(?i)^syncfusion.*\.(dll|xml)$' })
+if ($vendorArtifacts.Count -gt 0) {
+    foreach ($artifact in $vendorArtifacts) {
+        $relative = $artifact.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
+        $violations.Add([pscustomobject]@{ File = $relative; References = 1 })
     }
 }
 
 if ($violations.Count -gt 0) {
-    Write-Host 'Unexpected legacy Syncfusion consumers were found:' -ForegroundColor Red
+    Write-Host 'Syncfusion remnants were found:' -ForegroundColor Red
     $violations | Sort-Object File | Format-Table -AutoSize
-    throw 'Syncfusion references must remain isolated to the tracked compatibility boundary.'
-}
-
-$activeSourceConsumers = @($counts.Keys | Where-Object { $_.EndsWith('.cs', [StringComparison]::OrdinalIgnoreCase) })
-if ($activeSourceConsumers.Count -ne 1 -or $activeSourceConsumers[0] -ne 'PCE\Main\Migrate\LegacySyncfusionMdiAdapter.cs') {
-    throw "Expected LegacySyncfusionMdiAdapter.cs to be the only remaining Syncfusion C# consumer; found: $($activeSourceConsumers -join ', ')"
-}
-
-$adapterPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\LegacySyncfusionMdiAdapter.cs'
-$adapterSource = Get-Content -LiteralPath $adapterPath -Raw
-foreach ($requiredAdapterApi in @('TabbedMDIManager', 'TabRendererOffice2007', 'TabRendererWhidbey', 'BeforeDropDownPopup')) {
-    if ($adapterSource -notmatch [regex]::Escape($requiredAdapterApi)) {
-        throw "The legacy MDI adapter is missing required compatibility API: $requiredAdapterApi"
-    }
-}
-if ($adapterSource -match 'Syncfusion\.Windows\.Forms\.Tools\.XPMenus|MainFrameBarManager|BarItem') {
-    throw 'The remaining MDI adapter must not reintroduce XPMenus or MainFrameBarManager.'
+    throw 'The native WinForms migration must not retain Syncfusion source, project, config, license, or vendor artifacts.'
 }
 
 $projectPath = Join-Path $RepositoryRoot 'PCE\PCE_1.csproj'
 [xml]$project = Get-Content -LiteralPath $projectPath -Raw
 $syncfusionReferences = @($project.Project.ItemGroup.Reference | Where-Object { $_.Include -match '(?i)^syncfusion\.' })
-if ($syncfusionReferences.Count -eq 0) {
-    throw 'The compatibility adapter still requires Syncfusion references; do not remove them before replacing the adapter.'
+if ($syncfusionReferences.Count -gt 0) {
+    throw 'PCE_1.csproj still references Syncfusion assemblies.'
 }
 
-Write-Host 'PASS: Syncfusion C# usage is isolated to LegacySyncfusionMdiAdapter.cs.'
-Write-Host ("Tracked project/config/license references: {0}" -f (($knownConsumers | Where-Object { $counts.ContainsKey($_) }) -join ', '))
+$mainFormPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\MainFormNew.cs'
+$mainForm = Get-Content -LiteralPath $mainFormPath -Raw
+if ($mainForm -match 'IMdiDocumentHostAdapter|LegacySyncfusionMdiAdapter|mdiDocumentHostAdapter') {
+    throw 'MainFormNew still depends on the legacy Syncfusion MDI adapter.'
+}
+if ($mainForm -notmatch 'SetNativeDocumentHost\(new NativeDocumentHost\(MainManager\.DesktopManager\.DocumentLayout\)\)') {
+    throw 'MainFormNew must activate NativeDocumentHost using the shared document layout model.'
+}
+
+Write-Host 'PASS: no Syncfusion source, project, runtime, license, package metadata, or vendor artifacts remain.'
