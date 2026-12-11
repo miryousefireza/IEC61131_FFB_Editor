@@ -1338,3 +1338,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - بنابراین وضعیت فعلی دیگر صرفاً «bridge آماده ولی غیرفعال» نیست؛ مسیر Native در سورس production فعال است. این موضوع به‌تنهایی اثبات سلامت runtime نیست.
 
 **اعتبارسنجی:** قراردادهای منبعی در `Test-NativeDocumentHostContract.ps1` موجودند. اجرای واقعی Windows Forms، PowerShell Guardها و Legacy/Modern CI هنوز باید موفق شوند؛ حذف نهایی DLLها یا اعلام تکمیل مرحله ۱ تا آن زمان مجاز نیست.
+
+
+## Increment 154 — تکمیل اسکن باینری‌ها و بسته‌های Syncfusion
+
+- اسکن artifactها از پوشه `PCE_DLL` به کل درخت `PCE` نیز گسترش یافت تا بسته‌های NuGet و DLLهای باقیمانده در پوشه‌های packages/bin از قلم نیفتند.
+- فایل‌های `dll`، `xml`، `nupkg` و `pdb` با نام Syncfusion بررسی می‌شوند؛ مسیرهای vendor فقط در صورت وجود پیمایش می‌شوند تا Guard در نبود پوشه اختیاری خطای کاذب ندهد.
+
+**اعتبارسنجی:** منطق Guard و ثبت مستندات به‌روزرسانی شد؛ اجرای PowerShell و CI ویندوز همچنان مرجع نتیجه است.
