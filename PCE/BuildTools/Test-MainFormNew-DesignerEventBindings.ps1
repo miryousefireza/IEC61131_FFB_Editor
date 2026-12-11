@@ -26,6 +26,10 @@ foreach ($legacyField in $legacyXpmenuFields) {
     if ([regex]::IsMatch($designer, $legacyClickPattern)) {
         throw "Hidden legacy XPMenus field still has a Click event binding: $legacyField"
     }
+    $legacyStatePattern = 'this\.' + [regex]::Escape($legacyField) + '\.(Enabled|Visible)\s*='
+    if ([regex]::IsMatch($designer, $legacyStatePattern)) {
+        throw "Hidden legacy XPMenus field still has an initial Enabled/Visible assignment: $legacyField"
+    }
 }
 
 
