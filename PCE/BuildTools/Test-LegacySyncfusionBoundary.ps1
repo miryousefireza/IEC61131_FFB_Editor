@@ -6,7 +6,6 @@ param(
 $ErrorActionPreference = 'Stop'
 $knownConsumers = @(
     'PCE\Main\Migrate\MainFormNew.Designer.cs',
-    'PCE\Main\Migrate\MainFormNew.cs',
     'PCE\Main\Migrate\LegacySyncfusionMdiAdapter.cs',
     'PCE\PCE_1.csproj',
     'PCE\app.config',
