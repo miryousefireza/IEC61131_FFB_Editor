@@ -1117,3 +1117,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The lifecycle guard now reads the adapter source and checks both the native bypass and the legacy assignment.
 
 **Validation:** source and guard committed; PowerShell/build/runtime checks remain unverified.
+
+
+## Increment 124 — Route legacy tab-group restoration through the adapter
+
+- The legacy fallback in `MainFormNew.RestoreTabGroupStates` now calls `LegacySyncfusionMdiAdapter.RestoreTabGroupStates()` instead of accessing the manager directly.
+- The adapter retains the exact `TabbedMDIManager.LoadTabGroupStates()` call. Native-host restoration continues to use `NativeDocumentHost.RefreshLayout()`.
+- The lifecycle guard now verifies both the shell-level delegation and the adapter's legacy implementation.
+
+**Validation:** source and guard committed; PowerShell and Windows build/runtime verification remain unverified.
