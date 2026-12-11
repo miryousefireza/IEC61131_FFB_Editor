@@ -51,6 +51,9 @@ if (-not [regex]::IsMatch($main, 'SetNativeCommandEnabled\("biSaveProject",\s*en
 if (-not [regex]::IsMatch($main, 'SetNativeCommandVisible\("biCancelLoadProject",\s*visible\)')) {
     $violations.Add('The Cancel Load visibility callback is not routed to the native menu.')
 }
+if (-not [regex]::IsMatch($main, 'SetNativeCommandEnabled\("biPrint",\s*false\)')) {
+    $violations.Add('The legacy disabled Print state is not preserved on the native menu.')
+}
 if (-not [regex]::IsMatch($main, 'documentItem\.Click\s*\+=\s*\(sender,\s*args\)\s*=>')) {
     $violations.Add('The native Window menu does not provide document activation handlers.')
 }
