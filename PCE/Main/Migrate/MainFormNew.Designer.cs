@@ -287,7 +287,7 @@ namespace DXS.PCE.Main.Migrate
         {
             return new LegacySyncfusionMdiAdapter(
                 this,
-                tabbedMDIManager,
+                components,
                 () => MainManager.CurrentTheme);
         }
 
