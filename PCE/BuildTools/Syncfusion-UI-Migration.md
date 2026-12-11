@@ -1153,3 +1153,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The lifecycle guard now verifies both native styling and the legacy adapter fallback.
 
 **Validation:** source and guard committed; PowerShell and Windows theme/runtime checks remain unverified.
+
+
+## Increment 128 — Remove MainFormNew's direct Syncfusion namespace dependency
+
+- Removed `using Syncfusion.Windows.Forms.Tools` from `MainFormNew.cs`; all remaining MDI/XPMenus operations in the form now call the isolated adapter.
+- Removed `MainFormNew.cs` from the active Syncfusion consumer allowlist. The Designer and `LegacySyncfusionMdiAdapter.cs` remain tracked as the actual remaining consumers.
+- No UI control, manager, project reference or runtime behavior was removed.
+
+**Validation:** source and boundary guard committed. The guard has not yet been executed locally; Windows build/runtime verification remains unverified.
