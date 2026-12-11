@@ -389,11 +389,11 @@ foreach ($pattern in $requiredNativeTextualFactoryPatterns) {
 
 $requiredLegacyAdapterPatterns = @(
     'new\s+LegacySyncfusionMdiAdapter\s*\(',
-    'private\s+IMdiDocumentHostAdapter\s+legacySyncfusionMdiAdapter\s*;',
-    'legacySyncfusionMdiAdapter\.HideLegacyBars\(\)',
-    'legacySyncfusionMdiAdapter\.Initialize\(\)',
-    'legacySyncfusionMdiAdapter\.Dispose\(\)',
-    'legacySyncfusionMdiAdapter\.SetIOPinsViewVisible\(visible\)'
+    'private\s+IMdiDocumentHostAdapter\s+mdiDocumentHostAdapter\s*;',
+    'mdiDocumentHostAdapter\.HideLegacyBars\(\)',
+    'mdiDocumentHostAdapter\.Initialize\(\)',
+    'mdiDocumentHostAdapter\.Dispose\(\)',
+    'mdiDocumentHostAdapter\.SetIOPinsViewVisible\(visible\)'
 )
 foreach ($adapterPattern in $requiredLegacyAdapterPatterns) {
     if (-not [regex]::IsMatch($code, $adapterPattern)) {
