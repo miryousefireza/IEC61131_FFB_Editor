@@ -26279,3 +26279,13 @@ Commitهای این بخش:
 - مستند فنی: PCE/docs/PHASE173_CANCEL_MAIN_WINDOW_ON_RETAINED_DOCUMENT.md.
 
 **اعتبارسنجی:** امضای bool، انتقال نتیجه به e.Cancel، مسیرهای بازیابی در لغو/Exception و پیاده‌سازی موجود ResumeDocumentLayoutPersistence از سورس تطبیق داده شدند. تست‌های NativeDocumentHost از قبل باقی‌ماندن سند لغوشده و false بودن نتیجه CloseAllDocuments را پوشش می‌دهند. اجرای Windows PowerShell، اجرای ۹۰ تست Modern و هر دو Build ویندوزی هنوز لازم است و موفقیت آن‌ها ادعا نمی‌شود.
+
+
+## ثبت مرحله ۱ — Increment 174: هم‌راستاسازی Guard قرارداد Native با لغو shutdown
+
+- پس از تغییر Increment 173، متد DoMainPageClosing از void به bool تبدیل شد و MainFormNew_FormClosing نتیجه ناموفق بستن اسناد را به e.Cancel منتقل کرد؛ اما Test-NativeDocumentHostContract.ps1 هنوز الگوی قدیمی فراخوانی void را الزام می‌کرد.
+- assertionهای shutdown اصلاح شدند تا scope پرچم shutdown، شرط `if (!DoMainPageClosing()) e.Cancel = true`، reset در finally و امضای bool را بررسی کنند.
+- هیچ کد اجرایی یا رفتار تست تغییر نکرد؛ فقط انتظار منسوخ Guard حذف شد تا اصلاح لغو shutdown را رد نکند.
+- مستند فنی: PCE/docs/PHASE174_ALIGN_NATIVE_HOST_GUARD_WITH_SHUTDOWN.md.
+
+**اعتبارسنجی:** MainFormNew و هر دو Guard چرخه عمر از شاخه مجدداً دریافت شدند و Regexهای جدید با بلوک shutdown فعلی تطبیق داده شدند. اجرای PowerShell و CI همچنان در انتظار است.
