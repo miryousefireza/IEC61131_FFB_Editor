@@ -239,7 +239,6 @@ if ($collectionRemove -notmatch 'if\s*\(\s*value\s*==\s*null\s*\|\|\s*!Items\.Co
     throw "EditorPageCollection.Remove must preserve normal collection semantics for pages that are not members."
 }
 $requiredCollectionRemovePatterns = @(
-    'if\s*\(\s*value\s*==\s*null\s*\)',
     'value\.OnChange\s*-=\s*OnChangeValue',
     'var\s+editor\s*=\s*value\.Editor',
     'editor\.CleanUpEditor\(\)',
