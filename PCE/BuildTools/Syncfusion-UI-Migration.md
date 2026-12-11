@@ -1380,3 +1380,13 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Extended `Test-NativeDocumentHostContract.ps1` to enforce the null-safe restore contract.
 
 **Validation:** source and contract guard were committed. PowerShell execution, WinForms runtime, and Windows CI results remain unverified.
+
+
+## Increment 159 — Remove the obsolete installer prerequisite
+
+- Removed the Syncfusion application prerequisite (legacy Essential Suite registry probe) from `PCE_DLL/PkgsDef.xml` and removed its package links for the Engineer and Operator Work Stations.
+- Confirmed the active `PCE/PCE_1.csproj` has no Syncfusion assembly references, `PCE/app.config` has no Syncfusion redirects, and the PCE license inputs are Janus-only.
+- Extended `Test-LegacySyncfusionBoundary.ps1` to fail if the legacy installer package manifest reintroduces Syncfusion.
+- This removes an obsolete installer prerequisite only; it does not claim all historical/vendor traces across the repository have been deleted.
+
+**Validation:** Git source/manifest review only. Windows builds and PowerShell execution remain pending.
