@@ -1312,3 +1312,11 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The next pipeline stage remains the existing path projection and expected-vs-actual comparison.
 
 **Validation:** verified the fetched source line and pipeline sequence; the PowerShell script itself has not been executed in this environment.
+
+
+## Increment 151 — گسترش اسکن مرز Syncfusion به منابع و تنظیمات سریال‌شده
+
+- دامنه اسکن Guard به فایل‌های `.resx`، `.settings`، `.manifest`، `.props`، `.targets` و `.json` گسترش یافت؛ این فایل‌ها نیز می‌توانند نام نوع‌ها، اسمبلی‌ها یا تنظیمات وابسته به Syncfusion را نگه دارند.
+- بررسی فایل‌های C#، پروژه، config، license، XML و DLL/XMLهای پوشه Vendor بدون تغییر باقی ماند.
+
+**اعتبارسنجی:** تغییر Guard در شاخه ثبت شد؛ اجرای PowerShell و CI ویندوز برای تأیید نبودن موارد باقی‌مانده لازم است.
