@@ -243,7 +243,7 @@ namespace DXS.PCE.Main.Toolbox
                     pointer.Tag = "";
                     tabPageGroupView.GroupViewItems.Add(pointer);
                     //
-                    tabPageGroupView.ShowToolTips = true;
+                    tabPageGroupView.ShowItemToolTips = true;
                     foreach (PouBase functionBlock in CategoryFBs)
                         if (functionBlock.DisplayName.ToUpper() != "UNKNOWN" &&
                             (functionBlock.BlockPouType == BlockPouTypeEnum.FlexibeFunctionBlock ||
@@ -357,7 +357,7 @@ namespace DXS.PCE.Main.Toolbox
                     if (groupView == null)
                         continue;
                     groupView.Visible = true;
-                    groupView.ShowToolTips = true;
+                    groupView.ShowItemToolTips = true;
                     groupView.Tag = tabPageAdv.Text.ToLower() == "user defined" ? FunctionBlockDepository.DefaultManIdDevId : "";
                     groupView.GroupViewItemSelected += toolboxButton_Click;
                     groupView.KeyDown += toolboxButton_KeyDown;
