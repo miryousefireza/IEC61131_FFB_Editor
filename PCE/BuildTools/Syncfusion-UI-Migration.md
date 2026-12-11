@@ -1505,3 +1505,14 @@ This snapshot supersedes the historical baseline statements above when describin
 - No production C# code or runtime behavior changed.
 
 **Validation:** source inspection confirms the self-check is placed before the remaining assertions and the current script has no doubled-backslash sequence. Windows PowerShell execution and CI are still required.
+
+
+## Increment 172 — Repair native document-host and modern guard matching
+
+- Corrected the doubled-backslash regular expression in Test-NativeDocumentHostContract.ps1 so its INativeDocumentPageHost group-operation check matches the intended interface declarations and method signatures.
+- Corrected two diagnostics that described the already-enforced 90-test runner total as 89.
+- Normalized the MainForm relative path in Test-NoSyncfusionInModern.ps1 to single Windows path separators before passing it to Join-Path.
+- Added PCE/docs/PHASE172_REPAIR_NATIVE_DOCUMENT_GUARDS.md.
+- No production C# code, test cases, or runtime behavior changed.
+
+**Validation:** source inspection confirmed the interface regex matches the current native-host source, project-path regexes match the current project file, the regression runner has 90 registered tests, and all relevant diagnostics agree on 90. The PCE PowerShell guards were scanned for doubled-backslash whitespace regexes; remaining doubled escapes are intentional literal-path regexes. Windows PowerShell execution and CI remain pending.
