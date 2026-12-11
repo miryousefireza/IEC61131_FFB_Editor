@@ -88,6 +88,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host retains the selected theme after layout rebuilds", TestNativeDocumentHostRetainsThemeAcrossLayoutRebuild, ref passed);
             Run("Native document host retains tabs when FormClosing cancels", TestNativeDocumentHostCloseCancellation, ref passed);
             Run("Native document host removes accepted and directly disposed documents", TestNativeDocumentHostRemovalPaths, ref passed);
+            Run("Native document host retains an empty group after its last document closes", TestNativeDocumentHostRetainsEmptyGroupAfterLastDocumentCloses, ref passed);
             Run("Native document host renders nested split groups and activates exact documents", TestNativeDocumentHostNestedGroups, ref passed);
             Run("Native document host preserves a user-adjusted split ratio after window resize", TestNativeDocumentHostRetainsUserSplitRatioAfterResize, ref passed);
             Run("Selecting a native document tab updates the active document and raises its event", TestNativeDocumentHostTabSelection, ref passed);
@@ -107,8 +108,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Disposing native document host detaches model events and is idempotent", TestNativeDocumentHostDisposalDetachesModelEvents, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
             Run("Disposing native document host restores the original embedded parent and Form properties", TestNativeDocumentHostRestoresOriginalParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/89");
-            return passed == 89 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/90");
+            return passed == 90 ? 0 : 1;
         }
 
 
@@ -2522,6 +2523,38 @@ private static void TestNativeDocumentTabCloseAffordances()
                 "<ParentBody><" + language + ">" + body + "</" + language + "></ParentBody>" +
                 "<actions><action name=\"Reset\" /></actions>" +
                 "<transitions><transition name=\"Ready\" /></transitions></pou>";
+        }
+
+        private static void TestNativeDocumentHostRetainsEmptyGroupAfterLastDocumentCloses()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var originalGroupId = model.ActiveGroupId;
+            using (var document = new Form { Text = "Close the last document in a split group" })
+            using (var replacement = new Form { Text = "Reuse the empty split group" })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                host.AddDocument(document, originalGroupId);
+                Assert(host.CreateNewHorizontalGroup(document),
+                    "A new split group could not be created for the document.");
+                var splitGroupId = model.ActiveGroupId;
+
+                Assert(splitGroupId != originalGroupId && model.GetGroups().Count == 2,
+                    "The document was not moved into a distinct split group.");
+                Assert(host.RequestDocumentClose(document),
+                    "The last document in the split group could not be closed.");
+
+                var emptyGroup = model.GetGroups().Single(group => group.Id == splitGroupId);
+                Assert(emptyGroup.Documents.Count == 0 && host.GroupCount == 2 && host.DocumentCount == 0,
+                    "Closing the last document unexpectedly removed its split group or retained the document.");
+                Assert(model.ActivateGroup(splitGroupId) && model.ActiveGroupId == splitGroupId &&
+                    model.ActiveDocument == null,
+                    "The empty split group could not remain active without an active document.");
+
+                host.AddDocument(replacement, splitGroupId);
+                Assert(host.ContainsDocument(replacement) && host.DocumentCount == 1 &&
+                    ReferenceEquals(model.ActiveDocument, replacement),
+                    "The empty split group could not be reused for a newly opened document.");
+            }
         }
 
         private static void Run(string name, Action test, ref int passed)
