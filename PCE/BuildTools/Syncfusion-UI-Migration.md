@@ -1239,3 +1239,13 @@ The test is registered in the Windows Forms harness but has not been executed in
 - Removed its obsolete dependency on the adapter's former Bar-hiding implementation. The guard still requires native MenuStrip construction, all 47 handler mappings, dynamic Window-menu document activation and the disabled Print state.
 
 **Validation:** guard source committed; PowerShell and Windows menu/runtime validation remain unverified.
+
+
+## Increment 138 — Remove the obsolete XPMenus menu-item model
+
+- Removed 63 `BarItem`/`ParentBarItem` fields, constructors, property blocks and the `MainFrameBarManager.Items.AddRange` registration from MainFormNew Designer. The native command catalog and MenuStrip now own the visible menu hierarchy.
+- Removed the unattached I/O Pins placeholder and its `MainManager.SetIOPinsViewVisible` callback; source inspection showed the item was registered only in the manager item collection and was not attached to any Bar (all Bars were removed in Increment 136).
+- The empty MainFrameBarManager component remains solely for the legacy hosted-form lock. TabbedMDIManager remains active.
+- Updated Designer/native-menu guards to reject XPMenus menu-item construction.
+
+**Validation:** source and guards committed. PowerShell, Legacy/Modern builds and runtime MDI/menu behavior remain unverified.
