@@ -57,6 +57,9 @@ namespace DXS.PCE.Main.Migrate
             ThrowIfDisposed();
             if (initialized) return;
 
+            manager.ImageSize = new Size(16, 16);
+            manager.NeedUpdateHostedForm = false;
+            manager.ThemesEnabled = true;
             manager.AttachToMdiContainer(owner);
             manager.CloseOnMiddleButtonClick = true;
             manager.TabStyle = typeof(TabRendererOffice2007);
