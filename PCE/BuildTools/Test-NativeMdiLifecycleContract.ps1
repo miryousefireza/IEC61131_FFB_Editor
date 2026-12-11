@@ -124,6 +124,7 @@ $mainFormClosing = Get-SourceSection -Source $mainForm -StartMarker "private voi
 Assert-Pattern $mainFormClosing 'if\s*\(!DoMainPageClosing\(\)\)\s*e\.Cancel\s*=\s*true' "A canceled native document close must cancel the main-window close."
 $shutdown = Get-SourceSection -Source $mainForm -StartMarker "private bool DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
 Assert-Pattern $shutdown 'nativeDocumentHost\s*!=\s*null\s*&&\s*!nativeDocumentHost\.CloseAllDocuments\(\)' "Shutdown must detect a canceled native document close."
+Assert-Pattern $shutdown 'if\s*\(nativeDocumentHost\s*!=\s*null\s*&&\s*!nativeDocumentHost\.CloseAllDocuments\(\)\)\s*\{\s*DesktopManager\.Instance\.ResumeDocumentLayoutPersistence\(\)\s*;\s*DesktopManager\.Instance\.SaveDocumentLayoutState\(\)\s*;\s*return\s+false\s*;\s*\}' "A canceled child close must resume and persist the surviving document layout before canceling main-window shutdown."
 Assert-Pattern $shutdown 'return\s+true\s*;' "Shutdown must report success only after every native document has closed."
 Assert-Pattern $shutdown 'DesktopManager\.Instance\.ResumeDocumentLayoutPersistence\(\)' "A canceled or failed shutdown must resume document-layout persistence."
 Assert-Pattern $shutdown 'DesktopManager\.Instance\.SaveDocumentLayoutState\(\)' "A canceled or failed shutdown must persist the surviving document layout."
