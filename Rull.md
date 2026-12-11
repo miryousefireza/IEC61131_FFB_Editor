@@ -1505,3 +1505,12 @@ Commitهای این بخش:
 - Guard قرارداد میزبان اکنون هر دو مسیر Native و Legacy را کنترل می‌کند.
 
 **اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ PowerShell، Build ویندوز و تست تعاملی گروه‌بندی تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 126: انتقال Attach/Detach و Enumeration به Adapter
+
+- متدهای قرارداد `IMdiWindowLayoutHost` برای اتصال/جداسازی MDI و دریافت فهرست اسناد در حالت Legacy اکنون از `LegacySyncfusionMdiAdapter` استفاده می‌کنند.
+- در حالت Native، دریافت اسناد همچنان از `NativeDocumentHost` انجام می‌شود؛ Adapter فراخوانی‌های دقیق attach، detach و MdiChildren قدیمی را حفظ می‌کند.
+- Guard چرخه عمر MDI برای مرز جدید به‌روزرسانی شد؛ Guard میزبان Native از قبل مسیر enumeration مستقل را کنترل می‌کرد.
+
+**اعتبارسنجی:** سورس و Guard چرخه عمر Commit شده‌اند؛ اجرای PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
