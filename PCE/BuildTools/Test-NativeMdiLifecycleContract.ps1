@@ -4,12 +4,13 @@ param(
     [string]$MainFormPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainFormNew.cs"),
     [string]$MainManagerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"),
     [string]$DocumentLayoutStorePath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutStore.cs"),
-    [string]$BodyContainerPath = (Join-Path $PSScriptRoot "..\Interfaces\BodyContainer.cs")
+    [string]$BodyContainerPath = (Join-Path $PSScriptRoot "..\Interfaces\BodyContainer.cs"),
+    [string]$ProjectImportPath = (Join-Path $PSScriptRoot "..\ProjectExplorer\XmlTreeNodeType\Project.cs")
 )
 
 $ErrorActionPreference = "Stop"
 
-foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath, $DocumentLayoutStorePath, $BodyContainerPath)) {
+foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath, $DocumentLayoutStorePath, $BodyContainerPath, $ProjectImportPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required source file was not found: $path"
     }
@@ -20,6 +21,7 @@ $mainForm = Get-Content -LiteralPath $MainFormPath -Raw
 $manager = Get-Content -LiteralPath $MainManagerPath -Raw
 $layoutStore = Get-Content -LiteralPath $DocumentLayoutStorePath -Raw
 $bodyContainer = Get-Content -LiteralPath $BodyContainerPath -Raw
+$projectImport = Get-Content -LiteralPath $ProjectImportPath -Raw
 
 function Get-SourceSection {
     param([string]$Source, [string]$StartMarker, [string]$EndMarker, [string]$SectionName)
@@ -96,6 +98,11 @@ if ($closeMdiChild -match '\.Dispose\s*\(') { throw "CloseMdiChild must not bypa
 
 Assert-Pattern $mainForm 'child\.MdiParent\s*!=\s*this' "SelectMdiChildTab must reject forms not hosted by this MDI parent."
 Assert-Pattern $mainForm 'child\.Activate\(\)' "SelectMdiChildTab must activate the exact child form."
+
+# Project import must enumerate documents through the shell-neutral host,
+# not through the concrete Syncfusion TabbedMDIManager singleton.
+Assert-Pattern $projectImport 'MainManager\.WindowLayoutHost\?\.GetMdiChildren\(\)' "Project import must snapshot open documents through IMdiWindowLayoutHost."
+if ($projectImport -match 'MainManager\.tabbedMDIManager') { throw "Project import must not access the Syncfusion TabbedMDIManager directly." }
 
 # Window menu layout commands are part of the migration contract. A native host
 # must map these commands to a defined tab-group layout instead of silently dropping them.
