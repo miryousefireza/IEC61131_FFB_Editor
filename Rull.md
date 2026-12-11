@@ -1514,3 +1514,12 @@ Commitهای این بخش:
 - Guard چرخه عمر MDI برای مرز جدید به‌روزرسانی شد؛ Guard میزبان Native از قبل مسیر enumeration مستقل را کنترل می‌کرد.
 
 **اعتبارسنجی:** سورس و Guard چرخه عمر Commit شده‌اند؛ اجرای PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 127: انتقال تم تب‌های Legacy به Adapter
+
+- مسیر fallback در `MainFormNew.SetDockingVisualStyle` اکنون `LegacySyncfusionMdiAdapter.SetDockingVisualStyle` را فراخوانی می‌کند.
+- انتخاب قبلی `TabRendererWhidbey` برای Office2003/VS2005 در Adapter حفظ شده است؛ مسیر تم میزبان Native و تنظیم تم Office2007 بدون تغییر مانده‌اند.
+- Guard هر دو مسیر تم Native و fallback قدیمی را کنترل می‌کند.
+
+**اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ اجرای PowerShell و تست runtime تم‌ها تأیید نشده‌اند.
