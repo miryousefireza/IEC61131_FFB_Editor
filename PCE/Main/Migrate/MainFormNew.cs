@@ -746,12 +746,18 @@ namespace DXS.PCE.Main.Migrate
             MainManager.Instance.OnMdiChildActivate(sender, e);
         }
 
+        // Reparent the native document surface after WinForms has created the MDI client.
+        // The constructor may run before that internal workspace exists.
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            if (nativeDocumentHost != null)
+                SetNativeDocumentHost(nativeDocumentHost);
+        }
+
         // Keep the native host's event subscription paired with its ownership by this form.
-        // The production host remains disconnected until the Windows lifecycle gate is passed.
         internal void SetNativeDocumentHost(NativeDocumentHost host)
         {
-            if (ReferenceEquals(nativeDocumentHost, host))
-                return;
 
             if (nativeDocumentHost != null)
             {
