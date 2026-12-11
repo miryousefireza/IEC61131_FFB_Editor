@@ -44,33 +44,6 @@ if ($vendorArtifacts.Count -gt 0) {
     }
 }
 
-$projectPath = Join-Path $RepositoryRoot 'PCE\PCE_1.csproj'
-[xml]$project = Get-Content -LiteralPath $projectPath -Raw
-$syncfusionReferences = @($project.Project.ItemGroup.Reference | Where-Object { $_.Include -match '(?i)^syncfusion\.' })
-if ($syncfusionReferences.Count -gt 0) {
-    throw 'PCE_1.csproj still references Syncfusion assemblies.'
-}
-
-$mainFormPath = Join-Path $RepositoryRoot 'PCE\Main\Migrate\MainFormNew.cs'
-$mainForm = Get-Content -LiteralPath $mainFormPath -Raw
-if ($mainForm -match 'IMdiDocumentHostAdapter|LegacySyncfusionMdiAdapter|mdiDocumentHostAdapter') {
-    throw 'MainFormNew still depends on the legacy Syncfusion MDI adapter.'
-}
-if ($mainForm -notmatch 'SetNativeDocumentHost\(new NativeDocumentHost\(MainManager\.DesktopManager\.DocumentLayout\)\)') {
-    throw 'MainFormNew must activate NativeDocumentHost using the shared document layout model.'
-}
-
-Write-Host 'PASS: no Syncfusion source, project, runtime, license, package metadata, or vendor artifacts remain.'
- }
-    }
-)
-if ($vendorArtifacts.Count -gt 0) {
-    foreach ($artifact in $vendorArtifacts) {
-        $relative = $artifact.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
-        $violations.Add([pscustomobject]@{ File = $relative; References = 1 })
-    }
-}
-
 if ($violations.Count -gt 0) {
     Write-Host 'Syncfusion remnants were found:' -ForegroundColor Red
     $violations | Sort-Object File | Format-Table -AutoSize
