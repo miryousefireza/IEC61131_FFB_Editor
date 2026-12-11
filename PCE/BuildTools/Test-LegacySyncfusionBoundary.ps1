@@ -68,7 +68,7 @@ $expectedVendorArtifacts = @(
 )
 $actualVendorArtifacts = @(
     Get-ChildItem -LiteralPath $vendorArtifactRoot -Recurse -File |
-        Where-Object { $_.Name -match '(?i)^syncfusion.*\.(dll|xml)        ForEach-Object {
+        Where-Object { $_.Name -match '(?i)^syncfusion.*\.(dll|xml)$' } |
             $_.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
         } |
         Sort-Object
