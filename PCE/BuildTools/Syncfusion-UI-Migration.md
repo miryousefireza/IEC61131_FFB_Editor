@@ -1162,3 +1162,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - No UI control, manager, project reference or runtime behavior was removed.
 
 **Validation:** source and boundary guard committed. The guard has not yet been executed locally; Windows build/runtime verification remains unverified.
+
+
+## Increment 129 — Remove obsolete XPMenus click event bindings
+
+- Removed `47` Designer Click subscriptions from the hidden Syncfusion XPMenus controls. The controls remain constructed for the legacy MDI/menu-manager boundary, but they no longer own command dispatch.
+- Native MenuStrip/ToolStrip items continue to dispatch through `ResolveNativeMenuHandler` to the existing command handlers; no handler implementation was deleted.
+- Extended the Designer guard to reject any Click subscription on a Syncfusion XPMenus field while continuing to validate remaining WinForms event bindings.
+
+**Validation:** Designer and guard source committed. PowerShell, Windows build and native menu interaction tests remain unverified.
