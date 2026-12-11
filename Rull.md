@@ -26085,3 +26085,12 @@ Commitهای این بخش:
 - فایل‌های `.yml`، `.yaml`، `.nuspec` و `.runsettings` نیز به فهرست پسوندهای تحت اسکن Guard افزوده شدند تا metadata بسته و pipeline از کنترل حذف Syncfusion خارج نماند.
 
 **اعتبارسنجی:** تغییر Guard و ثبت مستندات انجام شد؛ اجرای PowerShell و CI ویندوز تأیید نشده است.
+
+
+## ثبت مرحله ۱ — Increment 153: ثبت اتصال تولیدی NativeDocumentHost
+
+- وضعیت سورس به‌روز شد: `MainFormNew` میزبان Native را با مدل مشترک `DesktopManager.DocumentLayout` می‌سازد و parenting آن را پس از ایجاد Handle تثبیت می‌کند.
+- مسیر `DesktopManager.ShowEditor` همان نمونه `Page` را از قرارداد میزبان به NativeDocumentHost تحویل می‌دهد؛ lifecycle guard ساخت، hosting، close/cancel و Dispose را بررسی می‌کند.
+- اتصال Native در سورس production فعال است؛ اما این موضوع جایگزین تست runtime و CI ویندوز نیست.
+
+**اعتبارسنجی:** بررسی سورس و Guardهای قراردادی موجودند؛ اجرای واقعی WinForms، PowerShell و Buildهای Legacy/Modern هنوز تأیید نشده است.
