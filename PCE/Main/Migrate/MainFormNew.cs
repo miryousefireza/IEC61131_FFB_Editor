@@ -39,9 +39,7 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        // Keep the command identifiers stable when the legacy XPMenus controls are
-        // replaced by native WinForms menu items. These values match the IDs assigned
-        // to the corresponding legacy items in MainFormNew.Designer.cs.
+        // Preserve the historical command IDs used by the native WinForms menu items.
         private const string WindowTabbedMdiCommandId = "biTabbedMDI";
         private const string WindowCascadeCommandId = "biWindowCascade";
         private const string WindowTileHorizontalCommandId = "biWindowTileHorizental";
