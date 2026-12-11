@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DXS.PCE.Completion.Contracts;
 using DXS.PCE.Builder.Parser;
 using DXS.PCE.FFB.ST_IL.Editor;
+using DXS.PCE.Interfaces;
 
 namespace DXS.PCE.FFB.ST_IL
 {
