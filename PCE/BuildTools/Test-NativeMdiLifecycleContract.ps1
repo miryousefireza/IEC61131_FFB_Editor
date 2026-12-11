@@ -232,7 +232,7 @@ $closeProject = Get-SourceSection -Source $manager -StartMarker "private static 
 Assert-Pattern $closeProject 'SaveDocumentLayoutState\(\)' "The current project's document layout must be saved before project teardown."
 Assert-Pattern $closeProject 'SuspendDocumentLayoutPersistence\(\)' "Project teardown must not overwrite the saved layout while Pages are disposed."
 
-$shutdown = Get-SourceSection -Source $mainForm -StartMarker "private void DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
+$shutdown = Get-SourceSection -Source $mainForm -StartMarker "private bool DoMainPageClosing()" -EndMarker "private void biFileExit_Click" -SectionName "MainFormNew.DoMainPageClosing"
 Assert-Pattern $shutdown 'SuspendDocumentLayoutPersistence\(\)' "Shutdown must prevent child teardown events from overwriting the pre-close document layout snapshot."
 
 $pagesProperty = Get-SourceSection -Source $desktop -StartMarker "public EditorPageCollection Pages" -EndMarker "internal DocumentGroupLayoutModel DocumentLayout" -SectionName "DesktopManager.Pages registry replacement"
