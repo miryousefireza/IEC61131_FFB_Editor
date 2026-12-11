@@ -1558,3 +1558,28 @@ This snapshot supersedes the historical baseline statements above when describin
 - No production C# code or runtime behavior changed.
 
 **Validation:** source re-fetch and static checks confirm the renamed collection, explicit separator array, and corresponding guard assertions. Windows PowerShell execution and Windows CI remain pending.
+
+
+## Current branch snapshot — Increment 177 review
+
+**Reviewed branch:** `feacture/newGBT`  
+**Reviewed commit:** `fd705dabee2a20ec5cf6d692d30b34394b216bfd`  
+**Rull stage:** Stage 1 remains open; this snapshot supersedes older baseline statements above where they conflict with the current branch.
+
+### Source state verified at the reviewed commit
+
+- `MainFormNew.cs` and its Designer no longer contain active Syncfusion shell types; the current shell uses WinForms `MenuStrip`/`ToolStrip` controls and the native Window-command path.
+- `NativeDocumentHost` is created by `MainFormNew` and is connected to the shared document-layout model. The host owns the native document tabs/groups and routes cancellable close requests through the original Form instances.
+- The legacy Syncfusion `CodeEditor.cs` is excluded from the Legacy project; `NativeTextualEditorAdapter.cs` remains included and is the ST/IL editor path. The retired source-boundary guard checks that the old source and project registration do not return.
+- The current Legacy project file, application configuration, and installer package metadata contain no Syncfusion references.
+- The current Syncfusion boundary guard scans source/config/resource/project metadata and checks for vendor artifacts under `PCE` and `PCE_DLL`; its execution result must still come from CI, not from this source review.
+
+### Validation state
+
+- The Modern and Legacy Windows .NET Framework 4.8 workflows for the reviewed commit were created, but both were still pending/queued at review time.
+- The Modern regression harness registers 90 tests, including native document close cancellation, shutdown snapshot handling, exception reset, host recreation, and original Form-parent restoration. Registration and source assertions do not establish that the tests passed.
+- Windows PowerShell execution, both CI builds, and interactive runtime checks remain **unverified**. In particular, real editor workflows, document grouping/activation, close prompts, pane docking/floating, and layout persistence still require successful Windows validation.
+
+### Gate
+
+Do not mark Stage 1 complete or begin Stage 2 based on this source snapshot. Keep the migration in Stage 1 until the Windows workflows and the required UI regression scenarios have passed and their results are recorded in `Rull.md`.
