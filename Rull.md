@@ -1549,3 +1549,11 @@ Commitهای این بخش:
 - API، چرخه عمر، رفتار MDI یا وابستگی Syncfusion تغییر نکرد.
 
 **اعتبارسنجی:** سورس Commit شده است؛ نسخه کامپایلر و Build ویندوز در این محیط تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 131: هماهنگ‌سازی Guard منوی بومی با Adapter
+
+- `Test-NativeMainMenuIntegration.ps1` اکنون مخفی‌سازی Barهای قدیمی را از طریق `LegacySyncfusionMdiAdapter` الزام می‌کند، نه انتساب مستقیم BarStyle در MainFormNew.
+- Guard سورس Adapter را نیز می‌خواند و حفظ مخفی‌سازی XPMenus را کنترل می‌کند. کنترل ۴۷ handler منوی بومی بدون تغییر باقی ماند.
+
+**اعتبارسنجی:** سورس Guard Commit شده است؛ اجرای PowerShell و تست تعاملی منو در ویندوز تأیید نشده‌اند.
