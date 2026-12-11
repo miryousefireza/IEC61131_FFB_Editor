@@ -85,6 +85,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Delayed restore does not consume a key when a Page instance is already registered", TestDocumentLayoutDelayedRestoreDuplicateInstance, ref passed);
             Run("Native document host embeds the original Form and preserves its controls", TestNativeDocumentHostEmbedsOriginalForm, ref passed);
             Run("Native document host applies native Office and Visual Studio tab palettes", TestNativeDocumentHostTheme, ref passed);
+            Run("Native document host retains the selected theme after layout rebuilds", TestNativeDocumentHostRetainsThemeAcrossLayoutRebuild, ref passed);
             Run("Native document host retains tabs when FormClosing cancels", TestNativeDocumentHostCloseCancellation, ref passed);
             Run("Native document host removes accepted and directly disposed documents", TestNativeDocumentHostRemovalPaths, ref passed);
             Run("Native document host renders nested split groups and activates exact documents", TestNativeDocumentHostNestedGroups, ref passed);
@@ -105,8 +106,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Disposing native document host detaches model events and is idempotent", TestNativeDocumentHostDisposalDetachesModelEvents, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
             Run("Disposing native document host restores the original embedded parent and Form properties", TestNativeDocumentHostRestoresOriginalParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/87");
-            return passed == 87 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/88");
+            return passed == 88 ? 0 : 1;
         }
 
 
@@ -212,6 +213,35 @@ namespace DXS.PCE.Modern.Tests
                 Assert(tabs.BackColor == System.Drawing.SystemColors.Control &&
                     tabs.ForeColor == System.Drawing.SystemColors.ControlText,
                     "The Visual Studio palette did not restore system control colors.");
+            }
+        }
+
+        private static void TestNativeDocumentHostRetainsThemeAcrossLayoutRebuild()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model))
+            {
+                host.SetDockingOffice2007Theme(
+                    DXS.PCE.Main.Docking.NativeDocumentOffice2007Theme.Blue);
+
+                var secondGroup = model.CreateSplitGroup(model.ActiveGroupId,
+                    DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, 0.5);
+                System.Windows.Forms.TabControl tabs;
+                Assert(host.TryGetGroupTabControl(secondGroup, out tabs),
+                    "The rebuilt layout did not create the new document group's tab control.");
+                Assert(tabs.BackColor == System.Drawing.Color.FromArgb(221, 232, 247) &&
+                    tabs.ForeColor == System.Drawing.Color.FromArgb(30, 57, 91),
+                    "A newly created group did not retain the selected Office 2007 Blue palette.");
+
+                host.SetDockingVisualStyle(
+                    DXS.PCE.Main.Docking.NativeDocumentVisualStyle.Office2003);
+                var thirdGroup = model.CreateSplitGroup(secondGroup,
+                    DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Vertical, true, 0.5);
+                Assert(host.TryGetGroupTabControl(thirdGroup, out tabs),
+                    "The second layout rebuild did not create its document group tab control.");
+                Assert(tabs.BackColor == System.Drawing.Color.FromArgb(226, 232, 240) &&
+                    tabs.ForeColor == System.Drawing.Color.FromArgb(35, 55, 80),
+                    "A subsequent layout rebuild did not retain the latest Office 2003 palette.");
             }
         }
 
