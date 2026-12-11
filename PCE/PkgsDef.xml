@@ -28,12 +28,6 @@
     <RegPath>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Office\11.0</RegPath>
   </Application>
   <Application>
-    <AppId>3</AppId>
-    <AppName>SyncFusion</AppName>
-    <External>true</External>
-    <RegPath>HKEY_LOCAL_MACHINE\SOFTWARE\Syncfusion\Essential Suite\InstalledVersions\4.4.0.51</RegPath>
-  </Application>
-  <Application>
     <AppId>4</AppId>
     <AppName>Adminpak</AppName>
     <External>true</External>
@@ -94,10 +88,6 @@
   </PkgApp>
   <PkgApp>
     <PkgId>1</PkgId>
-    <AppId>3</AppId>
-  </PkgApp>
-  <PkgApp>
-    <PkgId>1</PkgId>
     <AppId>4</AppId>
   </PkgApp>
   <PkgApp>
@@ -115,10 +105,6 @@
   <PkgApp>
     <PkgId>2</PkgId>
     <AppId>2</AppId>
-  </PkgApp>
-  <PkgApp>
-    <PkgId>2</PkgId>
-    <AppId>3</AppId>
   </PkgApp>
   <PkgApp>
     <PkgId>2</PkgId>
