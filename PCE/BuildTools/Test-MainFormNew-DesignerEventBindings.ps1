@@ -19,7 +19,7 @@ $legacyAdapterComposition = $designer
 # Match designer-generated event hookups such as:
 # this.biSaveProject.Click += new System.EventHandler(this.biSaveProject_Click);
 $pattern = 'this\.(?<control>[A-Za-z_]\w*)\.(?<event>[A-Za-z_]\w*)\s*\+=\s*new\s+[A-Za-z_][\w\.<>]*\s*\(\s*this\.(?<handler>[A-Za-z_]\w*)\s*\)'
-$matches = [regex]::Matches($designer, $pattern)
+$designerEventMatches = [regex]::Matches($designer, $pattern)
 $legacyXpmenuFields = [regex]::Matches($designer, 'private\s+Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.\w+\s+(?<name>\w+)\s*;') |
     ForEach-Object { $_.Groups['name'].Value }
 foreach ($legacyField in $legacyXpmenuFields) {
@@ -44,7 +44,7 @@ $formEventPattern = 'this\.(?<event>[A-Za-z_]\w*)\s*\+=\s*new\s+[A-Za-z_][\w\.<>
 $formEventMatches = [regex]::Matches($designer, $formEventPattern)
 
 $missing = @()
-foreach ($match in $matches) {
+foreach ($match in $designerEventMatches) {
     $handler = $match.Groups["handler"].Value
     $methodPattern = '(?m)\b' + [regex]::Escape($handler) + '\s*\('
     if (-not [regex]::IsMatch($code, $methodPattern)) {
@@ -425,7 +425,7 @@ if ($designerCode -match '(?i)Syncfusion\.|\b(?:BarItem|ParentBarItem|MainFrameB
 $xpMenusDesignerCount = ([regex]::Matches($designerCode, 'XPMenus')).Count
 $xpMenusRuntimeCount = ([regex]::Matches($mainFormCode, 'XPMenus')).Count
 
-Write-Host "MainFormNew designer event bindings: $($matches.Count + $formEventMatches.Count)"
+Write-Host "MainFormNew designer event bindings: $($designerEventMatches.Count + $formEventMatches.Count)"
 Write-Host "XPMenus references in Designer: $xpMenusDesignerCount"
 Write-Host "XPMenus/type references in runtime code: $xpMenusRuntimeCount"
 
