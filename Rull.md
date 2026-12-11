@@ -1541,3 +1541,11 @@ Commitهای این بخش:
 - Guard Designer اکنون هر اتصال Click روی فیلدهای XPMenus را رد می‌کند و سایر رویدادهای WinForms را همچنان بررسی می‌کند.
 
 **اعتبارسنجی:** Designer و Guard Commit شده‌اند؛ PowerShell، Build ویندوز و تست تعاملی منو تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 130: سازگاری Adapter با syntax محافظه‌کارانه C#
+
+- عبارت‌های throw expression در سازنده `LegacySyncfusionMdiAdapter` با null-checkهای معمول جایگزین شدند و using بلااستفاده `System.Drawing` حذف شد.
+- API، چرخه عمر، رفتار MDI یا وابستگی Syncfusion تغییر نکرد.
+
+**اعتبارسنجی:** سورس Commit شده است؛ نسخه کامپایلر و Build ویندوز در این محیط تأیید نشده‌اند.
