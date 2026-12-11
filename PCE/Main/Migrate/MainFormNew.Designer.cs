@@ -491,7 +491,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             this.biSaveProject.CategoryIndex = 0;
             this.biSaveProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biSaveProject.Enabled = true;
             this.biSaveProject.ID = "biSave";
             this.biSaveProject.ImageIndex = 3;
             this.biSaveProject.ImageList = this.imageListFile;
@@ -502,7 +501,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             this.biSaveAs.CategoryIndex = 0;
             this.biSaveAs.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biSaveAs.Enabled = true;
             this.biSaveAs.ID = "biSaveAs";
             this.biSaveAs.ImageIndex = 4;
             this.biSaveAs.ImageList = this.imageListFile;
@@ -513,7 +511,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             this.biPrint.CategoryIndex = 0;
             this.biPrint.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biPrint.Enabled = false;
             this.biPrint.ID = "biPrint";
             this.biPrint.ImageIndex = 4;
             this.biPrint.ImageList = this.imageListFile;
@@ -641,7 +638,6 @@ namespace DXS.PCE.Main.Migrate
             this.biReplace.ID = "biReplace";
             this.biReplace.Shortcut = System.Windows.Forms.Shortcut.CtrlH;
             this.biReplace.Text = "Replace";
-            this.biReplace.Visible = false;
             // 
             // pbiSelectTools
             // 
@@ -834,7 +830,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             this.biCheckPage.CategoryIndex = 4;
             this.biCheckPage.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biCheckPage.Enabled = true;
             this.biCheckPage.ID = "biCheckCurrentPage";
             this.biCheckPage.ImageIndex = 1;
             this.biCheckPage.ImageList = this.imageListBuild;
@@ -845,7 +840,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             this.biBuildProject.CategoryIndex = 4;
             this.biBuildProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biBuildProject.Enabled = true;
             this.biBuildProject.ID = "biBuilldProject";
             this.biBuildProject.ImageIndex = 0;
             this.biBuildProject.ImageList = this.imageListBuild;
@@ -855,7 +849,6 @@ namespace DXS.PCE.Main.Migrate
             // 
             this.biRebuildProject.CategoryIndex = 4;
             this.biRebuildProject.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.biRebuildProject.Enabled = true;
             this.biRebuildProject.ID = "biRebuildProject";
             this.biRebuildProject.ImageIndex = 3;
             this.biRebuildProject.ImageList = this.imageListBuild;
@@ -885,7 +878,6 @@ namespace DXS.PCE.Main.Migrate
             this.biAppearance.CustomTextFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
             this.biAppearance.ID = "biAppearance";
             this.biAppearance.Text = "Appearance";
-            this.biAppearance.Visible = false;
             //
             //
             // biExportToExcel
