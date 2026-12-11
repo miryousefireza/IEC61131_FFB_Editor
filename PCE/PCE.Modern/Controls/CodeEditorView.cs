@@ -34,6 +34,9 @@ namespace DXS.PCE.Modern.Controls
         private IEditorCompletionProvider? completionProvider;
         private bool highlighting;
         private bool settingText;
+        private bool suppressUndoCapture;
+        private readonly Stack<string> undoHistory = new();
+        private readonly Stack<string> redoHistory = new();
         private string previousSourceText = string.Empty;
 
         private static readonly string[] Completions =
@@ -62,6 +65,9 @@ namespace DXS.PCE.Modern.Controls
             get => editor.Text;
             set
             {
+                undoHistory.Clear();
+                redoHistory.Clear();
+                suppressUndoCapture = false;
                 diagnostics = Array.Empty<EditorDiagnostic>();
                 UpdateDiagnosticStatus();
                 var hadBreakpoints = breakpoints.Count > 0;
@@ -94,6 +100,12 @@ namespace DXS.PCE.Modern.Controls
         /// </summary>
         public void ReplaceSourceText(string value)
         {
+            var nextText = value ?? string.Empty;
+            if (!string.Equals(editor.Text, nextText, StringComparison.Ordinal))
+            {
+                undoHistory.Push(editor.Text);
+                redoHistory.Clear();
+            }
             diagnostics = Array.Empty<EditorDiagnostic>();
             UpdateDiagnosticStatus();
             var hadBreakpoints = breakpoints.Count > 0;
@@ -107,13 +119,14 @@ namespace DXS.PCE.Modern.Controls
             {
                 editor.SelectAll();
                 editor.SelectionProtected = false;
-                editor.SelectedText = value ?? string.Empty;
+                editor.SelectedText = nextText;
                 previousSourceText = editor.Text;
             }
             finally { settingText = false; }
 
             HighlightDocument();
             UpdateCaret();
+            editor.ClearUndo();
         }
 
         public event EventHandler? SourceTextChanged;
@@ -340,6 +353,12 @@ namespace DXS.PCE.Modern.Controls
                     diagnostics = Array.Empty<EditorDiagnostic>();
                     UpdateDiagnosticStatus();
                     var currentText = editor.Text;
+                    if (!suppressUndoCapture &&
+                        !string.Equals(previousSourceText, currentText, StringComparison.Ordinal))
+                    {
+                        undoHistory.Push(previousSourceText);
+                        redoHistory.Clear();
+                    }
                     RemapDebugMarkers(previousSourceText, currentText);
                     previousSourceText = currentText;
                     SourceTextChanged?.Invoke(this, EventArgs.Empty);
@@ -373,8 +392,45 @@ namespace DXS.PCE.Modern.Controls
             SourceText = "(* IEC 61131-3 Structured Text *)\r\nVAR\r\n    Start : BOOL := FALSE;\r\n    Counter : INT := 0;\r\nEND_VAR\r\n\r\nIF Start THEN\r\n    Counter := Counter + 1;\r\nEND_IF;";
         }
 
-        public void UndoEdit() { if (editor.CanUndo) editor.Undo(); }
-        public void RedoEdit() { if (editor.CanRedo) editor.Redo(); }
+        public void UndoEdit()
+        {
+            if (undoHistory.Count == 0) return;
+            var previousText = undoHistory.Pop();
+            redoHistory.Push(editor.Text);
+            RestoreTextSnapshot(previousText);
+        }
+
+        public void RedoEdit()
+        {
+            if (redoHistory.Count == 0) return;
+            var nextText = redoHistory.Pop();
+            undoHistory.Push(editor.Text);
+            RestoreTextSnapshot(nextText);
+        }
+
+        private void RestoreTextSnapshot(string text)
+        {
+            var oldText = editor.Text;
+            diagnostics = Array.Empty<EditorDiagnostic>();
+            UpdateDiagnosticStatus();
+            settingText = true;
+            try
+            {
+                editor.Text = text ?? string.Empty;
+                previousSourceText = editor.Text;
+            }
+            finally
+            {
+                settingText = false;
+            }
+
+            RemapDebugMarkers(oldText, editor.Text);
+            previousSourceText = editor.Text;
+            HighlightDocument();
+            UpdateCaret();
+            editor.ClearUndo();
+            SourceTextChanged?.Invoke(this, EventArgs.Empty);
+        }
         public void CutText() => editor.Cut();
         public void CopyText() => editor.Copy();
         public void PasteText() => editor.Paste();
@@ -452,6 +508,12 @@ namespace DXS.PCE.Modern.Controls
                 cursor = found + search.Length;
             }
             if (matches.Count == 0) return 0;
+
+            // Replace All is one logical edit even though RichTextBox raises several
+            // TextChanged events while the individual ranges are replaced.
+            undoHistory.Push(source);
+            redoHistory.Clear();
+            suppressUndoCapture = true;
             editor.SuspendLayout();
             try
             {
@@ -461,7 +523,12 @@ namespace DXS.PCE.Modern.Controls
                     editor.SelectedText = replacement;
                 }
             }
-            finally { editor.ResumeLayout(); }
+            finally
+            {
+                suppressUndoCapture = false;
+                previousSourceText = editor.Text;
+                editor.ResumeLayout();
+            }
             return matches.Count;
         }
 
