@@ -19,6 +19,15 @@ $code = Get-Content -LiteralPath $CodePath -Raw
 # this.biSaveProject.Click += new System.EventHandler(this.biSaveProject_Click);
 $pattern = 'this\.(?<control>[A-Za-z_]\w*)\.(?<event>[A-Za-z_]\w*)\s*\+=\s*new\s+[A-Za-z_][\w\.<>]*\s*\(\s*this\.(?<handler>[A-Za-z_]\w*)\s*\)'
 $matches = [regex]::Matches($designer, $pattern)
+$legacyXpmenuFields = [regex]::Matches($designer, 'private\s+Syncfusion\.Windows\.Forms\.Tools\.XPMenus\.\w+\s+(?<name>\w+)\s*;') |
+    ForEach-Object { $_.Groups['name'].Value }
+foreach ($legacyField in $legacyXpmenuFields) {
+    $legacyClickPattern = 'this\.' + [regex]::Escape($legacyField) + '\.Click\s*\+='
+    if ([regex]::IsMatch($designer, $legacyClickPattern)) {
+        throw "Hidden legacy XPMenus field still has a Click event binding: $legacyField"
+    }
+}
+
 
 # The main Form can subscribe directly to its own events (for example,
 # this.MdiChildActivate += ...); those bindings do not match the control.event
