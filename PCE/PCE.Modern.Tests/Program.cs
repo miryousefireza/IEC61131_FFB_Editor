@@ -89,6 +89,7 @@ namespace DXS.PCE.Modern.Tests
             Run("Native document host retains tabs when FormClosing cancels", TestNativeDocumentHostCloseCancellation, ref passed);
             Run("Native document host removes accepted and directly disposed documents", TestNativeDocumentHostRemovalPaths, ref passed);
             Run("Native document host renders nested split groups and activates exact documents", TestNativeDocumentHostNestedGroups, ref passed);
+            Run("Native document host preserves a user-adjusted split ratio after window resize", TestNativeDocumentHostRetainsUserSplitRatioAfterResize, ref passed);
             Run("Selecting a native document tab updates the active document and raises its event", TestNativeDocumentHostTabSelection, ref passed);
             Run("Native document host exposes add, enumerate, membership, and select operations", TestNativeDocumentHostDocumentFacade, ref passed);
             Run("Native document host implements the shell-neutral Page hosting contract", TestNativeDocumentHostPageContract, ref passed);
@@ -106,8 +107,8 @@ namespace DXS.PCE.Modern.Tests
             Run("Disposing native document host detaches model events and is idempotent", TestNativeDocumentHostDisposalDetachesModelEvents, ref passed);
             Run("Disposing native document host restores the original MDI parent", TestNativeDocumentHostRestoresMdiParent, ref passed);
             Run("Disposing native document host restores the original embedded parent and Form properties", TestNativeDocumentHostRestoresOriginalParent, ref passed);
-            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/88");
-            return passed == 88 ? 0 : 1;
+            Console.WriteLine("Modern editor and POU tests passed: " + passed + "/89");
+            return passed == 89 ? 0 : 1;
         }
 
 
@@ -316,6 +317,55 @@ namespace DXS.PCE.Modern.Tests
                     "Direct Form.Dispose left stale model membership.");
                 Assert(host.DocumentCount == 0, "The host retained a closed or directly disposed Form.");
             }
+        }
+
+        private static void TestNativeDocumentHostRetainsUserSplitRatioAfterResize()
+        {
+            var model = new DXS.PCE.Main.Docking.DocumentGroupLayoutModel();
+            var firstGroup = model.ActiveGroupId;
+            var secondGroup = model.CreateSplitGroup(firstGroup,
+                DXS.PCE.Main.Docking.DocumentGroupSplitOrientation.Horizontal, true, 0.35);
+            using (var first = new Form { Text = "Split ratio first document" })
+            using (var second = new Form { Text = "Split ratio second document" })
+            using (var container = new Form { Size = new System.Drawing.Size(900, 700), ShowInTaskbar = false })
+            using (var host = new DXS.PCE.Main.Docking.NativeDocumentHost(model) { Dock = DockStyle.Fill })
+            {
+                model.AddDocument(first, firstGroup);
+                model.AddDocument(second, secondGroup);
+                container.Controls.Add(host);
+                container.Show();
+                Application.DoEvents();
+
+                var split = FindSplitContainer(host);
+                Assert(split != null, "The native document host did not create its split container.");
+                int available = split.ClientSize.Height - split.SplitterWidth;
+                Assert(available > 100, "The split container did not receive a usable layout size.");
+                split.SplitterDistance = (int)Math.Round(available * 0.65);
+                Application.DoEvents();
+
+                var savedRatio = model.GetLayoutTree().Ratio.Value;
+                Assert(savedRatio > 0.55 && savedRatio < 0.75,
+                    "Moving the splitter did not update the persisted layout ratio.");
+
+                container.Size = new System.Drawing.Size(1200, 850);
+                Application.DoEvents();
+                available = split.ClientSize.Height - split.SplitterWidth;
+                var renderedRatio = (double)split.SplitterDistance / available;
+                Assert(Math.Abs(renderedRatio - savedRatio) < 0.04,
+                    "Resizing the window reverted the user-adjusted split ratio to its original snapshot value.");
+            }
+        }
+
+        private static SplitContainer FindSplitContainer(Control root)
+        {
+            var split = root as SplitContainer;
+            if (split != null) return split;
+            foreach (Control child in root.Controls)
+            {
+                var nested = FindSplitContainer(child);
+                if (nested != null) return nested;
+            }
+            return null;
         }
 
         private static void TestNativeDocumentHostNestedGroups()
