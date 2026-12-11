@@ -1532,3 +1532,12 @@ Commitهای این بخش:
 - هیچ کنترل، manager، Reference پروژه یا رفتار runtime حذف نشده است.
 
 **اعتبارسنجی:** سورس و Guard مرز Commit شده‌اند؛ اجرای محلی Guard و Build/runtime ویندوز هنوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 129: حذف اتصال Click کنترل‌های XPMenus مخفی
+
+- تعداد 47 اتصال رویداد Click از کنترل‌های XPMenus مخفی در Designer حذف شد. خود کنترل‌ها فعلاً برای مرز MDI/مدیر منوی Legacy باقی مانده‌اند، اما دیگر مالک dispatch فرمان‌ها نیستند.
+- آیتم‌های MenuStrip/ToolStrip بومی همچنان از طریق `ResolveNativeMenuHandler` به handlerهای موجود وصل می‌شوند؛ هیچ بدنه handler حذف نشده است.
+- Guard Designer اکنون هر اتصال Click روی فیلدهای XPMenus را رد می‌کند و سایر رویدادهای WinForms را همچنان بررسی می‌کند.
+
+**اعتبارسنجی:** Designer و Guard Commit شده‌اند؛ PowerShell، Build ویندوز و تست تعاملی منو تأیید نشده‌اند.
