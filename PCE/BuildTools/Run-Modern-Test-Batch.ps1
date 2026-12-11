@@ -3,7 +3,7 @@ param()
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$testProject = Join-Path $repoRoot 'PCE.Modern.Tests'
+$testProject = Join-Path $repoRoot 'PCE\PCE.Modern.Tests'
 $resultsDir = Join-Path $testProject 'TestResults'
 New-Item -ItemType Directory -Force -Path $resultsDir | Out-Null
 $stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
