@@ -1478,3 +1478,12 @@ Commitهای این بخش:
 - Guard مسیر جدید را الزام می‌کند.
 
 **اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ اجرای PowerShell و Build/runtime ویندوز تأیید نشده‌اند.
+
+
+## ثبت مرحله ۱ — Increment 123: انتقال قفل Hosted Form به Adapter
+
+- متد `IMdiWindowLayoutHost.LockHostedFormForMdiChanges` در MainFormNew پس از حفظ شرط خروج در حالت Native، قفل را از طریق `LegacySyncfusionMdiAdapter` اعمال می‌کند.
+- انتساب واقعی `MainFrameBarManager.LockHostedFormForMDIChanges` فقط داخل Adapter باقی مانده است؛ مسیر Native همچنان از قفل XPMenus عبور نمی‌کند.
+- گارد چرخه عمر اکنون سورس Adapter را نیز می‌خواند و هر دو مسیر bypass و fallback را بررسی می‌کند.
+
+**اعتبارسنجی:** سورس و Guard Commit شده‌اند؛ اجرای PowerShell، Build و runtime تأیید نشده‌اند.
