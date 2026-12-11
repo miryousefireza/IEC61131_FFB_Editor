@@ -1423,3 +1423,12 @@ Commitهای این بخش:
 - گارد چرخه عمر برای الزام استفاده از facade در مسیر بستن یک سند به‌روزرسانی شد.
 
 **اعتبارسنجی:** کد و گارد Commit شده‌اند؛ اجرای PowerShell، Build ویندوز و تست runtime تأیید نشده‌اند. Syncfusion fallback همچنان فعال است و وابستگی‌ای حذف نشده است.
+
+
+## ثبت مرحله ۱ — Increment 117: جداسازی قفل XPMenus از اسناد Native
+
+- در `LockHostedFormForMdiChanges` اگر `NativeDocumentHost` فعال باشد، مسیر فوراً بازمی‌گردد؛ فرم‌های میزبانی‌شده‌ی Native وارد سازوکار ادغام نوارهای XPMenus نمی‌شوند.
+- در حالت Legacy، مقداردهی `mainFrameBarManager1.LockHostedFormForMDIChanges` بدون تغییر حفظ شده است.
+- گارد چرخه عمر برای الزام این جداسازی و حفظ fallback قدیمی گسترش یافت.
+
+**اعتبارسنجی:** کد و گارد Commit شده‌اند؛ Build و runtime ویندوز و اجرای PowerShell هنوز تأیید نشده‌اند. میزبان Native در تولید متصل نشده است.
