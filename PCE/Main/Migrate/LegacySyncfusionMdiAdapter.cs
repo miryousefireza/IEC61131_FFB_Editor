@@ -32,7 +32,6 @@ namespace DXS.PCE.Main.Migrate
         private readonly Form owner;
         private readonly TabbedMDIManager manager;
         private readonly MainFrameBarManager barManager;
-        private readonly ParentBarItem ioPinsView;
         private readonly Func<string> getCurrentTheme;
         private bool initialized;
         private bool disposed;
@@ -41,7 +40,6 @@ namespace DXS.PCE.Main.Migrate
             Form owner,
             TabbedMDIManager manager,
             MainFrameBarManager barManager,
-            ParentBarItem ioPinsView,
             Func<string> getCurrentTheme)
         {
             if (owner == null) throw new ArgumentNullException("owner");
@@ -52,7 +50,6 @@ namespace DXS.PCE.Main.Migrate
             this.owner = owner;
             this.manager = manager;
             this.barManager = barManager;
-            this.ioPinsView = ioPinsView;
             this.getCurrentTheme = getCurrentTheme;
         }
 
@@ -69,13 +66,6 @@ namespace DXS.PCE.Main.Migrate
             manager.DropDownButtonVisible = true;
             manager.CloseButtonVisible = true;
             initialized = true;
-        }
-
-        public void SetIOPinsViewVisible(bool visible)
-        {
-            ThrowIfDisposed();
-            if (ioPinsView != null)
-                ioPinsView.Visible = visible;
         }
 
         public void LockHostedFormForMdiChanges()
