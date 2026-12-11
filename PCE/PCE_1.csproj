@@ -3026,6 +3026,7 @@
     <Compile Include="Main\Error\ErrorListItem.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Main\Migrate\NativeMainMenuCommandCatalog.cs" />
     <Compile Include="Main\Migrate\NativeMainMenuBuilder.cs" />
     <Compile Include="Main\Migrate\NativeToolbarCommandCatalog.cs" />
     <Compile Include="Main\Migrate\NativeToolbarBuilder.cs" />
