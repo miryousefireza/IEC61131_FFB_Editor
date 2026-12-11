@@ -26094,3 +26094,11 @@ Commitهای این بخش:
 - اتصال Native در سورس production فعال است؛ اما این موضوع جایگزین تست runtime و CI ویندوز نیست.
 
 **اعتبارسنجی:** بررسی سورس و Guardهای قراردادی موجودند؛ اجرای واقعی WinForms، PowerShell و Buildهای Legacy/Modern هنوز تأیید نشده است.
+
+
+## ثبت مرحله ۱ — Increment 154: اسکن artifactهای Syncfusion در تمام درخت PCE
+
+- Guard اکنون artifactهای Syncfusion را در کل `PCE` و `PCE_DLL` جست‌وجو می‌کند؛ فایل‌های DLL، XML، NuGet package و PDB نیز پوشش داده شدند.
+- مسیرهای اختیاری فقط در صورت وجود پیمایش می‌شوند تا نبود پوشه vendor باعث خطای کاذب اجرای Guard نشود.
+
+**اعتبارسنجی:** تغییر Guard ثبت شد؛ اجرای PowerShell و CI ویندوز باید نتیجه واقعی را تأیید کنند.
