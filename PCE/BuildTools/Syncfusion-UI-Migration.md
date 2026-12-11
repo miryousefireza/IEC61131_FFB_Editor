@@ -1187,3 +1187,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - The guard now reads the adapter and verifies that the legacy bars are still hidden there. The 47 native command handler checks remain unchanged.
 
 **Validation:** guard source committed; PowerShell execution and Windows menu interaction tests remain unverified.
+
+
+## Increment 132 — Move legacy initial command state to the native menu
+
+- Removed eight obsolete `Enabled`/`Visible` assignments from hidden XPMenus Designer items.
+- Preserved the one non-default state that affects a catalogued native command: `biPrint` is initialized disabled through `SetNativeCommandEnabled("biPrint", false)`. The hidden Replace item remains represented as `Visible = false` in the native command catalog; the unlisted hidden Appearance item remains absent.
+- Extended Designer and native-menu guards to reject old XPMenus state assignments and require the native Print state.
+
+**Validation:** source and guards committed; PowerShell and Windows menu runtime tests remain unverified.
