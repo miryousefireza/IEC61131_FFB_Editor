@@ -576,7 +576,7 @@ namespace DXS.PCE.Main.Migrate
         void IMdiWindowLayoutHost.DetachFromMdiContainer(bool preserveWindowState)
         {
             // Native documents are embedded in the dedicated MDI-client surface;
-            // the legacy TabbedMDIManager must not detach or reparent them.
+            // the former tab manager must not detach or reparent them.
             if (nativeDocumentHost != null)
                 return;
 
