@@ -515,7 +515,6 @@ namespace DXS.PCE.Main.Migrate
 
         public static RichTextBox Output { get { return OutputView.TextOutput; } }
 
-        public static Action<bool> SetIOPinsViewVisible { get; set; }
 
 
         public static SearchResultControl SearchResultControl { get; set; }
@@ -2865,7 +2864,6 @@ namespace DXS.PCE.Main.Migrate
                     if (ActiveMdiChild is Page)
                     {
                         var page = ActiveMdiChild as Page;
-                        SetIOPinsViewVisible?.Invoke(page.Editor is GoFbdEditorBase);
                         //For checking the page for Include
                         if (page.Editor != null && page.Editor.BodyBase != null &&
                             !page.Editor.UndoManager.IsEmpty())
