@@ -5,12 +5,13 @@ param(
     [string]$MainManagerPath = (Join-Path $PSScriptRoot "..\Main\Migrate\MainManager.cs"),
     [string]$DocumentLayoutStorePath = (Join-Path $PSScriptRoot "..\Main\Docking\DocumentGroupLayoutStore.cs"),
     [string]$BodyContainerPath = (Join-Path $PSScriptRoot "..\Interfaces\BodyContainer.cs"),
-    [string]$ProjectImportPath = (Join-Path $PSScriptRoot "..\ProjectExplorer\XmlTreeNodeType\Project.cs")
+    [string]$ProjectImportPath = (Join-Path $PSScriptRoot "..\ProjectExplorer\XmlTreeNodeType\Project.cs"),
+    [string]$LegacyAdapterPath = (Join-Path $PSScriptRoot "..\Main\Migrate\LegacySyncfusionMdiAdapter.cs")
 )
 
 $ErrorActionPreference = "Stop"
 
-foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath, $DocumentLayoutStorePath, $BodyContainerPath, $ProjectImportPath)) {
+foreach ($path in @($DesktopManagerPath, $MainFormPath, $MainManagerPath, $DocumentLayoutStorePath, $BodyContainerPath, $ProjectImportPath, $LegacyAdapterPath)) {
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
         throw "Required source file was not found: $path"
     }
@@ -22,6 +23,7 @@ $manager = Get-Content -LiteralPath $MainManagerPath -Raw
 $layoutStore = Get-Content -LiteralPath $DocumentLayoutStorePath -Raw
 $bodyContainer = Get-Content -LiteralPath $BodyContainerPath -Raw
 $projectImport = Get-Content -LiteralPath $ProjectImportPath -Raw
+$legacyAdapter = Get-Content -LiteralPath $LegacyAdapterPath -Raw
 
 function Get-SourceSection {
     param([string]$Source, [string]$StartMarker, [string]$EndMarker, [string]$SectionName)
@@ -44,7 +46,8 @@ function Assert-Pattern {
 # while the legacy main-form shutdown flag remains authoritative during shell teardown.
 Assert-Pattern $mainForm 'private NativeDocumentHost nativeDocumentHost\s*;' "MainFormNew must retain the native document-host shutdown bridge."
 $hostedFormLock = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.LockHostedFormForMdiChanges()" -EndMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -SectionName "MainFormNew hosted-form lock bridge"
-Assert-Pattern $hostedFormLock 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?return;[\s\S]*?mainFrameBarManager1\.LockHostedFormForMDIChanges\s*=\s*true' "Native-hosted documents must not enter the legacy XPMenus hosted-form lock path."
+Assert-Pattern $hostedFormLock 'if\s*\(nativeDocumentHost\s*!=\s*null\)[\s\S]*?return;[\s\S]*?legacySyncfusionMdiAdapter\.LockHostedFormForMdiChanges\(\)' "Native-hosted documents must not enter the legacy XPMenus hosted-form lock path."
+Assert-Pattern $legacyAdapter 'barManager\.LockHostedFormForMDIChanges\s*=\s*true' "The isolated legacy adapter must retain the XPMenus hosted-form lock for the legacy path."
 Assert-Pattern $mainForm 'closingDocumentsForMainWindowShutdown\s*\|\|[\s\S]*?nativeDocumentHost\s*!=\s*null\s*&&\s*nativeDocumentHost\.IsShuttingDown' "PageClosing must observe both legacy shell shutdown and native document-host shutdown."
 
 # The real Page form is hosted, not replaced by a proxy document.
