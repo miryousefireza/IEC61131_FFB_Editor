@@ -1072,3 +1072,12 @@ The test is registered in the Windows Forms harness but has not been executed in
 - No DLL, project Reference, binding redirect, license entry or package metadata was changed in this cleanup.
 
 **Validation:** workspace-wide metadata search found no references to the 21 deleted documentation filenames. The active-reference documentation files were re-fetched from the branch and confirmed present. This is artifact cleanup only; Windows build and runtime tests remain unverified.
+
+
+## Increment 119 — Guard the remaining Syncfusion deployment artifacts
+
+- Extended `Test-LegacySyncfusionBoundary.ps1` to inventory Syncfusion-named DLL/XML artifacts under `PCE_DLL`.
+- The guard now permits only the active `syncfusion.tools.windows.dll` and the four XML documentation files associated with the still-declared Shared/Tools references. Any reintroduced orphaned vendor artifact fails the guard.
+- This guard complements Increment 118; it does not remove or alter any active binary, project reference, license or binding redirect.
+
+**Validation:** guard source committed. PowerShell execution and Windows build remain unverified.
