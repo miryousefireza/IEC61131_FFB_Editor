@@ -10,7 +10,6 @@ using DXS.PCE.DataTypes;
 using DXS.PCE.Main.Output;
 using DXS.PCE.Main.Docking;
 using DXS.PCE.Main.Splash;
-using Syncfusion.Windows.Forms.Tools;
 using System.Runtime.InteropServices;
 using Action = System.Action;
 
