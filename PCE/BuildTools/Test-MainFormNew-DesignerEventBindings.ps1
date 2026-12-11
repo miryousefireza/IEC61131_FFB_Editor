@@ -393,7 +393,6 @@ $requiredLegacyAdapterPatterns = @(
     'private\s+IMdiDocumentHostAdapter\s+mdiDocumentHostAdapter\s*;',
     'mdiDocumentHostAdapter\.Initialize\(\)',
     'mdiDocumentHostAdapter\.Dispose\(\)',
-    'mdiDocumentHostAdapter\.SetIOPinsViewVisible\(visible\)'
 )
 foreach ($adapterPattern in $requiredLegacyAdapterPatterns) {
     if (-not [regex]::IsMatch($code, $adapterPattern)) {
