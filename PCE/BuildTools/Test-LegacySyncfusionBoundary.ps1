@@ -34,12 +34,14 @@ $vendorRoots = @($sourceRoot, $vendorRoot) | Where-Object { Test-Path -LiteralPa
 $vendorArtifacts = @(
     foreach ($root in $vendorRoots) {
         Get-ChildItem -LiteralPath $root -Recurse -File |
-            Where-Object { $_.Name -match '(?i)^syncfusion.*\.(dll|xml|nupkg|pdb)
-
-if ($violations.Count -gt 0) {
-    Write-Host 'Syncfusion remnants were found:' -ForegroundColor Red
-    $violations | Sort-Object File | Format-Table -AutoSize
-    throw 'The native WinForms migration must not retain Syncfusion source, project, config, license, or vendor artifacts.'
+            Where-Object { $_.Name -match '(?i)^syncfusion.*\.(dll|xml|nupkg|pdb)$' }
+    }
+)
+if ($vendorArtifacts.Count -gt 0) {
+    foreach ($artifact in $vendorArtifacts) {
+        $relative = $artifact.FullName.Substring($RepositoryRoot.Length).TrimStart('\', '/') -replace '/', '\'
+        $violations.Add([pscustomobject]@{ File = $relative; References = 1 })
+    }
 }
 
 $projectPath = Join-Path $RepositoryRoot 'PCE\PCE_1.csproj'
