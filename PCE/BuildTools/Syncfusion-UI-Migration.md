@@ -1419,3 +1419,11 @@ This snapshot supersedes the historical baseline statements above when describin
 - A source audit found only historical comments in `MainFormNew.cs`; the designer has no remaining legacy manager declarations or initialization.
 
 **Validation:** guard logic and current shell source reviewed in Git; Windows PowerShell execution and CI are pending.
+
+
+## Increment 163 — Clarify native menu command ID comments
+
+- Reworded the menu command-ID comment in `MainFormNew.cs`: the native WinForms menu is already in place, so the text now describes preservation of historical command IDs instead of implying a future XPMenus replacement.
+- No command values or menu behavior were changed.
+
+**Validation:** source-only comment correction; Windows build/runtime validation remains pending.
