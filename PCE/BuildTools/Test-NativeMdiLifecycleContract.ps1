@@ -161,7 +161,8 @@ Assert-Pattern $host 'DrawCloseGlyph\(e\.Graphics,\s*GetCloseButtonBounds\(e\.In
 
 $restoreBridge = Get-SourceSection -Source $mainForm -StartMarker "void IMdiWindowLayoutHost.RestoreTabGroupStates()" -EndMarker "void IDockPanelLayoutHost.SaveDockLayout" -SectionName "MainFormNew document group restore bridge"
 Assert-Pattern $restoreBridge 'nativeDocumentHost\.RefreshLayout\(\)' "Native document restore must rebuild from the shared document-group model."
-Assert-Pattern $restoreBridge 'tabbedMDIManager\.LoadTabGroupStates\(\)' "Legacy Syncfusion tab-group restoration must remain as the fallback."
+Assert-Pattern $restoreBridge 'legacySyncfusionMdiAdapter\.RestoreTabGroupStates\(\)' "Legacy tab-group restoration must remain behind the MDI adapter."
+Assert-Pattern $legacyAdapter 'manager\.LoadTabGroupStates\(\)' "The MDI adapter must preserve the legacy tab-group restore implementation."
 $officeThemeBridge = Get-SourceSection -Source $mainForm -StartMarker "void IDockPanelLayoutHost.SetDockingOffice2007Theme(DockingHostOffice2007Theme theme)" -EndMarker "void IMdiWindowLayoutHost.SelectMdiChildMenuItem" -SectionName "MainFormNew Office 2007 theme bridge"
 Assert-Pattern $officeThemeBridge 'nativeDocumentHost\.SetDockingOffice2007Theme\(nativeTheme\)' "Office 2007 theme changes must reach the native document host."
 Assert-Pattern $mainForm 'foreach\s*\(Form mdiChild in \(\(IMdiWindowLayoutHost\)this\)\.GetMdiChildren\(\)\)' "Cursor propagation must enumerate the active document host rather than the legacy MDI manager."
