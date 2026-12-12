@@ -548,17 +548,36 @@ namespace DXS.PCE.Main.Migrate
 
         #endregion
 
-        private void lstErrors_FormattingRow(object sender, RowLoadEventArgs e)
+        private void ConfigureGridColumns()
+        {
+            if (lstErrors.Columns.Contains("Icon"))
+            {
+                lstErrors.Columns["Icon"].HeaderText = "!";
+                lstErrors.Columns["Icon"].Width = 24;
+                lstErrors.Columns["Icon"].SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
+            if (lstErrors.Columns.Contains("Type")) lstErrors.Columns["Type"].Width = 130;
+            if (lstErrors.Columns.Contains("Source")) lstErrors.Columns["Source"].Width = 220;
+            if (lstErrors.Columns.Contains("Device")) lstErrors.Columns["Device"].Width = 100;
+            if (lstErrors.Columns.Contains("Description")) lstErrors.Columns["Description"].Width = 450;
+        }
+
+        private void lstErrors_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             try
             {
-                if (e.Row.RowType == RowType.Record && lstErrors.RootTable.Columns["Icon"] != null && e.Row.Cells["Icon"] != null)
+                if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                    return;
+
+                var column = lstErrors.Columns[e.ColumnIndex];
+                if (string.Equals(column.DataPropertyName, "Icon", StringComparison.OrdinalIgnoreCase) && e.Value != null)
                 {
-                    e.Row.Cells["Icon"].ImageKey = e.Row.Cells["Icon"].Text + ".ico";
-                }
-                else if (e.Row.RowType == RowType.GroupHeader)
-                {
-                    e.Row.GroupCaption += string.Format(" ({0})", e.Row.Children);
+                    var imageKey = Convert.ToString(e.Value) + ".ico";
+                    if (imgLogTypes.Images.ContainsKey(imageKey))
+                    {
+                        e.Value = imgLogTypes.Images[imageKey];
+                        e.FormattingApplied = true;
+                    }
                 }
             }
             catch (Exception exception)
@@ -567,11 +586,38 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
+        private void CollapseGroupsByType()
+        {
+            if (lstErrors.Columns.Contains("Type"))
+                lstErrors.Sort(lstErrors.Columns["Type"], ListSortDirection.Ascending);
+
+            var seenTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (DataGridViewRow gridRow in lstErrors.Rows)
+            {
+                var item = gridRow.DataBoundItem as ErrorListViewItem;
+                if (item == null)
+                    continue;
+
+                var groupName = item.Type ?? string.Empty;
+                var firstInGroup = seenTypes.Add(groupName);
+                gridRow.Visible = firstInGroup;
+                gridRow.HeaderCell.Value = firstInGroup ? groupName : null;
+            }
+            lstErrors.RowHeadersVisible = true;
+        }
+
+        private void ExpandAllGroups()
+        {
+            foreach (DataGridViewRow gridRow in lstErrors.Rows)
+                gridRow.Visible = true;
+            lstErrors.RowHeadersVisible = false;
+        }
+
         private void collapseGroupsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             try
             {
-                lstErrors.CollapseGroups();
+                CollapseGroupsByType();
             }
             catch (Exception exception)
             {
@@ -583,7 +629,7 @@ namespace DXS.PCE.Main.Migrate
         {
             try
             {
-                lstErrors.ExpandGroups();
+                ExpandAllGroups();
             }
             catch (Exception exception)
             {
