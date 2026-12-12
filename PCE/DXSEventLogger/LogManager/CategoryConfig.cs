@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Xml;
-using Janus.Windows.GridEX;
 using XmlHandling;
 
 namespace DXS.EventLogger.LogManager
@@ -26,8 +25,8 @@ namespace DXS.EventLogger.LogManager
         public bool AlternatingRows { get; set; }
         public bool RecordNavigator { get; set; }
 
-        public GridLines GridLines { get; set; }
-        public GridLineStyle GridLineStyle { get; set; }
+        public NativeGridLines GridLines { get; set; }
+        public NativeGridLineStyle GridLineStyle { get; set; }
 
        
        
@@ -52,9 +51,21 @@ namespace DXS.EventLogger.LogManager
             AlternatingRows = false;
             RecordNavigator = false;
 
-            GridLines = GridLines.Default;
-            GridLineStyle = GridLineStyle.Default;
+            GridLines = NativeGridLines.Default;
+            GridLineStyle = NativeGridLineStyle.Default;
 
+        }
+
+        private static NativeGridLines ParseGridLines(string value)
+        {
+            NativeGridLines parsed;
+            return Enum.TryParse(value, true, out parsed) ? parsed : NativeGridLines.Default;
+        }
+
+        private static NativeGridLineStyle ParseGridLineStyle(string value)
+        {
+            NativeGridLineStyle parsed;
+            return Enum.TryParse(value, true, out parsed) ? parsed : NativeGridLineStyle.Default;
         }
 
         public XmlNode GetLogXmlNode(XmlDocument xmlDocument)
@@ -178,12 +189,8 @@ namespace DXS.EventLogger.LogManager
                                   ? bool.Parse(recordNavigatorAtt.Value)
                                   : false;
 
-            GridLines = gridLinesAtt != null
-                            ? (GridLines) Enum.Parse(typeof (GridLines), gridLinesAtt.Value)
-                            : GridLines.Default;
-            GridLineStyle = gridLineStyleAtt != null
-                                ? (GridLineStyle) Enum.Parse(typeof (GridLineStyle), gridLineStyleAtt.Value)
-                                : GridLineStyle.Default;
+            GridLines = ParseGridLines(gridLinesAtt == null ? null : gridLinesAtt.Value);
+            GridLineStyle = ParseGridLineStyle(gridLineStyleAtt == null ? null : gridLineStyleAtt.Value);
 
             ShowPrivateSize = showPrivateSizeAtt != null
                              ? bool.Parse(showPrivateSizeAtt.Value)
@@ -194,5 +201,53 @@ namespace DXS.EventLogger.LogManager
       
         }
 
+    }
+
+    internal enum NativeGridLines
+    {
+        Default,
+        None,
+        Horizontal,
+        Vertical,
+        Both
+    }
+
+    internal enum NativeGridLineStyle
+    {
+        Default,
+        None,
+        Solid
+    }
+
+    internal enum NativeInheritableBoolean
+    {
+        Default,
+        False,
+        True
+    }
+
+    internal enum NativeVisualStyle
+    {
+        Standard,
+        Office2003
+    }
+
+    [Flags]
+    internal enum NativeThemedArea
+    {
+        None = 0,
+        All = 1
+    }
+
+    internal enum NativeColumnType
+    {
+        Text,
+        Image
+    }
+
+    internal enum NativeRowType
+    {
+        Record,
+        GroupHeader
     }
 }
