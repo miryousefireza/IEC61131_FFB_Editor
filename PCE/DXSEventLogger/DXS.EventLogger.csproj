@@ -96,7 +96,6 @@
     <Compile Include="LogManager\LogManager.cs" />
     <Compile Include="LogManager\ProjectServerLogItem.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
