@@ -622,8 +622,7 @@ namespace DXS.EventLogger.ViewManager
                 {
                     logItem = logGrid.SelectedItems[0].GetRow().DataRow as IGridLogItem;                
                 }
-                if (logItem != null)
-                    FillLogItemView(logItem);
+                FillLogItemView(logItem);
             }
             catch (Exception exception)
             {
