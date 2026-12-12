@@ -355,8 +355,8 @@ namespace DXS.EventLogger.ViewManager
                 gridEX1.RecordNavigator = categoryItem.CategoryConfig.RecordNavigator;
                 gridEX1.GroupByBoxVisible = categoryItem.CategoryConfig.GroupByBox;
                 gridEX1.RowHeaders = categoryItem.CategoryConfig.RowHeaders ? NativeInheritableBoolean.True : NativeInheritableBoolean.False;
-                gridEX1.NativeVisualStyle = categoryItem.CategoryConfig.NativeVisualStyleOffice2003 ? NativeVisualStyle.Office2003 : NativeVisualStyle.Standard;
-                gridEX1.NativeThemedAreas = categoryItem.CategoryConfig.UseXpNativeVisualStyles ? NativeThemedArea.All : NativeThemedArea.None;
+                gridEX1.VisualStyle = categoryItem.CategoryConfig.VisualStyleOffice2003 ? NativeVisualStyle.Office2003 : NativeVisualStyle.Standard;
+                gridEX1.ThemedAreas = categoryItem.CategoryConfig.UseXpVisualStyles ? NativeThemedArea.All : NativeThemedArea.None;
                 gridEX1.AlternatingColors = categoryItem.CategoryConfig.AlternatingRows;
             }
 
@@ -385,7 +385,7 @@ namespace DXS.EventLogger.ViewManager
             }
             if (gridEX1.RootTable != null && gridEX1.RootTable.Columns.Count> 0 && gridEX1.RootTable.Columns[0] != null)
             {
-                gridEX1.RootTable.Columns[0].NativeColumnType = NativeColumnType.Image;
+                gridEX1.RootTable.Columns[0].ColumnType = NativeColumnType.Image;
                 gridEX1.RootTable.Columns[0].AllowSize = false;
                 gridEX1.RootTable.Columns[0].Caption = "";
                 if (!AutoRefresh)
