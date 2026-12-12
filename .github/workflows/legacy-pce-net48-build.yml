@@ -86,7 +86,7 @@ jobs:
 
       - name: Test native EventLogger grid behavior
         shell: pwsh
-        run: pwsh -STA -NoProfile -File ./PCE/BuildTools/Test-NativeLogGrid.ps1
+        run: powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -File ./PCE/BuildTools/Test-NativeLogGrid.ps1
 
       - name: Upload legacy MSBuild diagnostic log
         if: always()
