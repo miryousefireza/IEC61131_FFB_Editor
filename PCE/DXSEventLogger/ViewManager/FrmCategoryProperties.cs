@@ -57,8 +57,8 @@ namespace DXS.EventLogger.ViewManager
                 chkOffice2003.Checked = CategoryConfig.VisualStyleOffice2003;
                 chkRecordNavigator.Checked = CategoryConfig.RecordNavigator;
 
-                cboGridlines.SelectedText = CategoryConfig.GridLines.ToString();
-                cboGridlineStyle.SelectedText = CategoryConfig.GridLineStyle.ToString();
+                cboGridlines.SelectedItem = CategoryConfig.GridLines;
+                cboGridlineStyle.SelectedItem = CategoryConfig.GridLineStyle;
 
 
                 
@@ -72,6 +72,8 @@ namespace DXS.EventLogger.ViewManager
                 chkShowTime.Checked = true;
                 chkShowDate.Checked = true;
                 chkShowProjectName.Checked = true;
+                chkShowPrivateSize.Checked = true;
+                chkVirtualSize.Checked = true;
                 maxNumericUpDown.Value = 10000;
                 showNumberNumericUpDown.Value = 10000;
 
@@ -82,8 +84,8 @@ namespace DXS.EventLogger.ViewManager
                 chkOffice2003.Checked = false;
                 chkRecordNavigator.Checked = false;
 
-                cboGridlines.SelectedText = NativeGridLines.Default.ToString();
-                cboGridlineStyle.SelectedText = NativeGridLineStyle.Default.ToString();
+                cboGridlines.SelectedItem = NativeGridLines.Default;
+                cboGridlineStyle.SelectedItem = NativeGridLineStyle.Default;
 
             }
         }
@@ -100,6 +102,8 @@ namespace DXS.EventLogger.ViewManager
             category.ShowDate = chkShowDate.Checked;
             category.ShowTime = chkShowTime.Checked;
             category.ShowProjectName = chkShowProjectName.Checked;
+            category.ShowPrivateSize = chkShowPrivateSize.Checked;
+            category.ShowVirtualSize = chkVirtualSize.Checked;
 
             category.AlternatingRows = chkAlternatingRows.Checked;
             category.GroupByBox = chkGroupByBox.Checked;
