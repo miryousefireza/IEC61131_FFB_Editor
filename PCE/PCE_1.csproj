@@ -203,7 +203,7 @@
     </Reference>
     <Reference Include="Microsoft.Office.Interop.Excel">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(ProgramFiles(x86))\\Microsoft Visual Studio\\Shared\\Visual Studio Tools for Office\\PIA\\Office15\\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <HintPath>$(ProgramFiles(x86))\Microsoft Visual Studio\Shared\Visual Studio Tools for Office\PIA\Office15\Microsoft.Office.Interop.Excel.dll</HintPath>
     </Reference>
     <Reference Include="LINQtoXSD">
       <HintPath>..\PCE_DLL\LINQtoXSD.dll</HintPath>
