@@ -265,15 +265,7 @@ namespace DXS.PCE.Main.Migrate
                 }
                 lstErrors.DataSource = data;
                 ConfigureGridColumns();
-                    if (lstErrors.RootTable.Columns[1] != null)
-                        lstErrors.RootTable.Columns[1].Width = 130;
-                    if (lstErrors.RootTable.Columns[2] != null)
-                        lstErrors.RootTable.Columns[2].Width = 220;
-                    if (lstErrors.RootTable.Columns[3] != null)
-                        lstErrors.RootTable.Columns[3].Width = 100;
-                    if (lstErrors.RootTable.Columns[4] != null)
-                        lstErrors.RootTable.Columns[4].Width = 450;
-                }
+
             }
             catch (Exception e)
             {
@@ -335,15 +327,7 @@ namespace DXS.PCE.Main.Migrate
                 }
                 lstErrors.DataSource = data;
                 ConfigureGridColumns();
-                    if (lstErrors.RootTable.Columns[1] != null)
-                        lstErrors.RootTable.Columns[1].Width = 130;
-                    if (lstErrors.RootTable.Columns[2] != null)
-                        lstErrors.RootTable.Columns[2].Width = 220;
-                    if (lstErrors.RootTable.Columns[3] != null)
-                        lstErrors.RootTable.Columns[3].Width = 100;
-                    if (lstErrors.RootTable.Columns[4] != null)
-                        lstErrors.RootTable.Columns[4].Width = 450;
-                }
+
             }
             catch (Exception e)
             {
@@ -641,7 +625,6 @@ namespace DXS.PCE.Main.Migrate
                 if (lstErrors.SelectedRows.Count > 0)
                 {
                     var row = lstErrors.SelectedRows[0].DataBoundItem as ErrorListViewItem;
-                    var row2 = lstErrors.SelectedItems[0].GetRow();                    
                     if (row != null)
                         Clipboard.SetText(row.Description);
                 }
