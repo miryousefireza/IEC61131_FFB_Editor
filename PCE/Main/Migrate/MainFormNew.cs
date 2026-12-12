@@ -154,7 +154,11 @@ namespace DXS.PCE.Main.Migrate
                     if (unifiedToolbar.Items.Count > 0 && sourceStrip.Items.Count > 0)
                         unifiedToolbar.Items.Add(new ToolStripSeparator());
                     while (sourceStrip.Items.Count > 0)
-                        unifiedToolbar.Items.Add(sourceStrip.Items[0]);
+                    {
+                        ToolStripItem commandItem = sourceStrip.Items[0];
+                        sourceStrip.Items.RemoveAt(0);
+                        unifiedToolbar.Items.Add(commandItem);
+                    }
                     sourceStrip.Dispose();
                 }
                 nativeToolbarPanel.Join(unifiedToolbar);
