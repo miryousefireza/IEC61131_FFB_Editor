@@ -422,7 +422,6 @@
       <DependentUpon>ProjectExplorer.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\licenses.licx" />
     <EmbeddedResource Include="VariableBrowser\VariableBrowser.resx">
       <DependentUpon>VariableBrowser.cs</DependentUpon>
       <SubType>Designer</SubType>
