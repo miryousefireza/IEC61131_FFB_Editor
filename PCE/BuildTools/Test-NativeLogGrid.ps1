@@ -108,6 +108,25 @@ try {
     $sortMethod.Invoke($grid, [object[]]@($grid, $sortArgs))
     Assert-Equal 'Column header sort orders rows by the selected field' $gridControl.Rows[0].Tag.Name 'Alpha'
 
+    $gridControl.ClearSelection()
+    $gridControl.Rows[0].Selected = $true
+    $selectedItems = $gridType.GetProperty('SelectedItems').GetValue($grid, $null)
+    Assert-Equal 'Selected data row is exposed by the native selection adapter' $selectedItems.Count 1
+    $selectedItem = $selectedItems.GetType().GetProperty('Item').GetValue($selectedItems, [object[]]@(0))
+    $selectedRow = $selectedItem.GetType().GetMethod('GetRow').Invoke($selectedItem, @())
+    $selectedData = $selectedRow.GetType().GetProperty('DataRow').GetValue($selectedRow, $null)
+    Assert-Equal 'Selection adapter returns the original log record' $selectedData.Name 'Alpha'
+
+    $gridType.GetProperty('GroupByColumnName').SetValue($grid, 'Category', $null)
+    $gridControl.ClearSelection()
+    $gridControl.Rows[0].Selected = $true
+    $selectedItems = $gridType.GetProperty('SelectedItems').GetValue($grid, $null)
+    Assert-Equal 'Group header rows are excluded from record selection' $selectedItems.Count 0
+    $gridControl.Rows[1].Selected = $true
+    $selectedItems = $gridType.GetProperty('SelectedItems').GetValue($grid, $null)
+    Assert-Equal 'Grouped data rows remain selectable' $selectedItems.Count 1
+    $gridType.GetProperty('GroupByColumnName').SetValue($grid, [string]::Empty, $null)
+
     $exporterType = $assembly.GetType('DXS.EventLogger.ViewManager.NativeLogGridExporter', $true)
     $exporter = [Activator]::CreateInstance($exporterType, $true)
     $exporterType.GetProperty('Grid').SetValue($exporter, $grid, $null)
