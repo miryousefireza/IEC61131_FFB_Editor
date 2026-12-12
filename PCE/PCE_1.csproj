@@ -242,11 +242,8 @@
     <Reference Include="ParameterBrowser">
       <HintPath>..\PCE_DLL\ParameterBrowser.dll</HintPath>
     </Reference>
-    <Reference Include="PathAppProvider, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\PCE_DLL\PathAppProvider.dll</HintPath>
-    </Reference>
-    <Reference Include="PCELINQtoXSD, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+
+<Reference Include="PCELINQtoXSD, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\PCE_DLL\PCELINQtoXSD.dll</HintPath>
     </Reference>
