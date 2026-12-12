@@ -153,7 +153,7 @@ Assert-Pattern $mainForm 'SetNativeDocumentHost\(new NativeDocumentHost\(MainMan
 $nativeEventOwnership = Get-SourceSection -Source $mainForm -StartMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -EndMarker "void IMdiWindowLayoutHost.SubscribeMdiChildActivate" -SectionName "MainFormNew native host event ownership"
 Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.ActiveDocumentChanged\s*-=\s*NativeDocumentHost_ActiveDocumentChanged' "Replacing the native document host must detach the old event subscription."
 Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.ActiveDocumentChanged\s*\+=\s*NativeDocumentHost_ActiveDocumentChanged' "Assigning a native document host must subscribe its active-document event."
-Assert-Pattern $nativeEventOwnership 'documentSurface\s+as\s+MdiClient|Control\s+is\s+MdiClient' "The native document host must locate the existing MDI client workspace before positioning its overlay surface."
+Assert-Pattern $nativeEventOwnership 'documentSurface\s+as\s+MdiClient|control\s+is\s+MdiClient' "The native document host must locate the existing MDI client workspace before positioning its overlay surface."
 Assert-Pattern $mainForm 'protected override void OnHandleCreated\(EventArgs e\)[\s\S]*?SetNativeDocumentHost\(nativeDocumentHost\)' "Native document hosting must rebind after WinForms creates the MDI client handle."
 Assert-Pattern $mainForm 'SetNativeDocumentHost\(null\)[\s\S]*?host\.Dispose\(\)' "FormClosed must unsubscribe the native document event before disposing the host."
 
