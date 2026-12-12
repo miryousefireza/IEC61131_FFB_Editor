@@ -5,7 +5,8 @@ using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
 using DXS.PCE.Main.Dialog;
-using Excel;
+using Excel = Microsoft.Office.Interop.Excel;
+using Microsoft.Office.Interop.Excel;
 using DXS.PCE.VariableManagement;
 using DXS.PCE.DataTypes.ParamDisplayTypes;
 
