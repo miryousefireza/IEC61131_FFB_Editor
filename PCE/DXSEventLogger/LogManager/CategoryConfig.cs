@@ -110,95 +110,59 @@ namespace DXS.EventLogger.LogManager
             return null;
         }
 
+        private static string GetAttributeValue(XmlNode node, string attributeName)
+        {
+            if (node == null || node.Attributes == null)
+                return null;
+            var attribute = node.Attributes.GetNamedItem(attributeName);
+            return attribute == null ? null : attribute.Value;
+        }
+
+        private static bool ParseBoolean(XmlNode node, string attributeName, bool defaultValue)
+        {
+            bool value;
+            var rawValue = GetAttributeValue(node, attributeName);
+            return bool.TryParse(rawValue, out value) ? value : defaultValue;
+        }
+
+        private static int ParseInteger(XmlNode node, string attributeName, int defaultValue)
+        {
+            int value;
+            var rawValue = GetAttributeValue(node, attributeName);
+            return int.TryParse(rawValue, out value) ? value : defaultValue;
+        }
+
         public void LoadConfigFromXmlNode(XmlNode xmlNode)
         {
-            if(xmlNode == null)
+            if (xmlNode == null)
                 return;
+
             var itemNums = xmlNode.SelectSingleNode("ItemNumbers");
             var columnsShow = xmlNode.SelectSingleNode("ColumnsShow");
             var customizeAppearance = xmlNode.SelectSingleNode("CustomizeAppearance");
 
+            MaxLogNumber = ParseInteger(itemNums, "MaxLogNumber", 10000);
+            ShowLogNumber = ParseInteger(itemNums, "ShowLogNumber", 10000);
 
-            var logNumberAtt = itemNums.Attributes.GetNamedItem("MaxLogNumber");
+            ShowProjectName = ParseBoolean(columnsShow, "ShowProjectName", true);
+            ShowActionType = ParseBoolean(columnsShow, "ShowActionType", true);
+            ShowDateTime = ParseBoolean(columnsShow, "ShowDateTime", true);
+            ShowDate = ParseBoolean(columnsShow, "ShowDate", true);
+            ShowTime = ParseBoolean(columnsShow, "ShowTime", true);
+            ShowErrorCode = ParseBoolean(columnsShow, "ShowErrorCode", true);
+            ShowUserName = ParseBoolean(columnsShow, "ShowUserName", true);
+            ShowPrivateSize = ParseBoolean(columnsShow, "ShowPrivateSize", true);
+            ShowVirtualSize = ParseBoolean(columnsShow, "ShowVirtualSize", true);
 
-            var showLogNumAtt = itemNums.Attributes.GetNamedItem("ShowLogNumber");
-            var showProjectNameAtt = columnsShow.Attributes.GetNamedItem("ShowProjectName");
-            var showActionTypeAtt = columnsShow.Attributes.GetNamedItem("ShowActionType");
-            var showDateTimeAtt = columnsShow.Attributes.GetNamedItem("ShowDateTime");
-            var showDateAtt = columnsShow.Attributes.GetNamedItem("ShowDate");
-            var showTimeAtt = columnsShow.Attributes.GetNamedItem("ShowTime");
-            var showErrorCodeAtt = columnsShow.Attributes.GetNamedItem("ShowErrorCode");
-            var showUserNameAtt = columnsShow.Attributes.GetNamedItem("ShowUserName");
-            var showPrivateSizeAtt = columnsShow.Attributes.GetNamedItem("ShowPrivateSize");
-            var showVirtualAtt = columnsShow.Attributes.GetNamedItem("ShowVirtualSize");
+            UseXpVisualStyles = ParseBoolean(customizeAppearance, "UseXpVisualStyles", false);
+            GroupByBox = ParseBoolean(customizeAppearance, "GroupByBox", true);
+            RowHeaders = ParseBoolean(customizeAppearance, "RowHeaders", false);
+            VisualStyleOffice2003 = ParseBoolean(customizeAppearance, "VisualStyleOffice2003", false);
+            AlternatingRows = ParseBoolean(customizeAppearance, "AlternatingRows", false);
+            RecordNavigator = ParseBoolean(customizeAppearance, "RecordNavigator", false);
 
-            var useXpVisualStylesAtt = customizeAppearance.Attributes.GetNamedItem("UseXpVisualStyles");
-            var groupByBoxAtt = customizeAppearance.Attributes.GetNamedItem("GroupByBox");
-            var rowHeadersAtt = customizeAppearance.Attributes.GetNamedItem("RowHeaders");
-            var visualStyleOffice2003Att = customizeAppearance.Attributes.GetNamedItem("VisualStyleOffice2003");
-            var alternatingRowsAtt = customizeAppearance.Attributes.GetNamedItem("AlternatingRows");
-            var recordNavigatorAtt = customizeAppearance.Attributes.GetNamedItem("RecordNavigator");
-
-            var gridLinesAtt = customizeAppearance.Attributes.GetNamedItem("GridLines");
-            var gridLineStyleAtt = customizeAppearance.Attributes.GetNamedItem("GridLineStyle");
-
-
-
-            MaxLogNumber = (logNumberAtt != null &&
-                            !string.IsNullOrEmpty(logNumberAtt.Value)
-                                ? int.Parse(logNumberAtt.Value)
-                                : 10000);
-            ShowLogNumber = (showLogNumAtt != null &&
-                             !string.IsNullOrEmpty(showLogNumAtt.Value)
-                                 ? int.Parse(showLogNumAtt.Value)
-                                 : 10000);
-            ShowProjectName = (showProjectNameAtt != null
-                                   ? bool.Parse(showProjectNameAtt.Value)
-                                   : true);
-            ShowActionType = (showActionTypeAtt != null
-                                  ? bool.Parse(showActionTypeAtt.Value)
-                                  : true);
-            ShowDateTime = (showDateTimeAtt != null
-                                ? bool.Parse(showDateTimeAtt.Value)
-                                : true);
-            ShowDate = (showDateAtt != null ? bool.Parse(showDateAtt.Value) : true);
-            ShowTime = (showTimeAtt != null ? bool.Parse(showTimeAtt.Value) : true);
-            ShowErrorCode = (showErrorCodeAtt != null
-                                 ? bool.Parse(showErrorCodeAtt.Value)
-                                 : true);
-            ShowUserName = (showUserNameAtt != null
-                                ? bool.Parse(showUserNameAtt.Value)
-                                : true);
-
-            UseXpVisualStyles = useXpVisualStylesAtt != null
-                                    ? bool.Parse(useXpVisualStylesAtt.Value)
-                                    : false;
-            GroupByBox = groupByBoxAtt != null
-                             ? bool.Parse(groupByBoxAtt.Value)
-                             : true;
-            RowHeaders = rowHeadersAtt != null
-                             ? bool.Parse(rowHeadersAtt.Value)
-                             : false;
-            VisualStyleOffice2003 = visualStyleOffice2003Att != null
-                                        ? bool.Parse(visualStyleOffice2003Att.Value)
-                                        : false;
-            AlternatingRows = alternatingRowsAtt != null
-                                  ? bool.Parse(alternatingRowsAtt.Value)
-                                  : false;
-            RecordNavigator = recordNavigatorAtt != null
-                                  ? bool.Parse(recordNavigatorAtt.Value)
-                                  : false;
-
-            GridLines = ParseGridLines(gridLinesAtt == null ? null : gridLinesAtt.Value);
-            GridLineStyle = ParseGridLineStyle(gridLineStyleAtt == null ? null : gridLineStyleAtt.Value);
-
-            ShowPrivateSize = showPrivateSizeAtt != null
-                             ? bool.Parse(showPrivateSizeAtt.Value)
-                             : true;
-            ShowVirtualSize = showVirtualAtt != null
-                           ? bool.Parse(showVirtualAtt.Value)
-                           : true;
-      
+            GridLines = ParseGridLines(GetAttributeValue(customizeAppearance, "GridLines"));
+            GridLineStyle = ParseGridLineStyle(GetAttributeValue(customizeAppearance, "GridLineStyle"));
         }
 
     }
