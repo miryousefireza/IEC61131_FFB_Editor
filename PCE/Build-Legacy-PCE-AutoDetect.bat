@@ -23,7 +23,7 @@ if not exist "%SLN%" (
 
 REM Discover MSBuild from installed Visual Studio instances.
 if exist "%VSWHERE%" (
-  for /f "usebackq delims=" %%I in (\`"%VSWHERE%" -latest -products * -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe"\`) do if not defined MSBUILD set "MSBUILD=%%I"
+  for /f "usebackq delims=" %%I in (`"%VSWHERE%" -latest -products * -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe"`) do if not defined MSBUILD set "MSBUILD=%%I"
 )
 
 REM Fallback for common installations when vswhere is missing.
