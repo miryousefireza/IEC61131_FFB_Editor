@@ -1,0 +1,121 @@
+$ErrorActionPreference = 'Stop'
+
+if ([Threading.Thread]::CurrentThread.ApartmentState -ne [Threading.ApartmentState]::STA) {
+    throw 'NativeLogGrid regression tests must run in an STA PowerShell process.'
+}
+
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+Add-Type -TypeDefinition @'
+public sealed class NativeLogGridTestItem
+{
+    public string LType { get; set; }
+    public string Category { get; set; }
+    public string Name { get; set; }
+    public string Message { get; set; }
+}
+'@
+
+$repositoryRoot = Split-Path -Parent $PSScriptRoot
+$assemblyCandidates = @(
+    (Join-Path $repositoryRoot 'DXSEventLogger\bin\Debug19\DXS.EventLogger.dll'),
+    (Join-Path $repositoryRoot 'DXSEventLogger\bin\Debug\DXS.EventLogger.dll')
+)
+$assemblyPath = $assemblyCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $assemblyPath) {
+    throw 'Built DXS.EventLogger.dll was not found; NativeLogGrid tests cannot run.'
+}
+
+$assembly = [Reflection.Assembly]::LoadFrom($assemblyPath)
+$gridType = $assembly.GetType('DXS.EventLogger.ViewManager.NativeLogGrid', $true)
+$grid = [Activator]::CreateInstance($gridType, $true)
+$gridControl = [System.Windows.Forms.DataGridView]$grid
+$form = New-Object System.Windows.Forms.Form
+$form.Controls.Add($gridControl)
+$form.CreateControl()
+$gridControl.CreateControl()
+
+function Assert-Equal([string]$name, [object]$actual, [object]$expected) {
+    if ($actual -ne $expected) {
+        throw "$name failed. Expected '$expected'; received '$actual'."
+    }
+    Write-Host "PASS: $name"
+}
+
+try {
+    $items = [System.Collections.Generic.List[NativeLogGridTestItem]]::new()
+    foreach ($record in @(
+        @{ LType = 'Info'; Category = 'Alpha'; Name = 'Zulu'; Message = 'needle one' },
+        @{ LType = 'Error'; Category = 'Alpha'; Name = 'Alpha'; Message = 'other entry' },
+        @{ LType = 'Warning'; Category = 'Beta'; Name = 'Beta'; Message = 'needle two' },
+        @{ LType = 'Info'; Category = 'Beta'; Name = 'Gamma'; Message = 'other entry' }
+    )) {
+        $item = New-Object NativeLogGridTestItem
+        $item.LType = $record.LType
+        $item.Category = $record.Category
+        $item.Name = $record.Name
+        $item.Message = $record.Message
+        $items.Add($item)
+    }
+
+    $setBinding = $gridType.GetMethod('SetDataBinding')
+    $bindingArguments = New-Object object[] 2
+    $bindingArguments[0] = $items
+    $bindingArguments[1] = [string]::Empty
+    $setBinding.Invoke($grid, $bindingArguments)
+    Assert-Equal 'Initial log rows are displayed' $gridControl.Rows.Count 4
+
+    $gridType.GetProperty('FilterText').SetValue($grid, 'needle', $null)
+    Assert-Equal 'Global text filter retains matching rows only' $gridControl.Rows.Count 2
+
+    $gridType.GetProperty('GroupByColumnName').SetValue($grid, 'Category', $null)
+    Assert-Equal 'Grouping inserts a header for each category' $gridControl.Rows.Count 4
+
+    $gridType.GetProperty('FilterText').SetValue($grid, [string]::Empty, $null)
+    Assert-Equal 'Grouped view includes all data and group headers' $gridControl.Rows.Count 6
+
+    $gridType.GetMethod('CollapseGroups').Invoke($grid, @())
+    Assert-Equal 'Collapse hides group children while retaining headers' $gridControl.Rows.Count 2
+
+    $gridType.GetMethod('ExpandGroups').Invoke($grid, @())
+    Assert-Equal 'Expand restores every grouped record' $gridControl.Rows.Count 6
+
+    $gridType.GetProperty('GroupByColumnName').SetValue($grid, [string]::Empty, $null)
+    Assert-Equal 'Clearing grouping restores flat rows' $gridControl.Rows.Count 4
+
+    $gridType.GetProperty('RecordNavigator').SetValue($grid, $true, $null)
+    Assert-Equal 'Record navigator setting is retained' $gridType.GetProperty('RecordNavigator').GetValue($grid) $true
+    Assert-Equal 'Record navigator counts visible data rows' $gridType.GetProperty('RecordCount').GetValue($grid) 4
+    $gridType.GetMethod('MoveToFirstRecord').Invoke($grid, @())
+    Assert-Equal 'First record navigation selects record one' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 1
+    $gridType.GetMethod('MoveToNextRecord').Invoke($grid, @())
+    Assert-Equal 'Next record navigation advances one row' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 2
+    $gridType.GetMethod('MoveToLastRecord').Invoke($grid, @())
+    Assert-Equal 'Last record navigation selects final row' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 4
+    $gridType.GetMethod('MoveToPreviousRecord').Invoke($grid, @())
+    Assert-Equal 'Previous record navigation moves back one row' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 3
+
+    $nameColumn = $gridControl.Columns['Name']
+    $sortMethod = $gridType.GetMethod('OnColumnHeaderMouseClick', [Reflection.BindingFlags]::Instance -bor [Reflection.BindingFlags]::NonPublic)
+    $mouseArgs = [System.Windows.Forms.MouseEventArgs]::new([System.Windows.Forms.MouseButtons]::Left, 1, 0, 0, 0)
+    $sortArgs = [System.Windows.Forms.DataGridViewCellMouseEventArgs]::new($nameColumn.Index, -1, 0, 0, $mouseArgs)
+    $sortMethod.Invoke($grid, [object[]]@($grid, $sortArgs))
+    Assert-Equal 'Column header sort orders rows by the selected field' $gridControl.Rows[0].Tag.Name 'Alpha'
+
+    $exporterType = $assembly.GetType('DXS.EventLogger.ViewManager.NativeLogGridExporter', $true)
+    $exporter = [Activator]::CreateInstance($exporterType, $true)
+    $exporterType.GetProperty('Grid').SetValue($exporter, $grid, $null)
+    $stream = New-Object System.IO.MemoryStream
+    $exporterType.GetMethod('Export').Invoke($exporter, [object[]]@($stream))
+    $html = [Text.Encoding]::UTF8.GetString($stream.ToArray())
+    if ($html -notmatch 'needle one|other entry' -or $html -notmatch '<table') {
+        throw 'Native log export did not produce the expected tabular log data.'
+    }
+    Write-Host 'PASS: Native log export produces tabular output.'
+    $stream.Dispose()
+}
+finally {
+    $form.Dispose()
+}
+
+Write-Host 'PASS: NativeLogGrid filtering, grouping, expand/collapse, sorting, and export regression tests completed.'
