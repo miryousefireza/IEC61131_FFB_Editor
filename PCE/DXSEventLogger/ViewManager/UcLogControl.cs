@@ -19,6 +19,12 @@ namespace DXS.EventLogger.ViewManager
         private ToolStripComboBox _gridGroupByCombo;
         private ToolStripLabel _gridGroupByLabel;
         private bool _refreshingGridGroupOptions;
+        private ToolStrip _gridRecordNavigatorToolStrip;
+        private ToolStripButton _firstRecordButton;
+        private ToolStripButton _previousRecordButton;
+        private ToolStripButton _nextRecordButton;
+        private ToolStripButton _lastRecordButton;
+        private ToolStripLabel _recordPositionLabel;
 
         public int TotalPageCount
         {
@@ -91,6 +97,40 @@ namespace DXS.EventLogger.ViewManager
             splitContainer5.Panel2.Controls.Add(_gridFilterToolStrip);
             _gridFilterToolStrip.BringToFront();
 
+            _gridRecordNavigatorToolStrip = new ToolStrip();
+            _gridRecordNavigatorToolStrip.Dock = DockStyle.Bottom;
+            _gridRecordNavigatorToolStrip.GripStyle = ToolStripGripStyle.Hidden;
+            _gridRecordNavigatorToolStrip.RenderMode = ToolStripRenderMode.System;
+            _firstRecordButton = new ToolStripButton("First");
+            _previousRecordButton = new ToolStripButton("Previous");
+            _nextRecordButton = new ToolStripButton("Next");
+            _lastRecordButton = new ToolStripButton("Last");
+            _recordPositionLabel = new ToolStripLabel("Record 0 of 0");
+            _gridRecordNavigatorToolStrip.Items.AddRange(new ToolStripItem[]
+            {
+                _firstRecordButton,
+                _previousRecordButton,
+                _nextRecordButton,
+                _lastRecordButton,
+                new ToolStripSeparator(),
+                _recordPositionLabel
+            });
+            splitContainer5.Panel2.Controls.Add(_gridRecordNavigatorToolStrip);
+            _gridRecordNavigatorToolStrip.BringToFront();
+            _gridRecordNavigatorToolStrip.Visible = logGrid.RecordNavigator;
+
+            _firstRecordButton.Click += delegate { logGrid.MoveToFirstRecord(); };
+            _previousRecordButton.Click += delegate { logGrid.MoveToPreviousRecord(); };
+            _nextRecordButton.Click += delegate { logGrid.MoveToNextRecord(); };
+            _lastRecordButton.Click += delegate { logGrid.MoveToLastRecord(); };
+            logGrid.RecordNavigatorChanged += delegate
+            {
+                _gridRecordNavigatorToolStrip.Visible = logGrid.RecordNavigator;
+                UpdateNativeGridRecordNavigator();
+            };
+            logGrid.CurrentRecordChanged += delegate { UpdateNativeGridRecordNavigator(); };
+            UpdateNativeGridRecordNavigator();
+
             _gridFilterTextBox.TextChanged += delegate { logGrid.FilterText = _gridFilterTextBox.Text; };
             _gridGroupByCombo.SelectedIndexChanged += delegate
             {
@@ -102,6 +142,23 @@ namespace DXS.EventLogger.ViewManager
             };
             logGrid.GroupByBoxVisibleChanged += delegate { RefreshGridGroupOptions(); };
             RefreshGridGroupOptions();
+        }
+
+        private void UpdateNativeGridRecordNavigator()
+        {
+            if (_recordPositionLabel == null || logGrid == null)
+                return;
+
+            var count = logGrid.RecordCount;
+            var current = logGrid.CurrentRecordNumber;
+            _recordPositionLabel.Text = count == 0
+                ? "Record 0 of 0"
+                : "Record " + current + " of " + count;
+
+            if (_firstRecordButton != null) _firstRecordButton.Enabled = current > 1;
+            if (_previousRecordButton != null) _previousRecordButton.Enabled = current > 1;
+            if (_nextRecordButton != null) _nextRecordButton.Enabled = current > 0 && current < count;
+            if (_lastRecordButton != null) _lastRecordButton.Enabled = current > 0 && current < count;
         }
 
         private void RefreshGridGroupOptions()
