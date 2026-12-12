@@ -49,6 +49,7 @@ namespace DXS.EventLogger.ViewManager
             ColumnHeaderMouseClick += OnColumnHeaderMouseClick;
             CellDoubleClick += OnCellDoubleClick;
             CellPainting += OnCellPainting;
+            ApplyVisualSettings();
         }
 
         public event EventHandler<NativeRowLoadEventArgs> FormattingRow;
@@ -260,8 +261,7 @@ namespace DXS.EventLogger.ViewManager
             set
             {
                 _visualStyle = value;
-                EnableHeadersVisualStyles = value != NativeVisualStyle.Office2003;
-                ColumnHeadersDefaultCellStyle.BackColor = value == NativeVisualStyle.Office2003 ? SystemColors.Control : SystemColors.ControlLight;
+                ApplyVisualSettings();
             }
         }
 
@@ -271,8 +271,17 @@ namespace DXS.EventLogger.ViewManager
             set
             {
                 _themedAreas = value;
-                EnableHeadersVisualStyles = value == NativeThemedArea.All;
+                ApplyVisualSettings();
             }
+        }
+
+        private void ApplyVisualSettings()
+        {
+            EnableHeadersVisualStyles = _themedAreas == NativeThemedArea.All &&
+                                        _visualStyle != NativeVisualStyle.Office2003;
+            ColumnHeadersDefaultCellStyle.BackColor = _visualStyle == NativeVisualStyle.Office2003
+                ? SystemColors.Control
+                : SystemColors.ControlLight;
         }
 
         public void SetDataBinding(object dataSource, string dataMember)
