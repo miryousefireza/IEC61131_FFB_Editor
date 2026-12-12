@@ -6,7 +6,7 @@ using System.Text;
 using System.Windows.Forms;
 using System.Xml;
 using DXS.EventLogger.FileManager;
-using Janus.Windows.GridEX.Export;
+using DXS.EventLogger.ViewManager;
 
 namespace DXS.EventLogger.LogManager
 {
@@ -358,7 +358,7 @@ namespace DXS.EventLogger.LogManager
         }
 
 
-        public void ExportCategoryToExcel(string categoryName, GridEXExporter exporter)
+        public void ExportCategoryToExcel(string categoryName, NativeLogGridExporter exporter)
         {
             lock (_lockObject)
             {
@@ -368,8 +368,8 @@ namespace DXS.EventLogger.LogManager
                     var exportPath = GetExportDestPath(true, categoryName, "Excel Document (*.XLS)|*.xls");
                     if (!string.IsNullOrEmpty(exportPath))
                     {
-                        var st = new FileStream(exportPath, FileMode.Create, FileAccess.ReadWrite, FileShare.None);
-                        exporter.Export(st);
+                        using (var st = new FileStream(exportPath, FileMode.Create, FileAccess.ReadWrite, FileShare.None))
+                            exporter.Export(st);
                         MessageBox.Show(string.Format("Export Category '{0}' To Excel File Done.", categoryName), "Export", MessageBoxButtons.OK,
                                         MessageBoxIcon.Information);
                     }
