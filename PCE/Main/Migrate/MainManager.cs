@@ -1979,7 +1979,7 @@ namespace DXS.PCE.Main.Migrate
                 if (projectModelLoadCompleted && !ShouldCancelLoad && CurrentProject != null && WindowLayoutHost != null)
                 {
                     WindowLayoutHost.BeginInvokeOnMainWindow(
-                        new Action(DesktopManager.Instance.RestorePendingDocumentPages));
+                        new System.Action(DesktopManager.Instance.RestorePendingDocumentPages));
                 }
             }
             WritePlanInfo("End of LoadPouUsingThread()", null, "Memory");
@@ -2426,9 +2426,9 @@ namespace DXS.PCE.Main.Migrate
             {
                 DockPanelHost?.SaveDockLayout("PCEDockingState");
             }
-            catch (Exception e)
+            catch (Exception exception)
             {
-                WriteError(e);
+                WriteError(exception);
             }
         }
 
