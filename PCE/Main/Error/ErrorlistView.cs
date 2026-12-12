@@ -45,7 +45,7 @@ namespace DXS.PCE.Main.Migrate
         private Panel panelErrorList;
         
         
-        private Janus.Windows.GridEX.GridEX lstErrors;
+        private DataGridView lstErrors;
         internal ImageList imgLogTypes;
         private ContextMenuStrip gridContextMenuStrip;
         private ToolStripMenuItem expandGroupsToolStripMenuItem;
@@ -65,7 +65,7 @@ namespace DXS.PCE.Main.Migrate
 
         public ErrorManager ErrorManager { get; set; }
 
-        public Janus.Windows.GridEX.GridEX LstErrors
+        public DataGridView LstErrors
         {
             get { return lstErrors; }
         }
@@ -93,12 +93,12 @@ namespace DXS.PCE.Main.Migrate
             {
                 Items.Clear();
                 InvisibleErrors.Clear();
-                if (lstErrors != null && lstErrors.RootTable != null)
+                if (lstErrors != null)
                 {
                     try
                     {
-                        lstErrors.SetDataBinding(null, null);
-                        lstErrors.ClearStructure();
+                        lstErrors.DataSource = null;
+                        lstErrors.Columns.Clear();
                     }
                     catch (Exception)
                     {
@@ -130,12 +130,12 @@ namespace DXS.PCE.Main.Migrate
         }
 
 
-        private void lstErrors_RowDoubleClick(object sender, Janus.Windows.GridEX.RowActionEventArgs e)
+        private void lstErrors_RowDoubleClick(object sender, MouseEventArgs e)
         {
             
-            if(lstErrors.SelectedItems.Count==0)
+            if(lstErrors.SelectedRows.Count==0)
                 return;
-            var row = lstErrors.SelectedItems[0].GetRow().DataRow as ErrorListViewItem;
+            var row = lstErrors.SelectedRows[0].DataBoundItem as ErrorListViewItem;
             if(row == null)
                 return;
             if (!(row.Tag is EditorErrorElementBase) && !(row.Tag is ScheduleErrorElement))
@@ -595,9 +595,9 @@ namespace DXS.PCE.Main.Migrate
         {
             try
             {
-                if (lstErrors.SelectedItems.Count > 0)
+                if (lstErrors.SelectedRows.Count > 0)
                 {
-                    var row = lstErrors.SelectedItems[0].GetRow().DataRow as ErrorListViewItem;
+                    var row = lstErrors.SelectedRows[0].DataBoundItem as ErrorListViewItem;
                     if (row != null)
                     {
                         var text = row.Type + "\t" + row.Source + "\t" + row.Device + "\t" + row.Description;
@@ -616,9 +616,9 @@ namespace DXS.PCE.Main.Migrate
         {
             try
             {
-                if (lstErrors.SelectedItems.Count > 0)
+                if (lstErrors.SelectedRows.Count > 0)
                 {
-                    var row = lstErrors.SelectedItems[0].GetRow().DataRow as ErrorListViewItem;
+                    var row = lstErrors.SelectedRows[0].DataBoundItem as ErrorListViewItem;
                     var row2 = lstErrors.SelectedItems[0].GetRow();                    
                     if (row != null)
                         Clipboard.SetText(row.Description);
