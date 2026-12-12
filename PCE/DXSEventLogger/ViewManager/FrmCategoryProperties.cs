@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
 using DXS.EventLogger.LogManager;
-using Janus.Windows.GridEX;
 
 namespace DXS.EventLogger.ViewManager
 {
@@ -30,8 +29,8 @@ namespace DXS.EventLogger.ViewManager
         public FrmCategoryProperties()
         {
             InitializeComponent();
-            FillComboWithEnumValues(cboGridlines, typeof(GridLines));
-            FillComboWithEnumValues(cboGridlineStyle, typeof(GridLineStyle));
+            FillComboWithEnumValues(cboGridlines, typeof(NativeGridLines));
+            FillComboWithEnumValues(cboGridlineStyle, typeof(NativeGridLineStyle));
 
         }
 
@@ -109,8 +108,8 @@ namespace DXS.EventLogger.ViewManager
             category.UseXpVisualStyles = chkVisualStyles.Checked;
             category.VisualStyleOffice2003 = chkOffice2003.Checked;
             
-            category.GridLines = (GridLines)Enum.Parse(typeof(GridLines), cboGridlines.SelectedItem.ToString());
-            category.GridLineStyle = (GridLineStyle)Enum.Parse(typeof(GridLineStyle), cboGridlineStyle.SelectedItem.ToString());
+            category.GridLines = (NativeGridLines)Enum.Parse(typeof(NativeGridLines), cboGridlines.SelectedItem.ToString());
+            category.GridLineStyle = (NativeGridLineStyle)Enum.Parse(typeof(NativeGridLineStyle), cboGridlineStyle.SelectedItem.ToString());
            
 
 
@@ -119,8 +118,8 @@ namespace DXS.EventLogger.ViewManager
 
         #region Customize Appearance
 
-        private GridEX _grid;
-        public GridEX Grid
+        private NativeLogGrid _grid;
+        public NativeLogGrid Grid
         {
             get
             {
@@ -146,7 +145,7 @@ namespace DXS.EventLogger.ViewManager
         {
             if (_grid != null)
             {
-                if (_grid.ThemedAreas == ThemedArea.None)
+                if (_grid.ThemedAreas == NativeThemedArea.None)
                 {
                     chkVisualStyles.Checked = false;
                 }
@@ -154,7 +153,7 @@ namespace DXS.EventLogger.ViewManager
                 {
                     chkVisualStyles.Checked = true;
                 }
-                if (_grid.VisualStyle == VisualStyle.Office2003)
+                if (_grid.VisualStyle == NativeVisualStyle.Office2003)
                 {
                     chkOffice2003.Checked = true;
                 }
@@ -162,7 +161,7 @@ namespace DXS.EventLogger.ViewManager
                 {
                     chkOffice2003.Checked = false;
                 }
-                if (_grid.RowHeaders == InheritableBoolean.True)
+                if (_grid.RowHeaders == NativeInheritableBoolean.True)
                 {
                     chkRowHeaders.Checked = true;
                 }
@@ -183,11 +182,12 @@ namespace DXS.EventLogger.ViewManager
 
         private void chkVisualStyles_CheckedChanged(object sender, EventArgs e)
         {
+            if (_grid == null) return;
             //You can use themes only in some areas of the control
             //but in this sample we use just all or none
             if (chkVisualStyles.Checked)
             {
-                _grid.ThemedAreas = ThemedArea.All;
+                _grid.ThemedAreas = NativeThemedArea.All;
             }
             else
             {
@@ -197,16 +197,19 @@ namespace DXS.EventLogger.ViewManager
 
         private void chkGroupByBox_CheckedChanged(object sender, EventArgs e)
         {
+            if (_grid == null) return;
             _grid.GroupByBoxVisible = chkGroupByBox.Checked;       
         }
 
         private void chkAlternatingRows_CheckedChanged(object sender, EventArgs e)
         {
+            if (_grid == null) return;
             _grid.AlternatingColors = chkAlternatingRows.Checked;     
         }
 
         private void chkRowHeaders_CheckedChanged(object sender, EventArgs e)
         {
+            if (_grid == null) return;
 
             if (chkRowHeaders.Checked)
             {
@@ -214,34 +217,38 @@ namespace DXS.EventLogger.ViewManager
             }
             else
             {
-                _grid.RowHeaders = InheritableBoolean.False;
+                _grid.RowHeaders = NativeInheritableBoolean.False;
             }
         }
 
         private void chkOffice2003_CheckedChanged(object sender, EventArgs e)
         {
+            if (_grid == null) return;
             if (chkOffice2003.Checked)
             {
                 _grid.VisualStyle = VisualStyle.Office2003;
             }
             else
             {
-                _grid.VisualStyle = VisualStyle.Standard;
+                _grid.VisualStyle = NativeVisualStyle.Standard;
             }
         }
 
         private void chkRecordNavigator_CheckedChanged(object sender, EventArgs e)
         {
+            if (_grid == null) return;
             _grid.RecordNavigator = chkRecordNavigator.Checked;    
         }
 
         private void cboGridlines_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_grid == null || cboGridlines.SelectedItem == null) return;
             _grid.GridLines = (GridLines)cboGridlines.SelectedItem;    
         }
 
         private void cboGridlineStyle_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_grid == null || cboGridlineStyle.SelectedItem == null) return;
             _grid.GridLineStyle = (GridLineStyle)cboGridlineStyle.SelectedItem;   
         }
 
