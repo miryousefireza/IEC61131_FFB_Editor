@@ -292,7 +292,7 @@ namespace DXS.EventLogger.ViewManager
                     if (gridDaraTimeTemp.Count < sIndex + count)
                         count = gridDaraTimeTemp.Count % categoryItem.CategoryConfig.ShowLogNumber;
                     var gridDaraTime = gridDaraTimeTemp.GetRange(sIndex, count);
-                    gridEX1.SetDataBinding(gridDaraTime, "");
+                    logGrid.SetDataBinding(gridDaraTime, "");
                     retrieveStructureTag = description;
                 }
                 else if (gridDataPsTemp.Count > 0)
@@ -300,7 +300,7 @@ namespace DXS.EventLogger.ViewManager
                     if (gridDataPsTemp.Count < sIndex + count)
                         count = gridDataPsTemp.Count % categoryItem.CategoryConfig.ShowLogNumber;
                     var gridDaraTime = gridDataPsTemp.GetRange(sIndex, count);
-                    gridEX1.SetDataBinding(gridDaraTime, "");
+                    logGrid.SetDataBinding(gridDaraTime, "");
                     retrieveStructureTag = description;
                     
                 }
@@ -309,17 +309,17 @@ namespace DXS.EventLogger.ViewManager
                     if (gridDaraTemp.Count < sIndex + count)
                         count = gridDaraTemp.Count % categoryItem.CategoryConfig.ShowLogNumber;
                     var gridDara = gridDaraTemp.GetRange(sIndex, count);
-                    gridEX1.SetDataBinding(gridDara, "");
+                    logGrid.SetDataBinding(gridDara, "");
                     retrieveStructureTag = "Log";
                 }
 
-                if (gridEX1.RootTable == null || gridEX1.Tag.ToString() != description)
+                if (logGrid.RootTable == null || logGrid.Tag.ToString() != description)
                 {
-                    gridEX1.RetrieveStructure();
+                    logGrid.RetrieveStructure();
                 }
                 else
-                    gridEX1.Refresh();
-                gridEX1.Tag = retrieveStructureTag;
+                    logGrid.Refresh();
+                logGrid.Tag = retrieveStructureTag;
                 RefreshRootTable(categoryItem);
 
                 DoPageButtonsEnabled(pageCounts);
@@ -349,51 +349,51 @@ namespace DXS.EventLogger.ViewManager
         {
             if (categoryItem != null && categoryItem.CategoryConfig != null)
             {
-                gridEX1.GridLineStyle = categoryItem.CategoryConfig.GridLineStyle;
-                gridEX1.GridLines = categoryItem.CategoryConfig.GridLines;
+                logGrid.GridLineStyle = categoryItem.CategoryConfig.GridLineStyle;
+                logGrid.GridLines = categoryItem.CategoryConfig.GridLines;
                 
-                gridEX1.RecordNavigator = categoryItem.CategoryConfig.RecordNavigator;
-                gridEX1.GroupByBoxVisible = categoryItem.CategoryConfig.GroupByBox;
-                gridEX1.RowHeaders = categoryItem.CategoryConfig.RowHeaders ? NativeInheritableBoolean.True : NativeInheritableBoolean.False;
-                gridEX1.VisualStyle = categoryItem.CategoryConfig.VisualStyleOffice2003 ? NativeVisualStyle.Office2003 : NativeVisualStyle.Standard;
-                gridEX1.ThemedAreas = categoryItem.CategoryConfig.UseXpVisualStyles ? NativeThemedArea.All : NativeThemedArea.None;
-                gridEX1.AlternatingColors = categoryItem.CategoryConfig.AlternatingRows;
+                logGrid.RecordNavigator = categoryItem.CategoryConfig.RecordNavigator;
+                logGrid.GroupByBoxVisible = categoryItem.CategoryConfig.GroupByBox;
+                logGrid.RowHeaders = categoryItem.CategoryConfig.RowHeaders ? NativeInheritableBoolean.True : NativeInheritableBoolean.False;
+                logGrid.VisualStyle = categoryItem.CategoryConfig.VisualStyleOffice2003 ? NativeVisualStyle.Office2003 : NativeVisualStyle.Standard;
+                logGrid.ThemedAreas = categoryItem.CategoryConfig.UseXpVisualStyles ? NativeThemedArea.All : NativeThemedArea.None;
+                logGrid.AlternatingColors = categoryItem.CategoryConfig.AlternatingRows;
             }
 
-            if (gridEX1.RootTable != null && categoryItem != null && categoryItem.CategoryConfig != null)
+            if (logGrid.RootTable != null && categoryItem != null && categoryItem.CategoryConfig != null)
             {
-                if (gridEX1.RootTable.Columns["ProjectName"] != null)
-                    gridEX1.RootTable.Columns["ProjectName"].Visible = categoryItem.CategoryConfig.ShowProjectName;
-                if (gridEX1.RootTable.Columns["Date"] != null)
-                    gridEX1.RootTable.Columns["Date"].Visible = categoryItem.CategoryConfig.ShowDate;
-                if (gridEX1.RootTable.Columns["Time"] != null) 
-                    gridEX1.RootTable.Columns["Time"].Visible = categoryItem.CategoryConfig.ShowTime;
-                if (gridEX1.RootTable.Columns["DateTime"] != null) 
-                    gridEX1.RootTable.Columns["DateTime"].Visible = categoryItem.CategoryConfig.ShowDateTime;
-                if (gridEX1.RootTable.Columns["ActionType"] != null) 
-                    gridEX1.RootTable.Columns["ActionType"].Visible = categoryItem.CategoryConfig.ShowActionType;
-                if (gridEX1.RootTable.Columns["ErrorCode"] != null) 
-                    gridEX1.RootTable.Columns["ErrorCode"].Visible = categoryItem.CategoryConfig.ShowErrorCode;
-                if (gridEX1.RootTable.Columns["UserName"] != null) 
-                    gridEX1.RootTable.Columns["UserName"].Visible = categoryItem.CategoryConfig.ShowUserName;
-                if (gridEX1.RootTable.Columns["PrivateMemorySize"] != null) 
-                    gridEX1.RootTable.Columns["PrivateMemorySize"].Visible = categoryItem.CategoryConfig.ShowPrivateSize;
-                if (gridEX1.RootTable.Columns["VirtualMemorySize"] != null) 
-                    gridEX1.RootTable.Columns["VirtualMemorySize"].Visible = categoryItem.CategoryConfig.ShowVirtualSize;
-                if (gridEX1.RootTable.Columns["Message"] != null) 
-                    gridEX1.RootTable.Columns["Message"].Width = 500;                
+                if (logGrid.RootTable.Columns["ProjectName"] != null)
+                    logGrid.RootTable.Columns["ProjectName"].Visible = categoryItem.CategoryConfig.ShowProjectName;
+                if (logGrid.RootTable.Columns["Date"] != null)
+                    logGrid.RootTable.Columns["Date"].Visible = categoryItem.CategoryConfig.ShowDate;
+                if (logGrid.RootTable.Columns["Time"] != null) 
+                    logGrid.RootTable.Columns["Time"].Visible = categoryItem.CategoryConfig.ShowTime;
+                if (logGrid.RootTable.Columns["DateTime"] != null) 
+                    logGrid.RootTable.Columns["DateTime"].Visible = categoryItem.CategoryConfig.ShowDateTime;
+                if (logGrid.RootTable.Columns["ActionType"] != null) 
+                    logGrid.RootTable.Columns["ActionType"].Visible = categoryItem.CategoryConfig.ShowActionType;
+                if (logGrid.RootTable.Columns["ErrorCode"] != null) 
+                    logGrid.RootTable.Columns["ErrorCode"].Visible = categoryItem.CategoryConfig.ShowErrorCode;
+                if (logGrid.RootTable.Columns["UserName"] != null) 
+                    logGrid.RootTable.Columns["UserName"].Visible = categoryItem.CategoryConfig.ShowUserName;
+                if (logGrid.RootTable.Columns["PrivateMemorySize"] != null) 
+                    logGrid.RootTable.Columns["PrivateMemorySize"].Visible = categoryItem.CategoryConfig.ShowPrivateSize;
+                if (logGrid.RootTable.Columns["VirtualMemorySize"] != null) 
+                    logGrid.RootTable.Columns["VirtualMemorySize"].Visible = categoryItem.CategoryConfig.ShowVirtualSize;
+                if (logGrid.RootTable.Columns["Message"] != null) 
+                    logGrid.RootTable.Columns["Message"].Width = 500;                
             }
-            if (gridEX1.RootTable != null && gridEX1.RootTable.Columns.Count> 0 && gridEX1.RootTable.Columns[0] != null)
+            if (logGrid.RootTable != null && logGrid.RootTable.Columns.Count> 0 && logGrid.RootTable.Columns[0] != null)
             {
-                gridEX1.RootTable.Columns[0].ColumnType = NativeColumnType.Image;
-                gridEX1.RootTable.Columns[0].AllowSize = false;
-                gridEX1.RootTable.Columns[0].Caption = "";
+                logGrid.RootTable.Columns[0].ColumnType = NativeColumnType.Image;
+                logGrid.RootTable.Columns[0].AllowSize = false;
+                logGrid.RootTable.Columns[0].Caption = "";
                 if (!AutoRefresh)
-                    gridEX1.RootTable.Columns[0].Width = 20;
+                    logGrid.RootTable.Columns[0].Width = 20;
             }
 
-            if (gridEX1.RootTable != null)
-                foreach (NativeGridGroup group in gridEX1.RootTable.Groups)
+            if (logGrid.RootTable != null)
+                foreach (NativeGridGroup group in logGrid.RootTable.Groups)
                 {
                     group.Column.Visible = false;
                 }
@@ -533,14 +533,14 @@ namespace DXS.EventLogger.ViewManager
             return res;
         }
 
-        private void gridEX1_SelectionChanged(object sender, EventArgs e)
+        private void logGrid_SelectionChanged(object sender, EventArgs e)
         {
             try
             {
                 IGridLogItem logItem = null;
-                if (gridEX1.SelectedItems.Count > 0)
+                if (logGrid.SelectedItems.Count > 0)
                 {
-                    logItem = gridEX1.SelectedItems[0].GetRow().DataRow as IGridLogItem;                
+                    logItem = logGrid.SelectedItems[0].GetRow().DataRow as IGridLogItem;                
                 }
                 if (logItem != null)
                     FillLogItemView(logItem);
@@ -551,7 +551,7 @@ namespace DXS.EventLogger.ViewManager
             }
         }       
 
-        private void gridEX1_FormattingRow(object sender, NativeRowLoadEventArgs e)
+        private void logGrid_FormattingRow(object sender, NativeRowLoadEventArgs e)
         {
             try
             {
@@ -686,9 +686,9 @@ namespace DXS.EventLogger.ViewManager
         {
             try
             {
-                if (gridEX1.SelectedItems.Count > 0)
+                if (logGrid.SelectedItems.Count > 0)
                 {
-                    var logItem = gridEX1.SelectedItems[0].GetRow().DataRow as GridLogItem;
+                    var logItem = logGrid.SelectedItems[0].GetRow().DataRow as GridLogItem;
                     if (logItem != null) 
                         Clipboard.SetText(logItem.Message);
                 }
@@ -703,9 +703,9 @@ namespace DXS.EventLogger.ViewManager
         {
             try
             {
-                if (gridEX1.SelectedItems.Count > 0)
+                if (logGrid.SelectedItems.Count > 0)
                 {
-                    var logItem = gridEX1.SelectedItems[0].GetRow().DataRow as GridLogItem;
+                    var logItem = logGrid.SelectedItems[0].GetRow().DataRow as GridLogItem;
                     if (logItem != null)
                         Clipboard.SetText(logItem.Text);
                 }
@@ -745,7 +745,7 @@ namespace DXS.EventLogger.ViewManager
             {
                 var categoryConfig = new FrmCategoryProperties();
                 categoryConfig.AutoRefresh = AutoRefresh;
-                categoryConfig.Grid = gridEX1;
+                categoryConfig.Grid = logGrid;
                 if (treeCatgoryList.SelectedNode == treeCatgoryList.Nodes[0])
                 {
                     categoryConfig.CategoryConfig = LogManager.AllCategoryConfig;
@@ -864,7 +864,7 @@ namespace DXS.EventLogger.ViewManager
         {
             try
             {
-                gridEX1.ExpandGroups();
+                logGrid.ExpandGroups();
             }
             catch (Exception exception)
             {
@@ -876,7 +876,7 @@ namespace DXS.EventLogger.ViewManager
         {
             try
             {
-                gridEX1.CollapseGroups();
+                logGrid.CollapseGroups();
             }
             catch (Exception exception)
             {
@@ -884,7 +884,7 @@ namespace DXS.EventLogger.ViewManager
             }
         }
 
-        private void gridEX1_GroupsChanged(object sender, NativeGroupsChangedEventArgs e)
+        private void logGrid_GroupsChanged(object sender, NativeGroupsChangedEventArgs e)
         {
             try
             {
@@ -977,7 +977,7 @@ namespace DXS.EventLogger.ViewManager
                 if (treeCatgoryList.SelectedNode != null && !parentFolderNodes.Contains(treeCatgoryList.SelectedNode) &&
                     treeCatgoryList.SelectedNode != treeCatgoryList.Nodes[0])
                 {
-                    LogManager.ExportCategoryToExcel(treeCatgoryList.SelectedNode.Name, gridEXExporter1);
+                    LogManager.ExportCategoryToExcel(treeCatgoryList.SelectedNode.Name, logGridExporter);
                 }
                 else if (treeCatgoryList.SelectedNode == treeCatgoryList.Nodes[0])
                 {
