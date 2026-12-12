@@ -926,15 +926,23 @@ namespace DXS.PCE.Main.Docking
 
             var bounds = GetTabRect(e.Index);
             var selected = e.Index == SelectedIndex;
-            var background = selected ? Color.White : Color.FromArgb(242, 245, 249);
-            var textColor = selected ? Color.FromArgb(34, 49, 66) : Color.FromArgb(100, 113, 129);
+            var background = selected ? ControlPaint.Light(BackColor) : BackColor;
+            var textColor = selected ? ForeColor : ControlPaint.Dark(ForeColor);
             e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             using (var brush = new SolidBrush(background))
                 e.Graphics.FillRectangle(brush, bounds);
 
+            // Derive both tab-edge tones from the active native theme palette.
+            using (var darkBorder = new Pen(ControlPaint.Dark(BackColor)))
+                e.Graphics.DrawRectangle(darkBorder, bounds.Left, bounds.Top,
+                    Math.Max(0, bounds.Width - 1), Math.Max(0, bounds.Height - 1));
+            using (var lightBorder = new Pen(ControlPaint.Light(BackColor)))
+                e.Graphics.DrawLine(lightBorder, bounds.Left + 1, bounds.Top + 1,
+                    bounds.Right - 2, bounds.Top + 1);
+
             if (selected)
             {
-                using (var accent = new SolidBrush(Color.FromArgb(45, 115, 190)))
+                using (var accent = new SolidBrush(ForeColor))
                     e.Graphics.FillRectangle(accent, bounds.Left + 8, bounds.Bottom - 3,
                         Math.Max(0, bounds.Width - 16), 3);
             }
@@ -947,8 +955,7 @@ namespace DXS.PCE.Main.Docking
                 textColor, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.Left);
 
             if (CloseButtonVisible)
-                DrawCloseGlyph(e.Graphics, GetCloseButtonBounds(e.Index),
-                    selected ? Color.FromArgb(86, 101, 118) : Color.FromArgb(145, 156, 169));
+                DrawCloseGlyph(e.Graphics, GetCloseButtonBounds(e.Index), ForeColor);
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
