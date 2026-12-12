@@ -47,6 +47,8 @@ namespace DXS.EventLogger.ViewManager
         public event EventHandler<NativeRowLoadEventArgs> FormattingRow;
         public event EventHandler<NativeGroupsChangedEventArgs> GroupsChanged;
         public event EventHandler GroupByBoxVisibleChanged;
+        public event EventHandler RecordNavigatorChanged;
+        public event EventHandler CurrentRecordChanged;
 
         public ImageList ImageList
         {
@@ -86,7 +88,70 @@ namespace DXS.EventLogger.ViewManager
             }
         }
 
-        public bool RecordNavigator { get; set; }
+        public bool RecordNavigator
+        {
+            get { return _recordNavigator; }
+            set
+            {
+                if (_recordNavigator == value)
+                    return;
+                _recordNavigator = value;
+                var handler = RecordNavigatorChanged;
+                if (handler != null)
+                    handler(this, EventArgs.Empty);
+            }
+        }
+
+        public int RecordCount
+        {
+            get { return GetVisibleRecordRows().Count; }
+        }
+
+        public int CurrentRecordNumber
+        {
+            get
+            {
+                if (CurrentCell == null)
+                    return 0;
+                var recordNumber = 0;
+                foreach (DataGridViewRow row in Rows)
+                {
+                    if (row.Visible && IsRecordRow(row))
+                        recordNumber++;
+                    if (row.Index == CurrentCell.RowIndex)
+                        return recordNumber;
+                }
+                return recordNumber;
+            }
+        }
+
+        public void MoveToFirstRecord()
+        {
+            MoveToRecord(0);
+        }
+
+        public void MoveToPreviousRecord()
+        {
+            var records = GetVisibleRecordRows();
+            var currentIndex = FindCurrentRecordIndex(records);
+            if (records.Count > 0)
+                MoveToRecord(currentIndex <= 0 ? 0 : currentIndex - 1);
+        }
+
+        public void MoveToNextRecord()
+        {
+            var records = GetVisibleRecordRows();
+            var currentIndex = FindCurrentRecordIndex(records);
+            if (records.Count > 0)
+                MoveToRecord(currentIndex < 0 ? 0 : Math.Min(records.Count - 1, currentIndex + 1));
+        }
+
+        public void MoveToLastRecord()
+        {
+            var records = GetVisibleRecordRows();
+            if (records.Count > 0)
+                MoveToRecord(records.Count - 1);
+        }
 
         public bool GroupByBoxVisible
         {
@@ -169,6 +234,7 @@ namespace DXS.EventLogger.ViewManager
                 _itemType = null;
                 Columns.Clear();
                 Rows.Clear();
+                NotifyCurrentRecordChanged();
                 return;
             }
 
@@ -342,6 +408,64 @@ namespace DXS.EventLogger.ViewManager
             }
 
             Invalidate();
+            NotifyCurrentRecordChanged();
+        }
+
+        private List<DataGridViewRow> GetVisibleRecordRows()
+        {
+            var records = new List<DataGridViewRow>();
+            foreach (DataGridViewRow row in Rows)
+                if (row.Visible && IsRecordRow(row))
+                    records.Add(row);
+            return records;
+        }
+
+        private static bool IsRecordRow(DataGridViewRow row)
+        {
+            return row != null && row.Tag != null && !(row.Tag is NativeGroupHeader);
+        }
+
+        private int FindCurrentRecordIndex(List<DataGridViewRow> records)
+        {
+            if (CurrentCell == null)
+                return -1;
+            for (var i = 0; i < records.Count; i++)
+                if (records[i].Index == CurrentCell.RowIndex)
+                    return i;
+            return -1;
+        }
+
+        private void MoveToRecord(int recordIndex)
+        {
+            var records = GetVisibleRecordRows();
+            if (recordIndex < 0 || recordIndex >= records.Count)
+                return;
+
+            var row = records[recordIndex];
+            for (var columnIndex = 0; columnIndex < Columns.Count; columnIndex++)
+            {
+                if (!Columns[columnIndex].Visible)
+                    continue;
+                CurrentCell = row.Cells[columnIndex];
+                row.Selected = true;
+                if (row.Index >= 0 && row.Index < Rows.Count)
+                    FirstDisplayedScrollingRowIndex = row.Index;
+                break;
+            }
+            NotifyCurrentRecordChanged();
+        }
+
+        private void NotifyCurrentRecordChanged()
+        {
+            var handler = CurrentRecordChanged;
+            if (handler != null)
+                handler(this, EventArgs.Empty);
+        }
+
+        protected override void OnCurrentCellChanged(EventArgs e)
+        {
+            base.OnCurrentCellChanged(e);
+            NotifyCurrentRecordChanged();
         }
 
         private List<object> GetFilteredItems()
