@@ -205,7 +205,7 @@ namespace DXS.PCE.Main.Migrate
                 mainHelpProvider.SetShowHelp(this, true);
 
 
-                MainManager.Instance.initUndoRedoList();
+                // Native WinForms toolbars use plain Undo/Redo buttons; the old Syncfusion history-list setup is obsolete.
 
                 MainManager.Instance.RefreshDialogDefpathes();
                 MainManager.InitDirectory = MainManager.getInitPathFromRegistry();
