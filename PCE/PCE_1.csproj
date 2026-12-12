@@ -3621,14 +3621,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="DXSEventLogger\DXS.EventLogger.csproj">
-      <Project>{f76cc900-47ba-424c-a7a4-ea898bb6cca9}
-  <Target Name="ExtractLegacySharedDependencies" BeforeTargets="ResolveAssemblyReferences" Condition="Exists('$(MSBuildProjectDirectory)\..\PCE_DLL\LegacyEventLoggerDependencies.zip')">
-    <PropertyGroup>
-      <LegacySharedDependencyDirectory>$(MSBuildProjectDirectory)\..\PCE_DLL</LegacySharedDependencyDirectory>
-    </PropertyGroup>
-    <Unzip SourceFiles="$(MSBuildProjectDirectory)\..\PCE_DLL\LegacyEventLoggerDependencies.zip" DestinationFolder="$(LegacySharedDependencyDirectory)" />
-  </Target>
-</Project>
+      <Project>{f76cc900-47ba-424c-a7a4-ea898bb6cca9}</Project>
       <Name>DXS.EventLogger</Name>
     </ProjectReference>
     <ProjectReference Include="PCE.Completion.Contracts\PCE.Completion.Contracts.csproj">
