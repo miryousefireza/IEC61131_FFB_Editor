@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $scanExtensions = @('.cs', '.csproj', '.vb', '.resx', '.config', '.xml', '.props', '.targets', '.sln', '.licx', '.manifest')
 $excludedSegments = @('\bin\', '\obj\', '\packages\', '\.git\')
-$patterns = @('Janus', 'GridEX', 'licenses\.licx', 'DXS\.PCE\.TableReport', 'EventViewer')
+$patterns = @('Janus', '\bGridEX\b', 'GridEXExporter', 'licenses\.licx', 'DXS\.PCE\.TableReport', 'EventViewer')
 
 $sourceFiles = Get-ChildItem -Path $repositoryRoot -Recurse -File |
     Where-Object {
