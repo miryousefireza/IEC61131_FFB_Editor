@@ -78,5 +78,14 @@ foreach ($controlFeature in @('_gridFilterTextBox', '_gridGroupByCombo', 'Refres
     }
 }
 
+$mainManagerText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\\Main\\Migrate\\MainManager.cs') -Raw
+$errorManagerText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\\Main\\Error\\ErrorManager.cs') -Raw
+if ($mainManagerText -notmatch 'internal static ErrorListViewItem MakeErrorListViewItem') {
+    throw 'The native ErrorListViewItem factory is missing or inaccessible to ErrorManager.'
+}
+if ($errorManagerText -match 'MakeErrorErrorListViewItem|MakeErrorJanusViewItem|JanusViewItem') {
+    throw 'ErrorManager still calls an obsolete or Janus-specific error list item factory.'
+}
+
 Write-Host 'PASS: No Janus references, assemblies, or license resources remain in active project/source files.'
 Write-Host 'PASS: DXS.EventLogger includes native WinForms filtering, grouping, sorting, and export integration.'
