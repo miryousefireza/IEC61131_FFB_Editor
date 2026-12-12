@@ -740,8 +740,9 @@ namespace DXS.PCE.Main.Migrate
             MainManager.Instance.OnMdiChildActivate(sender, e);
         }
 
-        // Reparent the native document surface after WinForms has created the MDI client.
-        // The constructor may run before that internal workspace exists.
+        // The MDI client is a special WinForms control and accepts only MDI child Forms.
+        // NativeDocumentHost is a UserControl, so it must be layered over the MDI client
+        // in the main form's control collection, using the MDI client's current bounds.
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
@@ -749,13 +750,36 @@ namespace DXS.PCE.Main.Migrate
                 SetNativeDocumentHost(nativeDocumentHost);
         }
 
+        private void NativeDocumentHostOwner_Resize(object sender, EventArgs e)
+        {
+            if (nativeDocumentHost == null || nativeDocumentHost.IsDisposed)
+                return;
+
+            foreach (Control control in Controls)
+            {
+                if (control is MdiClient)
+                {
+                    nativeDocumentHost.Bounds = control.Bounds;
+                    break;
+                }
+            }
+
+            nativeDocumentHost.BringToFront();
+            if (nativeDockPanelHost != null)
+                nativeDockPanelHost.BringPanesToFront();
+            if (nativeToolbarPanel != null)
+                nativeToolbarPanel.BringToFront();
+            if (nativeMainMenuStrip != null)
+                nativeMainMenuStrip.BringToFront();
+        }
+
         // Keep the native host's event subscription paired with its ownership by this form.
         internal void SetNativeDocumentHost(NativeDocumentHost host)
         {
-
             if (nativeDocumentHost != null)
             {
                 nativeDocumentHost.ActiveDocumentChanged -= NativeDocumentHost_ActiveDocumentChanged;
+                Resize -= NativeDocumentHostOwner_Resize;
                 if (nativeDocumentHost.Parent != null)
                     nativeDocumentHost.Parent.Controls.Remove(nativeDocumentHost);
             }
@@ -765,30 +789,27 @@ namespace DXS.PCE.Main.Migrate
             if (nativeDocumentHost != null)
             {
                 nativeDocumentHost.ActiveDocumentChanged += NativeDocumentHost_ActiveDocumentChanged;
-                nativeDocumentHost.Dock = DockStyle.Fill;
-
-                // Keep the native document surface inside the MDI client area so it
-                // occupies the same center workspace as the former MDI children.
-                Control documentSurface = null;
+                Control mdiClient = null;
                 foreach (Control control in Controls)
                 {
                     if (control is MdiClient)
                     {
-                        documentSurface = control;
+                        mdiClient = control;
                         break;
                     }
                 }
 
-                if (documentSurface == null)
-                    documentSurface = this;
+                if (mdiClient == null)
+                    throw new InvalidOperationException("The main form does not contain an MDI client.");
 
-                if (nativeDocumentHost.Parent != documentSurface)
-                    documentSurface.Controls.Add(nativeDocumentHost);
-                nativeDocumentHost.BringToFront();
-                if (nativeToolbarPanel != null)
-                    nativeToolbarPanel.BringToFront();
-                if (nativeMainMenuStrip != null)
-                    nativeMainMenuStrip.BringToFront();
+                nativeDocumentHost.Dock = DockStyle.None;
+                nativeDocumentHost.Bounds = mdiClient.Bounds;
+                if (nativeDocumentHost.Parent != this)
+                    Controls.Add(nativeDocumentHost);
+
+                Resize -= NativeDocumentHostOwner_Resize;
+                Resize += NativeDocumentHostOwner_Resize;
+                NativeDocumentHostOwner_Resize(this, EventArgs.Empty);
             }
         }
 
