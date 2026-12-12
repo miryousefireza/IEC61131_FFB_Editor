@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $scanExtensions = @('.cs', '.csproj', '.vb', '.resx', '.config', '.xml', '.props', '.targets', '.sln', '.licx', '.manifest')
 $excludedSegments = @('\bin\', '\obj\', '\packages\', '\.git\')
-$patterns = @('Janus\.', 'Janus\\', '\bGridEX\b', 'GridEXExporter', 'Janus.Windows', 'licenses\.licx')
+$patterns = @('Janus', 'GridEX', 'licenses\.licx', 'DXS\.PCE\.TableReport', 'EventViewer')
 
 $sourceFiles = Get-ChildItem -Path $repositoryRoot -Recurse -File |
     Where-Object {
@@ -21,6 +21,14 @@ if ($matches) {
 $janusAssemblyDirectory = Join-Path $repositoryRoot 'PCE_DLL\Janus'
 if (Test-Path $janusAssemblyDirectory) {
     throw "Janus assembly directory still exists: $janusAssemblyDirectory"
+}
+
+$janusDependentAssemblies = @(
+    (Join-Path $repositoryRoot 'PCE_DLL\EventViewer.dll'),
+    (Join-Path $repositoryRoot 'PCE_DLL\DXS.PCE.TableReport.dll')
+) | Where-Object { Test-Path $_ }
+if ($janusDependentAssemblies) {
+    throw ("Assemblies with Janus dependencies remain: " + ($janusDependentAssemblies -join [Environment]::NewLine))
 }
 
 $licenseResources = Get-ChildItem -Path $repositoryRoot -Recurse -File -Filter 'licenses.licx' |
