@@ -11,7 +11,6 @@ using DXS.PCE.FFB.SFC;
 using DXS.PCE.Interfaces;
 using DXS.PCE.Main.Docking;
 using DXS.PCE.Main.Error;
-using Janus.Windows.GridEX;
 
 namespace DXS.PCE.Main.Migrate
 {
@@ -26,11 +25,11 @@ namespace DXS.PCE.Main.Migrate
 
         private int _maxErrorsShow = 5000;
 
-        private readonly List<JanusViewItem > _items = new List<JanusViewItem>();
+        private readonly List<ErrorListViewItem > _items = new List<ErrorListViewItem>();
 
-        public List<JanusViewItem> Items { get { return _items; } }
+        public List<ErrorListViewItem> Items { get { return _items; } }
 
-        public List<JanusViewItem> InvisibleErrors
+        public List<ErrorListViewItem> InvisibleErrors
         {
             get { return invisibleErrors; }
         }
@@ -40,7 +39,7 @@ namespace DXS.PCE.Main.Migrate
 
         public bool ShowMessages { get; set; }
 
-        private readonly List<JanusViewItem> invisibleErrors;
+        private readonly List<ErrorListViewItem> invisibleErrors;
         private ImageList imageList1;
         private System.Windows.Forms.ToolStripButton messagesBarItem;
         private Panel panelErrorList;
@@ -60,7 +59,7 @@ namespace DXS.PCE.Main.Migrate
             // This call is required by the Windows.Forms Form Designer.
             ShowError = true;
             InitializeComponent();
-            invisibleErrors = new List<JanusViewItem>();
+            invisibleErrors = new List<ErrorListViewItem>();
             // TODO: Add any initialization after the InitForm call
         }
 
@@ -136,7 +135,7 @@ namespace DXS.PCE.Main.Migrate
             
             if(lstErrors.SelectedItems.Count==0)
                 return;
-            var row = lstErrors.SelectedItems[0].GetRow().DataRow as JanusViewItem;
+            var row = lstErrors.SelectedItems[0].GetRow().DataRow as ErrorListViewItem;
             if(row == null)
                 return;
             if (!(row.Tag is EditorErrorElementBase) && !(row.Tag is ScheduleErrorElement))
@@ -249,7 +248,7 @@ namespace DXS.PCE.Main.Migrate
             try
             {
 
-                var data = new List<JanusViewItem>();
+                var data = new List<ErrorListViewItem>();
                 var tempItems = GetTempItems();
                 foreach (var item in tempItems)
                 {
@@ -312,9 +311,9 @@ namespace DXS.PCE.Main.Migrate
             //}
         }
 
-        private List<JanusViewItem> GetTempItems()
+        private List<ErrorListViewItem> GetTempItems()
         {
-            var tempItems = new List<JanusViewItem>();
+            var tempItems = new List<ErrorListViewItem>();
             var mustAddItem = _maxErrorsShow;
             if (Items.Count < mustAddItem)
                 mustAddItem = Items.Count;
@@ -334,7 +333,7 @@ namespace DXS.PCE.Main.Migrate
             {
 
                 var tempItems = GetTempItems();
-                var data = new List<JanusViewItem>();
+                var data = new List<ErrorListViewItem>();
                 foreach (var item in tempItems)
                 {
                     if (item.ImageIndex == 0 && ShowError)
@@ -598,7 +597,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 if (lstErrors.SelectedItems.Count > 0)
                 {
-                    var row = lstErrors.SelectedItems[0].GetRow().DataRow as JanusViewItem;
+                    var row = lstErrors.SelectedItems[0].GetRow().DataRow as ErrorListViewItem;
                     if (row != null)
                     {
                         var text = row.Type + "\t" + row.Source + "\t" + row.Device + "\t" + row.Description;
@@ -619,7 +618,7 @@ namespace DXS.PCE.Main.Migrate
             {
                 if (lstErrors.SelectedItems.Count > 0)
                 {
-                    var row = lstErrors.SelectedItems[0].GetRow().DataRow as JanusViewItem;
+                    var row = lstErrors.SelectedItems[0].GetRow().DataRow as ErrorListViewItem;
                     var row2 = lstErrors.SelectedItems[0].GetRow();                    
                     if (row != null)
                         Clipboard.SetText(row.Description);
