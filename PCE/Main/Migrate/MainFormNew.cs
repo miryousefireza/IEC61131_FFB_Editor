@@ -151,7 +151,7 @@ namespace DXS.PCE.Main.Migrate
                 {
                     new NativeDockPaneDefinition(projectExplorer1, "Project Explorer", false, true),
                     new NativeDockPaneDefinition(pceToolbox1, "Toolbox", false, true),
-                    new NativeDockPaneDefinition(pcePropertyGrid1, "Property Grid", false, true),
+                    new NativeDockPaneDefinition(pcePropertyGrid1, "Property Grid", false, true, true),
                     new NativeDockPaneDefinition(variableBrowser1, "Variable Browser", false, true),
                     new NativeDockPaneDefinition(overviewUI1, "Overview", false, true),
                     new NativeDockPaneDefinition(debuggingFbdInstanceWindow1, "Debugging FBD Instance", false, false),
