@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.IO;
 using System.Security;
@@ -13,12 +15,19 @@ namespace DXS.EventLogger.ViewManager
     {
         private readonly NativeGridRootTable _rootTable;
         private ImageList _imageList;
-        private bool _formatting;
+        private IList _sourceItems;
+        private Type _itemType;
+        private string _filterText = string.Empty;
+        private string _groupByColumnName = string.Empty;
+        private string _sortColumnName = string.Empty;
+        private ListSortDirection _sortDirection = ListSortDirection.Ascending;
+        private bool _groupByBoxVisible = true;
+        private readonly HashSet<string> _collapsedGroups = new HashSet<string>(StringComparer.CurrentCultureIgnoreCase);
 
         public NativeLogGrid()
         {
             _rootTable = new NativeGridRootTable(this);
-            AutoGenerateColumns = true;
+            AutoGenerateColumns = false;
             AllowUserToAddRows = false;
             AllowUserToDeleteRows = false;
             AllowUserToOrderColumns = true;
@@ -30,11 +39,14 @@ namespace DXS.EventLogger.ViewManager
             AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
             BackgroundColor = SystemColors.Window;
             BorderStyle = BorderStyle.Fixed3D;
-            CellFormatting += OnCellFormatting;
+            ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ColumnHeaderMouseClick += OnColumnHeaderMouseClick;
+            CellDoubleClick += OnCellDoubleClick;
         }
 
         public event EventHandler<NativeRowLoadEventArgs> FormattingRow;
         public event EventHandler<NativeGroupsChangedEventArgs> GroupsChanged;
+        public event EventHandler GroupByBoxVisibleChanged;
 
         public ImageList ImageList
         {
@@ -44,7 +56,7 @@ namespace DXS.EventLogger.ViewManager
 
         public NativeGridRootTable RootTable
         {
-            get { return DataSource == null ? null : _rootTable; }
+            get { return _sourceItems == null ? null : _rootTable; }
         }
 
         public NativeGridSelectedItemCollection SelectedItems
@@ -75,7 +87,49 @@ namespace DXS.EventLogger.ViewManager
         }
 
         public bool RecordNavigator { get; set; }
-        public bool GroupByBoxVisible { get; set; }
+
+        public bool GroupByBoxVisible
+        {
+            get { return _groupByBoxVisible; }
+            set
+            {
+                if (_groupByBoxVisible == value)
+                    return;
+                _groupByBoxVisible = value;
+                var handler = GroupByBoxVisibleChanged;
+                if (handler != null)
+                    handler(this, EventArgs.Empty);
+            }
+        }
+
+        public string FilterText
+        {
+            get { return _filterText; }
+            set
+            {
+                value = value ?? string.Empty;
+                if (string.Equals(_filterText, value, StringComparison.Ordinal))
+                    return;
+                _filterText = value;
+                ApplyView();
+            }
+        }
+
+        public string GroupByColumnName
+        {
+            get { return _groupByColumnName; }
+            set
+            {
+                value = value ?? string.Empty;
+                if (string.Equals(_groupByColumnName, value, StringComparison.Ordinal))
+                    return;
+                _groupByColumnName = value;
+                _collapsedGroups.Clear();
+                ApplyView();
+                NotifyGroupsChanged();
+            }
+        }
+
         public bool AlternatingColors
         {
             get { return AlternatingRowsDefaultCellStyle.BackColor != Color.Empty; }
@@ -106,25 +160,64 @@ namespace DXS.EventLogger.ViewManager
 
         public void SetDataBinding(object dataSource, string dataMember)
         {
-            DataSource = dataSource;
+            var enumerable = dataSource as IEnumerable;
+            if (enumerable == null)
+            {
+                _sourceItems = null;
+                _itemType = null;
+                Columns.Clear();
+                Rows.Clear();
+                return;
+            }
+
+            var items = new ArrayList();
+            foreach (var item in enumerable)
+                if (item != null)
+                    items.Add(item);
+
+            _sourceItems = items;
+            var newType = items.Count > 0 ? items[0].GetType() : GetListItemType(dataSource);
+            if (_itemType != newType || Columns.Count == 0)
+            {
+                _itemType = newType;
+                CreateColumns();
+            }
+            ApplyView();
         }
 
         public void RetrieveStructure()
         {
-            AutoGenerateColumns = true;
-            Invalidate();
+            if (_itemType != null)
+                CreateColumns();
+            ApplyView();
+        }
+
+        public string[] GetGroupableColumnNames()
+        {
+            var names = new List<string>();
+            foreach (DataGridViewColumn column in Columns)
+                if (!(column is DataGridViewImageColumn) && !string.IsNullOrEmpty(column.Name))
+                    names.Add(column.Name);
+            return names.ToArray();
         }
 
         public void ExpandGroups()
         {
-            foreach (DataGridViewRow row in Rows)
-                row.Visible = true;
+            if (_collapsedGroups.Count == 0)
+                return;
+            _collapsedGroups.Clear();
+            ApplyView();
         }
 
         public void CollapseGroups()
         {
-            // Native DataGridView has no implicit group rows. Grouping is represented by
-            // the column group collection when a group is selected by the user.
+            if (string.IsNullOrEmpty(_groupByColumnName) || _sourceItems == null)
+                return;
+
+            _collapsedGroups.Clear();
+            foreach (var item in GetFilteredItems())
+                _collapsedGroups.Add(GetGroupKey(item, _groupByColumnName));
+            ApplyView();
         }
 
         internal void NotifyGroupsChanged()
@@ -134,36 +227,260 @@ namespace DXS.EventLogger.ViewManager
                 handler(this, new NativeGroupsChangedEventArgs());
         }
 
-        private void OnCellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        internal object GetPropertyValue(object item, string propertyName)
         {
-            if (_formatting || e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (item == null || string.IsNullOrEmpty(propertyName))
+                return null;
+            var property = TypeDescriptor.GetProperties(item)[propertyName];
+            return property == null ? null : property.GetValue(item);
+        }
+
+        internal string GetGroupCaptionColumnName()
+        {
+            foreach (DataGridViewColumn column in Columns)
+                if (column.Visible && !(column is DataGridViewImageColumn))
+                    return column.Name;
+            return Columns.Count > 0 ? Columns[0].Name : null;
+        }
+
+        private static Type GetListItemType(object dataSource)
+        {
+            if (dataSource == null)
+                return null;
+            var type = dataSource.GetType();
+            if (type.IsArray)
+                return type.GetElementType();
+            if (type.IsGenericType)
+                return type.GetGenericArguments()[0];
+            return null;
+        }
+
+        private void CreateColumns()
+        {
+            Columns.Clear();
+            if (_itemType == null)
+                return;
+
+            var properties = TypeDescriptor.GetProperties(_itemType);
+            foreach (PropertyDescriptor property in properties)
+            {
+                var browsable = property.Attributes[typeof(BrowsableAttribute)] as BrowsableAttribute;
+                if (browsable != null && !browsable.Browsable)
+                    continue;
+
+                DataGridViewColumn column;
+                if (string.Equals(property.Name, "LType", StringComparison.OrdinalIgnoreCase))
+                {
+                    column = new DataGridViewImageColumn
+                    {
+                        Name = property.Name,
+                        HeaderText = string.Empty,
+                        DataPropertyName = string.Empty,
+                        ImageLayout = DataGridViewImageCellLayout.Normal,
+                        Width = 24,
+                        SortMode = DataGridViewColumnSortMode.Programmatic
+                    };
+                }
+                else
+                {
+                    column = new DataGridViewTextBoxColumn
+                    {
+                        Name = property.Name,
+                        HeaderText = string.IsNullOrEmpty(property.DisplayName) ? property.Name : property.DisplayName,
+                        DataPropertyName = property.Name,
+                        SortMode = DataGridViewColumnSortMode.Programmatic
+                    };
+                }
+                column.ReadOnly = true;
+                Columns.Add(column);
+            }
+        }
+
+        private void ApplyView()
+        {
+            if (_sourceItems == null || _itemType == null || Columns.Count == 0)
+            {
+                Rows.Clear();
+                return;
+            }
+
+            var filtered = GetFilteredItems();
+            Rows.Clear();
+
+            if (!string.IsNullOrEmpty(_groupByColumnName) && Columns.Contains(_groupByColumnName))
+            {
+                var groups = new SortedDictionary<string, List<object>>(StringComparer.CurrentCultureIgnoreCase);
+                foreach (var item in filtered)
+                {
+                    var key = GetGroupKey(item, _groupByColumnName);
+                    if (!groups.ContainsKey(key))
+                        groups.Add(key, new List<object>());
+                    groups[key].Add(item);
+                }
+
+                foreach (var pair in groups)
+                {
+                    SortItems(pair.Value);
+                    AddGroupHeader(pair.Key, pair.Value.Count);
+                    if (!_collapsedGroups.Contains(pair.Key))
+                        foreach (var item in pair.Value)
+                            AddDataRow(item);
+                }
+            }
+            else
+            {
+                SortItems(filtered);
+                foreach (var item in filtered)
+                    AddDataRow(item);
+            }
+
+            Invalidate();
+        }
+
+        private List<object> GetFilteredItems()
+        {
+            var result = new List<object>();
+            if (_sourceItems == null)
+                return result;
+
+            foreach (var item in _sourceItems)
+            {
+                if (item == null)
+                    continue;
+                if (!string.IsNullOrWhiteSpace(_filterText) && !MatchesFilter(item, _filterText))
+                    continue;
+                result.Add(item);
+            }
+            return result;
+        }
+
+        private static bool MatchesFilter(object item, string filter)
+        {
+            var properties = TypeDescriptor.GetProperties(item);
+            foreach (PropertyDescriptor property in properties)
+            {
+                var browsable = property.Attributes[typeof(BrowsableAttribute)] as BrowsableAttribute;
+                if (browsable != null && !browsable.Browsable)
+                    continue;
+                var value = property.GetValue(item);
+                if (value != null && Convert.ToString(value).IndexOf(filter, StringComparison.CurrentCultureIgnoreCase) >= 0)
+                    return true;
+            }
+            return false;
+        }
+
+        private void SortItems(List<object> items)
+        {
+            if (string.IsNullOrEmpty(_sortColumnName))
+                return;
+            items.Sort(delegate(object left, object right)
+            {
+                var comparison = CompareValues(GetPropertyValue(left, _sortColumnName), GetPropertyValue(right, _sortColumnName));
+                return _sortDirection == ListSortDirection.Ascending ? comparison : -comparison;
+            });
+        }
+
+        private static int CompareValues(object left, object right)
+        {
+            if (ReferenceEquals(left, right))
+                return 0;
+            if (left == null)
+                return -1;
+            if (right == null)
+                return 1;
+            var comparable = left as IComparable;
+            if (comparable != null && left.GetType() == right.GetType())
+                return comparable.CompareTo(right);
+            return StringComparer.CurrentCultureIgnoreCase.Compare(Convert.ToString(left), Convert.ToString(right));
+        }
+
+        private static string GetGroupKey(object item, string columnName)
+        {
+            var property = TypeDescriptor.GetProperties(item)[columnName];
+            var value = property == null ? null : property.GetValue(item);
+            return value == null ? string.Empty : Convert.ToString(value);
+        }
+
+        private void AddGroupHeader(string groupKey, int childCount)
+        {
+            var values = new object[Columns.Count];
+            var captionColumn = GetGroupCaptionColumnName();
+            if (!string.IsNullOrEmpty(captionColumn) && Columns.Contains(captionColumn))
+                values[Columns[captionColumn].Index] = groupKey.Length == 0 ? "(Blank)" : groupKey;
+            var rowIndex = Rows.Add(values);
+            var row = Rows[rowIndex];
+            row.Tag = new NativeGroupHeader(groupKey, childCount);
+            row.ReadOnly = true;
+            row.Height = Math.Max(row.Height, 22);
+            row.DefaultCellStyle.BackColor = SystemColors.ControlLight;
+            row.DefaultCellStyle.ForeColor = SystemColors.ControlText;
+            row.DefaultCellStyle.Font = new Font(Font, FontStyle.Bold);
+            NotifyFormattingRow(row);
+        }
+
+        private void AddDataRow(object item)
+        {
+            var values = new object[Columns.Count];
+            foreach (DataGridViewColumn column in Columns)
+            {
+                if (column is DataGridViewImageColumn)
+                    continue;
+                values[column.Index] = GetPropertyValue(item, column.DataPropertyName);
+            }
+
+            var rowIndex = Rows.Add(values);
+            var row = Rows[rowIndex];
+            row.Tag = item;
+            NotifyFormattingRow(row);
+        }
+
+        private void NotifyFormattingRow(DataGridViewRow row)
+        {
+            var handler = FormattingRow;
+            if (handler != null)
+                handler(this, new NativeRowLoadEventArgs(new NativeGridRow(this, row)));
+        }
+
+        private void OnColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.ColumnIndex < 0 || e.ColumnIndex >= Columns.Count || Columns[e.ColumnIndex] is DataGridViewImageColumn)
                 return;
 
             var column = Columns[e.ColumnIndex];
-            if (string.Equals(column.DataPropertyName, "LType", StringComparison.OrdinalIgnoreCase) &&
-                _imageList != null && e.Value != null)
+            if (string.Equals(_sortColumnName, column.Name, StringComparison.Ordinal))
+                _sortDirection = _sortDirection == ListSortDirection.Ascending ? ListSortDirection.Descending : ListSortDirection.Ascending;
+            else
             {
-                var imageKey = Convert.ToString(e.Value) + ".ico";
-                if (_imageList.Images.ContainsKey(imageKey))
-                {
-                    e.Value = _imageList.Images[imageKey];
-                    e.FormattingApplied = true;
-                }
+                _sortColumnName = column.Name;
+                _sortDirection = ListSortDirection.Ascending;
             }
 
-            var rowHandler = FormattingRow;
-            if (rowHandler != null && !_formatting)
-            {
-                _formatting = true;
-                try
-                {
-                    rowHandler(this, new NativeRowLoadEventArgs(new NativeGridRow(this, Rows[e.RowIndex])));
-                }
-                finally
-                {
-                    _formatting = false;
-                }
-            }
+            foreach (DataGridViewColumn item in Columns)
+                item.HeaderCell.SortGlyphDirection = SortOrder.None;
+            column.HeaderCell.SortGlyphDirection = _sortDirection == ListSortDirection.Ascending ? SortOrder.Ascending : SortOrder.Descending;
+            ApplyView();
+        }
+
+        private void OnCellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= Rows.Count)
+                return;
+            var group = Rows[e.RowIndex].Tag as NativeGroupHeader;
+            if (group == null)
+                return;
+
+            if (_collapsedGroups.Contains(group.Key))
+                _collapsedGroups.Remove(group.Key);
+            else
+                _collapsedGroups.Add(group.Key);
+            ApplyView();
+        }
+
+        internal sealed class NativeGroupHeader
+        {
+            public string Key { get; private set; }
+            public int Count { get; private set; }
+            public NativeGroupHeader(string key, int count) { Key = key; Count = count; }
         }
     }
 
@@ -255,20 +572,38 @@ namespace DXS.EventLogger.ViewManager
                 var index = _column.Index;
                 var imageColumn = new DataGridViewImageColumn();
                 imageColumn.Name = _column.Name;
-                imageColumn.DataPropertyName = _column.DataPropertyName;
+                imageColumn.DataPropertyName = string.Empty;
                 imageColumn.HeaderText = _column.HeaderText;
                 imageColumn.Width = _column.Width;
                 imageColumn.Visible = _column.Visible;
                 imageColumn.Resizable = _column.Resizable;
+                imageColumn.SortMode = DataGridViewColumnSortMode.Programmatic;
                 _grid.Columns.Remove(_column);
                 _grid.Columns.Insert(index, imageColumn);
+                foreach (DataGridViewRow row in _grid.Rows)
+                {
+                    if (row.Tag == null || row.Tag is NativeLogGrid.NativeGroupHeader)
+                        continue;
+                    var type = Convert.ToString(_grid.GetPropertyValue(row.Tag, "LType"));
+                    var key = type + ".ico";
+                    if (_grid.ImageList != null && _grid.ImageList.Images.ContainsKey(key))
+                        row.Cells[index].Value = _grid.ImageList.Images[key];
+                }
             }
         }
     }
 
     internal sealed class NativeGridGroupCollection : List<NativeGridGroup>
     {
-        internal NativeGridGroupCollection(NativeLogGrid grid) { }
+        internal NativeGridGroupCollection(NativeLogGrid grid)
+        {
+            if (!string.IsNullOrEmpty(grid.GroupByColumnName))
+            {
+                var column = grid.Columns[grid.GroupByColumnName];
+                if (column != null)
+                    Add(new NativeGridGroup { Column = new NativeGridColumn(grid, column) });
+            }
+        }
     }
 
     internal sealed class NativeGridGroup
@@ -280,10 +615,33 @@ namespace DXS.EventLogger.ViewManager
     {
         private readonly NativeLogGrid _grid;
         internal NativeGridSelectedItemCollection(NativeLogGrid grid) { _grid = grid; }
-        public int Count { get { return _grid.SelectedRows.Count; } }
+        public int Count
+        {
+            get
+            {
+                var count = 0;
+                foreach (DataGridViewRow row in _grid.SelectedRows)
+                    if (row.Tag != null && !(row.Tag is NativeLogGrid.NativeGroupHeader))
+                        count++;
+                return count;
+            }
+        }
         public NativeGridSelectedItem this[int index]
         {
-            get { return index >= 0 && index < Count ? new NativeGridSelectedItem(_grid.SelectedRows[index]) : null; }
+            get
+            {
+                if (index < 0)
+                    return null;
+                var current = 0;
+                foreach (DataGridViewRow row in _grid.SelectedRows)
+                {
+                    if (row.Tag == null || row.Tag is NativeLogGrid.NativeGroupHeader)
+                        continue;
+                    if (current++ == index)
+                        return new NativeGridSelectedItem(row);
+                }
+                return null;
+            }
         }
     }
 
@@ -298,7 +656,7 @@ namespace DXS.EventLogger.ViewManager
     {
         private readonly DataGridViewRow _row;
         internal NativeGridSelectedRow(DataGridViewRow row) { _row = row; }
-        public object DataRow { get { return _row.DataBoundItem; } }
+        public object DataRow { get { return _row.Tag is NativeLogGrid.NativeGroupHeader ? null : _row.Tag; } }
     }
 
     internal sealed class NativeGridRow
@@ -306,10 +664,30 @@ namespace DXS.EventLogger.ViewManager
         private readonly NativeLogGrid _grid;
         private readonly DataGridViewRow _row;
         internal NativeGridRow(NativeLogGrid grid, DataGridViewRow row) { _grid = grid; _row = row; }
-        public NativeRowType RowType { get { return NativeRowType.Record; } }
+        public NativeRowType RowType { get { return _row.Tag is NativeLogGrid.NativeGroupHeader ? NativeRowType.GroupHeader : NativeRowType.Record; } }
         public NativeGridCellCollection Cells { get { return new NativeGridCellCollection(_grid, _row); } }
-        public string GroupCaption { get; set; }
-        public int Children { get { return 0; } }
+        public string GroupCaption
+        {
+            get
+            {
+                var name = _grid.GetGroupCaptionColumnName();
+                return name != null && _row.Cells[name] != null ? Convert.ToString(_row.Cells[name].Value) : string.Empty;
+            }
+            set
+            {
+                var name = _grid.GetGroupCaptionColumnName();
+                if (name != null && _row.Cells[name] != null)
+                    _row.Cells[name].Value = value;
+            }
+        }
+        public int Children
+        {
+            get
+            {
+                var group = _row.Tag as NativeLogGrid.NativeGroupHeader;
+                return group == null ? 0 : group.Count;
+            }
+        }
     }
 
     internal sealed class NativeGridCellCollection
@@ -322,7 +700,7 @@ namespace DXS.EventLogger.ViewManager
             get
             {
                 var cell = _row.Cells[name];
-                return cell == null ? null : new NativeGridCell(_grid, cell);
+                return cell == null ? null : new NativeGridCell(_grid, _row, cell);
             }
         }
     }
@@ -330,9 +708,18 @@ namespace DXS.EventLogger.ViewManager
     internal sealed class NativeGridCell
     {
         private readonly NativeLogGrid _grid;
+        private readonly DataGridViewRow _row;
         private readonly DataGridViewCell _cell;
-        internal NativeGridCell(NativeLogGrid grid, DataGridViewCell cell) { _grid = grid; _cell = cell; }
-        public string Text { get { return Convert.ToString(_cell.FormattedValue); } }
+        internal NativeGridCell(NativeLogGrid grid, DataGridViewRow row, DataGridViewCell cell) { _grid = grid; _row = row; _cell = cell; }
+        public string Text
+        {
+            get
+            {
+                if (string.Equals(_cell.OwningColumn.Name, "LType", StringComparison.OrdinalIgnoreCase) && _row.Tag != null)
+                    return Convert.ToString(_grid.GetPropertyValue(_row.Tag, "LType"));
+                return Convert.ToString(_cell.FormattedValue);
+            }
+        }
         public string ImageKey
         {
             set
