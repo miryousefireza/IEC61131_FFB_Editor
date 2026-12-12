@@ -156,6 +156,7 @@
     <Compile Include="ViewManager\FrmLogControl.Designer.cs">
       <DependentUpon>FrmLogControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="ViewManager\NativeLogGrid.cs" />
     <Compile Include="ViewManager\UcLogControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
