@@ -873,8 +873,12 @@ namespace DXS.PCE.Main.Docking
         public NativeDocumentTabControl()
         {
             DrawMode = TabDrawMode.OwnerDrawFixed;
-            SizeMode = TabSizeMode.Normal;
-            Padding = new Point(16, 4);
+            SizeMode = TabSizeMode.Fixed;
+            ItemSize = new Size(176, 34);
+            Padding = new Point(14, 5);
+            Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            BackColor = Color.FromArgb(242, 245, 249);
+            ForeColor = Color.FromArgb(64, 78, 96);
         }
 
         public bool CloseButtonVisible
@@ -922,21 +926,29 @@ namespace DXS.PCE.Main.Docking
 
             var bounds = GetTabRect(e.Index);
             var selected = e.Index == SelectedIndex;
-            var background = selected ? ControlPaint.Light(BackColor) : BackColor;
+            var background = selected ? Color.White : Color.FromArgb(242, 245, 249);
+            var textColor = selected ? Color.FromArgb(34, 49, 66) : Color.FromArgb(100, 113, 129);
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             using (var brush = new SolidBrush(background))
                 e.Graphics.FillRectangle(brush, bounds);
 
-            ControlPaint.DrawBorder(e.Graphics, bounds, ControlPaint.Dark(BackColor), ButtonBorderStyle.Solid);
+            if (selected)
+            {
+                using (var accent = new SolidBrush(Color.FromArgb(45, 115, 190)))
+                    e.Graphics.FillRectangle(accent, bounds.Left + 8, bounds.Bottom - 3,
+                        Math.Max(0, bounds.Width - 16), 3);
+            }
 
-            var textBounds = Rectangle.Inflate(bounds, -6, -2);
+            var textBounds = Rectangle.Inflate(bounds, -12, -2);
             if (CloseButtonVisible)
-                textBounds.Width = Math.Max(0, textBounds.Width - 18);
+                textBounds.Width = Math.Max(0, textBounds.Width - 20);
 
             TextRenderer.DrawText(e.Graphics, TabPages[e.Index].Text, Font, textBounds,
-                ForeColor, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.Left);
+                textColor, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.Left);
 
             if (CloseButtonVisible)
-                DrawCloseGlyph(e.Graphics, GetCloseButtonBounds(e.Index), ForeColor);
+                DrawCloseGlyph(e.Graphics, GetCloseButtonBounds(e.Index),
+                    selected ? Color.FromArgb(86, 101, 118) : Color.FromArgb(145, 156, 169));
         }
 
         protected override void OnMouseDown(MouseEventArgs e)
