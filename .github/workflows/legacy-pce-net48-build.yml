@@ -28,6 +28,10 @@ jobs:
         shell: pwsh
         run: ./PCE/BuildTools/Test-LegacySyncfusionBoundary.ps1
 
+      - name: Guard complete Janus removal
+        shell: pwsh
+        run: ./PCE/BuildTools/Test-NoJanusBoundary.ps1
+
       - name: Configure MSBuild
         uses: microsoft/setup-msbuild@v2
 
