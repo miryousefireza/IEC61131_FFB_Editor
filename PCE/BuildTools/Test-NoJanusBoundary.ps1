@@ -99,5 +99,26 @@ if ($errorManagerText -match 'MakeErrorErrorListViewItem|MakeErrorJanusViewItem|
     throw 'ErrorManager still calls an obsolete or Janus-specific error list item factory.'
 }
 
+$categoryConfigText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\\DXSEventLogger\\LogManager\\CategoryConfig.cs') -Raw
+foreach ($xmlFeature in @('GetAttributeValue', 'ParseBoolean', 'LoadConfigFromXmlNode')) {
+    if ($categoryConfigText -notmatch [regex]::Escape($xmlFeature)) {
+        throw "Category XML compatibility support is missing: $xmlFeature"
+    }
+}
+
+$categoryFormText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\\DXSEventLogger\\ViewManager\\FrmCategoryProperties.cs') -Raw
+foreach ($settingFeature in @('SelectedItem = CategoryConfig.GridLines', 'category.ShowPrivateSize = chkShowPrivateSize.Checked', 'category.ShowVirtualSize = chkVirtualSize.Checked')) {
+    if ($categoryFormText -notmatch [regex]::Escape($settingFeature)) {
+        throw "Native category properties do not preserve setting: $settingFeature"
+    }
+}
+
+$nativeGridTestText = Get-Content -Path $nativeGridTest -Raw
+foreach ($testFeature in @('Older partial XML loads without CustomizeAppearance', 'Legacy XML settings round-trip', 'Category properties preserve private memory visibility')) {
+    if ($nativeGridTestText -notmatch [regex]::Escape($testFeature)) {
+        throw "Native log regression suite is missing compatibility coverage: $testFeature"
+    }
+}
+
 Write-Host 'PASS: No Janus references, assemblies, or license resources remain in active project/source files.'
-Write-Host 'PASS: DXS.EventLogger includes native WinForms filtering, grouping, sorting, and export integration.'
+Write-Host 'PASS: DXS.EventLogger includes native WinForms filtering, grouping, sorting, navigation, selection, export, and legacy settings compatibility.'
