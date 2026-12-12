@@ -146,6 +146,79 @@ try {
     }
     Write-Host 'PASS: Native log export produces tabular output.'
     $stream.Dispose()
+
+    $configType = $assembly.GetType('DXS.EventLogger.LogManager.CategoryConfig', $true)
+    $config = [Activator]::CreateInstance($configType, $true)
+    $xmlDocument = [System.Xml.XmlDocument]::new()
+    $categoryNode = $xmlDocument.CreateElement('CategoryProperties')
+    $itemNumbers = $xmlDocument.CreateElement('ItemNumbers')
+    $itemNumbers.SetAttribute('MaxLogNumber', '1234')
+    $itemNumbers.SetAttribute('ShowLogNumber', '321')
+    $columnsShow = $xmlDocument.CreateElement('ColumnsShow')
+    $columnsShow.SetAttribute('ShowDateTime', 'true')
+    $columnsShow.SetAttribute('ShowDate', 'true')
+    $columnsShow.SetAttribute('ShowTime', 'true')
+    $columnsShow.SetAttribute('ShowActionType', 'true')
+    $columnsShow.SetAttribute('ShowErrorCode', 'true')
+    $columnsShow.SetAttribute('ShowUserName', 'false')
+    $columnsShow.SetAttribute('ShowProjectName', 'false')
+    $columnsShow.SetAttribute('ShowPrivateSize', 'false')
+    $columnsShow.SetAttribute('ShowVirtualSize', 'true')
+    $appearance = $xmlDocument.CreateElement('CustomizeAppearance')
+    $appearance.SetAttribute('UseXpVisualStyles', 'true')
+    $appearance.SetAttribute('GroupByBox', 'true')
+    $appearance.SetAttribute('RowHeaders', 'true')
+    $appearance.SetAttribute('VisualStyleOffice2003', 'true')
+    $appearance.SetAttribute('AlternatingRows', 'true')
+    $appearance.SetAttribute('RecordNavigator', 'true')
+    $appearance.SetAttribute('GridLines', 'Both')
+    $appearance.SetAttribute('GridLineStyle', 'Solid')
+    [void]$categoryNode.AppendChild($itemNumbers)
+    [void]$categoryNode.AppendChild($columnsShow)
+    [void]$categoryNode.AppendChild($appearance)
+
+    $loadConfig = $configType.GetMethod('LoadConfigFromXmlNode')
+    $loadConfig.Invoke($config, [object[]]@($categoryNode))
+    Assert-Equal 'Legacy XML retains grid line mode' $configType.GetProperty('GridLines').GetValue($config, $null).ToString() 'Both'
+    Assert-Equal 'Legacy XML retains grid line style' $configType.GetProperty('GridLineStyle').GetValue($config, $null).ToString() 'Solid'
+    Assert-Equal 'Legacy XML retains record navigator setting' $configType.GetProperty('RecordNavigator').GetValue($config, $null) $true
+    Assert-Equal 'Legacy XML retains private memory column setting' $configType.GetProperty('ShowPrivateSize').GetValue($config, $null) $false
+    Assert-Equal 'Legacy XML retains virtual memory column setting' $configType.GetProperty('ShowVirtualSize').GetValue($config, $null) $true
+
+    $saveConfig = $configType.GetMethod('GetLogXmlNode')
+    $savedNode = $saveConfig.Invoke($config, [object[]]@($xmlDocument))
+    $savedAppearance = $savedNode.SelectSingleNode('CustomizeAppearance')
+    Assert-Equal 'Legacy XML settings round-trip without changing grid lines' $savedAppearance.GetAttribute('GridLines') 'Both'
+    Assert-Equal 'Legacy XML settings round-trip without changing record navigation' $savedAppearance.GetAttribute('RecordNavigator') 'True'
+
+    $partialDocument = [System.Xml.XmlDocument]::new()
+    $partialNode = $partialDocument.CreateElement('CategoryProperties')
+    $partialNumbers = $partialDocument.CreateElement('ItemNumbers')
+    $partialNumbers.SetAttribute('MaxLogNumber', '777')
+    $partialColumns = $partialDocument.CreateElement('ColumnsShow')
+    $partialColumns.SetAttribute('ShowUserName', 'false')
+    [void]$partialNode.AppendChild($partialNumbers)
+    [void]$partialNode.AppendChild($partialColumns)
+    $partialConfig = [Activator]::CreateInstance($configType, $true)
+    $loadConfig.Invoke($partialConfig, [object[]]@($partialNode))
+    Assert-Equal 'Older partial XML loads without CustomizeAppearance' $configType.GetProperty('GroupByBox').GetValue($partialConfig, $null) $true
+    Assert-Equal 'Older partial XML uses safe native grid defaults' $configType.GetProperty('GridLines').GetValue($partialConfig, $null).ToString() 'Default'
+    Assert-Equal 'Older partial XML retains explicit column visibility' $configType.GetProperty('ShowUserName').GetValue($partialConfig, $null) $false
+
+    $propertiesFormType = $assembly.GetType('DXS.EventLogger.ViewManager.FrmCategoryProperties', $true)
+    $propertiesForm = [Activator]::CreateInstance($propertiesFormType, $true)
+    try {
+        $propertiesFormType.GetProperty('CategoryConfig').SetValue($propertiesForm, $config, $null)
+        $propertiesFormType.GetMethod('LoadCategory').Invoke($propertiesForm, @())
+        $roundTripConfig = $propertiesFormType.GetMethod('GetCurrentCategoryConfig').Invoke($propertiesForm, @())
+        Assert-Equal 'Category properties preserve private memory visibility' $configType.GetProperty('ShowPrivateSize').GetValue($roundTripConfig, $null) $false
+        Assert-Equal 'Category properties preserve virtual memory visibility' $configType.GetProperty('ShowVirtualSize').GetValue($roundTripConfig, $null) $true
+        Assert-Equal 'Category properties preserve native grid line selection' $configType.GetProperty('GridLines').GetValue($roundTripConfig, $null).ToString() 'Both'
+        Assert-Equal 'Category properties preserve native grid line style' $configType.GetProperty('GridLineStyle').GetValue($roundTripConfig, $null).ToString() 'Solid'
+    }
+    finally {
+        $propertiesForm.Dispose()
+    }
 }
 finally {
     $form.Dispose()
