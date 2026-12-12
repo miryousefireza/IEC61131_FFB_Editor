@@ -1,0 +1,97 @@
+$ErrorActionPreference = 'Stop'
+
+if ([Threading.Thread]::CurrentThread.ApartmentState -ne [Threading.ApartmentState]::STA) {
+    throw 'NativeLogGrid regression tests must run in an STA PowerShell process.'
+}
+
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+Add-Type -TypeDefinition @'
+public sealed class NativeLogGridTestItem
+{
+    public string LType { get; set; }
+    public string Category { get; set; }
+    public string Name { get; set; }
+    public string Message { get; set; }
+}
+'@
+
+$repositoryRoot = Split-Path -Parent $PSScriptRoot
+$assemblyCandidates = @(
+    (Join-Path $repositoryRoot 'DXSEventLogger\bin\Debug19\DXS.EventLogger.dll'),
+    (Join-Path $repositoryRoot 'DXSEventLogger\bin\Debug\DXS.EventLogger.dll')
+)
+$assemblyPath = $assemblyCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $assemblyPath) {
+    throw 'Built DXS.EventLogger.dll was not found; NativeLogGrid tests cannot run.'
+}
+
+$assembly = [Reflection.Assembly]::LoadFrom($assemblyPath)
+$gridType = $assembly.GetType('DXS.EventLogger.ViewManager.NativeLogGrid', $true)
+$grid = [Activator]::CreateInstance($gridType, $true)
+$gridControl = [System.Windows.Forms.DataGridView]$grid
+$form = New-Object System.Windows.Forms.Form
+$form.Controls.Add($gridControl)
+$form.CreateControl()
+$gridControl.CreateControl()
+
+function Assert-Equal([string]$name, [object]$actual, [object]$expected) {
+    if ($actual -ne $expected) {
+        throw "$name failed. Expected '$expected'; received '$actual'."
+    }
+    Write-Host "PASS: $name"
+}
+
+try {
+    $items = [System.Collections.Generic.List[NativeLogGridTestItem]]::new()
+    $items.Add([NativeLogGridTestItem]@{ LType = 'Info'; Category = 'Alpha'; Name = 'Zulu'; Message = 'needle one' })
+    $items.Add([NativeLogGridTestItem]@{ LType = 'Error'; Category = 'Alpha'; Name = 'Alpha'; Message = 'other entry' })
+    $items.Add([NativeLogGridTestItem]@{ LType = 'Warning'; Category = 'Beta'; Name = 'Beta'; Message = 'needle two' })
+    $items.Add([NativeLogGridTestItem]@{ LType = 'Info'; Category = 'Beta'; Name = 'Gamma'; Message = 'other entry' })
+
+    $setBinding = $gridType.GetMethod('SetDataBinding')
+    $setBinding.Invoke($grid, [object[]]@($items, [string]::Empty))
+    Assert-Equal 'Initial log rows are displayed' $gridControl.Rows.Count 4
+
+    $gridType.GetProperty('FilterText').SetValue($grid, 'needle', $null)
+    Assert-Equal 'Global text filter retains matching rows only' $gridControl.Rows.Count 2
+
+    $gridType.GetProperty('GroupByColumnName').SetValue($grid, 'Category', $null)
+    Assert-Equal 'Grouping inserts a header for each category' $gridControl.Rows.Count 4
+
+    $gridType.GetProperty('FilterText').SetValue($grid, [string]::Empty, $null)
+    Assert-Equal 'Grouped view includes all data and group headers' $gridControl.Rows.Count 6
+
+    $gridType.GetMethod('CollapseGroups').Invoke($grid, @())
+    Assert-Equal 'Collapse hides group children while retaining headers' $gridControl.Rows.Count 2
+
+    $gridType.GetMethod('ExpandGroups').Invoke($grid, @())
+    Assert-Equal 'Expand restores every grouped record' $gridControl.Rows.Count 6
+
+    $gridType.GetProperty('GroupByColumnName').SetValue($grid, [string]::Empty, $null)
+    Assert-Equal 'Clearing grouping restores flat rows' $gridControl.Rows.Count 4
+
+    $nameColumn = $gridControl.Columns['Name']
+    $sortMethod = $gridType.GetMethod('OnColumnHeaderMouseClick', [Reflection.BindingFlags]::Instance -bor [Reflection.BindingFlags]::NonPublic)
+    $mouseArgs = [System.Windows.Forms.MouseEventArgs]::new([System.Windows.Forms.MouseButtons]::Left, 1, 0, 0, 0)
+    $sortArgs = [System.Windows.Forms.DataGridViewCellMouseEventArgs]::new($nameColumn.Index, -1, 0, 0, $mouseArgs)
+    $sortMethod.Invoke($grid, [object[]]@($grid, $sortArgs))
+    Assert-Equal 'Column header sort orders rows by the selected field' $gridControl.Rows[0].Tag.Name 'Alpha'
+
+    $exporterType = $assembly.GetType('DXS.EventLogger.ViewManager.NativeLogGridExporter', $true)
+    $exporter = [Activator]::CreateInstance($exporterType, $true)
+    $exporterType.GetProperty('Grid').SetValue($exporter, $grid, $null)
+    $stream = New-Object System.IO.MemoryStream
+    $exporterType.GetMethod('Export').Invoke($exporter, [object[]]@($stream))
+    $html = [Text.Encoding]::UTF8.GetString($stream.ToArray())
+    if ($html -notmatch 'needle one|other entry' -or $html -notmatch '<table') {
+        throw 'Native log export did not produce the expected tabular log data.'
+    }
+    Write-Host 'PASS: Native log export produces tabular output.'
+    $stream.Dispose()
+}
+finally {
+    $form.Dispose()
+}
+
+Write-Host 'PASS: NativeLogGrid filtering, grouping, expand/collapse, sorting, and export regression tests completed.'
