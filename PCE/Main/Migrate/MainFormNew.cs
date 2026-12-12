@@ -850,7 +850,7 @@ namespace DXS.PCE.Main.Migrate
                     child.Close();
             }
 
-            return Array.TrueForAll(mdiChildren, child => child == null || child.IsDisposed);
+            return System.Array.TrueForAll(mdiChildren, child => child == null || child.IsDisposed);
         }
 
         void IMdiWindowLayoutHost.SelectMdiChildTab(Form child)
