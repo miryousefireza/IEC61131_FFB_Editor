@@ -9,17 +9,19 @@ namespace DXS.PCE.Main.Migrate
 {
     internal sealed class NativeDockPaneDefinition
     {
-        public NativeDockPaneDefinition(Control control, string title, bool bottomGroup, bool defaultVisible)
+        public NativeDockPaneDefinition(Control control, string title, bool bottomGroup, bool defaultVisible, bool rightGroup = false)
         {
             Control = control;
             Title = title;
             BottomGroup = bottomGroup;
+            RightGroup = rightGroup;
             DefaultVisible = defaultVisible;
         }
 
         public Control Control { get; private set; }
         public string Title { get; private set; }
         public bool BottomGroup { get; private set; }
+        public bool RightGroup { get; private set; }
         public bool DefaultVisible { get; private set; }
     }
 
@@ -34,6 +36,7 @@ namespace DXS.PCE.Main.Migrate
             public Control Control;
             public string Title;
             public bool BottomGroup;
+            public bool RightGroup;
             public bool DefaultVisible;
             public bool Visible;
             public bool CanFloat = true;
@@ -46,6 +49,7 @@ namespace DXS.PCE.Main.Migrate
         private readonly MdiClient _mdiClient;
         private readonly Rectangle _mdiClientBaseBounds;
         private readonly TabControl _sideTabs;
+        private readonly TabControl _rightTabs;
         private readonly TabControl _bottomTabs;
         private readonly List<Pane> _panes = new List<Pane>();
         private readonly ContextMenuStrip _paneMenu = new ContextMenuStrip();
@@ -69,20 +73,25 @@ namespace DXS.PCE.Main.Migrate
             _mdiClient.Dock = DockStyle.None;
 
             _sideTabs = CreateTabControl();
+            _rightTabs = CreateTabControl();
             _bottomTabs = CreateTabControl();
             _sideTabs.Alignment = TabAlignment.Top;
+            _rightTabs.Alignment = TabAlignment.Top;
             _bottomTabs.Alignment = TabAlignment.Top;
 
             BuildContextMenu();
             _sideTabs.ContextMenuStrip = _paneMenu;
+            _rightTabs.ContextMenuStrip = _paneMenu;
             _bottomTabs.ContextMenuStrip = _paneMenu;
             _sideTabs.MouseDoubleClick += TabControl_MouseDoubleClick;
+            _rightTabs.MouseDoubleClick += TabControl_MouseDoubleClick;
             _bottomTabs.MouseDoubleClick += TabControl_MouseDoubleClick;
 
             foreach (NativeDockPaneDefinition definition in definitions)
                 AddPane(definition);
 
             _owner.Controls.Add(_sideTabs);
+            _owner.Controls.Add(_rightTabs);
             _owner.Controls.Add(_bottomTabs);
             _owner.Resize += Owner_Resize;
             LayoutPanes();
@@ -119,6 +128,7 @@ namespace DXS.PCE.Main.Migrate
                 Control = definition.Control,
                 Title = definition.Title ?? definition.Control.Name,
                 BottomGroup = definition.BottomGroup,
+                RightGroup = definition.RightGroup,
                 DefaultVisible = definition.DefaultVisible,
                 Visible = definition.DefaultVisible,
                 Page = new TabPage(definition.Title ?? definition.Control.Name)
@@ -197,7 +207,7 @@ namespace DXS.PCE.Main.Migrate
 
         private TabControl GetTabControl(Pane pane)
         {
-            return pane.BottomGroup ? _bottomTabs : _sideTabs;
+            return pane.BottomGroup ? _bottomTabs : pane.RightGroup ? _rightTabs : _sideTabs;
         }
 
         private void AddPage(Pane pane)
@@ -486,6 +496,8 @@ namespace DXS.PCE.Main.Migrate
         {
             _sideTabs.BackColor = backColor;
             _sideTabs.ForeColor = foreColor;
+            _rightTabs.BackColor = backColor;
+            _rightTabs.ForeColor = foreColor;
             _bottomTabs.BackColor = backColor;
             _bottomTabs.ForeColor = foreColor;
             foreach (Pane pane in _panes)
@@ -642,6 +654,7 @@ namespace DXS.PCE.Main.Migrate
         {
             if (_disposed) return;
             if (_sideTabs.Visible) _sideTabs.BringToFront();
+            if (_rightTabs.Visible) _rightTabs.BringToFront();
             if (_bottomTabs.Visible) _bottomTabs.BringToFront();
         }
 
@@ -660,19 +673,24 @@ namespace DXS.PCE.Main.Migrate
             int availableHeight = Math.Max(0, _owner.ClientSize.Height - _mdiClientBaseBounds.Top - bottomMargin);
 
             bool showSide = _sideTabs.TabPages.Count > 0;
+            bool showRight = _rightTabs.TabPages.Count > 0;
             bool showBottom = _bottomTabs.TabPages.Count > 0;
-            int sideWidth = showSide ? Math.Min(SideWidth, Math.Max(0, availableWidth / 2)) : 0;
+            int sideWidth = showSide ? Math.Min(SideWidth, Math.Max(0, availableWidth / 3)) : 0;
+            int rightWidth = showRight ? Math.Min(SideWidth, Math.Max(0, availableWidth / 3)) : 0;
             int bottomHeight = showBottom ? Math.Min(BottomHeight, Math.Max(0, availableHeight / 2)) : 0;
-            int mainWidth = Math.Max(0, availableWidth - sideWidth);
+            int mainWidth = Math.Max(0, availableWidth - sideWidth - rightWidth);
             int mainHeight = Math.Max(0, availableHeight - bottomHeight);
 
-            _mdiClient.Bounds = new Rectangle(_mdiClientBaseBounds.Left, _mdiClientBaseBounds.Top, mainWidth, mainHeight);
-            _sideTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left + mainWidth, _mdiClientBaseBounds.Top, sideWidth, mainHeight);
-            _bottomTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left, _mdiClientBaseBounds.Top + mainHeight, mainWidth, bottomHeight);
+            _mdiClient.Bounds = new Rectangle(_mdiClientBaseBounds.Left + sideWidth, _mdiClientBaseBounds.Top, mainWidth, mainHeight);
+            _sideTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left, _mdiClientBaseBounds.Top, sideWidth, mainHeight);
+            _rightTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left + sideWidth + mainWidth, _mdiClientBaseBounds.Top, rightWidth, mainHeight);
+            _bottomTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left + sideWidth, _mdiClientBaseBounds.Top + mainHeight, mainWidth, bottomHeight);
             _sideTabs.Visible = showSide;
+            _rightTabs.Visible = showRight;
             _bottomTabs.Visible = showBottom;
 
             if (showSide) _sideTabs.BringToFront();
+            if (showRight) _rightTabs.BringToFront();
             if (showBottom) _bottomTabs.BringToFront();
         }
 
@@ -718,6 +736,7 @@ namespace DXS.PCE.Main.Migrate
             }
             _paneMenu.Dispose();
             _sideTabs.Dispose();
+            _rightTabs.Dispose();
             _bottomTabs.Dispose();
         }
     }
