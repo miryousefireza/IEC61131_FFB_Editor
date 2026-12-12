@@ -8,7 +8,8 @@ $patterns = @('Janus\.', 'Janus\\', '\bGridEX\b', 'GridEXExporter', 'Janus.Windo
 $sourceFiles = Get-ChildItem -Path $repositoryRoot -Recurse -File |
     Where-Object {
         $scanExtensions -contains $_.Extension.ToLowerInvariant() -and
-        -not ($excludedSegments | Where-Object { $_ -and $_.FullName.Contains($_, [System.StringComparison]::OrdinalIgnoreCase) })
+        $filePath = $_.FullName
+        -not ($excludedSegments | Where-Object { $filePath.Contains($_, [System.StringComparison]::OrdinalIgnoreCase) })
     }
 
 $matches = $sourceFiles | Select-String -Pattern $patterns
