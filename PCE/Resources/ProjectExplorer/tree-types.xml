@@ -15,6 +15,7 @@
     <child-type add="New ST">ST-unit</child-type>
     <child-type add="New SFC">SFC-unit</child-type>
     <child-type add="New FBD">FBD-unit</child-type>
+    <child-type add="New Ladder">Ladder-unit</child-type>
     <child-type add="New External">External-unit</child-type>
     <child-type>general-unit</child-type>
     <child-type add="New Folder">ffb-folder</child-type>
