@@ -67,6 +67,19 @@ try {
     $setBinding.Invoke($grid, $bindingArguments)
     Assert-Equal 'Initial log rows are displayed' $gridControl.Rows.Count 4
 
+    $gridLinesType = $assembly.GetType('DXS.EventLogger.LogManager.NativeGridLines', $true)
+    $gridLineStyleType = $assembly.GetType('DXS.EventLogger.LogManager.NativeGridLineStyle', $true)
+    $visualStyleType = $assembly.GetType('DXS.EventLogger.LogManager.NativeVisualStyle', $true)
+    $themedAreaType = $assembly.GetType('DXS.EventLogger.LogManager.NativeThemedArea', $true)
+    $gridType.GetProperty('GridLines').SetValue($grid, [Enum]::Parse($gridLinesType, 'Both'), $null)
+    $gridType.GetProperty('GridLineStyle').SetValue($grid, [Enum]::Parse($gridLineStyleType, 'Dotted'), $null)
+    $gridType.GetProperty('VisualStyle').SetValue($grid, [Enum]::Parse($visualStyleType, 'Office2003'), $null)
+    $gridType.GetProperty('ThemedAreas').SetValue($grid, [Enum]::Parse($themedAreaType, 'All'), $null)
+    Assert-Equal 'Native grid retains selected grid line mode' $gridType.GetProperty('GridLines').GetValue($grid, $null).ToString() 'Both'
+    Assert-Equal 'Native grid retains dotted grid line style' $gridType.GetProperty('GridLineStyle').GetValue($grid, $null).ToString() 'Dotted'
+    Assert-Equal 'Native grid retains Office visual style' $gridType.GetProperty('VisualStyle').GetValue($grid, $null).ToString() 'Office2003'
+    Assert-Equal 'Native grid retains themed area settings' $gridType.GetProperty('ThemedAreas').GetValue($grid, $null).ToString() 'All'
+
     $gridType.GetProperty('RecordNavigator').SetValue($grid, $true, $null)
     Assert-Equal 'Record navigator counts data rows' $gridType.GetProperty('RecordCount').GetValue($grid) 4
     $gridType.GetMethod('MoveToFirstRecord').Invoke($grid, @())
@@ -172,7 +185,7 @@ try {
     $appearance.SetAttribute('AlternatingRows', 'true')
     $appearance.SetAttribute('RecordNavigator', 'true')
     $appearance.SetAttribute('GridLines', 'Both')
-    $appearance.SetAttribute('GridLineStyle', 'Solid')
+    $appearance.SetAttribute('GridLineStyle', 'Dotted')
     [void]$categoryNode.AppendChild($itemNumbers)
     [void]$categoryNode.AppendChild($columnsShow)
     [void]$categoryNode.AppendChild($appearance)
@@ -180,7 +193,7 @@ try {
     $loadConfig = $configType.GetMethod('LoadConfigFromXmlNode')
     $loadConfig.Invoke($config, [object[]]@($categoryNode))
     Assert-Equal 'Legacy XML retains grid line mode' $configType.GetProperty('GridLines').GetValue($config, $null).ToString() 'Both'
-    Assert-Equal 'Legacy XML retains grid line style' $configType.GetProperty('GridLineStyle').GetValue($config, $null).ToString() 'Solid'
+    Assert-Equal 'Legacy XML retains grid line style' $configType.GetProperty('GridLineStyle').GetValue($config, $null).ToString() 'Dotted'
     Assert-Equal 'Legacy XML retains record navigator setting' $configType.GetProperty('RecordNavigator').GetValue($config, $null) $true
     Assert-Equal 'Legacy XML retains private memory column setting' $configType.GetProperty('ShowPrivateSize').GetValue($config, $null) $false
     Assert-Equal 'Legacy XML retains virtual memory column setting' $configType.GetProperty('ShowVirtualSize').GetValue($config, $null) $true
