@@ -201,9 +201,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\PCE_DLL\Interop.AZROLESLib.dll</HintPath>
     </Reference>
-    <Reference Include="Interop.Excel, Version=1.5.0.0, Culture=neutral">
+    <Reference Include="Microsoft.Office.Interop.Excel">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\PCE_DLL\Interop.Excel.dll</HintPath>
+      <HintPath>$(ProgramFiles(x86))\\Microsoft Visual Studio\\Shared\\Visual Studio Tools for Office\\PIA\\Office15\\Microsoft.Office.Interop.Excel.dll</HintPath>
     </Reference>
     <Reference Include="LINQtoXSD">
       <HintPath>..\PCE_DLL\LINQtoXSD.dll</HintPath>
