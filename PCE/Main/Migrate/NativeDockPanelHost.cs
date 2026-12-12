@@ -126,18 +126,16 @@ namespace DXS.PCE.Main.Migrate
 
         private TabControl CreateTabControl()
         {
-            var tabs = new TabControl
-            {
-                Dock = DockStyle.None,
-                Visible = false,
-                Multiline = false,
-                HotTrack = true,
-                DrawMode = TabDrawMode.OwnerDrawFixed,
-                SizeMode = TabSizeMode.Fixed,
-                ItemSize = new Size(132, 30),
-                Padding = new Point(14, 5),
-                Font = new Font("Segoe UI", 9F, FontStyle.Regular)
-            };
+            TabControl tabs = new TabControl();
+            tabs.Dock = DockStyle.None;
+            tabs.Visible = false;
+            tabs.Multiline = false;
+            tabs.HotTrack = true;
+            tabs.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabs.SizeMode = TabSizeMode.Fixed;
+            tabs.ItemSize = new Size(132, 30);
+            tabs.Padding = new Point(14, 5);
+            tabs.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             tabs.DrawItem += DrawModernTab;
             tabs.AllowDrop = true;
             tabs.MouseDown += DockTabs_MouseDown;
@@ -245,19 +243,19 @@ namespace DXS.PCE.Main.Migrate
 
             Pane pane = _dragPane;
             _dragPane = null;
-            var data = new DataObject(pane);
+            var data = new DataObject("NativeDockPane", pane);
             (sender as Control).DoDragDrop(data, DragDropEffects.Move);
         }
 
         private void DockTabs_DragEnter(object sender, DragEventArgs e)
         {
-            e.Effect = e.Data.GetDataPresent(typeof(Pane))
+            e.Effect = e.Data.GetDataPresent("NativeDockPane")
                 ? DragDropEffects.Move : DragDropEffects.None;
         }
 
         private void DockTabs_DragDrop(object sender, DragEventArgs e)
         {
-            var pane = e.Data.GetData(typeof(Pane)) as Pane;
+            var pane = e.Data.GetData("NativeDockPane") as Pane;
             var targetTabs = sender as TabControl;
             if (pane == null || targetTabs == null) return;
             if (ReferenceEquals(targetTabs, _bottomTabs))
