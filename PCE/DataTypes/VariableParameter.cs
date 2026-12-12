@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Xml;
 using DXS.PCE.DataTypes.ParamDisplayTypes;
-using Excel;
+using Microsoft.Office.Interop.Excel;
 
 namespace DXS.PCE.DataTypes
 {
