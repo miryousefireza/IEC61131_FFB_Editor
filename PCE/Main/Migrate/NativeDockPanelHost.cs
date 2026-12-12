@@ -148,15 +148,39 @@ namespace DXS.PCE.Main.Migrate
         private void BuildContextMenu()
         {
             ToolStripMenuItem floatItem = new ToolStripMenuItem("Float");
-            ToolStripMenuItem dockItem = new ToolStripMenuItem("Dock");
+            ToolStripMenuItem dockLeftItem = new ToolStripMenuItem("Dock Left");
+            ToolStripMenuItem dockRightItem = new ToolStripMenuItem("Dock Right");
+            ToolStripMenuItem dockBottomItem = new ToolStripMenuItem("Dock Bottom");
             ToolStripMenuItem hideItem = new ToolStripMenuItem("Hide");
 
             floatItem.Click += delegate { if (_contextPane != null) FloatPane(_contextPane); };
-            dockItem.Click += delegate { if (_contextPane != null) DockPane(_contextPane, true); };
+            dockLeftItem.Click += delegate
+            {
+                if (_contextPane == null) return;
+                _contextPane.BottomGroup = false;
+                _contextPane.RightGroup = false;
+                DockPane(_contextPane, true);
+            };
+            dockRightItem.Click += delegate
+            {
+                if (_contextPane == null) return;
+                _contextPane.BottomGroup = false;
+                _contextPane.RightGroup = true;
+                DockPane(_contextPane, true);
+            };
+            dockBottomItem.Click += delegate
+            {
+                if (_contextPane == null) return;
+                _contextPane.BottomGroup = true;
+                _contextPane.RightGroup = false;
+                DockPane(_contextPane, true);
+            };
             hideItem.Click += delegate { if (_contextPane != null) SetControlVisibility(_contextPane.Control, false); };
 
             _paneMenu.Items.Add(floatItem);
-            _paneMenu.Items.Add(dockItem);
+            _paneMenu.Items.Add(dockLeftItem);
+            _paneMenu.Items.Add(dockRightItem);
+            _paneMenu.Items.Add(dockBottomItem);
             _paneMenu.Items.Add(new ToolStripSeparator());
             _paneMenu.Items.Add(hideItem);
             _paneMenu.Opening += delegate(object sender, System.ComponentModel.CancelEventArgs e)
@@ -164,7 +188,9 @@ namespace DXS.PCE.Main.Migrate
                 _contextPane = GetSelectedPane();
                 bool hasPane = _contextPane != null;
                 floatItem.Enabled = hasPane && _contextPane.CanFloat && _contextPane.FloatingForm == null;
-                dockItem.Enabled = hasPane && _contextPane.FloatingForm != null;
+                dockLeftItem.Enabled = hasPane && _contextPane.FloatingForm != null;
+                dockRightItem.Enabled = hasPane && _contextPane.FloatingForm != null;
+                dockBottomItem.Enabled = hasPane && _contextPane.FloatingForm != null;
                 hideItem.Enabled = hasPane;
             };
         }
@@ -340,6 +366,7 @@ namespace DXS.PCE.Main.Migrate
                         writer.WriteAttributeString("name", pane.Control.Name ?? String.Empty);
                         writer.WriteAttributeString("visible", pane.Visible.ToString());
                         writer.WriteAttributeString("floating", (pane.FloatingForm != null).ToString());
+                        writer.WriteAttributeString("region", pane.BottomGroup ? "Bottom" : pane.RightGroup ? "Right" : "Left");
                         Rectangle bounds = pane.FloatingForm != null ? pane.FloatingForm.Bounds : pane.FloatingBounds;
                         writer.WriteAttributeString("x", bounds.X.ToString());
                         writer.WriteAttributeString("y", bounds.Y.ToString());
@@ -403,6 +430,9 @@ namespace DXS.PCE.Main.Migrate
 
                     bool visible = ParseBoolean(GetAttribute(node, "visible"), pane.DefaultVisible);
                     bool floating = ParseBoolean(GetAttribute(node, "floating"), false);
+                    string region = GetAttribute(node, "region");
+                    pane.BottomGroup = String.Equals(region, "Bottom", StringComparison.OrdinalIgnoreCase);
+                    pane.RightGroup = String.Equals(region, "Right", StringComparison.OrdinalIgnoreCase);
                     pane.FloatingBounds = new Rectangle(
                         ParseInteger(GetAttribute(node, "x"), 100),
                         ParseInteger(GetAttribute(node, "y"), 100),
