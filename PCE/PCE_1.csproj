@@ -1581,10 +1581,8 @@
     <None Include="Resources\Configuration\Templates\Zinterface.st">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Resources\Configuration\ZCommon\.vscode\compile_commands.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="Resources\Configuration\ZCommon\.vscode\extensions.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Resources\Configuration\ZCommon\.vscode\settings.json">
