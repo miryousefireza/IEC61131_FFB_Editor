@@ -137,8 +137,27 @@ namespace DXS.PCE.Main.Migrate
                     Orientation = Orientation.Horizontal,
                     AutoSize = true
                 };
-                foreach (var toolStrip in nativeToolStrips)
-                    nativeToolbarPanel.Join(toolStrip);
+                // Present the legacy command groups on one clean horizontal row.
+                // Keep each command's original handler and image, but merge the groups
+                // into a single overflow-enabled native ToolStrip.
+                var unifiedToolbar = new ToolStrip
+                {
+                    Name = "nativeUnifiedToolbar",
+                    GripStyle = ToolStripGripStyle.Hidden,
+                    LayoutStyle = ToolStripLayoutStyle.HorizontalStackWithOverflow,
+                    ImageScalingSize = new Size(20, 20),
+                    ShowItemToolTips = true,
+                    Stretch = false
+                };
+                foreach (var sourceStrip in nativeToolStrips)
+                {
+                    if (unifiedToolbar.Items.Count > 0 && sourceStrip.Items.Count > 0)
+                        unifiedToolbar.Items.Add(new ToolStripSeparator());
+                    while (sourceStrip.Items.Count > 0)
+                        unifiedToolbar.Items.Add(sourceStrip.Items[0]);
+                    sourceStrip.Dispose();
+                }
+                nativeToolbarPanel.Join(unifiedToolbar);
 
                 MainMenuStrip = nativeMainMenuStrip;
                 Controls.Add(nativeToolbarPanel);
@@ -149,7 +168,7 @@ namespace DXS.PCE.Main.Migrate
 
                 nativeDockPanelHost = new NativeDockPanelHost(this, new[]
                 {
-                    new NativeDockPaneDefinition(projectExplorer1, "Project Explorer", false, true),
+                    new NativeDockPaneDefinition(projectExplorer1, "Project Explorer", false, true, true),
                     new NativeDockPaneDefinition(pceToolbox1, "Toolbox", false, true),
                     new NativeDockPaneDefinition(pcePropertyGrid1, "Property Grid", false, true, true),
                     new NativeDockPaneDefinition(variableBrowser1, "Variable Browser", false, true),
