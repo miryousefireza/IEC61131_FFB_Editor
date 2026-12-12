@@ -136,7 +136,10 @@ try {
     $exporter = [Activator]::CreateInstance($exporterType, $true)
     $exporterType.GetProperty('Grid').SetValue($exporter, $grid, $null)
     $stream = [System.IO.MemoryStream]::new()
-    $exporterType.GetMethod('Export').Invoke($exporter, [object[]]@($stream))
+    $exportMethod = $exporterType.GetMethod('Export', [type[]]@([System.IO.Stream]))
+    $exportArguments = [object[]]::new(1)
+    $exportArguments[0] = [System.IO.Stream]$stream
+    $exportMethod.Invoke($exporter, $exportArguments)
     $html = [Text.Encoding]::UTF8.GetString($stream.ToArray())
     if ($html -notmatch 'needle one' -or $html -notmatch 'other entry' -or $html -notmatch '<table') {
         throw 'Native log export did not produce the expected tabular log data.'
