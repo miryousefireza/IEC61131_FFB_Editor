@@ -67,6 +67,8 @@ namespace DXS.PCE.Main.Migrate
         private Point _dragOrigin;
         private int _dragStartValue;
         private string _dragKind;
+        private Pane _dragPane;
+        private Point _tabDragStart;
 
         public NativeDockPanelHost(Form owner, IEnumerable<NativeDockPaneDefinition> definitions)
         {
@@ -137,6 +139,12 @@ namespace DXS.PCE.Main.Migrate
                 Font = new Font("Segoe UI", 9F, FontStyle.Regular)
             };
             tabs.DrawItem += DrawModernTab;
+            tabs.AllowDrop = true;
+            tabs.MouseDown += DockTabs_MouseDown;
+            tabs.MouseMove += DockTabs_MouseMove;
+            tabs.MouseUp += delegate { _dragPane = null; };
+            tabs.DragEnter += DockTabs_DragEnter;
+            tabs.DragDrop += DockTabs_DragDrop;
         }
 
         private Panel CreateSplitter(string kind)
@@ -207,6 +215,56 @@ namespace DXS.PCE.Main.Migrate
             TextRenderer.DrawText(e.Graphics, tabs.TabPages[e.Index].Text,
                 tabs.Font, Rectangle.Inflate(e.Bounds, -10, -2), fore,
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+        }
+
+        private void DockTabs_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left) return;
+            var tabs = sender as TabControl;
+            if (tabs == null) return;
+            for (int i = 0; i < tabs.TabPages.Count; i++)
+            {
+                if (!tabs.GetTabRect(i).Contains(e.Location)) continue;
+                _dragPane = FindPane(tabs.TabPages[i]);
+                _tabDragStart = e.Location;
+                return;
+            }
+            _dragPane = null;
+        }
+
+        private void DockTabs_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (_dragPane == null || e.Button != MouseButtons.Left) return;
+            Size threshold = SystemInformation.DragSize;
+            Rectangle dragBounds = new Rectangle(
+                _tabDragStart.X - threshold.Width / 2,
+                _tabDragStart.Y - threshold.Height / 2,
+                threshold.Width, threshold.Height);
+            if (dragBounds.Contains(e.Location)) return;
+
+            Pane pane = _dragPane;
+            _dragPane = null;
+            var data = new DataObject(typeof(Pane), pane);
+            (sender as Control).DoDragDrop(data, DragDropEffects.Move);
+        }
+
+        private void DockTabs_DragEnter(object sender, DragEventArgs e)
+        {
+            e.Effect = e.Data.GetDataPresent(typeof(Pane))
+                ? DragDropEffects.Move : DragDropEffects.None;
+        }
+
+        private void DockTabs_DragDrop(object sender, DragEventArgs e)
+        {
+            var pane = e.Data.GetData(typeof(Pane)) as Pane;
+            var targetTabs = sender as TabControl;
+            if (pane == null || targetTabs == null) return;
+            if (ReferenceEquals(targetTabs, _bottomTabs))
+                MovePaneToRegion(pane, true, false);
+            else if (ReferenceEquals(targetTabs, _rightTabs))
+                MovePaneToRegion(pane, false, true);
+            else
+                MovePaneToRegion(pane, false, false);
         }
 
         private void AddPane(NativeDockPaneDefinition definition)
