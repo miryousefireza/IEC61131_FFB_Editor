@@ -67,7 +67,13 @@ $requiredGridBehaviors = @(
     'public void ExpandGroups',
     'public void CollapseGroups',
     'private void OnColumnHeaderMouseClick',
-    'private void OnCellDoubleClick'
+    'private void OnCellDoubleClick',
+    'public int RecordCount',
+    'public int CurrentRecordNumber',
+    'public void MoveToFirstRecord',
+    'public void MoveToPreviousRecord',
+    'public void MoveToNextRecord',
+    'public void MoveToLastRecord'
 )
 foreach ($behavior in $requiredGridBehaviors) {
     if ($nativeGridText -notmatch [regex]::Escape($behavior)) {
@@ -77,7 +83,7 @@ foreach ($behavior in $requiredGridBehaviors) {
 
 $logControl = Join-Path $repositoryRoot 'PCE\DXSEventLogger\ViewManager\UcLogControl.cs'
 $logControlText = Get-Content -Path $logControl -Raw
-foreach ($controlFeature in @('_gridFilterTextBox', '_gridGroupByCombo', 'RefreshGridGroupOptions')) {
+foreach ($controlFeature in @('_gridFilterTextBox', '_gridGroupByCombo', '_firstRecordButton', '_previousRecordButton', '_nextRecordButton', '_lastRecordButton', 'UpdateNativeGridRecordNavigator', 'RefreshGridGroupOptions')) {
     if ($logControlText -notmatch [regex]::Escape($controlFeature)) {
         throw "Native log grid UI is missing its filter/group control: $controlFeature"
     }
