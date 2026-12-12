@@ -3834,10 +3834,30 @@ namespace DXS.PCE.Main.Migrate
                 if (projectNode != null && projectNode.Tag is ProjectNode)
                     ProjectNode.Instance = (ProjectNode)projectNode.Tag;
             }
+            // Create the first POU using the same tree-node creation pipeline used by
+            // Project Explorer. The other POU types remain available there afterwards.
+            XmlTreeNode initialPouNode = null;
+            var ffbRootNode = XmlTreeView.Instance.FindNodeByType("ffb-root");
+            if (ffbRootNode != null)
+            {
+                XmlTreeView.Instance.SelectedNode = ffbRootNode;
+                initialPouNode = XmlTreeView.Instance.AddToSelectedNode(
+                    new ChildTypeSpec(newProjectForm.SelectedPouType), true);
+            }
+            else
+            {
+                WriteError("Could not find the Flexible Function Blocks root to create the initial POU.");
+            }
+
             Instance.UpdateButtonsEnabled();
 
-            
             SaveProject(false);
+            if (initialPouNode != null && initialPouNode.Tag is PouFarinehType initialPou)
+            {
+                var initialPage = initialPou.GetPage();
+                if (initialPage != null)
+                    DesktopManager.Instance.OpenEditor(initialPage, "", null);
+            }
             Instance.UpdateFormCaption();
             //Added in order to make *.prj file for the first time
             Instance.InitializeToolbars(true);
