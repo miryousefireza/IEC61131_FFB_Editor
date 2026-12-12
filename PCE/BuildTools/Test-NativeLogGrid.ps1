@@ -135,10 +135,10 @@ try {
     $exporterType = $assembly.GetType('DXS.EventLogger.ViewManager.NativeLogGridExporter', $true)
     $exporter = [Activator]::CreateInstance($exporterType, $true)
     $exporterType.GetProperty('Grid').SetValue($exporter, $grid, $null)
-    $stream = New-Object System.IO.MemoryStream
+    $stream = [System.IO.MemoryStream]::new()
     $exporterType.GetMethod('Export').Invoke($exporter, [object[]]@($stream))
     $html = [Text.Encoding]::UTF8.GetString($stream.ToArray())
-    if ($html -notmatch 'needle one|other entry' -or $html -notmatch '<table') {
+    if ($html -notmatch 'needle one' -or $html -notmatch 'other entry' -or $html -notmatch '<table') {
         throw 'Native log export did not produce the expected tabular log data.'
     }
     Write-Host 'PASS: Native log export produces tabular output.'
