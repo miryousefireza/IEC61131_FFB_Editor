@@ -145,7 +145,7 @@ namespace DXS.EventLogger.ViewManager
         {
             if (_grid != null)
             {
-                if (_grid.ThemedAreas == NativeNativeThemedArea.None)
+                if (_grid.ThemedAreas == NativeThemedArea.None)
                 {
                     chkVisualStyles.Checked = false;
                 }
@@ -153,7 +153,7 @@ namespace DXS.EventLogger.ViewManager
                 {
                     chkVisualStyles.Checked = true;
                 }
-                if (_grid.VisualStyle == NativeNativeVisualStyle.Office2003)
+                if (_grid.VisualStyle == NativeVisualStyle.Office2003)
                 {
                     chkOffice2003.Checked = true;
                 }
@@ -230,7 +230,7 @@ namespace DXS.EventLogger.ViewManager
             }
             else
             {
-                _grid.VisualStyle = NativeNativeVisualStyle.Standard;
+                _grid.VisualStyle = NativeVisualStyle.Standard;
             }
         }
 
