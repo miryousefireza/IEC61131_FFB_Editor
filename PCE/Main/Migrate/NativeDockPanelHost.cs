@@ -154,27 +154,9 @@ namespace DXS.PCE.Main.Migrate
             ToolStripMenuItem hideItem = new ToolStripMenuItem("Hide");
 
             floatItem.Click += delegate { if (_contextPane != null) FloatPane(_contextPane); };
-            dockLeftItem.Click += delegate
-            {
-                if (_contextPane == null) return;
-                _contextPane.BottomGroup = false;
-                _contextPane.RightGroup = false;
-                DockPane(_contextPane, true);
-            };
-            dockRightItem.Click += delegate
-            {
-                if (_contextPane == null) return;
-                _contextPane.BottomGroup = false;
-                _contextPane.RightGroup = true;
-                DockPane(_contextPane, true);
-            };
-            dockBottomItem.Click += delegate
-            {
-                if (_contextPane == null) return;
-                _contextPane.BottomGroup = true;
-                _contextPane.RightGroup = false;
-                DockPane(_contextPane, true);
-            };
+            dockLeftItem.Click += delegate { MovePaneToRegion(_contextPane, false, false); };
+            dockRightItem.Click += delegate { MovePaneToRegion(_contextPane, false, true); };
+            dockBottomItem.Click += delegate { MovePaneToRegion(_contextPane, true, false); };
             hideItem.Click += delegate { if (_contextPane != null) SetControlVisibility(_contextPane.Control, false); };
 
             _paneMenu.Items.Add(floatItem);
@@ -188,9 +170,11 @@ namespace DXS.PCE.Main.Migrate
                 _contextPane = GetSelectedPane();
                 bool hasPane = _contextPane != null;
                 floatItem.Enabled = hasPane && _contextPane.CanFloat && _contextPane.FloatingForm == null;
-                dockLeftItem.Enabled = hasPane && _contextPane.FloatingForm != null;
-                dockRightItem.Enabled = hasPane && _contextPane.FloatingForm != null;
-                dockBottomItem.Enabled = hasPane && _contextPane.FloatingForm != null;
+                // Dock commands are available for both floating and already-docked panes,
+                // allowing users to move a pane between the left, right and bottom groups.
+                dockLeftItem.Enabled = hasPane && _contextPane.Visible;
+                dockRightItem.Enabled = hasPane && _contextPane.Visible;
+                dockBottomItem.Enabled = hasPane && _contextPane.Visible;
                 hideItem.Enabled = hasPane;
             };
         }
@@ -618,6 +602,31 @@ namespace DXS.PCE.Main.Migrate
             Pane pane = form == null ? null : FindPane(form);
             if (pane == null || _suppressNotifications) return;
             pane.FloatingBounds = form.Bounds;
+        }
+
+        private void MovePaneToRegion(Pane pane, bool bottomGroup, bool rightGroup)
+        {
+            if (pane == null) return;
+
+            if (pane.FloatingForm != null)
+            {
+                pane.BottomGroup = bottomGroup;
+                pane.RightGroup = rightGroup;
+                DockPane(pane, true);
+                return;
+            }
+
+            TabControl oldTabs = GetTabControl(pane);
+            if (oldTabs.TabPages.Contains(pane.Page))
+                oldTabs.TabPages.Remove(pane.Page);
+
+            pane.BottomGroup = bottomGroup;
+            pane.RightGroup = rightGroup;
+            if (pane.Visible)
+                AddPage(pane);
+            else
+                LayoutPanes();
+            NotifyLayoutChanged();
         }
 
         private void DockPane(Pane pane, bool notify)
