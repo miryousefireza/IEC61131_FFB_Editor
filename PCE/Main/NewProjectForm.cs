@@ -41,6 +41,11 @@ namespace DXS.PCE.Main
         }
 
         public ProjectType SelectedProjectType { get; set; }
+
+        /// <summary>
+        /// Tree node type of the first POU created with a new project.
+        /// </summary>
+        public string SelectedPouType { get; private set; }
         /// <summary>
         /// Gets or sets page name.
         /// </summary>
@@ -140,6 +145,8 @@ namespace DXS.PCE.Main
         public bool NewProject(string pDefDirectory)
         {
             newProjectParentDirectory = pDefDirectory;
+            SelectedProjectType = ProjectType.Library;
+            SelectedPouType = "SFC-unit";
             grProjectType.Visible = true;
 
             txtProjectDirectory.Text = newProjectParentDirectory;
@@ -205,7 +212,14 @@ namespace DXS.PCE.Main
                 DialogResult = DialogResult.None;
                 return;
             }
-            SelectedProjectType = ProjectType.Library;
+            if (string.IsNullOrEmpty(SelectedPouType) && lstProjectType.SelectedItems.Count > 0)
+                SelectedPouType = lstProjectType.SelectedItems[0].Tag as string;
+            if (string.IsNullOrEmpty(SelectedPouType))
+            {
+                DialogManager.ShowError("Please select the initial POU type.");
+                DialogResult = DialogResult.None;
+                return;
+            }
             DialogResult = DialogResult.OK;
             Close();
         }
@@ -228,8 +242,9 @@ namespace DXS.PCE.Main
             if (lstProjectType.SelectedItems != null && lstProjectType.SelectedItems.Count > 0)
             {
                 btnOk.Enabled = true;
-                SelectedProjectType = ProjectType.Library;                
-                txtProjectName.Text = Project.Project.GetNewProjectName(txtProjectDirectory.Text,SelectedProjectType);
+                SelectedPouType = lstProjectType.SelectedItems[0].Tag as string;
+                SelectedProjectType = ProjectType.Library;
+                txtProjectName.Text = Project.Project.GetNewProjectName(txtProjectDirectory.Text, SelectedProjectType);
                
             }
             else
@@ -289,7 +304,14 @@ namespace DXS.PCE.Main
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NewProjectForm));
-            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem("MicroController RTOS", 2);
+            System.Windows.Forms.ListViewItem listViewItem1 = new System.Windows.Forms.ListViewItem("SFC");
+            System.Windows.Forms.ListViewItem listViewItem2 = new System.Windows.Forms.ListViewItem("FBD");
+            System.Windows.Forms.ListViewItem listViewItem3 = new System.Windows.Forms.ListViewItem("ST");
+            System.Windows.Forms.ListViewItem listViewItem4 = new System.Windows.Forms.ListViewItem("Ladder");
+            listViewItem1.Tag = "SFC-unit";
+            listViewItem2.Tag = "FBD-unit";
+            listViewItem3.Tag = "ST-unit";
+            listViewItem4.Tag = "Ladder-unit";
             this.imageListLarge = new System.Windows.Forms.ImageList(this.components);
             this.imageListSmall = new System.Windows.Forms.ImageList(this.components);
             this.btnOk = new System.Windows.Forms.Button();
@@ -424,9 +446,11 @@ namespace DXS.PCE.Main
             // 
             this.lstProjectType.Alignment = System.Windows.Forms.ListViewAlignment.Default;
             this.lstProjectType.HideSelection = false;
-            listViewItem1.StateImageIndex = 0;
             this.lstProjectType.Items.AddRange(new System.Windows.Forms.ListViewItem[] {
-            listViewItem1});
+            listViewItem1,
+            listViewItem2,
+            listViewItem3,
+            listViewItem4});
             this.lstProjectType.LargeImageList = this.imageListLarge;
             this.lstProjectType.Location = new System.Drawing.Point(7, 31);
             this.lstProjectType.MultiSelect = false;
@@ -435,6 +459,7 @@ namespace DXS.PCE.Main
             this.lstProjectType.SmallImageList = this.imageListSmall;
             this.lstProjectType.TabIndex = 2;
             this.lstProjectType.UseCompatibleStateImageBehavior = false;
+            this.lstProjectType.View = System.Windows.Forms.View.List;
             this.lstProjectType.SelectedIndexChanged += new System.EventHandler(this.listView1_SelectedIndexChanged);
             this.lstProjectType.DoubleClick += new System.EventHandler(this.btnOk_Click);
             // 
