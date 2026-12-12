@@ -123,6 +123,8 @@ namespace DXS.EventLogger.ViewManager
                 value = value ?? string.Empty;
                 if (string.Equals(_groupByColumnName, value, StringComparison.Ordinal))
                     return;
+                if (!string.IsNullOrEmpty(_groupByColumnName) && Columns.Contains(_groupByColumnName))
+                    Columns[_groupByColumnName].Visible = true;
                 _groupByColumnName = value;
                 _collapsedGroups.Clear();
                 ApplyView();
@@ -238,7 +240,12 @@ namespace DXS.EventLogger.ViewManager
         internal string GetGroupCaptionColumnName()
         {
             foreach (DataGridViewColumn column in Columns)
-                if (column.Visible && !(column is DataGridViewImageColumn))
+                if (column.Visible && !(column is DataGridViewImageColumn) &&
+                    !string.Equals(column.Name, _groupByColumnName, StringComparison.Ordinal))
+                    return column.Name;
+            foreach (DataGridViewColumn column in Columns)
+                if (!(column is DataGridViewImageColumn) &&
+                    !string.Equals(column.Name, _groupByColumnName, StringComparison.Ordinal))
                     return column.Name;
             return Columns.Count > 0 ? Columns[0].Name : null;
         }
@@ -511,7 +518,10 @@ namespace DXS.EventLogger.ViewManager
                 {
                     if (!column.Visible)
                         continue;
-                    var value = row.Cells[column.Index].FormattedValue;
+                    object value = row.Cells[column.Index].FormattedValue;
+                    if (string.Equals(column.Name, "LType", StringComparison.OrdinalIgnoreCase) &&
+                        row.Tag != null && !(row.Tag is NativeLogGrid.NativeGroupHeader))
+                        value = Grid.GetPropertyValue(row.Tag, "LType");
                     builder.Append("<td>").Append(Escape(value == null ? string.Empty : Convert.ToString(value))).Append("</td>");
                 }
                 builder.Append("</tr>");
