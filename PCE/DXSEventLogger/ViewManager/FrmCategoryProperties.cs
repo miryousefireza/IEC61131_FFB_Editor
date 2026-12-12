@@ -82,8 +82,8 @@ namespace DXS.EventLogger.ViewManager
                 chkOffice2003.Checked = false;
                 chkRecordNavigator.Checked = false;
 
-                cboGridlines.SelectedText = GridLines.Default.ToString();
-                cboGridlineStyle.SelectedText = GridLineStyle.Default.ToString();
+                cboGridlines.SelectedText = NativeGridLines.Default.ToString();
+                cboGridlineStyle.SelectedText = NativeGridLineStyle.Default.ToString();
 
             }
         }
@@ -145,7 +145,7 @@ namespace DXS.EventLogger.ViewManager
         {
             if (_grid != null)
             {
-                if (_grid.ThemedAreas == NativeThemedArea.None)
+                if (_grid.ThemedAreas == NativeNativeThemedArea.None)
                 {
                     chkVisualStyles.Checked = false;
                 }
@@ -153,7 +153,7 @@ namespace DXS.EventLogger.ViewManager
                 {
                     chkVisualStyles.Checked = true;
                 }
-                if (_grid.VisualStyle == NativeVisualStyle.Office2003)
+                if (_grid.VisualStyle == NativeNativeVisualStyle.Office2003)
                 {
                     chkOffice2003.Checked = true;
                 }
@@ -191,7 +191,7 @@ namespace DXS.EventLogger.ViewManager
             }
             else
             {
-                _grid.ThemedAreas = ThemedArea.None;
+                _grid.ThemedAreas = NativeThemedArea.None;
             }
         }
 
@@ -226,11 +226,11 @@ namespace DXS.EventLogger.ViewManager
             if (_grid == null) return;
             if (chkOffice2003.Checked)
             {
-                _grid.VisualStyle = VisualStyle.Office2003;
+                _grid.VisualStyle = NativeVisualStyle.Office2003;
             }
             else
             {
-                _grid.VisualStyle = NativeVisualStyle.Standard;
+                _grid.VisualStyle = NativeNativeVisualStyle.Standard;
             }
         }
 
@@ -243,13 +243,13 @@ namespace DXS.EventLogger.ViewManager
         private void cboGridlines_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_grid == null || cboGridlines.SelectedItem == null) return;
-            _grid.GridLines = (GridLines)cboGridlines.SelectedItem;    
+            _grid.GridLines = (NativeGridLines)cboGridlines.SelectedItem;    
         }
 
         private void cboGridlineStyle_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_grid == null || cboGridlineStyle.SelectedItem == null) return;
-            _grid.GridLineStyle = (GridLineStyle)cboGridlineStyle.SelectedItem;   
+            _grid.GridLineStyle = (NativeGridLineStyle)cboGridlineStyle.SelectedItem;   
         }
 
     }
