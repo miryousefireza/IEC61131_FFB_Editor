@@ -299,7 +299,8 @@ Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Dock\s*=\s*DockStyle\.
 Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Bounds\s*=\s*mdiClient\.Bounds' "The native document host must initially match the document workspace bounds."
 $documentHostResize = Get-SourceSection -Source $mainForm -StartMarker "private void NativeDocumentHostOwner_Resize(object sender, EventArgs e)" -EndMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -SectionName "MainFormNew native document workspace resize"
 Assert-Pattern $documentHostResize 'nativeDocumentHost\.Bounds\s*=\s*control\.Bounds' "The native document host must continue filling the MDI workspace after resize."
-Assert-Pattern $nativeEventOwnership 'control\s+is\s+MdiClient[\s\S]*?documentSurface\.Controls\.Add\(nativeDocumentHost\)' "The native document host must be parented inside the existing MDI client workspace."
+Assert-Pattern $nativeEventOwnership 'if\s*\(nativeDocumentHost\.Parent\s*!=\s*this\)\s*Controls\.Add\(nativeDocumentHost\)' "The native document host must be layered on the main form rather than inserted into the MDI-only child-form collection."
+Assert-Pattern $nativeEventOwnership 'mdiClient\.SizeChanged\s*\+=\s*NativeDocumentHostOwner_Resize' "The native document host must track changes to the existing MDI client workspace."
 Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Parent\.Controls\.Remove\(nativeDocumentHost\)' "Replacing the native document host must detach its previous control parent."
 
 Write-Host "Native MDI lifecycle source contract checks passed."
