@@ -161,7 +161,7 @@ namespace DXS.EventLogger.ViewManager
                 {
                     chkOffice2003.Checked = false;
                 }
-                if (_grid.RowHeaders == NativeInheritableBoolean.True)
+                if (_grid.RowHeaders == NativeNativeInheritableBoolean.True)
                 {
                     chkRowHeaders.Checked = true;
                 }
@@ -213,7 +213,7 @@ namespace DXS.EventLogger.ViewManager
 
             if (chkRowHeaders.Checked)
             {
-                _grid.RowHeaders = InheritableBoolean.True;
+                _grid.RowHeaders = NativeInheritableBoolean.True;
             }
             else
             {
