@@ -51,13 +51,22 @@ namespace DXS.PCE.Main.Migrate
         private readonly TabControl _sideTabs;
         private readonly TabControl _rightTabs;
         private readonly TabControl _bottomTabs;
+        private readonly Panel _leftSplitter;
+        private readonly Panel _rightSplitter;
+        private readonly Panel _bottomSplitter;
         private readonly List<Pane> _panes = new List<Pane>();
         private readonly ContextMenuStrip _paneMenu = new ContextMenuStrip();
         private Pane _contextPane;
         private bool _suppressNotifications;
         private bool _disposed;
-        private const int SideWidth = 300;
-        private const int BottomHeight = 190;
+        private int _sideWidth = 280;
+        private int _rightWidth = 320;
+        private int _bottomHeight = 210;
+        private const int SplitterThickness = 6;
+        private Panel _dragSplitter;
+        private Point _dragOrigin;
+        private int _dragStartValue;
+        private string _dragKind;
 
         public NativeDockPanelHost(Form owner, IEnumerable<NativeDockPaneDefinition> definitions)
         {
@@ -75,6 +84,9 @@ namespace DXS.PCE.Main.Migrate
             _sideTabs = CreateTabControl();
             _rightTabs = CreateTabControl();
             _bottomTabs = CreateTabControl();
+            _leftSplitter = CreateSplitter("Left");
+            _rightSplitter = CreateSplitter("Right");
+            _bottomSplitter = CreateSplitter("Bottom");
             _sideTabs.Alignment = TabAlignment.Top;
             _rightTabs.Alignment = TabAlignment.Top;
             _bottomTabs.Alignment = TabAlignment.Top;
@@ -93,6 +105,9 @@ namespace DXS.PCE.Main.Migrate
             _owner.Controls.Add(_sideTabs);
             _owner.Controls.Add(_rightTabs);
             _owner.Controls.Add(_bottomTabs);
+            _owner.Controls.Add(_leftSplitter);
+            _owner.Controls.Add(_rightSplitter);
+            _owner.Controls.Add(_bottomSplitter);
             _owner.Resize += Owner_Resize;
             LayoutPanes();
         }
@@ -114,8 +129,84 @@ namespace DXS.PCE.Main.Migrate
                 Dock = DockStyle.None,
                 Visible = false,
                 Multiline = false,
-                HotTrack = true
+                HotTrack = true,
+                DrawMode = TabDrawMode.OwnerDrawFixed,
+                SizeMode = TabSizeMode.Fixed,
+                ItemSize = new Size(132, 30),
+                Padding = new Point(14, 5),
+                Font = new Font("Segoe UI", 9F, FontStyle.Regular)
             };
+            tabs.DrawItem += DrawModernTab;
+        }
+
+        private Panel CreateSplitter(string kind)
+        {
+            var splitter = new Panel
+            {
+                Name = "native" + kind + "DockSplitter",
+                BackColor = Color.FromArgb(218, 224, 232),
+                Cursor = kind == "Bottom" ? Cursors.HSplit : Cursors.VSplit,
+                Visible = false
+            };
+            splitter.MouseDown += delegate(object sender, MouseEventArgs e)
+            {
+                if (e.Button != MouseButtons.Left) return;
+                _dragSplitter = splitter;
+                _dragKind = kind;
+                _dragOrigin = _owner.PointToClient(Control.MousePosition);
+                _dragStartValue = kind == "Left" ? _sideWidth :
+                    kind == "Right" ? _rightWidth : _bottomHeight;
+                splitter.Capture = true;
+            };
+            splitter.MouseMove += delegate(object sender, MouseEventArgs e)
+            {
+                if (_dragSplitter != splitter || e.Button != MouseButtons.Left) return;
+                Point current = _owner.PointToClient(Control.MousePosition);
+                if (kind == "Left")
+                    _sideWidth = Math.Max(160, Math.Min(_owner.ClientSize.Width / 2,
+                        _dragStartValue + current.X - _dragOrigin.X));
+                else if (kind == "Right")
+                    _rightWidth = Math.Max(160, Math.Min(_owner.ClientSize.Width / 2,
+                        _dragStartValue - (current.X - _dragOrigin.X)));
+                else
+                    _bottomHeight = Math.Max(110, Math.Min(_owner.ClientSize.Height / 2,
+                        _dragStartValue - (current.Y - _dragOrigin.Y)));
+                LayoutPanes();
+            };
+            splitter.MouseUp += delegate
+            {
+                if (_dragSplitter != splitter) return;
+                _dragSplitter = null;
+                _dragKind = null;
+                splitter.Capture = false;
+                NotifyLayoutChanged();
+            };
+            splitter.MouseEnter += delegate { splitter.BackColor = Color.FromArgb(70, 130, 210); };
+            splitter.MouseLeave += delegate
+            {
+                if (_dragSplitter != splitter)
+                    splitter.BackColor = Color.FromArgb(218, 224, 232);
+            };
+            return splitter;
+        }
+
+        private static void DrawModernTab(object sender, DrawItemEventArgs e)
+        {
+            var tabs = sender as TabControl;
+            if (tabs == null || e.Index < 0 || e.Index >= tabs.TabPages.Count) return;
+            bool selected = e.Index == tabs.SelectedIndex;
+            Color back = selected ? Color.White : Color.FromArgb(242, 245, 249);
+            Color fore = selected ? Color.FromArgb(32, 48, 68) : Color.FromArgb(91, 105, 121);
+            using (var brush = new SolidBrush(back))
+                e.Graphics.FillRectangle(brush, e.Bounds);
+            if (selected)
+            {
+                using (var accent = new SolidBrush(Color.FromArgb(45, 115, 190)))
+                    e.Graphics.FillRectangle(accent, e.Bounds.Left, e.Bounds.Bottom - 3, e.Bounds.Width, 3);
+            }
+            TextRenderer.DrawText(e.Graphics, tabs.TabPages[e.Index].Text,
+                tabs.Font, Rectangle.Inflate(e.Bounds, -10, -2), fore,
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
 
         private void AddPane(NativeDockPaneDefinition definition)
@@ -749,23 +840,39 @@ namespace DXS.PCE.Main.Migrate
             bool showSide = _sideTabs.TabPages.Count > 0;
             bool showRight = _rightTabs.TabPages.Count > 0;
             bool showBottom = _bottomTabs.TabPages.Count > 0;
-            int sideWidth = showSide ? Math.Min(SideWidth, Math.Max(0, availableWidth / 3)) : 0;
-            int rightWidth = showRight ? Math.Min(SideWidth, Math.Max(0, availableWidth / 3)) : 0;
-            int bottomHeight = showBottom ? Math.Min(BottomHeight, Math.Max(0, availableHeight / 2)) : 0;
-            int mainWidth = Math.Max(0, availableWidth - sideWidth - rightWidth);
-            int mainHeight = Math.Max(0, availableHeight - bottomHeight);
+            int sideWidth = showSide ? Math.Min(_sideWidth, Math.Max(160, availableWidth / 2)) : 0;
+            int rightWidth = showRight ? Math.Min(_rightWidth, Math.Max(160, availableWidth / 2)) : 0;
+            int leftGrip = showSide ? SplitterThickness : 0;
+            int rightGrip = showRight ? SplitterThickness : 0;
+            int bottomHeight = showBottom ? Math.Min(_bottomHeight, Math.Max(110, availableHeight / 2)) : 0;
+            int bottomGrip = showBottom ? SplitterThickness : 0;
+            int mainWidth = Math.Max(120, availableWidth - sideWidth - rightWidth - leftGrip - rightGrip);
+            int mainHeight = Math.Max(100, availableHeight - bottomHeight - bottomGrip);
 
-            _mdiClient.Bounds = new Rectangle(_mdiClientBaseBounds.Left + sideWidth, _mdiClientBaseBounds.Top, mainWidth, mainHeight);
+            int mainLeft = _mdiClientBaseBounds.Left + sideWidth + leftGrip;
+            int rightLeft = mainLeft + mainWidth + rightGrip;
+            int bottomTop = _mdiClientBaseBounds.Top + mainHeight + bottomGrip;
+
+            _mdiClient.Bounds = new Rectangle(mainLeft, _mdiClientBaseBounds.Top, mainWidth, mainHeight);
             _sideTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left, _mdiClientBaseBounds.Top, sideWidth, mainHeight);
-            _rightTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left + sideWidth + mainWidth, _mdiClientBaseBounds.Top, rightWidth, mainHeight);
-            _bottomTabs.Bounds = new Rectangle(_mdiClientBaseBounds.Left + sideWidth, _mdiClientBaseBounds.Top + mainHeight, mainWidth, bottomHeight);
+            _rightTabs.Bounds = new Rectangle(rightLeft, _mdiClientBaseBounds.Top, rightWidth, mainHeight);
+            _bottomTabs.Bounds = new Rectangle(mainLeft, bottomTop, mainWidth, bottomHeight);
+            _leftSplitter.Bounds = new Rectangle(_mdiClientBaseBounds.Left + sideWidth, _mdiClientBaseBounds.Top, leftGrip, mainHeight);
+            _rightSplitter.Bounds = new Rectangle(mainLeft + mainWidth, _mdiClientBaseBounds.Top, rightGrip, mainHeight);
+            _bottomSplitter.Bounds = new Rectangle(mainLeft, _mdiClientBaseBounds.Top + mainHeight, mainWidth, bottomGrip);
             _sideTabs.Visible = showSide;
             _rightTabs.Visible = showRight;
             _bottomTabs.Visible = showBottom;
+            _leftSplitter.Visible = showSide;
+            _rightSplitter.Visible = showRight;
+            _bottomSplitter.Visible = showBottom;
 
             if (showSide) _sideTabs.BringToFront();
             if (showRight) _rightTabs.BringToFront();
             if (showBottom) _bottomTabs.BringToFront();
+            if (showSide) _leftSplitter.BringToFront();
+            if (showRight) _rightSplitter.BringToFront();
+            if (showBottom) _bottomSplitter.BringToFront();
         }
 
         private void NotifyLayoutChanged()
@@ -812,6 +919,9 @@ namespace DXS.PCE.Main.Migrate
             _sideTabs.Dispose();
             _rightTabs.Dispose();
             _bottomTabs.Dispose();
+            _leftSplitter.Dispose();
+            _rightSplitter.Dispose();
+            _bottomSplitter.Dispose();
         }
     }
 }
