@@ -576,7 +576,9 @@ namespace DXS.PCE.Main.Toolbox
                                                              ? viewItem.GroupView.Tag.ToString()
                                                              : "");
                     }
-                    if (viewItem.Tag.ToString() == "")
+                    // Pointer items have an empty Tag. Some native toolbox items may
+                    // leave Tag unset, so treat null the same way instead of calling ToString().
+                    if (viewItem.Tag == null || viewItem.Tag.ToString() == "")
                         MainManager.Instance.DoPointerBarItemSelect();
                 }
             }
