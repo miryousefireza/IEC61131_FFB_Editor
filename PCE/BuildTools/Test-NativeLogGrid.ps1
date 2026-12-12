@@ -32,6 +32,8 @@ $grid = [Activator]::CreateInstance($gridType, $true)
 $gridControl = [System.Windows.Forms.DataGridView]$grid
 $form = New-Object System.Windows.Forms.Form
 $form.Controls.Add($gridControl)
+$form.Show()
+[System.Windows.Forms.Application]::DoEvents()
 $form.CreateControl()
 $gridControl.CreateControl()
 
@@ -64,6 +66,22 @@ try {
     $bindingArguments[1] = [string]::Empty
     $setBinding.Invoke($grid, $bindingArguments)
     Assert-Equal 'Initial log rows are displayed' $gridControl.Rows.Count 4
+
+    $gridType.GetProperty('RecordNavigator').SetValue($grid, $true, $null)
+    Assert-Equal 'Record navigator counts data rows' $gridType.GetProperty('RecordCount').GetValue($grid) 4
+    $gridType.GetMethod('MoveToFirstRecord').Invoke($grid, @())
+    Assert-Equal 'First record navigation selects record one' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 1
+    $gridType.GetMethod('MoveToNextRecord').Invoke($grid, @())
+    Assert-Equal 'Next record navigation advances' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 2
+    $gridType.GetMethod('MoveToPreviousRecord').Invoke($grid, @())
+    Assert-Equal 'Previous record navigation moves back' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 1
+    $gridType.GetMethod('MoveToLastRecord').Invoke($grid, @())
+    Assert-Equal 'Last record navigation selects final record' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 4
+    $gridType.GetMethod('MoveToNextRecord').Invoke($grid, @())
+    Assert-Equal 'Next navigation respects final record boundary' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 4
+    $gridType.GetMethod('MoveToFirstRecord').Invoke($grid, @())
+    $gridType.GetMethod('MoveToPreviousRecord').Invoke($grid, @())
+    Assert-Equal 'Previous navigation respects first record boundary' $gridType.GetProperty('CurrentRecordNumber').GetValue($grid) 1
 
     $gridType.GetProperty('FilterText').SetValue($grid, 'needle', $null)
     Assert-Equal 'Global text filter retains matching rows only' $gridControl.Rows.Count 2
