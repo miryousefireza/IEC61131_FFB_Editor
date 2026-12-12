@@ -78,4 +78,13 @@ jobs:
         timeout-minutes: 30
         shell: pwsh
         run: |
-          msbuild PCE/PCE_1.sln /m /t:Build /p:Configuration=Debug '/p:Platform=Any CPU' /p:BuildProjectReferences=true /p:RestorePackages=false /v:minimal
+          msbuild PCE/PCE_1.sln /m /t:Build /p:Configuration=Debug '/p:Platform=Any CPU' /p:BuildProjectReferences=true /p:RestorePackages=false /v:minimal '/flp:logfile=legacy-build.diag.log;verbosity=diagnostic'
+
+      - name: Upload legacy MSBuild diagnostic log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-msbuild-diagnostic-log
+          path: legacy-build.diag.log
+          if-no-files-found: warn
+          retention-days: 7
