@@ -29,19 +29,9 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.beautifulTableView1 = new DXS.PCE.TableReport.BeautifulTableView(this.components);
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // beautifulTableView1
-            // 
-            this.beautifulTableView1.CollapsellGroups = false;
-            this.beautifulTableView1.Location = new System.Drawing.Point(-11, -3);
-            this.beautifulTableView1.Name = "beautifulTableView1";
-            this.beautifulTableView1.Size = new System.Drawing.Size(840, 552);
-            this.beautifulTableView1.TabIndex = 0;
-            this.beautifulTableView1.UpdateAllRows = false;
             // 
             // dataGridView1
             // 
@@ -60,7 +50,6 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(284, 262);
             this.Controls.Add(this.dataGridView1);
-            this.Controls.Add(this.beautifulTableView1);
             this.Name = "Form1";
             this.Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
@@ -70,7 +59,6 @@
 
         #endregion
 
-        private TableReport.BeautifulTableView beautifulTableView1;
         private System.Windows.Forms.DataGridView dataGridView1;
     }
 }
