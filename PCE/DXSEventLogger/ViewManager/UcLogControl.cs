@@ -6,7 +6,6 @@ using System.Linq;
 using System.Windows.Forms;
 using DXS.EventLogger.FileManager;
 using DXS.EventLogger.LogManager;
-using Janus.Windows.GridEX;
 
 
 namespace DXS.EventLogger.ViewManager
@@ -355,9 +354,9 @@ namespace DXS.EventLogger.ViewManager
                 
                 gridEX1.RecordNavigator = categoryItem.CategoryConfig.RecordNavigator;
                 gridEX1.GroupByBoxVisible = categoryItem.CategoryConfig.GroupByBox;
-                gridEX1.RowHeaders = categoryItem.CategoryConfig.RowHeaders ? InheritableBoolean.True : InheritableBoolean.False;
-                gridEX1.VisualStyle = categoryItem.CategoryConfig.VisualStyleOffice2003 ? VisualStyle.Office2003 : VisualStyle.Standard;
-                gridEX1.ThemedAreas = categoryItem.CategoryConfig.UseXpVisualStyles ? ThemedArea.All : ThemedArea.None;
+                gridEX1.RowHeaders = categoryItem.CategoryConfig.RowHeaders ? NativeInheritableBoolean.True : NativeInheritableBoolean.False;
+                gridEX1.NativeVisualStyle = categoryItem.CategoryConfig.NativeVisualStyleOffice2003 ? NativeVisualStyle.Office2003 : NativeVisualStyle.Standard;
+                gridEX1.NativeThemedAreas = categoryItem.CategoryConfig.UseXpNativeVisualStyles ? NativeThemedArea.All : NativeThemedArea.None;
                 gridEX1.AlternatingColors = categoryItem.CategoryConfig.AlternatingRows;
             }
 
@@ -386,7 +385,7 @@ namespace DXS.EventLogger.ViewManager
             }
             if (gridEX1.RootTable != null && gridEX1.RootTable.Columns.Count> 0 && gridEX1.RootTable.Columns[0] != null)
             {
-                gridEX1.RootTable.Columns[0].ColumnType = ColumnType.Image;
+                gridEX1.RootTable.Columns[0].NativeColumnType = NativeColumnType.Image;
                 gridEX1.RootTable.Columns[0].AllowSize = false;
                 gridEX1.RootTable.Columns[0].Caption = "";
                 if (!AutoRefresh)
@@ -394,7 +393,7 @@ namespace DXS.EventLogger.ViewManager
             }
 
             if (gridEX1.RootTable != null)
-                foreach (GridEXGroup group in gridEX1.RootTable.Groups)
+                foreach (NativeGridGroup group in gridEX1.RootTable.Groups)
                 {
                     group.Column.Visible = false;
                 }
@@ -552,7 +551,7 @@ namespace DXS.EventLogger.ViewManager
             }
         }       
 
-        private void gridEX1_FormattingRow(object sender, RowLoadEventArgs e)
+        private void gridEX1_FormattingRow(object sender, NativeRowLoadEventArgs e)
         {
             try
             {
@@ -885,7 +884,7 @@ namespace DXS.EventLogger.ViewManager
             }
         }
 
-        private void gridEX1_GroupsChanged(object sender, GroupsChangedEventArgs e)
+        private void gridEX1_GroupsChanged(object sender, NativeGroupsChangedEventArgs e)
         {
             try
             {
