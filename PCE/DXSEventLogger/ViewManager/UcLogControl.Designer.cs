@@ -69,13 +69,13 @@
             this.splitContainer5 = new System.Windows.Forms.SplitContainer();
             this.treeCatgoryList = new System.Windows.Forms.TreeView();
             this.imageList1 = new System.Windows.Forms.ImageList(this.components);
-            this.gridEX1 = new NativeLogGrid();
+            this.logGrid = new NativeLogGrid();
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.toolStripLabel1 = new System.Windows.Forms.ToolStripLabel();
             this.lblTotalPageCount = new System.Windows.Forms.ToolStripLabel();
             this.txtMessage = new System.Windows.Forms.TextBox();
             this.toolStripTextBox1 = new System.Windows.Forms.ToolStripTextBox();
-            this.gridEXExporter1 = new NativeLogGridExporter();
+            this.logGridExporter = new NativeLogGridExporter();
             this.txtContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.btnCopy = new System.Windows.Forms.ToolStripMenuItem();
             this.treeContextMenuStrip.SuspendLayout();
@@ -88,7 +88,7 @@
             this.splitContainer5.Panel1.SuspendLayout();
             this.splitContainer5.Panel2.SuspendLayout();
             this.splitContainer5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.gridEX1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.logGrid)).BeginInit();
             this.toolStrip1.SuspendLayout();
             this.txtContextMenuStrip.SuspendLayout();
             this.SuspendLayout();
@@ -417,7 +417,7 @@
             // 
             // splitContainer5.Panel2
             // 
-            this.splitContainer5.Panel2.Controls.Add(this.gridEX1);
+            this.splitContainer5.Panel2.Controls.Add(this.logGrid);
             this.splitContainer5.Size = new System.Drawing.Size(579, 234);
             this.splitContainer5.SplitterDistance = 193;
             this.splitContainer5.TabIndex = 11;
@@ -450,20 +450,20 @@
             this.imageList1.Images.SetKeyName(2, "folder.ico");
             this.imageList1.Images.SetKeyName(3, "archive.ico");
             // 
-            // gridEX1
+            // logGrid
             // 
-            this.gridEX1.ReadOnly = true;
-            this.gridEX1.ContextMenuStrip = this.gridContextMenuStrip;
-            this.gridEX1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridEX1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
-            this.gridEX1.ImageList = this.imgLogTypes;
-            this.gridEX1.Location = new System.Drawing.Point(0, 0);
-            this.gridEX1.Name = "gridEX1";
-            this.gridEX1.Size = new System.Drawing.Size(382, 234);
-            this.gridEX1.TabIndex = 3;
-            this.gridEX1.FormattingRow += new System.EventHandler<NativeRowLoadEventArgs>(this.gridEX1_FormattingRow);
-            this.gridEX1.GroupsChanged += new System.EventHandler<NativeGroupsChangedEventArgs>(this.gridEX1_GroupsChanged);
-            this.gridEX1.SelectionChanged += new System.EventHandler(this.gridEX1_SelectionChanged);
+            this.logGrid.ReadOnly = true;
+            this.logGrid.ContextMenuStrip = this.gridContextMenuStrip;
+            this.logGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.logGrid.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.logGrid.ImageList = this.imgLogTypes;
+            this.logGrid.Location = new System.Drawing.Point(0, 0);
+            this.logGrid.Name = "logGrid";
+            this.logGrid.Size = new System.Drawing.Size(382, 234);
+            this.logGrid.TabIndex = 3;
+            this.logGrid.FormattingRow += new System.EventHandler<NativeRowLoadEventArgs>(this.logGrid_FormattingRow);
+            this.logGrid.GroupsChanged += new System.EventHandler<NativeGroupsChangedEventArgs>(this.logGrid_GroupsChanged);
+            this.logGrid.SelectionChanged += new System.EventHandler(this.logGrid_SelectionChanged);
             // 
             // toolStrip1
             // 
@@ -526,9 +526,9 @@
             this.toolStripTextBox1.Name = "toolStripTextBox1";
             this.toolStripTextBox1.Size = new System.Drawing.Size(100, 23);
             // 
-            // gridEXExporter1
+            // logGridExporter
             // 
-            this.gridEXExporter1.Grid = this.gridEX1;
+            this.logGridExporter.Grid = this.logGrid;
             // 
             // txtContextMenuStrip
             // 
@@ -563,7 +563,7 @@
             this.splitContainer5.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer5)).EndInit();
             this.splitContainer5.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.gridEX1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.logGrid)).EndInit();
             this.toolStrip1.ResumeLayout(false);
             this.toolStrip1.PerformLayout();
             this.txtContextMenuStrip.ResumeLayout(false);
@@ -586,14 +586,14 @@
         private System.Windows.Forms.SplitContainer splitContainer2;
         private System.Windows.Forms.SplitContainer splitContainer5;
         private System.Windows.Forms.TreeView treeCatgoryList;
-        private NativeLogGrid gridEX1;
+        private NativeLogGrid logGrid;
         private System.Windows.Forms.TextBox txtMessage;
         private System.Windows.Forms.ImageList imageList1;
         private System.Windows.Forms.ToolStripMenuItem expandGroupsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem collapseGroupsToolStripMenuItem;
         private System.Windows.Forms.ToolStripTextBox toolStripTextBox1;
         private System.Windows.Forms.ToolStripMenuItem exportToExcelToolStripMenuItem;
-        private NativeLogGridExporter gridEXExporter1;
+        private NativeLogGridExporter logGridExporter;
         private System.Windows.Forms.ToolStripMenuItem exportToTextToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cmniShowDlSummury;
         private System.Windows.Forms.ToolStripMenuItem btnRefresh;
