@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.beautifulTableView1 = new DXS.PCE.TableReport.BeautifulTableView(this.components);
-            this.gridEX1 = new Janus.Windows.GridEX.GridEX();
+            this.gridEX1 = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.gridEX1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -49,6 +49,10 @@
             this.gridEX1.Name = "gridEX1";
             this.gridEX1.Size = new System.Drawing.Size(400, 376);
             this.gridEX1.TabIndex = 1;
+            this.gridEX1.ReadOnly = true;
+            this.gridEX1.AllowUserToAddRows = false;
+            this.gridEX1.AllowUserToDeleteRows = false;
+            this.gridEX1.AutoGenerateColumns = true;
             // 
             // Form1
             // 
@@ -67,6 +71,6 @@
         #endregion
 
         private TableReport.BeautifulTableView beautifulTableView1;
-        private Janus.Windows.GridEX.GridEX gridEX1;
+        private System.Windows.Forms.DataGridView gridEX1;
     }
 }
