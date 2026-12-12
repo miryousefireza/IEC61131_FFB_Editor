@@ -3357,13 +3357,13 @@ namespace DXS.PCE.Main.Migrate
 
         internal void AddViewError_Warning(ErrorElementBase errorElementBase,bool refreshGrid = true)
         {
-            var item = MakeErrorJanusViewItem(errorElementBase);
+            var item = MakeErrorListViewItem(errorElementBase);
             AddErrorItemToView(errorElementBase, item, refreshGrid);
             //          errorlistView1.LstErrors.View = View.Details;
         }
 
 
-        internal void AddErrorItemToView(ErrorElementBase errorElementBase, JanusViewItem item,bool refRreshView=true)
+        internal void AddErrorItemToView(ErrorElementBase errorElementBase, ErrorListViewItem item,bool refRreshView=true)
         {
             if (item.ImageIndex == 0 && ErrorlistView1.ShowError)
                 ErrorlistView1.Items.Add(item);
@@ -3429,7 +3429,7 @@ namespace DXS.PCE.Main.Migrate
             }
         }
 
-        internal static JanusViewItem MakeErrorJanusViewItem(ErrorElementBase errorElementBase)
+        internal static ErrorListViewItem MakeErrorListViewItem(ErrorElementBase errorElementBase)
         {
             try
             {
@@ -3459,7 +3459,7 @@ namespace DXS.PCE.Main.Migrate
                 if (errorElementBase.ErrorWarningType == ErrorWarningTypeEnum.Warning)
                     imageIndex = 2;
                 strItems[3] = errorElementBase.Device;
-                var item = new JanusViewItem(strItems);
+                var item = new ErrorListViewItem(strItems);
                 item.Tag = errorElementBase;
                 //item.BeginEdit();
                 item.ImageIndex = imageIndex;
@@ -4006,7 +4006,7 @@ namespace DXS.PCE.Main.Migrate
         public void AddToErrorList(ErrorListItem item)
         {
             var str = new[] { "", item.Source, item.Description , item.Device};
-            var listViewItem = new JanusViewItem(str);
+            var listViewItem = new ErrorListViewItem(str);
             listViewItem.ImageIndex = (int)item.Type;
             if (item.Owner is ScheduleErrorElement)
             {
