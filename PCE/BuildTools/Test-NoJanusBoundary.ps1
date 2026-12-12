@@ -68,6 +68,7 @@ $requiredGridBehaviors = @(
     'public void CollapseGroups',
     'private void OnColumnHeaderMouseClick',
     'private void OnCellDoubleClick',
+    'public NativeGridSelectedItemCollection SelectedItems',
     'public int RecordCount',
     'public int CurrentRecordNumber',
     'public void MoveToFirstRecord',
