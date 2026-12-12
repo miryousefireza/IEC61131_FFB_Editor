@@ -263,22 +263,8 @@ namespace DXS.PCE.Main.Migrate
                     if (Builder.CodeGenerator.CodeGenerator.ShouldCancelBuildThread)
                         return; 
                 }
-                lstErrors.SetDataBinding(data, "");
-                if (lstErrors.RootTable == null)
-                {
-                    lstErrors.RetrieveStructure();
-                }
-                else
-                    lstErrors.Refresh();
-                if (lstErrors.RootTable != null)
-                {
-                    if (lstErrors.RootTable.Columns[0] != null)
-                    {
-                        lstErrors.RootTable.Columns[0].ColumnType = ColumnType.Image;
-                        lstErrors.RootTable.Columns[0].AllowSize = false;
-                        lstErrors.RootTable.Columns[0].Caption = "!";
-                        lstErrors.RootTable.Columns[0].Width = 20;
-                    }
+                lstErrors.DataSource = data;
+                ConfigureGridColumns();
                     if (lstErrors.RootTable.Columns[1] != null)
                         lstErrors.RootTable.Columns[1].Width = 130;
                     if (lstErrors.RootTable.Columns[2] != null)
@@ -347,22 +333,8 @@ namespace DXS.PCE.Main.Migrate
                     if (Builder.CodeGenerator.CodeGenerator.ShouldCancelBuildThread)
                         return; 
                 }
-                lstErrors.SetDataBinding(data, "");
-                if (lstErrors.RootTable == null)
-                {
-                    lstErrors.RetrieveStructure();
-                }
-                else
-                    lstErrors.Refresh();
-                if (lstErrors.RootTable != null)
-                {
-                    if (lstErrors.RootTable.Columns[0] != null)
-                    {
-                        lstErrors.RootTable.Columns[0].ColumnType = ColumnType.Image;
-                        lstErrors.RootTable.Columns[0].AllowSize = false;
-                        lstErrors.RootTable.Columns[0].Caption = "!";
-                        lstErrors.RootTable.Columns[0].Width = 20;
-                    }
+                lstErrors.DataSource = data;
+                ConfigureGridColumns();
                     if (lstErrors.RootTable.Columns[1] != null)
                         lstErrors.RootTable.Columns[1].Width = 130;
                     if (lstErrors.RootTable.Columns[2] != null)
