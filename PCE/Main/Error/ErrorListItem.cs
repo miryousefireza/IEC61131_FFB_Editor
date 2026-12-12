@@ -72,7 +72,7 @@ namespace DXS.PCE.Main.Error
         }
     }
 
-    public class JanusViewItem
+    public class ErrorListViewItem
     {
         [Browsable(false)]
         public object Tag { get; set; }
@@ -104,7 +104,7 @@ namespace DXS.PCE.Main.Error
 
 
 
-        public JanusViewItem(string[] items)
+        public ErrorListViewItem(string[] items)
         {
             if (items.Length > 0)
                 Type = items[0];
@@ -116,7 +116,7 @@ namespace DXS.PCE.Main.Error
                 Device = items[3];
         }
 
-        public JanusViewItem()
+        public ErrorListViewItem()
         {
             
         }
