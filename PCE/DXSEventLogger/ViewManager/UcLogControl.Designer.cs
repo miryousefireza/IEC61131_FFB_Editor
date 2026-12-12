@@ -528,7 +528,7 @@
             // 
             // gridEXExporter1
             // 
-            this.gridEXExporter1.GridEX = this.gridEX1;
+            this.gridEXExporter1.Grid = this.gridEX1;
             // 
             // txtContextMenuStrip
             // 
