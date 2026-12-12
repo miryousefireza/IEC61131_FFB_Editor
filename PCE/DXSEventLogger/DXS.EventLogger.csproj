@@ -71,10 +71,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\PCE_DLL\Janus\Janus.Windows.GridEX.v3.dll</HintPath>
     </Reference>
-    <Reference Include="PathAppProvider">
-      <HintPath>..\..\PCE_DLL\PathAppProvider.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
+
+<Reference Include="System" />
     <Reference Include="System.Core">
       <RequiredTargetFramework>3.5</RequiredTargetFramework>
     </Reference>
