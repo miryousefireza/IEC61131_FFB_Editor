@@ -51,7 +51,7 @@ if ($projectText -notmatch 'ViewManager\\NativeLogGrid\.cs') {
     throw 'DXS.EventLogger does not compile the native log grid implementation.'
 }
 
-$nativeGridTest = Join-Path $repositoryRoot 'PCE\\BuildTools\\Test-NativeLogGrid.ps1'
+$nativeGridTest = Join-Path $repositoryRoot 'PCE\BuildTools\Test-NativeLogGrid.ps1'
 if (-not (Test-Path $nativeGridTest)) {
     throw 'Native log grid behavioral regression test is missing.'
 }
@@ -75,7 +75,7 @@ foreach ($behavior in $requiredGridBehaviors) {
     }
 }
 
-$logControl = Join-Path $repositoryRoot 'PCE\\DXSEventLogger\\ViewManager\\UcLogControl.cs'
+$logControl = Join-Path $repositoryRoot 'PCE\DXSEventLogger\ViewManager\UcLogControl.cs'
 $logControlText = Get-Content -Path $logControl -Raw
 foreach ($controlFeature in @('_gridFilterTextBox', '_gridGroupByCombo', 'RefreshGridGroupOptions')) {
     if ($logControlText -notmatch [regex]::Escape($controlFeature)) {
@@ -83,8 +83,8 @@ foreach ($controlFeature in @('_gridFilterTextBox', '_gridGroupByCombo', 'Refres
     }
 }
 
-$mainManagerText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\\Main\\Migrate\\MainManager.cs') -Raw
-$errorManagerText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\\Main\\Error\\ErrorManager.cs') -Raw
+$mainManagerText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\Main\Migrate\MainManager.cs') -Raw
+$errorManagerText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\Main\Error\ErrorManager.cs') -Raw
 if ($mainManagerText -notmatch 'internal static ErrorListViewItem MakeErrorListViewItem') {
     throw 'The native ErrorListViewItem factory is missing or inaccessible to ErrorManager.'
 }
