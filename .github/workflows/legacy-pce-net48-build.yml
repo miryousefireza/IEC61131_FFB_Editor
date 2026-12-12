@@ -1,8 +1,9 @@
 name: Legacy PCE .NET Framework 4.8 build
 
-# Keep only the newest validation run for each workflow/ref pair.
+# Keep only the newest validation run for this post-Janus-removal validation stream.
+# The suffix rotates the concurrency key so an orphaned pre-migration runner cannot block it.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-janus-priority0
   cancel-in-progress: true
 
 on:
