@@ -3388,7 +3388,7 @@ namespace DXS.PCE.Main.Migrate
             RefreshDialogDefpathes();
         }
 
-        private static ErrorListViewItem MakeErrorListViewItem(ErrorElementBase errorElementBase)
+        internal static ErrorListViewItem MakeErrorListViewItem(ErrorElementBase errorElementBase)
         {
             try
             {
