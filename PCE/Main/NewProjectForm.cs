@@ -254,7 +254,7 @@ namespace DXS.PCE.Main
                     for (int y = 16; y <= 40; y += 12)
                     {
                         graphics.DrawLine(whitePen, 12, y, 44, y);
-                        graphics.DrawEllipse(background, 24, y - 3, 6, 6);
+                        graphics.FillEllipse(background, 24, y - 3, 6, 6);
                     }
                 }
             }
