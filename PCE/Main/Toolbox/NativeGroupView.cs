@@ -135,8 +135,10 @@ namespace DXS.PCE.Main.Toolbox
         {
             Visible = visible;
             ToolTipText = toolTipText;
-            // The legacy constructor's image argument is metadata separate from Tag;
-            // ImageIndex is retained as the native ImageList slot.
+            // In the legacy GroupView, string image metadata was also the toolbox
+            // command identifier consumed by MainToolBoxManager. Preserve that contract
+            // explicitly; image resources (used by Pointer entries) remain null Tags.
+            Tag = image as string;
         }
         public bool Visible
         {
