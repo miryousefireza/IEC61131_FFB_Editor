@@ -821,6 +821,9 @@ namespace DXS.PCE.Main.Migrate
             if (_sideTabs.Visible) _sideTabs.BringToFront();
             if (_rightTabs.Visible) _rightTabs.BringToFront();
             if (_bottomTabs.Visible) _bottomTabs.BringToFront();
+            if (_leftSplitter.Visible) _leftSplitter.BringToFront();
+            if (_rightSplitter.Visible) _rightSplitter.BringToFront();
+            if (_bottomSplitter.Visible) _bottomSplitter.BringToFront();
         }
 
         private void Owner_Resize(object sender, EventArgs e)
