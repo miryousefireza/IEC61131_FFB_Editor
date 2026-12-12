@@ -406,7 +406,7 @@ namespace DXS.PCE.Main.Migrate
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ErrorlistView));
             this.panelErrorList = new System.Windows.Forms.Panel();
-            this.lstErrors = new Janus.Windows.GridEX.GridEX();
+            this.lstErrors = new System.Windows.Forms.DataGridView();
             this.gridContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.expandGroupsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.collapseGroupsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -435,19 +435,23 @@ namespace DXS.PCE.Main.Migrate
             // 
             // lstErrors
             // 
-            this.lstErrors.AllowEdit = Janus.Windows.GridEX.InheritableBoolean.False;
+            this.lstErrors.ReadOnly = true;
             this.lstErrors.ContextMenuStrip = this.gridContextMenuStrip;
             this.lstErrors.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lstErrors.FilterMode = Janus.Windows.GridEX.FilterMode.Automatic;
-            this.lstErrors.FilterRowButtonStyle = Janus.Windows.GridEX.FilterRowButtonStyle.ConditionOperatorDropDown;
+            this.lstErrors.AllowUserToAddRows = false;
+            this.lstErrors.AllowUserToDeleteRows = false;
+            this.lstErrors.AutoGenerateColumns = true;
+            this.lstErrors.MultiSelect = false;
+            this.lstErrors.RowHeadersVisible = false;
+            this.lstErrors.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.lstErrors.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.None;
             this.lstErrors.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
-            this.lstErrors.ImageList = this.imgLogTypes;
             this.lstErrors.Location = new System.Drawing.Point(0, 25);
             this.lstErrors.Name = "lstErrors";
             this.lstErrors.Size = new System.Drawing.Size(680, 165);
             this.lstErrors.TabIndex = 4;
-            this.lstErrors.RowDoubleClick += new Janus.Windows.GridEX.RowActionEventHandler(this.lstErrors_RowDoubleClick);
-            this.lstErrors.FormattingRow += new Janus.Windows.GridEX.RowLoadEventHandler(this.lstErrors_FormattingRow);
+            this.lstErrors.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.lstErrors_RowDoubleClick);
+            this.lstErrors.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.lstErrors_CellFormatting);
             // 
             // gridContextMenuStrip
             // 
