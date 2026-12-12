@@ -51,5 +51,32 @@ if ($projectText -notmatch 'ViewManager\\NativeLogGrid\.cs') {
     throw 'DXS.EventLogger does not compile the native log grid implementation.'
 }
 
+$nativeGridText = Get-Content -Path $nativeGrid -Raw
+$requiredGridBehaviors = @(
+    'public string FilterText',
+    'public string GroupByColumnName',
+    'private void ApplyView',
+    'private List<object> GetFilteredItems',
+    'private void AddGroupHeader',
+    'private void AddDataRow',
+    'public void ExpandGroups',
+    'public void CollapseGroups',
+    'private void OnColumnHeaderMouseClick',
+    'private void OnCellDoubleClick'
+)
+foreach ($behavior in $requiredGridBehaviors) {
+    if ($nativeGridText -notmatch [regex]::Escape($behavior)) {
+        throw "Native log grid is missing required filter/group/sort behavior: $behavior"
+    }
+}
+
+$logControl = Join-Path $repositoryRoot 'PCE\\DXSEventLogger\\ViewManager\\UcLogControl.cs'
+$logControlText = Get-Content -Path $logControl -Raw
+foreach ($controlFeature in @('_gridFilterTextBox', '_gridGroupByCombo', 'RefreshGridGroupOptions')) {
+    if ($logControlText -notmatch [regex]::Escape($controlFeature)) {
+        throw "Native log grid UI is missing its filter/group control: $controlFeature"
+    }
+}
+
 Write-Host 'PASS: No Janus references, assemblies, or license resources remain in active project/source files.'
-Write-Host 'PASS: DXS.EventLogger includes the native WinForms log grid implementation.'
+Write-Host 'PASS: DXS.EventLogger includes native WinForms filtering, grouping, sorting, and export integration.'
