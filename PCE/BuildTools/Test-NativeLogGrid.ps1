@@ -102,7 +102,12 @@ try {
     Assert-Equal 'Clearing grouping restores flat rows' $gridControl.Rows.Count 4
 
     $nameColumn = $gridControl.Columns['Name']
-    $sortMethod = $gridType.GetMethod('OnColumnHeaderMouseClick', [Reflection.BindingFlags]::Instance -bor [Reflection.BindingFlags]::NonPublic)
+    $sortMethod = $gridType.GetMethods([Reflection.BindingFlags]::Instance -bor [Reflection.BindingFlags]::NonPublic -bor [Reflection.BindingFlags]::DeclaredOnly) |
+        Where-Object { $_.Name -eq 'OnColumnHeaderMouseClick' } |
+        Select-Object -First 1
+    if (-not $sortMethod) {
+        throw 'Native log grid column sorting handler was not found.'
+    }
     $mouseArgs = [System.Windows.Forms.MouseEventArgs]::new([System.Windows.Forms.MouseButtons]::Left, 1, 0, 0, 0)
     $sortArgs = [System.Windows.Forms.DataGridViewCellMouseEventArgs]::new($nameColumn.Index, -1, 0, 0, $mouseArgs)
     $sortMethod.Invoke($grid, [object[]]@($grid, $sortArgs))
