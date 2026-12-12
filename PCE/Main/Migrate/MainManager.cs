@@ -3388,82 +3388,33 @@ namespace DXS.PCE.Main.Migrate
             RefreshDialogDefpathes();
         }
 
-        private static ListViewItem MakeErrorListViewItem(ErrorElementBase errorElementBase)
+        private static ErrorListViewItem MakeErrorListViewItem(ErrorElementBase errorElementBase)
         {
             try
             {
                 var col2Str = "";
                 if (errorElementBase.Body != null)
                     col2Str = errorElementBase.ErrorWarningType + " in " + errorElementBase.Body.BodyName;
-                 else if (errorElementBase is DeviceErrorElement)
-                {
-                    var devError = (DeviceErrorElement)errorElementBase;
-                    col2Str = devError.ToString();
-                    //var devTag = devError.DeviceFarinehType != null ? devError.DeviceFarinehType.DeviceTag : "NULL";
-                    //var rutTag = devError.ErrorElement != null ? devError.ErrorElement.NodeName : "NULL";
-                    //col2Str = "Error in '" + devTag + "' Device by '" + rutTag + "' RTUAddress.";
-                }
-                else
-                    col2Str = errorElementBase.ErrorWarningType.ToString();
-                var strItems = new string[5];
-                if (errorElementBase is TextualErrorElement)
-                    strItems[0] = ((TextualErrorElement)errorElementBase).TextualerrorType;
-                else
-                    strItems[0] = errorElementBase.ErrorTypeString;
-                strItems[1] = col2Str;
-
-                strItems[2] = errorElementBase.Description;
-                int imageIndex = 0;
-                if (errorElementBase.ErrorWarningType == ErrorWarningTypeEnum.Warning)
-                    imageIndex = 2;
-                var item = new ListViewItem(strItems, imageIndex);
-                item.Tag = errorElementBase;
-                item.BeginEdit();
-                item.ImageIndex = imageIndex;
-                return item;
-            }
-            catch (Exception e)
-            {
-                WriteError(e);
-                return null;
-            }
-        }
-
-        internal static ErrorListViewItem MakeErrorListViewItem(ErrorElementBase errorElementBase)
-        {
-            try
-            {
-                var col2Str = "";
-                if (errorElementBase.Body != null)
-                    col2Str = errorElementBase.ErrorWarningType + " in " + errorElementBase.Body.BodyName;
-               
                 else if (errorElementBase is DeviceErrorElement)
-                {
-                    var devError = (DeviceErrorElement)errorElementBase;
-                    col2Str = devError.ToString();
-                    //var devTag = devError.DeviceFarinehType != null ? devError.DeviceFarinehType.DeviceTag : "NULL";
-                    //var rutTag = devError.ErrorElement != null ? devError.ErrorElement.NodeName : "NULL";
-                    //col2Str = "Error in '" + devTag + "' Device by '" + rutTag + "' RTUAddress.";
-                }
+                    col2Str = ((DeviceErrorElement)errorElementBase).ToString();
                 else
                     col2Str = errorElementBase.ErrorWarningType.ToString();
+
                 var strItems = new string[5];
                 if (errorElementBase is TextualErrorElement)
                     strItems[0] = ((TextualErrorElement)errorElementBase).TextualerrorType;
                 else
                     strItems[0] = errorElementBase.ErrorTypeString;
                 strItems[1] = col2Str;
-
                 strItems[2] = errorElementBase.Description;
-                int imageIndex = 0;
-                if (errorElementBase.ErrorWarningType == ErrorWarningTypeEnum.Warning)
-                    imageIndex = 2;
                 strItems[3] = errorElementBase.Device;
-                var item = new ErrorListViewItem(strItems);
-                item.Tag = errorElementBase;
-                //item.BeginEdit();
-                item.ImageIndex = imageIndex;
-                return item;
+
+                var imageIndex = errorElementBase.ErrorWarningType == ErrorWarningTypeEnum.Warning ? 2 : 0;
+                return new ErrorListViewItem(strItems)
+                {
+                    Tag = errorElementBase,
+                    ImageIndex = imageIndex
+                };
             }
             catch (Exception e)
             {
