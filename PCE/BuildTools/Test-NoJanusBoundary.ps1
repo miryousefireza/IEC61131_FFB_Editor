@@ -68,6 +68,8 @@ $requiredGridBehaviors = @(
     'public void CollapseGroups',
     'private void OnColumnHeaderMouseClick',
     'private void OnCellDoubleClick',
+    'private void ApplyGridLineSettings',
+    'private void OnCellPainting',
     'public NativeGridSelectedItemCollection SelectedItems',
     'public int RecordCount',
     'public int CurrentRecordNumber',
@@ -100,7 +102,7 @@ if ($errorManagerText -match 'MakeErrorErrorListViewItem|MakeErrorJanusViewItem|
 }
 
 $categoryConfigText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\DXSEventLogger\LogManager\CategoryConfig.cs') -Raw
-foreach ($xmlFeature in @('GetAttributeValue', 'ParseBoolean', 'LoadConfigFromXmlNode')) {
+foreach ($xmlFeature in @('GetAttributeValue', 'ParseBoolean', 'LoadConfigFromXmlNode', 'Dotted')) {
     if ($categoryConfigText -notmatch [regex]::Escape($xmlFeature)) {
         throw "Category XML compatibility support is missing: $xmlFeature"
     }
@@ -114,7 +116,7 @@ foreach ($settingFeature in @('SelectedItem = CategoryConfig.GridLines', 'catego
 }
 
 $nativeGridTestText = Get-Content -Path $nativeGridTest -Raw
-foreach ($testFeature in @('Older partial XML loads without CustomizeAppearance', 'Legacy XML settings round-trip', 'Category properties preserve private memory visibility')) {
+foreach ($testFeature in @('Older partial XML loads without CustomizeAppearance', 'Legacy XML settings round-trip', 'Category properties preserve private memory visibility', 'Native grid retains dotted grid line style')) {
     if ($nativeGridTestText -notmatch [regex]::Escape($testFeature)) {
         throw "Native log regression suite is missing compatibility coverage: $testFeature"
     }
