@@ -7,7 +7,6 @@ using System.IO;
 using System.Linq;
 using System.Xml;
 using DXS.EventLogger.LogManager;
-using Janus.Windows.GridEX;
 using XmlHandling;
 using ZetaCompressionLibrary;
 using DXS.EventLogger.FileManager;
