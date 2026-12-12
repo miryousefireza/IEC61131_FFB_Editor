@@ -195,7 +195,7 @@
   </Target>
   -->
 
-  <Target Name="ExtractLegacySharedDependencies" BeforeTargets="ResolveReferences" Condition="Exists('$(MSBuildProjectDirectory)\..\..\PCE_DLL\LegacyEventLoggerDependencies.zip')">
+  <Target Name="ExtractLegacySharedDependencies" BeforeTargets="ResolveAssemblyReferences" Condition="Exists('$(MSBuildProjectDirectory)\..\..\PCE_DLL\LegacyEventLoggerDependencies.zip')">
     <PropertyGroup>
       <LegacySharedDependencyDirectory>$(MSBuildProjectDirectory)\..\..\PCE_DLL</LegacySharedDependencyDirectory>
     </PropertyGroup>
