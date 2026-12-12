@@ -35,7 +35,7 @@ namespace DXS.EventLogger
 
         public static void InitilizeLogger(string applicationName, string cfgPath)
         {
-            var loggingPath = Path.Combine(PathAppProvider.PathAppProvider.PhysicalPath, "logs");
+            var loggingPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs");
             LogManager.LogManager.InitilizeApplication(loggingPath, applicationName);
             if (File.Exists(cfgPath))
                 Instance.LoadLogConfig(cfgPath);
@@ -45,9 +45,9 @@ namespace DXS.EventLogger
         {
             if (Instance.Applications.ContainsKey(applicationName))
                 Instance.Applications.Remove(applicationName);
-            var loggingPath = Path.Combine(PathAppProvider.PathAppProvider.PhysicalPath, "logs");
+            var loggingPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logs");
             var  logManager = LogManager.LogManager.InitilizeApplication(loggingPath, applicationName);
-            var logConfigFile = Path.Combine(PathAppProvider.PathAppProvider.PhysicalPath, "LogConfig.xml");
+            var logConfigFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "LogConfig.xml");
             if (File.Exists(logConfigFile))
                 logManager.LoadLogConfig(logConfigFile);
             Instance.Applications.Add(applicationName, logManager);
