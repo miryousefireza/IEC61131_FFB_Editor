@@ -186,10 +186,22 @@ namespace DXS.PCE.Main.Migrate
             if (tabs != null)
                 return FindPane(tabs.SelectedTab);
 
-            Form floatingForm = source as Form;
-            if (floatingForm != null)
-                return FindPane(floatingForm);
+            // Context menus can report the child control rather than its floating
+            // Form as SourceControl. Walk the parent chain so Dock remains available.
+            Control current = source;
+            while (current != null)
+            {
+                Form floatingForm = current as Form;
+                if (floatingForm != null)
+                {
+                    Pane floatingPane = FindPane(floatingForm);
+                    if (floatingPane != null) return floatingPane;
+                }
 
+                Pane directPane = FindPane(current);
+                if (directPane != null) return directPane;
+                current = current.Parent;
+            }
             return null;
         }
 
@@ -553,6 +565,18 @@ namespace DXS.PCE.Main.Migrate
             };
             floating.Controls.Add(pane.Control);
             floating.ContextMenuStrip = _paneMenu;
+
+            // The hosted tool window fills the floating Form's client area, so its
+            // own context menu may not receive right-clicks. Provide an explicit Dock
+            // menu in the title area as a reliable docking affordance.
+            MenuStrip floatingMenu = new MenuStrip { Dock = DockStyle.Top, GripStyle = ToolStripGripStyle.Hidden };
+            ToolStripMenuItem dockMenu = new ToolStripMenuItem("Dock");
+            dockMenu.DropDownItems.Add("Left", null, delegate { MovePaneToRegion(pane, false, false); });
+            dockMenu.DropDownItems.Add("Right", null, delegate { MovePaneToRegion(pane, false, true); });
+            dockMenu.DropDownItems.Add("Bottom", null, delegate { MovePaneToRegion(pane, true, false); });
+            floatingMenu.Items.Add(dockMenu);
+            floating.MainMenuStrip = floatingMenu;
+            floating.Controls.Add(floatingMenu);
             pane.FloatingForm = floating;
             floating.FormClosing += FloatingForm_FormClosing;
             floating.FormClosed += FloatingForm_FormClosed;
