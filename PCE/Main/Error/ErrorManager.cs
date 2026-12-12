@@ -193,11 +193,11 @@ namespace DXS.PCE.Main.Error
             var row = grid.SelectedRows[0];
             if (row != null && row.DataBoundItem != null)
             {
-                var janusViewItem = row.DataBoundItem as ErrorListViewItem;
-                if (janusViewItem != null)
+                var errorListItem = row.DataBoundItem as ErrorListViewItem;
+                if (errorListItem != null)
                 {
-                    var ge = janusViewItem.Tag as ErrorListItem;
-                    var errBase = janusViewItem.Tag as ErrorElementBase;
+                    var ge = errorListItem.Tag as ErrorListItem;
+                    var errBase = errorListItem.Tag as ErrorElementBase;
                     if (ge != null)
                         ge.ShowError();
                     else if (errBase is FBDErrorElement)
