@@ -124,9 +124,9 @@ namespace DXS.PCE.Main.Migrate
             return null;
         }
 
-        private static TabControl CreateTabControl()
+        private TabControl CreateTabControl()
         {
-            return new TabControl
+            var tabs = new TabControl
             {
                 Dock = DockStyle.None,
                 Visible = false,
@@ -145,6 +145,7 @@ namespace DXS.PCE.Main.Migrate
             tabs.MouseUp += delegate { _dragPane = null; };
             tabs.DragEnter += DockTabs_DragEnter;
             tabs.DragDrop += DockTabs_DragDrop;
+            return tabs;
         }
 
         private Panel CreateSplitter(string kind)
@@ -244,7 +245,7 @@ namespace DXS.PCE.Main.Migrate
 
             Pane pane = _dragPane;
             _dragPane = null;
-            var data = new DataObject(typeof(Pane), pane);
+            var data = new DataObject(pane);
             (sender as Control).DoDragDrop(data, DragDropEffects.Move);
         }
 
