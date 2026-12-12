@@ -163,10 +163,6 @@
     <Reference Include="DXS.PCE.CommandManager">
       <HintPath>..\PCE_DLL\DXS.PCE.CommandManager.dll</HintPath>
     </Reference>
-    <Reference Include="DXS.PCE.TableReport, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\PCE_DLL\DXS.PCE.TableReport.dll</HintPath>
-    </Reference>
     <Reference Include="DXS.Corlib">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\PCE_DLL\DXS.Corlib.dll</HintPath>
@@ -183,10 +179,6 @@
     <Reference Include="EventLogger">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\PCE_DLL\EventLogger.dll</HintPath>
-    </Reference>
-    <Reference Include="EventViewer, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\PCE_DLL\EventViewer.dll</HintPath>
     </Reference>
     <Reference Include="ExcelImportExport">
       <HintPath>..\PCE_DLL\ExcelImportExport.dll</HintPath>
