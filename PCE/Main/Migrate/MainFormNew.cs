@@ -213,7 +213,7 @@ namespace DXS.PCE.Main.Migrate
             }
             catch (Exception e)
             {
-                MessageBox.Show("Main Page Constructor", e.Message+": "+e.InnerException);
+                MessageBox.Show(e.ToString(), "Main Page Constructor", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
