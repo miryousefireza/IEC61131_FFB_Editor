@@ -22,6 +22,7 @@ namespace DXS.EventLogger.ViewManager
         private string _sortColumnName = string.Empty;
         private ListSortDirection _sortDirection = ListSortDirection.Ascending;
         private bool _groupByBoxVisible = true;
+        private bool _recordNavigator;
         private readonly HashSet<string> _collapsedGroups = new HashSet<string>(StringComparer.CurrentCultureIgnoreCase);
 
         public NativeLogGrid()
