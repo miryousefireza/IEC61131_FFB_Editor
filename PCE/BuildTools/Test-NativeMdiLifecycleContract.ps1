@@ -292,7 +292,13 @@ Assert-Pattern $mainForm 'void\s+IMdiWindowLayoutHost\.HostMdiChild\(Form\s+chil
 Assert-Pattern $mainForm 'documentSurface\s+as\s+MdiClient|control\s+is\s+MdiClient' "Native documents must occupy the existing MDI client workspace."
 
 $nativeEventOwnership = Get-SourceSection -Source $mainForm -StartMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -EndMarker "void IMdiWindowLayoutHost.SubscribeMdiChildActivate" -SectionName "MainFormNew native host control ownership"
-Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Dock\s*=\s*DockStyle\.Fill' "The native document host must fill the document workspace."
+# NativeDocumentHost cannot be parented to MdiClient because that collection accepts
+# only MDI child Forms. It is layered over the MdiClient in MainFormNew and follows
+# the MdiClient's bounds on every owner resize.
+Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Dock\s*=\s*DockStyle\.None' "The native document host must use explicit bounds outside the MDI-only control collection."
+Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Bounds\s*=\s*mdiClient\.Bounds' "The native document host must initially match the document workspace bounds."
+$documentHostResize = Get-SourceSection -Source $mainForm -StartMarker "private void NativeDocumentHostOwner_Resize(object sender, EventArgs e)" -EndMarker "internal void SetNativeDocumentHost(NativeDocumentHost host)" -SectionName "MainFormNew native document workspace resize"
+Assert-Pattern $documentHostResize 'nativeDocumentHost\.Bounds\s*=\s*control\.Bounds' "The native document host must continue filling the MDI workspace after resize."
 Assert-Pattern $nativeEventOwnership 'control\s+is\s+MdiClient[\s\S]*?documentSurface\.Controls\.Add\(nativeDocumentHost\)' "The native document host must be parented inside the existing MDI client workspace."
 Assert-Pattern $nativeEventOwnership 'nativeDocumentHost\.Parent\.Controls\.Remove\(nativeDocumentHost\)' "Replacing the native document host must detach its previous control parent."
 
