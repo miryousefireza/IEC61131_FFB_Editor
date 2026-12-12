@@ -84,6 +84,10 @@ jobs:
         run: |
           msbuild PCE/PCE_1.sln /m /t:Build /p:Configuration=Debug '/p:Platform=Any CPU' /p:BuildProjectReferences=true /p:RestorePackages=false /v:minimal '/flp:logfile=legacy-build.diag.log;verbosity=diagnostic'
 
+      - name: Test native EventLogger grid behavior
+        shell: pwsh
+        run: pwsh -STA -NoProfile -File ./PCE/BuildTools/Test-NativeLogGrid.ps1
+
       - name: Upload legacy MSBuild diagnostic log
         if: always()
         uses: actions/upload-artifact@v4
