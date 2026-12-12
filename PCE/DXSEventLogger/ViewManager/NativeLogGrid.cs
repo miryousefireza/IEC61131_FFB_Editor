@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using System.Security;
 using System.Text;
@@ -23,6 +24,10 @@ namespace DXS.EventLogger.ViewManager
         private ListSortDirection _sortDirection = ListSortDirection.Ascending;
         private bool _groupByBoxVisible = true;
         private bool _recordNavigator;
+        private NativeGridLines _gridLines = NativeGridLines.Default;
+        private NativeGridLineStyle _gridLineStyle = NativeGridLineStyle.Default;
+        private NativeVisualStyle _visualStyle = NativeVisualStyle.Standard;
+        private NativeThemedArea _themedAreas = NativeThemedArea.None;
         private readonly HashSet<string> _collapsedGroups = new HashSet<string>(StringComparer.CurrentCultureIgnoreCase);
 
         public NativeLogGrid()
@@ -43,6 +48,7 @@ namespace DXS.EventLogger.ViewManager
             ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             ColumnHeaderMouseClick += OnColumnHeaderMouseClick;
             CellDoubleClick += OnCellDoubleClick;
+            CellPainting += OnCellPainting;
         }
 
         public event EventHandler<NativeRowLoadEventArgs> FormattingRow;
@@ -69,24 +75,62 @@ namespace DXS.EventLogger.ViewManager
 
         public NativeGridLines GridLines
         {
-            get { return NativeGridLines.Default; }
+            get { return _gridLines; }
             set
             {
-                if (value == NativeGridLines.None) CellBorderStyle = DataGridViewCellBorderStyle.None;
-                else if (value == NativeGridLines.Horizontal) CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-                else if (value == NativeGridLines.Vertical) CellBorderStyle = DataGridViewCellBorderStyle.SingleVertical;
-                else CellBorderStyle = DataGridViewCellBorderStyle.Single;
+                _gridLines = value;
+                ApplyGridLineSettings();
             }
         }
 
         public NativeGridLineStyle GridLineStyle
         {
-            get { return NativeGridLineStyle.Default; }
+            get { return _gridLineStyle; }
             set
             {
-                if (value == NativeGridLineStyle.None) CellBorderStyle = DataGridViewCellBorderStyle.None;
-                else CellBorderStyle = DataGridViewCellBorderStyle.Single;
+                _gridLineStyle = value;
+                ApplyGridLineSettings();
             }
+        }
+
+        private void ApplyGridLineSettings()
+        {
+            if (_gridLineStyle == NativeGridLineStyle.None || _gridLines == NativeGridLines.None ||
+                _gridLineStyle == NativeGridLineStyle.Dotted)
+            {
+                CellBorderStyle = DataGridViewCellBorderStyle.None;
+                Invalidate();
+                return;
+            }
+
+            if (_gridLines == NativeGridLines.Horizontal)
+                CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            else if (_gridLines == NativeGridLines.Vertical)
+                CellBorderStyle = DataGridViewCellBorderStyle.SingleVertical;
+            else
+                CellBorderStyle = DataGridViewCellBorderStyle.Single;
+
+            Invalidate();
+        }
+
+        private void OnCellPainting(object sender, DataGridViewCellPaintingEventArgs e)
+        {
+            if (_gridLineStyle != NativeGridLineStyle.Dotted || _gridLines == NativeGridLines.None ||
+                e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            e.Paint(e.ClipBounds, DataGridViewPaintParts.All & ~DataGridViewPaintParts.Border);
+            using (var pen = new Pen(GridColor))
+            {
+                pen.DashStyle = DashStyle.Dot;
+                if (_gridLines == NativeGridLines.Default || _gridLines == NativeGridLines.Horizontal ||
+                    _gridLines == NativeGridLines.Both)
+                    e.Graphics.DrawLine(pen, e.CellBounds.Left, e.CellBounds.Bottom - 1, e.CellBounds.Right, e.CellBounds.Bottom - 1);
+                if (_gridLines == NativeGridLines.Default || _gridLines == NativeGridLines.Vertical ||
+                    _gridLines == NativeGridLines.Both)
+                    e.Graphics.DrawLine(pen, e.CellBounds.Right - 1, e.CellBounds.Top, e.CellBounds.Right - 1, e.CellBounds.Bottom);
+            }
+            e.Handled = true;
         }
 
         public bool RecordNavigator
@@ -212,9 +256,10 @@ namespace DXS.EventLogger.ViewManager
 
         public NativeVisualStyle VisualStyle
         {
-            get { return NativeVisualStyle.Standard; }
+            get { return _visualStyle; }
             set
             {
+                _visualStyle = value;
                 EnableHeadersVisualStyles = value != NativeVisualStyle.Office2003;
                 ColumnHeadersDefaultCellStyle.BackColor = value == NativeVisualStyle.Office2003 ? SystemColors.Control : SystemColors.ControlLight;
             }
@@ -222,8 +267,12 @@ namespace DXS.EventLogger.ViewManager
 
         public NativeThemedArea ThemedAreas
         {
-            get { return NativeThemedArea.None; }
-            set { EnableHeadersVisualStyles = value == NativeThemedArea.All; }
+            get { return _themedAreas; }
+            set
+            {
+                _themedAreas = value;
+                EnableHeadersVisualStyles = value == NativeThemedArea.All;
+            }
         }
 
         public void SetDataBinding(object dataSource, string dataMember)
