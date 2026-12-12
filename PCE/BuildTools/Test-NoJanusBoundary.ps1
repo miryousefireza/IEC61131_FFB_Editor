@@ -51,6 +51,11 @@ if ($projectText -notmatch 'ViewManager\\NativeLogGrid\.cs') {
     throw 'DXS.EventLogger does not compile the native log grid implementation.'
 }
 
+$nativeGridTest = Join-Path $repositoryRoot 'PCE\\BuildTools\\Test-NativeLogGrid.ps1'
+if (-not (Test-Path $nativeGridTest)) {
+    throw 'Native log grid behavioral regression test is missing.'
+}
+
 $nativeGridText = Get-Content -Path $nativeGrid -Raw
 $requiredGridBehaviors = @(
     'public string FilterText',
