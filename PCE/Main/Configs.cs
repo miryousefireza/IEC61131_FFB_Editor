@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
+using System.Xml;
 using System.Windows.Forms;
 using DXS.PCE.Main.Dialog;
 using DXS.PCE.Main.Migrate;
@@ -197,28 +198,57 @@ namespace DXS.PCE.Main
             set { simulationInterval = value; }
         }
 
+        private static string AppStateFilePath
+        {
+            get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "farineAppConfig.xml"); }
+        }
+
         public static void ValidatePersistedStateVersion(string curVersion)
         {
-            // Versioning
-            var serializer = new AppStateSerializer(SerializeMode.XMLFile, "farineAppConfig");
-            object objectOut = serializer.DeserializeObject(VersionTag);
-            if (objectOut != null)
+            // Read the AppVersion entry without the Syncfusion AppStateSerializer.
+            string path = AppStateFilePath;
+            if (!File.Exists(path))
+                return;
+
+            var document = new XmlDocument();
+            document.Load(path);
+
+            XmlNode versionNode = document.SelectSingleNode("//*[local-name()='" + VersionTag + "']");
+            if (versionNode == null)
+                return;
+
+            string storedVersion = versionNode.InnerText;
+            if (!string.Equals(storedVersion, curVersion, StringComparison.OrdinalIgnoreCase))
             {
-                var version = (string)objectOut;
-                version = version.ToLower();
-
-                curVersion = curVersion.ToLower();
-
-                // Persisted info is not the current version, lets lose it.
-                if (version != curVersion)
-                    serializer.FlushSerializer();
+                // Preserve the legacy FlushSerializer behavior: discard the persisted state on version mismatch.
+                File.Delete(path);
             }
         }
 
         public static void StoreVersionInfo(string curVersion)
         {
-            var serializer = new AppStateSerializer(SerializeMode.XMLFile, "farineAppConfig");
-            serializer.SerializeObject(VersionTag, curVersion, true);
+            string path = AppStateFilePath;
+            var document = new XmlDocument();
+
+            if (File.Exists(path))
+                document.Load(path);
+
+            XmlElement root = document.DocumentElement;
+            if (root == null)
+            {
+                root = document.CreateElement("AppState");
+                document.AppendChild(root);
+            }
+
+            XmlElement versionNode = document.SelectSingleNode("//*[local-name()='" + VersionTag + "']") as XmlElement;
+            if (versionNode == null)
+            {
+                versionNode = document.CreateElement(VersionTag);
+                root.AppendChild(versionNode);
+            }
+
+            versionNode.InnerText = curVersion ?? string.Empty;
+            document.Save(path);
         }
 
         public static string PCEApplicationPath
