@@ -180,7 +180,8 @@ namespace DXS.EventLogger.LogManager
     {
         Default,
         None,
-        Solid
+        Solid,
+        Dotted
     }
 
     internal enum NativeInheritableBoolean
