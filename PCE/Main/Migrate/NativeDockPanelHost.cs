@@ -638,6 +638,13 @@ namespace DXS.PCE.Main.Migrate
             return Int32.TryParse(value, out result) ? result : fallback;
         }
 
+        internal void BringPanesToFront()
+        {
+            if (_disposed) return;
+            if (_sideTabs.Visible) _sideTabs.BringToFront();
+            if (_bottomTabs.Visible) _bottomTabs.BringToFront();
+        }
+
         private void Owner_Resize(object sender, EventArgs e)
         {
             LayoutPanes();
