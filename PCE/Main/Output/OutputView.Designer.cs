@@ -48,18 +48,17 @@
             this.errorlistToolBar.Name = "errorlistToolBar";
             this.errorlistToolBar.Size = new System.Drawing.Size(680, 25);
             this.errorlistToolBar.TabIndex = 2;
+            // imgList must be populated before accessing its Images collection.
+            this.imgList.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imgList.ImageStream")));
+            this.imgList.TransparentColor = System.Drawing.Color.Transparent;
+            this.imgList.Images.SetKeyName(0, "Save.ico");
+            this.imgList.Images.SetKeyName(1, "Search.ico");
+            // 
             // save action
             this.saveBarItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
             this.saveBarItem.Image = this.imgList.Images[0];
             this.saveBarItem.Text = "Save Log";
             this.saveBarItem.Click += new System.EventHandler(this.saveBarItem_Click);
-            // 
-            // imgList
-            // 
-            this.imgList.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imgList.ImageStream")));
-            this.imgList.TransparentColor = System.Drawing.Color.Transparent;
-            this.imgList.Images.SetKeyName(0, "Save.ico");
-            this.imgList.Images.SetKeyName(1, "Search.ico");
             // 
             // textBoxBarItem1
             // 
