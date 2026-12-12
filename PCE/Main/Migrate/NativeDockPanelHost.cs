@@ -355,7 +355,7 @@ namespace DXS.PCE.Main.Migrate
                 {
                     writer.WriteStartDocument();
                     writer.WriteStartElement("DockLayout");
-                    writer.WriteAttributeString("version", "1");
+                    writer.WriteAttributeString("version", "2");
                     foreach (Pane pane in _panes)
                     {
                         writer.WriteStartElement("Pane");
@@ -408,7 +408,8 @@ namespace DXS.PCE.Main.Migrate
             }
 
             XmlElement root = document.DocumentElement;
-            if (root == null || root.Name != "DockLayout" || root.GetAttribute("version") != "1")
+            if (root == null || root.Name != "DockLayout" ||
+                (root.GetAttribute("version") != "1" && root.GetAttribute("version") != "2"))
             {
                 LoadDefaultDockLayout(stateName);
                 return;
@@ -429,6 +430,16 @@ namespace DXS.PCE.Main.Migrate
                     string region = GetAttribute(node, "region");
                     pane.BottomGroup = String.Equals(region, "Bottom", StringComparison.OrdinalIgnoreCase);
                     pane.RightGroup = String.Equals(region, "Right", StringComparison.OrdinalIgnoreCase);
+
+                    // Version 1 layouts were saved before Project Explorer moved
+                    // to the right-hand workspace. Migrate that one default pane
+                    // while preserving the user's saved positions for other panes.
+                    if (root.GetAttribute("version") == "1" &&
+                        String.Equals(name, "projectExplorer1", StringComparison.OrdinalIgnoreCase))
+                    {
+                        pane.BottomGroup = false;
+                        pane.RightGroup = true;
+                    }
                     pane.FloatingBounds = new Rectangle(
                         ParseInteger(GetAttribute(node, "x"), 100),
                         ParseInteger(GetAttribute(node, "y"), 100),
