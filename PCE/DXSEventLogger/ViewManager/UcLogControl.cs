@@ -14,6 +14,11 @@ namespace DXS.EventLogger.ViewManager
     {
         private bool _pageIndexChange;
         private int _totalPageCount;
+        private ToolStrip _gridFilterToolStrip;
+        private ToolStripTextBox _gridFilterTextBox;
+        private ToolStripComboBox _gridGroupByCombo;
+        private ToolStripLabel _gridGroupByLabel;
+        private bool _refreshingGridGroupOptions;
 
         public int TotalPageCount
         {
@@ -46,6 +51,7 @@ namespace DXS.EventLogger.ViewManager
         public UcLogControl()
         {
             InitializeComponent();
+            InitializeNativeGridToolbar();
 
             try
             {
@@ -59,6 +65,79 @@ namespace DXS.EventLogger.ViewManager
             }            
             //ApplicationName = appName;
             //RefreshCatagories();            
+        }
+
+        private void InitializeNativeGridToolbar()
+        {
+            _gridFilterToolStrip = new ToolStrip();
+            _gridFilterToolStrip.Dock = DockStyle.Top;
+            _gridFilterToolStrip.GripStyle = ToolStripGripStyle.Hidden;
+            _gridFilterToolStrip.RenderMode = ToolStripRenderMode.System;
+            _gridFilterTextBox = new ToolStripTextBox();
+            _gridFilterTextBox.AutoSize = false;
+            _gridFilterTextBox.Width = 180;
+            _gridFilterTextBox.ToolTipText = "Filter visible log entries";
+            _gridGroupByLabel = new ToolStripLabel("Group by:");
+            _gridGroupByCombo = new ToolStripComboBox();
+            _gridGroupByCombo.AutoSize = false;
+            _gridGroupByCombo.Width = 150;
+            _gridGroupByCombo.DropDownStyle = ComboBoxStyle.DropDownList;
+
+            _gridFilterToolStrip.Items.Add(new ToolStripLabel("Filter:"));
+            _gridFilterToolStrip.Items.Add(_gridFilterTextBox);
+            _gridFilterToolStrip.Items.Add(new ToolStripSeparator());
+            _gridFilterToolStrip.Items.Add(_gridGroupByLabel);
+            _gridFilterToolStrip.Items.Add(_gridGroupByCombo);
+            splitContainer5.Panel2.Controls.Add(_gridFilterToolStrip);
+            _gridFilterToolStrip.BringToFront();
+
+            _gridFilterTextBox.TextChanged += delegate { logGrid.FilterText = _gridFilterTextBox.Text; };
+            _gridGroupByCombo.SelectedIndexChanged += delegate
+            {
+                if (_refreshingGridGroupOptions || _gridGroupByCombo.SelectedIndex < 0)
+                    return;
+                logGrid.GroupByColumnName = _gridGroupByCombo.SelectedIndex == 0
+                    ? string.Empty
+                    : Convert.ToString(_gridGroupByCombo.SelectedItem);
+            };
+            logGrid.GroupByBoxVisibleChanged += delegate { RefreshGridGroupOptions(); };
+            RefreshGridGroupOptions();
+        }
+
+        private void RefreshGridGroupOptions()
+        {
+            if (_gridGroupByCombo == null || logGrid == null)
+                return;
+
+            var selected = logGrid.GroupByColumnName;
+            _refreshingGridGroupOptions = true;
+            try
+            {
+                _gridGroupByCombo.Items.Clear();
+                _gridGroupByCombo.Items.Add("(None)");
+                foreach (var columnName in logGrid.GetGroupableColumnNames())
+                    _gridGroupByCombo.Items.Add(columnName);
+
+                var selectedIndex = 0;
+                if (!string.IsNullOrEmpty(selected))
+                {
+                    for (var i = 1; i < _gridGroupByCombo.Items.Count; i++)
+                    {
+                        if (string.Equals(Convert.ToString(_gridGroupByCombo.Items[i]), selected, StringComparison.Ordinal))
+                        {
+                            selectedIndex = i;
+                            break;
+                        }
+                    }
+                }
+                _gridGroupByCombo.SelectedIndex = selectedIndex;
+                _gridGroupByLabel.Visible = logGrid.GroupByBoxVisible;
+                _gridGroupByCombo.Visible = logGrid.GroupByBoxVisible;
+            }
+            finally
+            {
+                _refreshingGridGroupOptions = false;
+            }
         }
 
         public bool ShowInfo
@@ -354,6 +433,7 @@ namespace DXS.EventLogger.ViewManager
                 
                 logGrid.RecordNavigator = categoryItem.CategoryConfig.RecordNavigator;
                 logGrid.GroupByBoxVisible = categoryItem.CategoryConfig.GroupByBox;
+                RefreshGridGroupOptions();
                 logGrid.RowHeaders = categoryItem.CategoryConfig.RowHeaders ? NativeInheritableBoolean.True : NativeInheritableBoolean.False;
                 logGrid.VisualStyle = categoryItem.CategoryConfig.VisualStyleOffice2003 ? NativeVisualStyle.Office2003 : NativeVisualStyle.Standard;
                 logGrid.ThemedAreas = categoryItem.CategoryConfig.UseXpVisualStyles ? NativeThemedArea.All : NativeThemedArea.None;
