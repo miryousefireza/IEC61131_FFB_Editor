@@ -99,14 +99,14 @@ if ($errorManagerText -match 'MakeErrorErrorListViewItem|MakeErrorJanusViewItem|
     throw 'ErrorManager still calls an obsolete or Janus-specific error list item factory.'
 }
 
-$categoryConfigText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\\DXSEventLogger\\LogManager\\CategoryConfig.cs') -Raw
+$categoryConfigText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\DXSEventLogger\LogManager\CategoryConfig.cs') -Raw
 foreach ($xmlFeature in @('GetAttributeValue', 'ParseBoolean', 'LoadConfigFromXmlNode')) {
     if ($categoryConfigText -notmatch [regex]::Escape($xmlFeature)) {
         throw "Category XML compatibility support is missing: $xmlFeature"
     }
 }
 
-$categoryFormText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\\DXSEventLogger\\ViewManager\\FrmCategoryProperties.cs') -Raw
+$categoryFormText = Get-Content -Path (Join-Path $repositoryRoot 'PCE\DXSEventLogger\ViewManager\FrmCategoryProperties.cs') -Raw
 foreach ($settingFeature in @('SelectedItem = CategoryConfig.GridLines', 'category.ShowPrivateSize = chkShowPrivateSize.Checked', 'category.ShowVirtualSize = chkVirtualSize.Checked')) {
     if ($categoryFormText -notmatch [regex]::Escape($settingFeature)) {
         throw "Native category properties do not preserve setting: $settingFeature"
