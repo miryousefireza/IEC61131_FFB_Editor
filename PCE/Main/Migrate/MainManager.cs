@@ -2916,35 +2916,38 @@ namespace DXS.PCE.Main.Migrate
                             WriteError(e1);
                         }
 
-                        if (true)
-                            if (page.Editor is SFCEditor)
-                            {
-                                //PropertyGrid.Enabled = !MonitorManager.MonitoringActive;
-                                PropertyGrid.ReadOnly = false;
-                                MainToolBoxManager.Instance.GroupViewSFCEnabled(true);
-                                PropertyGrid.SelectedObjects =
-                                    ((SFCEditor)page.Editor).SelectedList.ToArray();
-                            }
-                            else if (page.Editor is LadderEditor)
-                            {
-                                //PropertyGrid.Enabled = true;
-                                PropertyGrid.ReadOnly = false;
-                                MainToolBoxManager.Instance.GroupViewLadderEnabled(true);
-                                PropertyGrid.SelectedObjects =
-                                    ((LadderEditor)page.Editor).SelectedList.ToArray();
-                            }
-                            else if (page.Editor is ITextualEditor)
-                            {
-                                PropertyGrid.SelectedObject = null;
-                            }
-                            else if (page.Editor is GoFBDEditorFF)
-                            {
-                                MainToolBoxManager.Instance.GroupViewFFDEnabled(true);                            }
-                           
-                            else if (page.Editor is GoFbdEditorBase)
-                            {
-                                MainToolBoxManager.Instance.GroupViewFBDEnabled(true);
-                            }
+                        // Start from a known state on every document activation.
+                        // ST/textual editors intentionally have no toolbox; this also
+                        // prevents the previous FBD/SFC/Ladder palette from remaining visible.
+                        MainToolBoxManager.Instance.SetEnableViewGroup(false);
+
+                        if (page.Editor is SFCEditor)
+                        {
+                            PropertyGrid.ReadOnly = false;
+                            MainToolBoxManager.Instance.GroupViewSFCEnabled(true);
+                            PropertyGrid.SelectedObjects =
+                                ((SFCEditor)page.Editor).SelectedList.ToArray();
+                        }
+                        else if (page.Editor is LadderEditor)
+                        {
+                            PropertyGrid.ReadOnly = false;
+                            MainToolBoxManager.Instance.GroupViewLadderEnabled(true);
+                            PropertyGrid.SelectedObjects =
+                                ((LadderEditor)page.Editor).SelectedList.ToArray();
+                        }
+                        else if (page.Editor is ITextualEditor)
+                        {
+                            // ST/IL editors do not have a dedicated toolbox.
+                            PropertyGrid.SelectedObject = null;
+                        }
+                        else if (page.Editor is GoFBDEditorFF)
+                        {
+                            MainToolBoxManager.Instance.GroupViewFFDEnabled(true);
+                        }
+                        else if (page.Editor is GoFbdEditorBase)
+                        {
+                            MainToolBoxManager.Instance.GroupViewFBDEnabled(true);
+                        }
                             
                     }
                     Instance.InitializeToolbars();
