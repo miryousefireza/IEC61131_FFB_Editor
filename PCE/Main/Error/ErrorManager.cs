@@ -59,9 +59,9 @@ namespace DXS.PCE.Main.Error
             foreach (DictionaryEntry entry in errorItem2ListView)
             {
                 var item = (ErrorListItem) entry.Key;
-                if (item.Type == type && !errorListView.Items.Contains((JanusViewItem) entry.Value))
+                if (item.Type == type && !errorListView.Items.Contains((ErrorListViewItem) entry.Value))
                 {
-                    errorListView.Items.Add((JanusViewItem)entry.Value);
+                    errorListView.Items.Add((ErrorListViewItem)entry.Value);
                 }
             }
 
@@ -73,9 +73,9 @@ namespace DXS.PCE.Main.Error
             foreach (DictionaryEntry entry in errorItem2ListView)
             {
                 var item = (ErrorListItem) entry.Key;
-                if (item.Type == type && errorListView.Items.Contains((JanusViewItem)entry.Value))
+                if (item.Type == type && errorListView.Items.Contains((ErrorListViewItem)entry.Value))
                 {
-                    errorListView.Items.Remove((JanusViewItem)entry.Value);
+                    errorListView.Items.Remove((ErrorListViewItem)entry.Value);
                 }
             }
             showTypes[(int) type] = false;
@@ -87,7 +87,7 @@ namespace DXS.PCE.Main.Error
             
             foreach (ErrorElementBase errorElementBase in errorElementBases)
             {
-                var item = MainManager.MakeErrorJanusViewItem(errorElementBase);
+                var item = MainManager.MakeErrorErrorListViewItem(errorElementBase);
                 MainManager.Instance.AddErrorItemToView(errorElementBase, item,false);
             }
             MainManager.WriteInfo("AddErrors(List<ErrorElementBase> errorElementBases)");
@@ -110,7 +110,7 @@ namespace DXS.PCE.Main.Error
             }
 
             var str = new[] {"", item.Source, item.Item, item.Description, item.Device};
-            var listViewItem = new JanusViewItem(str) {ImageIndex = ((int) item.Type)};
+            var listViewItem = new ErrorListViewItem(str) {ImageIndex = ((int) item.Type)};
 
             List<ErrorListItem> errorList;
             if (!owner2ErrorList.Contains(item.Owner))
@@ -141,7 +141,7 @@ namespace DXS.PCE.Main.Error
                 return;
             foreach (ErrorListItem item in list)
             {
-                ErrorListView.Items.Remove((JanusViewItem)errorItem2ListView[item]);
+                ErrorListView.Items.Remove((ErrorListViewItem)errorItem2ListView[item]);
                 errorItem2ListView.Remove(item);
             }
 
@@ -161,7 +161,7 @@ namespace DXS.PCE.Main.Error
             if (list == null)
                 return;
             list.Remove(item);
-            ErrorListView.Items.Remove((JanusViewItem) errorItem2ListView[item]);
+            ErrorListView.Items.Remove((ErrorListViewItem) errorItem2ListView[item]);
             errorItem2ListView.Remove(item);
             if (list.Count == 0)
                 RemoveAll(owner);
@@ -187,13 +187,13 @@ namespace DXS.PCE.Main.Error
 
         private void lstError_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            var grid = sender as Janus.Windows.GridEX.GridEX;
-            if(grid == null)
+            var grid = sender as DataGridView;
+            if (grid == null || grid.SelectedRows.Count == 0)
                 return;
-            var row = grid.SelectedItems[0].GetRow();
-            if(row != null && row.DataRow != null)
-            {                
-                var janusViewItem = row.DataRow as JanusViewItem;
+            var row = grid.SelectedRows[0];
+            if (row != null && row.DataBoundItem != null)
+            {
+                var janusViewItem = row.DataBoundItem as ErrorListViewItem;
                 if (janusViewItem != null)
                 {
                     var ge = janusViewItem.Tag as ErrorListItem;
