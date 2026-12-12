@@ -87,7 +87,7 @@ namespace DXS.PCE.Main.Error
             
             foreach (ErrorElementBase errorElementBase in errorElementBases)
             {
-                var item = MainManager.MakeErrorErrorListViewItem(errorElementBase);
+                var item = MainManager.MakeErrorListViewItem(errorElementBase);
                 MainManager.Instance.AddErrorItemToView(errorElementBase, item,false);
             }
             MainManager.WriteInfo("AddErrors(List<ErrorElementBase> errorElementBases)");
