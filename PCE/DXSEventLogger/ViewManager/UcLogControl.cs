@@ -555,11 +555,11 @@ namespace DXS.EventLogger.ViewManager
         {
             try
             {
-                if (e.Row.RowType == RowType.Record && e.Row.Cells["LType"] != null)
+                if (e.Row.RowType == NativeRowType.Record && e.Row.Cells["LType"] != null)
                 {
                     e.Row.Cells["LType"].ImageKey = e.Row.Cells["LType"].Text +".ico";         
                 }
-                else if (e.Row.RowType == RowType.GroupHeader)
+                else if (e.Row.RowType == NativeRowType.GroupHeader)
                 {
                     e.Row.GroupCaption += string.Format(" ({0})", e.Row.Children);
                 }
