@@ -21,7 +21,8 @@ function Assert-Pattern {
 
 Assert-Pattern $mainForm 'NativeToolbarBuilder\.Build\([\s\S]*?out\s+nativeToolbarItems[\s\S]*?imageListHelp\s*\)' "MainFormNew must build native toolbars from the existing six ImageLists."
 Assert-Pattern $mainForm 'nativeToolbarPanel\s*=\s*new\s+ToolStripPanel\s*\{[\s\S]*?Dock\s*=\s*DockStyle\.Top' "The native toolbar panel must retain the top docking position."
-Assert-Pattern $mainForm 'foreach\s*\(var\s+toolStrip\s+in\s+nativeToolStrips\)[\s\S]*?nativeToolbarPanel\.Join\(toolStrip\)' "Every native toolbar must be joined to the native ToolStripPanel."
+Assert-Pattern $mainForm 'nativeToolbarPanel\.Join\(unifiedToolbar\)' "The merged native toolbar must be joined to the native ToolStripPanel."
+Assert-Pattern $mainForm 'foreach\s*\(var\s+sourceStrip\s+in\s+nativeToolStrips\)[\s\S]*?sourceStrip\.Dispose\(\)' "The original command groups must be merged into the unified toolbar and disposed after transfer."
 Assert-Pattern $mainForm 'MainMenuStrip\s*=\s*nativeMainMenuStrip\s*;[\s\S]*?Controls\.Add\(nativeToolbarPanel\)\s*;[\s\S]*?Controls\.Add\(nativeMainMenuStrip\)\s*;[\s\S]*?nativeMainMenuStrip\.BringToFront\(\)' "The native MenuStrip must be placed above the native toolbar panel."
 Assert-Pattern $mainForm 'nativeMainMenuItems\.TryGetValue\(key,\s*out\s+menuItem\)[\s\S]*?menuItem\.Enabled\s*=\s*enabled[\s\S]*?nativeToolbarItems\.TryGetValue\(key,\s*out\s+toolbarItem\)[\s\S]*?toolbarItem\.Enabled\s*=\s*enabled' "MainManager enabled-state callbacks must update both native menu and toolbar items."
 Assert-Pattern $mainForm 'nativeMainMenuItems\.TryGetValue\(key,\s*out\s+menuItem\)[\s\S]*?menuItem\.Visible\s*=\s*visible[\s\S]*?nativeToolbarItems\.TryGetValue\(key,\s*out\s+toolbarItem\)[\s\S]*?toolbarItem\.Visible\s*=\s*visible' "Visibility callbacks must update both native menu and toolbar items."
