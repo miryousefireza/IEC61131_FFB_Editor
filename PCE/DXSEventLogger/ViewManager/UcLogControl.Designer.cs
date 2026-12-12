@@ -69,13 +69,13 @@
             this.splitContainer5 = new System.Windows.Forms.SplitContainer();
             this.treeCatgoryList = new System.Windows.Forms.TreeView();
             this.imageList1 = new System.Windows.Forms.ImageList(this.components);
-            this.gridEX1 = new Janus.Windows.GridEX.GridEX();
+            this.gridEX1 = new NativeLogGrid();
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.toolStripLabel1 = new System.Windows.Forms.ToolStripLabel();
             this.lblTotalPageCount = new System.Windows.Forms.ToolStripLabel();
             this.txtMessage = new System.Windows.Forms.TextBox();
             this.toolStripTextBox1 = new System.Windows.Forms.ToolStripTextBox();
-            this.gridEXExporter1 = new Janus.Windows.GridEX.Export.GridEXExporter(this.components);
+            this.gridEXExporter1 = new NativeLogGridExporter();
             this.txtContextMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.btnCopy = new System.Windows.Forms.ToolStripMenuItem();
             this.treeContextMenuStrip.SuspendLayout();
@@ -452,19 +452,17 @@
             // 
             // gridEX1
             // 
-            this.gridEX1.AllowEdit = Janus.Windows.GridEX.InheritableBoolean.False;
+            this.gridEX1.ReadOnly = true;
             this.gridEX1.ContextMenuStrip = this.gridContextMenuStrip;
             this.gridEX1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gridEX1.FilterMode = Janus.Windows.GridEX.FilterMode.Automatic;
-            this.gridEX1.FilterRowButtonStyle = Janus.Windows.GridEX.FilterRowButtonStyle.ConditionOperatorDropDown;
             this.gridEX1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
             this.gridEX1.ImageList = this.imgLogTypes;
             this.gridEX1.Location = new System.Drawing.Point(0, 0);
             this.gridEX1.Name = "gridEX1";
             this.gridEX1.Size = new System.Drawing.Size(382, 234);
             this.gridEX1.TabIndex = 3;
-            this.gridEX1.FormattingRow += new Janus.Windows.GridEX.RowLoadEventHandler(this.gridEX1_FormattingRow);
-            this.gridEX1.GroupsChanged += new Janus.Windows.GridEX.GroupsChangedEventHandler(this.gridEX1_GroupsChanged);
+            this.gridEX1.FormattingRow += new System.EventHandler<NativeRowLoadEventArgs>(this.gridEX1_FormattingRow);
+            this.gridEX1.GroupsChanged += new System.EventHandler<NativeGroupsChangedEventArgs>(this.gridEX1_GroupsChanged);
             this.gridEX1.SelectionChanged += new System.EventHandler(this.gridEX1_SelectionChanged);
             // 
             // toolStrip1
@@ -588,14 +586,14 @@
         private System.Windows.Forms.SplitContainer splitContainer2;
         private System.Windows.Forms.SplitContainer splitContainer5;
         private System.Windows.Forms.TreeView treeCatgoryList;
-        private Janus.Windows.GridEX.GridEX gridEX1;
+        private NativeLogGrid gridEX1;
         private System.Windows.Forms.TextBox txtMessage;
         private System.Windows.Forms.ImageList imageList1;
         private System.Windows.Forms.ToolStripMenuItem expandGroupsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem collapseGroupsToolStripMenuItem;
         private System.Windows.Forms.ToolStripTextBox toolStripTextBox1;
         private System.Windows.Forms.ToolStripMenuItem exportToExcelToolStripMenuItem;
-        private Janus.Windows.GridEX.Export.GridEXExporter gridEXExporter1;
+        private NativeLogGridExporter gridEXExporter1;
         private System.Windows.Forms.ToolStripMenuItem exportToTextToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cmniShowDlSummury;
         private System.Windows.Forms.ToolStripMenuItem btnRefresh;
