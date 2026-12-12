@@ -1,5 +1,7 @@
 using System;
 using System.ComponentModel;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using System.Windows.Forms;
 using DXS.PCE.DataTypes;
@@ -38,6 +40,7 @@ namespace DXS.PCE.Main
             // Required for Windows Form Designer support
             //
             InitializeComponent();
+            ConfigurePouTypeIcons();
         }
 
         public ProjectType SelectedProjectType { get; set; }
@@ -181,6 +184,83 @@ namespace DXS.PCE.Main
             return false;
         }
 
+        private void ConfigurePouTypeIcons()
+        {
+            imageListLarge.Images.Clear();
+            imageListLarge.ImageSize = new Size(56, 56);
+            imageListLarge.ColorDepth = ColorDepth.Depth32Bit;
+            imageListLarge.TransparentColor = Color.Transparent;
+            imageListLarge.Images.Add("SFC", CreatePouIcon("SFC", Color.FromArgb(36, 132, 190)));
+            imageListLarge.Images.Add("FBD", CreatePouIcon("FBD", Color.FromArgb(39, 154, 112)));
+            imageListLarge.Images.Add("ST", CreatePouIcon("ST", Color.FromArgb(132, 92, 177)));
+            imageListLarge.Images.Add("Ladder", CreatePouIcon("Ladder", Color.FromArgb(213, 139, 43)));
+            lstProjectType.LargeImageList = imageListLarge;
+            lstProjectType.SmallImageList = null;
+            lstProjectType.View = View.LargeIcon;
+            lstProjectType.Alignment = ListViewAlignment.Left;
+            lstProjectType.LabelWrap = true;
+        }
+
+        private static Bitmap CreatePouIcon(string type, Color accent)
+        {
+            var bitmap = new Bitmap(56, 56);
+            using (Graphics graphics = Graphics.FromImage(bitmap))
+            using (var background = new SolidBrush(Color.White))
+            using (var accentBrush = new SolidBrush(accent))
+            using (var linePen = new Pen(accent, 3f))
+            using (var whitePen = new Pen(Color.White, 2.5f))
+            using (var textFont = new Font("Segoe UI", 9f, FontStyle.Bold, GraphicsUnit.Pixel))
+            {
+                graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                graphics.Clear(Color.Transparent);
+                using (var path = new GraphicsPath())
+                {
+                    path.AddArc(2, 2, 12, 12, 180, 90); path.AddArc(42, 2, 12, 12, 270, 90);
+                    path.AddArc(42, 42, 12, 12, 0, 90); path.AddArc(2, 42, 12, 12, 90, 90); path.CloseFigure();
+                    graphics.FillPath(background, path);
+                }
+                using (var path = new GraphicsPath())
+                {
+                    path.AddArc(5, 5, 12, 12, 180, 90); path.AddArc(39, 5, 12, 12, 270, 90);
+                    path.AddArc(39, 39, 12, 12, 0, 90); path.AddArc(5, 39, 12, 12, 90, 90); path.CloseFigure();
+                    graphics.FillPath(accentBrush, path);
+                }
+
+                if (type == "SFC")
+                {
+                    graphics.DrawLine(whitePen, 28, 12, 28, 44);
+                    graphics.DrawRectangle(whitePen, 18, 10, 20, 9);
+                    graphics.DrawRectangle(whitePen, 18, 23, 20, 9);
+                    graphics.DrawEllipse(whitePen, 22, 38, 12, 8);
+                }
+                else if (type == "FBD")
+                {
+                    graphics.DrawRectangle(whitePen, 9, 17, 18, 22);
+                    graphics.DrawRectangle(whitePen, 31, 17, 16, 22);
+                    graphics.DrawLine(whitePen, 4, 22, 9, 22);
+                    graphics.DrawLine(whitePen, 4, 34, 9, 34);
+                    graphics.DrawLine(whitePen, 27, 28, 31, 28);
+                    graphics.DrawLine(whitePen, 47, 28, 52, 28);
+                }
+                else if (type == "ST")
+                {
+                    graphics.DrawString("{ }", textFont, Brushes.White, new PointF(10, 17));
+                    graphics.DrawLine(whitePen, 13, 39, 43, 39);
+                }
+                else
+                {
+                    graphics.DrawLine(whitePen, 12, 11, 12, 45);
+                    graphics.DrawLine(whitePen, 44, 11, 44, 45);
+                    for (int y = 16; y <= 40; y += 12)
+                    {
+                        graphics.DrawLine(whitePen, 12, y, 44, y);
+                        graphics.DrawEllipse(background, 24, y - 3, 6, 6);
+                    }
+                }
+            }
+            return bitmap;
+        }
+
         private void NewProjectForm_Load(object sender, EventArgs e)
         {
         }
@@ -308,10 +388,10 @@ namespace DXS.PCE.Main
             System.Windows.Forms.ListViewItem listViewItem2 = new System.Windows.Forms.ListViewItem("FBD");
             System.Windows.Forms.ListViewItem listViewItem3 = new System.Windows.Forms.ListViewItem("ST");
             System.Windows.Forms.ListViewItem listViewItem4 = new System.Windows.Forms.ListViewItem("Ladder");
-            listViewItem1.Tag = "SFC-unit";
-            listViewItem2.Tag = "FBD-unit";
-            listViewItem3.Tag = "ST-unit";
-            listViewItem4.Tag = "Ladder-unit";
+            listViewItem1.Tag = "SFC-unit"; listViewItem1.ImageKey = "SFC";
+            listViewItem2.Tag = "FBD-unit"; listViewItem2.ImageKey = "FBD";
+            listViewItem3.Tag = "ST-unit"; listViewItem3.ImageKey = "ST";
+            listViewItem4.Tag = "Ladder-unit"; listViewItem4.ImageKey = "Ladder";
             this.imageListLarge = new System.Windows.Forms.ImageList(this.components);
             this.imageListSmall = new System.Windows.Forms.ImageList(this.components);
             this.btnOk = new System.Windows.Forms.Button();
@@ -352,7 +432,8 @@ namespace DXS.PCE.Main
             // 
             // btnOk
             // 
-            this.btnOk.Location = new System.Drawing.Point(138, 195);
+            this.btnOk.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            this.btnOk.Location = new System.Drawing.Point(386, 326);
             this.btnOk.Name = "btnOk";
             this.btnOk.Size = new System.Drawing.Size(77, 22);
             this.btnOk.TabIndex = 3;
@@ -361,7 +442,8 @@ namespace DXS.PCE.Main
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(221, 195);
+            this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            this.btnCancel.Location = new System.Drawing.Point(469, 326);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(77, 22);
             this.btnCancel.TabIndex = 4;
@@ -377,16 +459,17 @@ namespace DXS.PCE.Main
             this.grProjectType.Controls.Add(this.lblProjectDirectory);
             this.grProjectType.Controls.Add(this.chkBoxLargeIcon);
             this.grProjectType.Controls.Add(this.lstProjectType);
-            this.grProjectType.Location = new System.Drawing.Point(5, 8);
+            this.grProjectType.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.grProjectType.Location = new System.Drawing.Point(12, 12);
             this.grProjectType.Name = "grProjectType";
-            this.grProjectType.Size = new System.Drawing.Size(293, 181);
+            this.grProjectType.Size = new System.Drawing.Size(530, 300);
             this.grProjectType.TabIndex = 22;
             this.grProjectType.TabStop = false;
             this.grProjectType.Text = "Select type of page";
             // 
             // lblProjectName
             // 
-            this.lblProjectName.Location = new System.Drawing.Point(4, 125);
+            this.lblProjectName.Location = new System.Drawing.Point(12, 222);
             this.lblProjectName.Name = "lblProjectName";
             this.lblProjectName.Size = new System.Drawing.Size(49, 16);
             this.lblProjectName.TabIndex = 39;
@@ -394,18 +477,20 @@ namespace DXS.PCE.Main
             // 
             // txtProjectName
             // 
-            this.txtProjectName.Location = new System.Drawing.Point(59, 122);
+            this.txtProjectName.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.txtProjectName.Location = new System.Drawing.Point(92, 219);
             this.txtProjectName.Name = "txtProjectName";
-            this.txtProjectName.Size = new System.Drawing.Size(228, 20);
+            this.txtProjectName.Size = new System.Drawing.Size(420, 23);
             this.txtProjectName.TabIndex = 0;
             this.txtProjectName.TextChanged += new System.EventHandler(this.txtProjectName_TextChanged);
             this.txtProjectName.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtProjectName_KeyDown);
             // 
             // txtProjectDirectory
             // 
-            this.txtProjectDirectory.Location = new System.Drawing.Point(59, 152);
+            this.txtProjectDirectory.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.txtProjectDirectory.Location = new System.Drawing.Point(92, 255);
             this.txtProjectDirectory.Name = "txtProjectDirectory";
-            this.txtProjectDirectory.Size = new System.Drawing.Size(198, 20);
+            this.txtProjectDirectory.Size = new System.Drawing.Size(390, 23);
             this.txtProjectDirectory.TabIndex = 1;
             this.txtProjectDirectory.Text = "D:\\EWS Projects";
             this.txtProjectDirectory.TextChanged += new System.EventHandler(this.txtProjectDirectory_TextChanged);
@@ -414,7 +499,8 @@ namespace DXS.PCE.Main
             // btnBrowser
             // 
             this.btnBrowser.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.btnBrowser.Location = new System.Drawing.Point(263, 152);
+            this.btnBrowser.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnBrowser.Location = new System.Drawing.Point(490, 255);
             this.btnBrowser.Name = "btnBrowser";
             this.btnBrowser.Size = new System.Drawing.Size(24, 20);
             this.btnBrowser.TabIndex = 2;
@@ -424,7 +510,7 @@ namespace DXS.PCE.Main
             // 
             // lblProjectDirectory
             // 
-            this.lblProjectDirectory.Location = new System.Drawing.Point(4, 155);
+            this.lblProjectDirectory.Location = new System.Drawing.Point(12, 258);
             this.lblProjectDirectory.Name = "lblProjectDirectory";
             this.lblProjectDirectory.Size = new System.Drawing.Size(103, 16);
             this.lblProjectDirectory.TabIndex = 31;
@@ -435,7 +521,8 @@ namespace DXS.PCE.Main
             this.chkBoxLargeIcon.Checked = true;
             this.chkBoxLargeIcon.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkBoxLargeIcon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.chkBoxLargeIcon.Location = new System.Drawing.Point(197, 9);
+            this.chkBoxLargeIcon.Visible = false;
+            this.chkBoxLargeIcon.Location = new System.Drawing.Point(430, 9);
             this.chkBoxLargeIcon.Name = "chkBoxLargeIcon";
             this.chkBoxLargeIcon.Size = new System.Drawing.Size(80, 16);
             this.chkBoxLargeIcon.TabIndex = 12;
@@ -452,14 +539,15 @@ namespace DXS.PCE.Main
             listViewItem3,
             listViewItem4});
             this.lstProjectType.LargeImageList = this.imageListLarge;
-            this.lstProjectType.Location = new System.Drawing.Point(7, 31);
+            this.lstProjectType.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.lstProjectType.Location = new System.Drawing.Point(12, 30);
             this.lstProjectType.MultiSelect = false;
             this.lstProjectType.Name = "lstProjectType";
-            this.lstProjectType.Size = new System.Drawing.Size(286, 83);
+            this.lstProjectType.Size = new System.Drawing.Size(505, 175);
             this.lstProjectType.SmallImageList = this.imageListSmall;
             this.lstProjectType.TabIndex = 2;
             this.lstProjectType.UseCompatibleStateImageBehavior = false;
-            this.lstProjectType.View = System.Windows.Forms.View.List;
+            this.lstProjectType.View = System.Windows.Forms.View.LargeIcon;
             this.lstProjectType.SelectedIndexChanged += new System.EventHandler(this.listView1_SelectedIndexChanged);
             this.lstProjectType.DoubleClick += new System.EventHandler(this.btnOk_Click);
             // 
@@ -467,13 +555,14 @@ namespace DXS.PCE.Main
             // 
             this.AutoScaleBaseSize = new System.Drawing.Size(5, 13);
             this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(306, 223);
+            this.ClientSize = new System.Drawing.Size(554, 366);
             this.Controls.Add(this.grProjectType);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnOk);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
+            this.MinimumSize = new System.Drawing.Size(570, 405);
             this.MinimizeBox = false;
             this.Name = "NewProjectForm";
             this.RightToLeft = System.Windows.Forms.RightToLeft.No;
