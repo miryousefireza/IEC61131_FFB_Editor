@@ -44,13 +44,25 @@ function Assert-Equal([string]$name, [object]$actual, [object]$expected) {
 
 try {
     $items = [System.Collections.Generic.List[NativeLogGridTestItem]]::new()
-    $items.Add([NativeLogGridTestItem]@{ LType = 'Info'; Category = 'Alpha'; Name = 'Zulu'; Message = 'needle one' })
-    $items.Add([NativeLogGridTestItem]@{ LType = 'Error'; Category = 'Alpha'; Name = 'Alpha'; Message = 'other entry' })
-    $items.Add([NativeLogGridTestItem]@{ LType = 'Warning'; Category = 'Beta'; Name = 'Beta'; Message = 'needle two' })
-    $items.Add([NativeLogGridTestItem]@{ LType = 'Info'; Category = 'Beta'; Name = 'Gamma'; Message = 'other entry' })
+    foreach ($record in @(
+        @{ LType = 'Info'; Category = 'Alpha'; Name = 'Zulu'; Message = 'needle one' },
+        @{ LType = 'Error'; Category = 'Alpha'; Name = 'Alpha'; Message = 'other entry' },
+        @{ LType = 'Warning'; Category = 'Beta'; Name = 'Beta'; Message = 'needle two' },
+        @{ LType = 'Info'; Category = 'Beta'; Name = 'Gamma'; Message = 'other entry' }
+    )) {
+        $item = New-Object NativeLogGridTestItem
+        $item.LType = $record.LType
+        $item.Category = $record.Category
+        $item.Name = $record.Name
+        $item.Message = $record.Message
+        $items.Add($item)
+    }
 
     $setBinding = $gridType.GetMethod('SetDataBinding')
-    $setBinding.Invoke($grid, [object[]]@($items, [string]::Empty))
+    $bindingArguments = New-Object object[] 2
+    $bindingArguments[0] = $items
+    $bindingArguments[1] = [string]::Empty
+    $setBinding.Invoke($grid, $bindingArguments)
     Assert-Equal 'Initial log rows are displayed' $gridControl.Rows.Count 4
 
     $gridType.GetProperty('FilterText').SetValue($grid, 'needle', $null)
