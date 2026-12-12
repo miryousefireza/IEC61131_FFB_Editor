@@ -803,6 +803,14 @@ namespace DXS.PCE.Main.Migrate
             {
                 nativeDocumentHost.ActiveDocumentChanged -= NativeDocumentHost_ActiveDocumentChanged;
                 Resize -= NativeDocumentHostOwner_Resize;
+                foreach (Control control in Controls)
+                {
+                    if (control is MdiClient)
+                    {
+                        control.SizeChanged -= NativeDocumentHostOwner_Resize;
+                        break;
+                    }
+                }
                 if (nativeDocumentHost.Parent != null)
                     nativeDocumentHost.Parent.Controls.Remove(nativeDocumentHost);
             }
@@ -832,6 +840,8 @@ namespace DXS.PCE.Main.Migrate
 
                 Resize -= NativeDocumentHostOwner_Resize;
                 Resize += NativeDocumentHostOwner_Resize;
+                mdiClient.SizeChanged -= NativeDocumentHostOwner_Resize;
+                mdiClient.SizeChanged += NativeDocumentHostOwner_Resize;
                 NativeDocumentHostOwner_Resize(this, EventArgs.Empty);
             }
         }
