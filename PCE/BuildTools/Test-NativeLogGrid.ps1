@@ -227,7 +227,7 @@ try {
         Assert-Equal 'Category properties preserve private memory visibility' $configType.GetProperty('ShowPrivateSize').GetValue($roundTripConfig, $null) $false
         Assert-Equal 'Category properties preserve virtual memory visibility' $configType.GetProperty('ShowVirtualSize').GetValue($roundTripConfig, $null) $true
         Assert-Equal 'Category properties preserve native grid line selection' $configType.GetProperty('GridLines').GetValue($roundTripConfig, $null).ToString() 'Both'
-        Assert-Equal 'Category properties preserve native grid line style' $configType.GetProperty('GridLineStyle').GetValue($roundTripConfig, $null).ToString() 'Solid'
+        Assert-Equal 'Category properties preserve native grid line style' $configType.GetProperty('GridLineStyle').GetValue($roundTripConfig, $null).ToString() 'Dotted'
     }
     finally {
         $propertiesForm.Dispose()
